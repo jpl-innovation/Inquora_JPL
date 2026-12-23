@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 import { briefPath, expect, finish, finishSheet, focus, LESSON, question, sideways, SOURCES, test, weigh } from './helpers.ts';
 
+test.describe.configure({ timeout: 90_000 }); // one test here checks up to nine pages
+
 const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/simulation/evaluation-table/', '/my-research/', '/milestones/evidence-challenge/', '/no-such-page/'];
 const steps = (lesson: string) => ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${lesson}?step=${s}`);
 const STEPS = steps(LESSON);
@@ -58,13 +60,18 @@ test('axe finds nothing once two sources are weighed, or in the sheet', async ({
   await check(page, 'edit sheet');
 });
 
-test('axe finds nothing once the work is done, or in the profile', async ({ page }) => {
+test('axe finds nothing once the work is done', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await finish(page);
   for (const url of [...STEPS.slice(4), '/my-research/', '/home/']) {
     await page.goto(url);
     await check(page, `${url} finished`);
   }
+});
+
+test('axe finds nothing in the profile, its dialog or its edit form', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await finish(page);
   await page.goto('/my-research/');
   await page.locator('main h2 a').click();
   await check(page, 'profile');

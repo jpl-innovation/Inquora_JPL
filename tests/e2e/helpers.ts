@@ -2,6 +2,13 @@ import { expect, test as base, type Page } from '@playwright/test';
 
 /** Every test also fails on a page error, a console error or a missing file. */
 export const test = base.extend<{ clean: void }>({
+  // The published site lives in a folder, so '/home/' has to become '/<folder>/home/'.
+  page: async ({ page, baseURL }, run) => {
+    const folder = new URL(baseURL!).pathname.replace(/\/$/, '');
+    const goto = page.goto.bind(page);
+    page.goto = (url, options) => goto(folder && !url.startsWith(`${folder}/`) ? folder + url : url, options);
+    await run(page);
+  },
   clean: [
     async ({ page }, use) => {
       const problems: string[] = [];

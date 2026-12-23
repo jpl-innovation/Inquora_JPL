@@ -1,5 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
+const site = process.env.SITE; // test a copy that is already running, e.g. the published one
+
 // Uses the Chrome that is already on this computer and the finished build in out/.
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -9,10 +11,10 @@ export default defineConfig({
   expect: { timeout: 5_000 },
   reporter: [['list']],
   outputDir: 'test-results',
-  use: { baseURL: 'http://localhost:4173', channel: 'chrome', actionTimeout: 5_000, screenshot: 'only-on-failure', trace: 'retain-on-failure' },
+  use: { baseURL: site ?? 'http://localhost:4173', channel: 'chrome', actionTimeout: 5_000, screenshot: 'only-on-failure', trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
     { name: 'phone', use: { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },
   ],
-  webServer: { command: 'node scripts/serve.mjs', url: 'http://localhost:4173', reuseExistingServer: true },
+  webServer: site ? undefined : { command: 'node scripts/serve.mjs', url: 'http://localhost:4173', reuseExistingServer: true },
 });

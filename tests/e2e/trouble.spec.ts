@@ -93,5 +93,6 @@ test('switching language changes the suggested question, not the student’s own
 
 test('an unknown address shows a way back', async ({ page }) => {
   await page.goto('/no-such-page/');
-  await expect(page.locator('main a.btn')).toHaveAttribute('href', '/');
+  await page.locator('main a.btn').click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Từ tò mò đến câu hỏi nghiên cứu' })).toBeVisible();
 });

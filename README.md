@@ -18,6 +18,12 @@ npm start        # serves out/ at http://localhost:4173
 
 The finished site in `out/` is plain files, so any static host can serve it.
 
+## Publish it
+
+Every push to `main` checks, builds and publishes the site to GitHub Pages (`.github/workflows/publish.yml`). If a check fails, the site that is already online stays as it is.
+
+To run the browser journeys against the published site: `SITE=https://jpl-innovation.github.io/Inquora_JPL npm run test:e2e`.
+
 ## Where things are
 
 | To change | Open |
@@ -31,7 +37,7 @@ The finished site in `out/` is plain files, so any static host can serve it.
 | Colours and type | `src/app/globals.css` |
 | How work is stored | `src/lib/storage.ts` (the only file that touches localStorage) |
 
-When a lesson's intro video is recorded, put the file in `public/` and set `video.recorded` in that lesson's `lesson.ts` to its address.
+When a lesson's intro video is recorded, put the file in `public/` and set `video.recorded` in that lesson's `lesson.ts` to its full web address, starting with `https://`.
 
 ## Good to know
 
