@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "../styles/class.css" layer(components);
+@import "../styles/tree.css" layer(components);
+
+/* One job per colour. Green: can be pressed. Yellow: where you are, or finished. Coral: still unclear.
+   Yellow and coral are never used for words: they are too light to read on paper. */
+@theme static {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-paper: #f7f9f8;
+  --color-ink: #14231f;
+  --color-soft: #46534f;
+  --color-line: #14231f4d;
+  --color-edge: #14231f99;
+  --color-green: #1f6b52;
+  --color-green-deep: #174f3d;
+  --color-yellow: #ffe45c;
+  --color-coral: #f0644b;
+  --font-head: var(--font-bricolage), "Arial Narrow", sans-serif;
+  --font-body: var(--font-viet), system-ui, sans-serif;
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-block: 88px 96px;
+  }
+  body {
+    font: 400 1.0625rem/1.6 var(--font-body);
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-head);
+    font-weight: 640;
+    font-stretch: 88%;
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  fieldset {
+    min-width: 0;
+  }
+  button,
+  a,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+  button,
+  summary,
+  label:has(input[type="radio"], input[type="checkbox"]) {
+    cursor: pointer;
+  }
+  button {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  [tabindex="-1"]:focus-visible {
+    outline-color: transparent;
+  }
+  input[type="radio"],
+  input[type="checkbox"] {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--color-green);
+  }
+}
+
+/* A question goes from wide and thin to narrow and bold as it gets more specific. */
+@utility voice-0 {
+  font-stretch: 100%;
+  font-weight: 300;
+}
+@utility voice-1 {
+  font-stretch: 92%;
+  font-weight: 440;
+}
+@utility voice-2 {
+  font-stretch: 83%;
+  font-weight: 600;
+}
+@utility voice-3 {
+  font-stretch: 75%;
+  font-weight: 760;
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 3.4vw, 40px);
+  }
+  .frame {
+    container: frame / inline-size;
+  }
+  .mark {
+    background: linear-gradient(var(--color-yellow), var(--color-yellow)) 0 78% / 100% 62% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 8px 28px;
+    border: 2px solid var(--color-green);
+    border-radius: 6px;
+    background: var(--color-green);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn-quiet {
+    background: transparent;
+    color: var(--color-green);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 44px;
+    color: var(--color-green);
+    font-weight: 600;
+    text-align: start;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 5px;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      border-color: var(--color-green-deep);
+      background: var(--color-green-deep);
+      color: #fff;
+    }
+    .link:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--color-edge);
+    border-radius: 6px;
+    background: #fff;
+  }
+  .field::placeholder {
+    color: var(--color-soft);
+    opacity: 1;
+  }
+  textarea.field {
+    field-sizing: content;
+    min-height: 104px;
+    resize: vertical;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html {
+    background: #fff;
+  }
+  .mark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* The one celebration: the highlighter runs under "saved". */
+@media (prefers-reduced-motion: no-preference) {
+  .sweep {
+    animation: sweep 0.6s var(--ease-settle) 0.1s both;
+  }
+  @keyframes sweep {
+    from {
+      background-size: 0% 62%;
+    }
+  }
+}

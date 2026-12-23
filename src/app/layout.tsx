@@ -1,0 +1,36 @@
+import type { Metadata, Viewport } from 'next';
+import { Be_Vietnam_Pro, Bricolage_Grotesque } from 'next/font/google';
+import { SiteNav } from '@/components/ui/site-nav';
+import { t } from '@/i18n/vi';
+import './globals.css';
+
+const heading = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], axes: ['opsz', 'wdth'], variable: '--font-bricolage' });
+const body = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '600'], variable: '--font-viet' });
+
+export const metadata: Metadata = {
+  title: { default: t.site.title, template: `%s | ${t.site.name}` },
+  description: t.site.description,
+};
+export const viewport: Viewport = { themeColor: '#f7f9f8', viewportFit: 'cover' };
+
+export default function RootLayout({ children }: LayoutProps<'/'>) {
+  return (
+    <html lang="vi" className={`${heading.variable} ${body.variable}`}>
+      <body className="flex min-h-svh flex-col">
+        <a href="#main" className="btn no-print absolute top-2 left-2 z-20 not-focus:sr-only">
+          {t.site.skip}
+        </a>
+        <SiteNav />
+        <main id="main" tabIndex={-1} className="flex-1">
+          <noscript>
+            <p className="page py-6 font-semibold">{t.site.noScript}</p>
+          </noscript>
+          {children}
+        </main>
+        <footer className="no-print border-t-[1.5px] border-line">
+          <p className="page py-6 text-base text-soft">{t.site.meaning}</p>
+        </footer>
+      </body>
+    </html>
+  );
+}

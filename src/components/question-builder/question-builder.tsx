@@ -1,0 +1,180 @@
+'use client';
+
+import { useEffect, useId, useState } from 'react';
+import { topics } from '@/content/question-builder/topics';
+import { t } from '@/i18n/vi';
+import { classAsks, nextHint } from '@/lib/class';
+import { choose, isFull, issueFrom, LEVELS } from '@/lib/path';
+import { ask, hints, plain } from '@/lib/question';
+import type { Lang, QuestionDraft } from '@/lib/types';
+import { StillAsking } from '@/components/ui/still-asking';
+import { AskTheClass } from './ask-the-class';
+import { TopicTree } from './topic-tree';
+
+export type DraftProps = { draft: QuestionDraft; update: (change: Partial<QuestionDraft>) => void };
+
+/** The value once typing has paused, so the class does not react to half a word. */
+function useSettled(value: string): string {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), 450);
+    return () => clearTimeout(timer);
+  }, [value]);
+  return settled;
+}
+
+export function QuestionBuilder({ draft, update }: DraftProps) {
+  const b = t.builder;
+  const uid = useId();
+  const focus = { path: draft.path, population: useSettled(draft.population), context: useSettled(draft.context) };
+  const pieces = ask(focus, draft.lang, topics);
+  const asks = classAsks(focus, topics);
+  const written = draft.question.trim() !== '';
+  const notes = hints(useSettled(draft.question));
+  const issue = issueFrom(draft.path);
+
+  return (
+    <div className="frame">
+      <fieldset className="flex flex-wrap items-center gap-x-5">
+        <legend className="leading-[44px] sm:float-left sm:mr-5">{b.langLabel}</legend>
+        {(['en', 'vi'] as Lang[]).map((lang) => (
+          <label key={lang} className="flex min-h-11 items-center gap-2.5 font-semibold">
+            <input type="radio" name={`${uid}-lang`} checked={draft.lang === lang} onChange={() => update({ lang })} />
+            {b.langs[lang]}
+          </label>
+        ))}
+      </fieldset>
+
+      <div className="stage">
+        <AskTheClass
+          pieces={pieces}
+          lang={draft.lang}
+          asks={asks}
+          axes={[draft.path[2]?.name.vi ?? '', draft.path[3]?.name.vi ?? '']}
+          hint={nextHint(focus, asks)}
+        />
+        <TopicTree
+          path={draft.path}
+          levels={LEVELS}
+          names={b.levels}
+          own
+          onPick={(level, choice) => update({ path: choose(topics, draft.path, level, choice), reviewAgain: written })}
+        />
+      </div>
+
+      <section className="mt-14" aria-labelledby={`${uid}-focus`}>
+        <h2 id={`${uid}-focus`} lang="en" className="text-2xl">
+          {b.focusTitle}
+        </h2>
+        <p className="mt-1">{b.focusText}</p>
+        <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-3">
+          {(['population', 'context', 'issue'] as const).map((key) => (
+            <div key={key}>
+              <label htmlFor={key} lang="en" className="block font-semibold">
+                {b[key].label}
+              </label>
+              <p id={`${key}-hint`} className="text-base text-soft">
+                {b[key].hint}
+              </p>
+              <textarea
+                id={key}
+                rows={1}
+                className="field mt-2 min-h-0 resize-none"
+                aria-describedby={`${key}-hint`}
+                value={draft[key]}
+                onChange={(e) => update({ [key]: e.target.value.replace(/\n+/g, ' ') })}
+                placeholder={`${key === 'issue' ? b.issue.example : b[key].example[draft.lang]}…`}
+                maxLength={120}
+                autoComplete="off"
+              />
+              {key === 'issue' && issue && !draft.issue && (
+                <button type="button" className="link text-base wrap-anywhere" onClick={() => { update({ issue }); document.getElementById('issue')?.focus(); }}>
+                  {b.issue.use(issue)}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14" aria-labelledby={`${uid}-write`}>
+        <h2 id={`${uid}-write`} className="text-2xl">
+          {b.writeTitle}
+        </h2>
+        <p className="mt-1 max-w-[62ch]">
+          {b.writeText} {b.causeNote}
+        </p>
+        <div className="mt-5 grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div>
+            {draft.reviewAgain && written && (
+              <div role="status" className="mb-4 flex gap-3">
+                <StillAsking />
+                <div>
+                  <p>{b.review}</p>
+                  <button type="button" className="link" onClick={() => { update({ reviewAgain: false }); document.getElementById('question')?.focus(); }}>
+                    {b.reviewed}
+                  </button>
+                </div>
+              </div>
+            )}
+            <label htmlFor="question" className="block font-semibold">
+              {b.questionLabel}
+            </label>
+            <textarea
+              id="question"
+              lang={draft.lang}
+              className="field voice-2 mt-2 font-head text-2xl leading-snug"
+              value={draft.question}
+              onChange={(e) => update({ question: e.target.value, reviewAgain: false })}
+              maxLength={300}
+              rows={3}
+            />
+            {!written &&
+              (isFull(draft.path) ? (
+                <button type="button" className="link" onClick={() => { update({ question: plain(pieces) }); document.getElementById('question')?.focus(); }}>
+                  {b.useSuggestion}
+                </button>
+              ) : (
+                <p className="mt-2 text-base text-soft">{b.needBranches}</p>
+              ))}
+          </div>
+          <div role="status" className="text-base">
+            {written && (
+              <>
+                <h3 className="text-lg">{b.hintsTitle}</h3>
+                {notes.length ? (
+                  <ul className="mt-1 grid gap-2">
+                    {notes.map((note) => (
+                      <li key={note.id}>{note.id === 'vague' || note.id === 'cause' ? b.hints[note.id](note.word) : b.hints[note.id]}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1">{b.noHints}</p>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <fieldset className="mt-14">
+        <legend className="font-head text-2xl font-[640] [font-stretch:88%]">{b.checksTitle}</legend>
+        <p className="mt-1">{b.checksText}</p>
+        <div className="mt-4 grid gap-x-8 gap-y-4 md:grid-cols-3">
+          {b.checks.map(({ id, name, text }) => {
+            const key = id as keyof QuestionDraft['checks'];
+            return (
+              <label key={id} className="flex min-h-11 items-start gap-3 leading-snug">
+                <input type="checkbox" checked={draft.checks[key]} onChange={(e) => update({ checks: { ...draft.checks, [key]: e.target.checked } })} />
+                <span>
+                  <span className="block font-semibold">{name}</span>
+                  <span className="text-base">{text}</span>
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+    </div>
+  );
+}

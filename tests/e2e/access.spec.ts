@@ -1,0 +1,175 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import { briefPath, expect, finish, focus, LESSON, question, sideways, test } from './helpers.ts';
+
+const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/my-research/', '/milestones/source-detective/', '/no-such-page/'];
+const STEPS = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${LESSON}?step=${s}`);
+
+async function check(page: Page, where: string) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect.soft(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`), where).toEqual([]);
+  expect.soft(await sideways(page), `${where} scrolls sideways`).toBe(0);
+}
+
+test('axe finds nothing on any page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const url of PAGES) {
+    await page.goto(url);
+    await check(page, url);
+  }
+});
+
+test('axe finds nothing on any step before work is done', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const url of STEPS) {
+    await page.goto(url);
+    await check(page, url);
+  }
+});
+
+test('axe finds nothing once the work is done, or in the profile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await finish(page);
+  for (const url of [...STEPS.slice(4), '/my-research/', '/home/']) {
+    await page.goto(url);
+    await check(page, `${url} finished`);
+  }
+  await page.goto('/my-research/');
+  await page.locator('main h2 a').click();
+  await check(page, 'profile');
+  await page.getByRole('button', { name: 'Xóa', exact: true }).click();
+  await check(page, 'delete dialog');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Sửa', exact: true }).click();
+  await check(page, 'edit');
+});
+
+for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 5)], ['finished work', []]] as const) {
+  test(`nothing scrolls sideways from 320 to 1920 pixels wide: ${name}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'the widths are set here');
+    const list: string[] = [...urls];
+    if (!list.length) {
+      await finish(page);
+      list.push(...STEPS.slice(4), (await page.getByRole('link', { name: 'Xem Inquiry Profile' }).getAttribute('href'))!);
+    }
+    for (const url of list) {
+      await page.goto(url);
+      for (const width of [320, 360, 414, 640, 768, 899, 980, 1024, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect.soft(await sideways(page), `${url} at ${width}`).toBe(0);
+      }
+    }
+  });
+}
+
+test('the builder works with the keyboard alone', async ({ page }) => {
+  await page.goto(`${LESSON}?step=simulation`);
+  await expect(question(page)).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('a[href="#main"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+
+  const tabTo = async (what: ReturnType<Page['locator']>) => {
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      if (await what.evaluate((el) => el === document.activeElement).catch(() => false)) break;
+    }
+    await expect(what).toBeFocused();
+    expect(await what.evaluate((el) => { const s = getComputedStyle(el); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'focus can be seen').toBe(true);
+    expect(await what.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return el.contains(top) || top?.contains(el);
+    }), 'focus is not covered').toBe(true);
+  };
+  for (const [level, name] of [[0, 'Social media'], [1, 'sleep'], [2, 'use before bedtime'], [3, 'sleep quality']] as const) {
+    await tabTo(page.locator(`[data-level="${level}"]`).getByRole('button', { name }));
+    await page.keyboard.press('Enter');
+    await expect(page.locator(`[data-level="${level}"] [aria-pressed="true"]`)).toContainText(name);
+  }
+  await tabTo(page.getByLabel('Population'));
+  await page.keyboard.type('Grade 10 students');
+  await tabTo(page.getByLabel('Context'));
+  await page.keyboard.type('in Term 1');
+  await expect(question(page)).toHaveText(/Grade.10 students in Term.1/);
+  await tabTo(page.getByRole('button', { name: 'Bắt đầu từ câu gợi ý' }));
+  await page.keyboard.press('Space');
+  await expect(page.getByLabel('Research question của bạn')).toBeFocused();
+});
+
+test('typing a branch keeps the keyboard in the tree', async ({ page }) => {
+  await page.goto('/simulation/topic-tree/');
+  await page.locator('[data-level="0"]').getByRole('button', { name: 'Tự viết' }).click();
+  await expect(page.locator('[data-level="0"] input')).toBeFocused();
+  await page.keyboard.type('chess');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-level="1"] input')).toBeFocused();
+});
+
+test('with reduced motion the change is instant and complete', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${LESSON}?step=simulation`);
+  await briefPath(page);
+  await focus(page);
+  await expect(page.locator('.room.chart')).toBeVisible();
+  expect(await page.locator('.seat').first().evaluate((el) => getComputedStyle(el).transitionDuration)).toMatch(/^0s/);
+  await expect(page.locator('.axes')).toHaveCSS('opacity', '1');
+});
+
+test('the class sits still until something changes', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'commit' });
+  const moving = () => page.evaluate(() => document.getAnimations().filter((a) => a.effect instanceof KeyframeEffect && a.effect.target?.closest('.room')).length);
+  await expect(page.locator('.seat').first()).toBeAttached();
+  expect(await moving()).toBe(0);
+  await expect(question(page)).toBeVisible();
+  expect(await moving()).toBe(0);
+  await page.locator('[data-level="1"]').getByRole('button', { name: 'sleep' }).click();
+  await page.locator('[data-level="2"]').getByRole('button', { name: 'use before bedtime' }).click();
+  await expect.poll(moving).toBeGreaterThan(0);
+});
+
+test('tap targets are at least 44 pixels high', async ({ page }) => {
+  for (const url of ['/', '/home/', `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, '/my-research/']) {
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    const small = await page.locator('button:visible, a:visible, summary:visible, input:not([type=radio]):not([type=checkbox]):visible, textarea:visible').evaluateAll((all) =>
+      all.filter((el) => el.getAttribute('href') !== '#main' && el.getBoundingClientRect().height < 43.5).map((el) => `${el.textContent} ${el.getBoundingClientRect().height}`),
+    );
+    expect.soft(small, url).toEqual([]);
+  }
+});
+
+test('Vietnamese is drawn with our own fonts in headings and in text', async ({ page, context }) => {
+  await page.goto('/home/');
+  await page.evaluate(async () => {
+    for (const tag of ['h2', 'p']) {
+      const el = document.createElement(tag);
+      el.id = `sample-${tag}`;
+      el.textContent = 'Nghiên cứu khoa học, dữ liệu';
+      document.querySelector('main')!.append(el);
+    }
+    await document.fonts.ready;
+    await new Promise((r) => setTimeout(r, 400));
+  });
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  const { root } = await cdp.send('DOM.getDocument');
+  for (const [tag, family] of [['h2', 'Bricolage'], ['p', 'Vietnam']] as const) {
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: `#sample-${tag}` });
+    const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+    expect(fonts.map((f) => f.familyName).join()).toContain(family);
+    expect(fonts.every((f) => f.isCustomFont), JSON.stringify(fonts)).toBe(true);
+  }
+});
+
+test('the printed page is the diary page only', async ({ page }) => {
+  await finish(page);
+  await page.getByRole('link', { name: 'Xem Inquiry Profile' }).click();
+  await expect(page.getByRole('article')).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('header')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Sửa', exact: true })).toBeHidden();
+  await expect(page.getByText('Nhận xét của thầy cô')).toBeVisible();
+});

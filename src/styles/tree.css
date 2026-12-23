@@ -1,0 +1,227 @@
+/* The topic tree: words resting on one continuous line.
+   --n rows in this column, --s the chosen row, --p the chosen row in the column before. */
+.tree {
+  --r: 76px;
+  --g: 44px;
+  --thin: 1.5px;
+  --thick: 3px;
+  display: grid;
+  grid-template: auto auto / repeat(var(--levels), minmax(0, 1fr));
+  column-gap: var(--g);
+  padding-top: 14px;
+}
+.col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+.ghost {
+  color: var(--color-soft);
+}
+.ghost .lvl {
+  font-weight: 400;
+}
+.ghost .node {
+  color: inherit;
+}
+.ghost .node small {
+  padding-inline: 0;
+}
+.lvl {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.lvl small {
+  color: var(--color-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.rows {
+  position: relative;
+}
+.rows > li {
+  position: relative;
+  height: var(--r);
+}
+.node {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 0 4px 8px;
+  color: var(--color-green);
+  line-height: 1.15;
+  text-align: start;
+}
+.node b {
+  display: inline;
+  padding-inline: 2px;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+}
+.node small {
+  display: block;
+  margin-top: 3px;
+  padding-inline: 2px;
+  color: var(--color-soft);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.node .voice-0 {
+  font-weight: 400; /* the thin weight is hard to read this small */
+}
+.sel > .node {
+  color: var(--color-ink);
+}
+.own .node b {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 5px;
+}
+.own.sel .node b {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.own form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100%;
+  padding-bottom: 10px;
+}
+.own .field {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 10px;
+}
+.own .btn {
+  flex: none;
+  min-height: 50px;
+  padding-inline: 14px;
+}
+.chg {
+  display: none;
+}
+@media (hover: hover) {
+  .rows li:not(.sel) .node:hover b {
+    text-decoration: underline 2.5px;
+    text-underline-offset: 5px;
+  }
+}
+
+/* lines under the words */
+.rows > li::before,
+.rows > li.more::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--thin);
+  background: var(--color-line);
+  pointer-events: none;
+}
+.col + .col .rows > li::before {
+  left: calc(var(--g) / -2);
+}
+.rows > li.sel::before {
+  height: var(--thick);
+  background: var(--color-ink);
+}
+.rows > li.more::after {
+  right: calc(var(--g) / -2);
+  left: 100%;
+  height: var(--thick);
+  background: var(--color-ink);
+}
+/* the upright between two columns: thin for every row, thick from the last choice to this one */
+.col + .col .rows::before,
+.col + .col.has .rows::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--g) / -2);
+  top: calc(var(--r) - var(--thin));
+  width: var(--thin);
+  height: calc(max(var(--p), var(--n) - 1) * var(--r) + var(--thin));
+  background: var(--color-line);
+}
+.col + .col.has .rows::after {
+  top: calc((min(var(--p), var(--s)) + 1) * var(--r) - var(--thick));
+  width: var(--thick);
+  height: calc(max(var(--p) - var(--s), var(--s) - var(--p)) * var(--r) + var(--thick));
+  background: var(--color-ink);
+}
+
+/* narrow: one path down the page, earlier choices one tap away */
+@container frame (max-width: 899px) {
+  .tree {
+    display: block;
+  }
+  .col {
+    display: block;
+    position: relative;
+  }
+  .col.ghost {
+    display: none;
+  }
+  .col::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--thin);
+    background: var(--color-line);
+  }
+  .col.has::before {
+    width: var(--thick);
+    background: var(--color-ink);
+  }
+  .col:not(.open) .lvl,
+  .col:not(.open) .rows > li:not(.sel) {
+    display: none;
+  }
+  .lvl {
+    padding: 14px 0 4px 24px;
+  }
+  .rows > li {
+    height: auto;
+  }
+  .node {
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 6px 0 6px 22px;
+  }
+  .own form {
+    padding: 6px 0 10px 24px;
+  }
+  .sel .chg {
+    display: block;
+    flex: none;
+    margin-left: auto;
+    color: var(--color-green);
+    font-weight: 600;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 5px;
+  }
+  .rows > li::before,
+  .col + .col .rows > li::before {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: auto;
+    width: 16px;
+  }
+  .rows > li.more::after,
+  .col + .col .rows::before,
+  .col + .col.has .rows::after {
+    display: none;
+  }
+}

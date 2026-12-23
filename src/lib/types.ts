@@ -1,0 +1,89 @@
+export type Lang = 'en' | 'vi';
+export type Words = Record<Lang, string>;
+
+// Lessons
+export type MilestoneSlug =
+  | 'question-builder'
+  | 'source-detective'
+  | 'evidence-challenge'
+  | 'citation-clinic'
+  | 'knowledge-brief';
+export type StepId =
+  | 'intro'
+  | 'video'
+  | 'concepts'
+  | 'case-study'
+  | 'simulation'
+  | 'self-assessment'
+  | 'reflection'
+  | 'save';
+export type Score = 1 | 2 | 3 | 4;
+export type Rubric<C extends string> = Record<C, { name: string; meaning: string; levels: Record<Score, string> }>;
+export type Milestone = {
+  slug: MilestoneSlug;
+  title: string;
+  skill: string;
+  exercise: string;
+  status: 'available' | 'coming-soon';
+};
+
+// Topic branches
+export type Choice = {
+  id: string | null; // null when the student typed it
+  name: Words; // short, for the tree
+  phrase: Words; // the words used inside a question
+};
+export type Option = Choice & { id: string };
+export type Several<T> = [T, T, ...T[]];
+export type Asks = [what: string | null, result: string | null, who: string | null, when: string | null];
+export type Area = Option & {
+  factors: Several<Option>;
+  outcomes: Several<Option>;
+  example: Words; // a place or time, used by the landing demo
+};
+export type StarterTopic = Option & {
+  opening: Words; // a vague question; {braces} mark the vague words
+  asks: Asks;
+  areas: Several<Area>;
+};
+export type Path = [topic?: Choice, area?: Choice, factor?: Choice, outcome?: Choice];
+
+// Drafts
+export type QuestionCriterion = 'topic-specificity' | 'researchability' | 'question-clarity';
+export type Check = 'specific' | 'clear' | 'researchable';
+export type QuestionDraft = {
+  lang: Lang; // the language of the suggested question
+  firstQuestion: string;
+  path: Path;
+  population: string;
+  context: string;
+  issue: string;
+  question: string; // the student's own words, never overwritten
+  reviewAgain: boolean; // true after a branch change
+  checks: Record<Check, boolean>;
+  scores: Partial<Record<QuestionCriterion, Score>>;
+  reflection: string;
+  usefulTo: string;
+  helpUsed: string;
+};
+export type Slot = 'lesson' | 'exercise';
+
+// Progress, kept apart from drafts and saved work
+export type LessonProgress = {
+  step: StepId;
+  read: StepId[];
+  seconds: number;
+  savedId: string | null;
+  completedAt: string | null;
+};
+export type ExerciseProgress = { savedId: string | null; finishedAt: string | null };
+
+// Saved work, told apart by `kind`. Release 2 adds the Source Evaluation Sheet to the union.
+type Saved<K extends string> = { id: string; kind: K; createdAt: string; updatedAt: string; madeIn: Slot };
+export type InquiryProfile = Saved<'inquiry-profile'> &
+  Omit<QuestionDraft, 'path' | 'reviewAgain'> & { path: Required<Path> };
+export type SavedOutput = InquiryProfile;
+
+export type WriteProblem = 'blocked' | 'full';
+export type WriteResult = { ok: true } | { ok: false; why: WriteProblem };
+export type ReadResult<T> = { ok: true; value: T | null } | { ok: false; why: 'blocked' | 'unreadable' };

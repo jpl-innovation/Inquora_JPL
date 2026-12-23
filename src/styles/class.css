@@ -1,0 +1,335 @@
+/* The question and the made-up class. Four parts of a question, four groups of ten.
+   A coral question mark is someone still asking. When nobody asks, the dots fly into a chart. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 412px;
+  column-gap: 52px;
+}
+.stage > * {
+  grid-column: 1 / -1;
+}
+.stage > .ask {
+  grid-column: 1;
+}
+.stage > .room {
+  grid-column: 2;
+}
+.ask {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.qbox {
+  display: flex;
+  align-items: center;
+  min-height: 300px;
+}
+.ask.two .qbox {
+  min-height: 236px;
+}
+.q {
+  width: 100%;
+  font-family: var(--font-head);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: normal; /* so a word that is too long is noticed when the size is chosen */
+  visibility: hidden;
+  transition:
+    font-stretch 0.5s var(--ease-settle),
+    font-weight 0.5s var(--ease-settle);
+}
+.q[data-level] {
+  visibility: visible;
+}
+.q:lang(vi) {
+  line-height: 1.22;
+}
+.q.long {
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.q u {
+  text-decoration: underline var(--color-coral) 0.06em;
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
+}
+.q .ln {
+  display: block;
+  width: max-content;
+  padding-right: 0.08em;
+  background: linear-gradient(var(--color-yellow), var(--color-yellow)) 0 72% / 0% 58% no-repeat;
+  white-space: nowrap;
+}
+.q.done .ln {
+  background-size: 100% 58%;
+  transition: background-size 0.45s var(--ease-settle) calc(0.25s + var(--i) * 0.14s);
+}
+.q.still .ln {
+  transition: none;
+}
+.under {
+  margin-top: 10px;
+  color: var(--color-soft);
+  max-width: 38em;
+}
+.say {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-top: 14px;
+  padding: 12px 0;
+  background: var(--color-paper);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+/* softens the edge where the tree scrolls under this line */
+.say::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 14px;
+  background: linear-gradient(var(--color-paper), transparent);
+  pointer-events: none;
+}
+
+.room {
+  --k: 0.9;
+  --p: 44px;
+  --pt: 28px;
+  --ph: 200px;
+  position: relative;
+  align-self: start;
+  height: 300px;
+  container-type: size;
+  overflow-x: clip; /* the dots glide to their new places when the width changes */
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.room > * {
+  position: absolute;
+}
+.asks {
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  height: 40px;
+}
+.asks li {
+  flex: 1;
+  min-width: 0;
+  padding: 0 3px;
+  text-align: center;
+  text-wrap: balance;
+}
+.asks .ok {
+  font-weight: 600;
+}
+.seat,
+.desk {
+  --y: calc(46px + 33px * var(--k) + var(--r) * var(--p));
+  top: 0;
+  left: 0;
+}
+.seat {
+  transform: translate(calc((var(--g) + 0.5) * 25cqw + var(--c) * 17px * var(--k)), var(--y));
+  transition: transform 0.9s var(--ease-settle) calc(var(--d) * 16ms);
+}
+.seat::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transform: scale(calc(0.66 * var(--k)));
+  transition: transform 0.3s var(--ease-settle) calc(var(--d) * 38ms + 0.22s);
+}
+.seat.ok::before {
+  transform: scale(var(--k));
+}
+.seat svg {
+  position: absolute;
+  top: -33px;
+  left: -11px;
+  width: 22px;
+  height: 26px;
+  overflow: visible;
+  transform: rotate(var(--a)) scale(var(--k));
+  transform-origin: 11px 33px;
+}
+.seat path {
+  fill: none;
+  stroke: var(--color-coral);
+  stroke-width: 4.4;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.38s ease-in calc(var(--d) * 38ms);
+}
+.seat.ok path {
+  stroke-dashoffset: -1.05;
+}
+.desk {
+  width: calc(62px * var(--k));
+  height: 1.5px;
+  background: var(--color-line);
+  transform: translate(calc((var(--g) + 0.5) * 25cqw - 31px * var(--k)), calc(var(--y) + 11px * var(--k)));
+  transition: opacity 0.3s;
+}
+
+/* the chart */
+.room.chart .asks {
+  visibility: hidden;
+}
+.room.chart .desk {
+  opacity: 0;
+  transition-delay: 0.7s;
+}
+.room.chart .seat {
+  transform: translate(calc(56px + var(--cx) * (100cqw - 68px)), calc(var(--pt) + var(--cy) * var(--ph)));
+  transition-delay: calc(0.75s + var(--d) * 16ms); /* the last question marks fade first */
+}
+.room.chart.again .seat {
+  transition-delay: calc(var(--d) * 16ms);
+}
+.axes {
+  inset: 0;
+  color: var(--color-soft);
+  font-size: 0.9375rem;
+  opacity: 0;
+  visibility: hidden;
+}
+.room.chart .axes {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s 0.9s;
+}
+.axes::before,
+.axes::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  background: var(--color-ink);
+}
+.axes::before {
+  top: calc(var(--pt) - 4px);
+  width: 2px;
+  height: calc(var(--ph) + 12px);
+}
+.axes::after {
+  top: calc(var(--pt) + var(--ph) + 8px);
+  right: 0;
+  height: 2px;
+}
+.axes > * {
+  position: absolute;
+}
+.axes b {
+  overflow: hidden;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.axes .y {
+  top: 0;
+  right: 0;
+  left: 44px;
+}
+.axes .x {
+  top: calc(var(--pt) + var(--ph) + 15px);
+  right: 0;
+  left: 44px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.axes .hi,
+.axes .lo {
+  left: 0;
+  width: 38px;
+  text-align: right;
+}
+.axes .hi {
+  top: calc(var(--pt) - 4px);
+}
+.axes .lo {
+  top: calc(var(--pt) + var(--ph) - 10px);
+}
+.trend {
+  top: var(--pt);
+  left: 56px;
+  width: calc(100cqw - 68px);
+  height: var(--ph);
+  overflow: visible;
+  clip-path: inset(-20px calc(100% + 14px) -20px -14px);
+}
+.trend line {
+  stroke: var(--color-yellow);
+  stroke-width: 34;
+  vector-effect: non-scaling-stroke;
+}
+.room.chart .trend.on {
+  clip-path: inset(-20px -14px);
+  transition: clip-path 0.7s var(--ease-settle) 1.6s;
+}
+.room.chart.again .trend.on {
+  transition-delay: 0.5s;
+}
+.cap {
+  inset: auto 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-soft);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.cap .link {
+  flex: none;
+  margin-block: -12px;
+}
+
+@container frame (max-width: 899px) {
+  .stage {
+    display: block;
+  }
+  .qbox,
+  .ask.two .qbox {
+    min-height: 186px;
+  }
+  .ask.two .qbox {
+    min-height: 166px;
+  }
+  .say {
+    min-height: 76px;
+    margin-top: 6px;
+    font-size: 1.0625rem;
+  }
+  .room {
+    --k: 0.74;
+    --p: 35px;
+    --pt: 26px;
+    --ph: 146px;
+    height: 252px;
+    max-width: 520px;
+    margin-top: 14px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* nothing moves until the student changes something */
+.room:not(.live) *,
+.room:not(.live) *::before {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .q,
+  .q .ln,
+  .room *,
+  .room *::before {
+    transition: none !important;
+  }
+}
