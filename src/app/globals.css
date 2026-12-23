@@ -168,6 +168,7 @@
     border: 1.5px solid var(--color-edge);
     border-radius: 6px;
     background: #fff;
+    text-overflow: ellipsis;
   }
   .field::placeholder {
     color: var(--color-soft);

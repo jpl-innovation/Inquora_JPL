@@ -15,7 +15,7 @@ export function SiteNav() {
   const path = `${usePathname()}/`.replace('//', '/');
   return (
     <header className="no-print page flex flex-wrap items-center justify-between gap-x-10 pt-2">
-      <Link href="/" lang="en" className="flex min-h-11 items-center font-head text-[1.6rem] font-extrabold [font-stretch:75%]">
+      <Link href="/" lang="en" translate="no" className="flex min-h-11 items-center font-head text-[1.6rem] font-extrabold [font-stretch:75%]">
         {t.site.name}
       </Link>
       <nav aria-label={t.nav.label} className="max-sm:w-full">

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { briefPath, expect, finish, focus, LESSON, question, sideways, test } from './helpers.ts';
 
 const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/my-research/', '/milestones/source-detective/', '/no-such-page/'];
@@ -62,30 +62,49 @@ for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 5)], ['fi
   });
 }
 
-test('the builder works with the keyboard alone', async ({ page }) => {
-  await page.goto(`${LESSON}?step=simulation`);
+test('the whole lesson works with the keyboard alone', async ({ page }) => {
+  await page.goto('/');
   await expect(question(page)).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(page.locator('a[href="#main"]')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
 
-  const tabTo = async (what: ReturnType<Page['locator']>) => {
+  /** Tabs to something, then checks that the focus can be seen and is not under another part of the page. */
+  const tabTo = async (what: Locator) => {
     for (let i = 0; i < 40; i++) {
       await page.keyboard.press('Tab');
-      if (await what.evaluate((el) => el === document.activeElement).catch(() => false)) break;
+      if (await what.evaluate((el) => el === document.activeElement, null, { timeout: 1000 }).catch(() => false)) break;
     }
     await expect(what).toBeFocused();
-    expect(await what.evaluate((el) => { const s = getComputedStyle(el); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'focus can be seen').toBe(true);
-    expect(await what.evaluate((el) => {
+    const seen = await what.evaluate((el) => {
+      const { outlineStyle, outlineWidth } = getComputedStyle(el);
       const r = el.getBoundingClientRect();
       const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return el.contains(top) || top?.contains(el);
-    }), 'focus is not covered').toBe(true);
+      return { outline: outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2, clear: el.contains(top) || !!top?.contains(el) };
+    });
+    expect(seen).toEqual({ outline: true, clear: true });
   };
+  const press = async (what: Locator, key = 'Enter') => {
+    await tabTo(what);
+    await page.keyboard.press(key);
+  };
+  const go = page.getByRole('button', { name: 'Tiếp tục', exact: true });
+
+  await press(page.getByRole('link', { name: 'Bắt đầu học' }));
+  await expect(page).toHaveURL(/step=intro/);
+  await tabTo(page.getByLabel('Bạn đang tò mò điều gì?'));
+  await page.keyboard.type('Is my phone bad for me?');
+  for (const step of ['video', 'concepts', 'case-study']) {
+    await press(go);
+    await expect(page).toHaveURL(new RegExp(`step=${step}`));
+  }
+  await press(page.getByRole('checkbox', { name: 'Specific issue' }), 'Space');
+  await expect(question(page)).not.toHaveAttribute('data-level', '0');
+  await press(go);
+
   for (const [level, name] of [[0, 'Social media'], [1, 'sleep'], [2, 'use before bedtime'], [3, 'sleep quality']] as const) {
-    await tabTo(page.locator(`[data-level="${level}"]`).getByRole('button', { name }));
-    await page.keyboard.press('Enter');
+    await press(page.locator(`[data-level="${level}"]`).getByRole('button', { name }));
     await expect(page.locator(`[data-level="${level}"] [aria-pressed="true"]`)).toContainText(name);
   }
   await tabTo(page.getByLabel('Population'));
@@ -93,9 +112,26 @@ test('the builder works with the keyboard alone', async ({ page }) => {
   await tabTo(page.getByLabel('Context'));
   await page.keyboard.type('in Term 1');
   await expect(question(page)).toHaveText(/Grade.10 students in Term.1/);
-  await tabTo(page.getByRole('button', { name: 'Bắt đầu từ câu gợi ý' }));
-  await page.keyboard.press('Space');
+  await press(page.getByRole('button', { name: /^Dùng:/ }));
+  await expect(page.getByLabel('Specific issue')).toBeFocused();
+  await press(page.getByRole('button', { name: 'Bắt đầu từ câu gợi ý' }), 'Space');
   await expect(page.getByLabel('Research question của bạn')).toBeFocused();
+  await press(go);
+
+  for (const group of ['Topic Specificity', 'Researchability', 'Question Clarity']) {
+    const choices = page.getByRole('group', { name: group }).getByRole('radio');
+    await press(choices.first(), 'Space');
+    await page.keyboard.press('ArrowDown');
+    await expect(choices.nth(1)).toBeChecked();
+  }
+  await press(go);
+  await tabTo(page.getByLabel('Điều gì đã thay đổi?'));
+  await page.keyboard.type('It is about one habit now.');
+  await press(go);
+  await press(page.getByRole('button', { name: 'Lưu vào My Research' }));
+  await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
+  await press(page.getByRole('link', { name: 'Xem Inquiry Profile' }));
+  await expect(page.getByRole('article')).toContainText('Grade 10 students in Term 1');
 });
 
 test('typing a branch keeps the keyboard in the tree', async ({ page }) => {

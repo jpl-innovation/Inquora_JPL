@@ -293,6 +293,7 @@ export const t = {
     title: 'Sửa Inquiry Profile',
     save: 'Lưu thay đổi',
     cancel: 'Bỏ thay đổi',
+    leave: 'Bạn có thay đổi chưa lưu. Rời trang này và bỏ những thay đổi đó?',
     done: 'Đã lưu thay đổi.',
     firstLabel: 'Câu hỏi đầu tiên',
   },

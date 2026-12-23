@@ -114,7 +114,7 @@ export const topics: StarterTopic[] = [
   {
     ...o('food-waste', 'Food waste', 'Lãng phí thức ăn', 'food waste', 'việc lãng phí thức ăn'),
     opening: { en: 'Do {people} waste {too much} {food}?', vi: '{Mọi người} có lãng phí {quá nhiều} {thức ăn} không?' },
-    asks: ['Thức ăn nào?', 'Nhiều là bao nhiêu?', 'Những ai?', 'Ở đâu?'],
+    asks: ['Thức ăn nào?', 'Bao nhiêu?', 'Những ai?', 'Ở đâu?'],
     areas: [
       {
         ...o('school-lunch', 'school lunch', 'bữa trưa ở trường'),

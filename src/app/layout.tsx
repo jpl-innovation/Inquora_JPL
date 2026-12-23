@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { default: t.site.title, template: `%s | ${t.site.name}` },
   description: t.site.description,
 };
-export const viewport: Viewport = { themeColor: '#f7f9f8', viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#f7f9f8' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (

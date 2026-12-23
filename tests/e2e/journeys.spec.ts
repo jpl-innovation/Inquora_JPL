@@ -187,3 +187,19 @@ test('the AI guide copies the latest work and the whole rubric', async ({ page, 
   await page.getByRole('button', { name: 'Chép đoạn này' }).click();
   await expect(page.getByRole('textbox', { name: 'Chép đoạn này' })).toBeFocused();
 });
+
+test('leaving an edit halfway asks first', async ({ page }) => {
+  await finish(page);
+  await page.getByRole('link', { name: 'Xem Inquiry Profile' }).click();
+  await page.getByRole('button', { name: 'Sửa', exact: true }).click();
+  await page.getByLabel('Research question của bạn').fill('Half an edit');
+  const home = page.getByRole('link', { name: 'Home', exact: true });
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await home.click();
+  await expect(page.getByLabel('Research question của bạn')).toHaveValue('Half an edit');
+  page.once('dialog', (dialog) => dialog.accept());
+  await home.click();
+  await expect(page).toHaveURL(/home/);
+  await page.goto('/my-research/');
+  await expect(page.getByText('Half an edit')).toHaveCount(0);
+});

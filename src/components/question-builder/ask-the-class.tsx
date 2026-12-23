@@ -18,19 +18,18 @@ function QuestionLine({ pieces, level, lang }: { pieces: Piece[]; level: Level; 
   // Measure again when the box changes width or a font arrives late.
   useEffect(() => {
     const el = ref.current!;
-    let live = true;
     let width = el.parentElement!.clientWidth;
-    const again = () => live && drawQuestion(el, JSON.parse(now), level, false);
+    const again = () => drawQuestion(el, JSON.parse(now), level, false);
     const watch = new ResizeObserver(([entry]) => {
       if (Math.abs(entry!.contentRect.width - width) < 1) return;
       width = entry!.contentRect.width;
       again();
     });
     watch.observe(el.parentElement!);
-    if (document.fonts.status === 'loading') document.fonts.ready.then(again);
+    document.fonts.addEventListener('loadingdone', again);
     return () => {
-      live = false;
       watch.disconnect();
+      document.fonts.removeEventListener('loadingdone', again);
     };
   }, [now, level]);
 

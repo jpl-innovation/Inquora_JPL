@@ -29,9 +29,18 @@ export function ProfileEdit({ record, onSaved, onCancel }: Props) {
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    // Links inside the site do not trigger beforeunload.
+    const ask = (event: MouseEvent) => {
+      const link = event.target instanceof Element && event.target.closest('a[href]:not([href^="#"])');
+      if (link && !window.confirm(e.leave)) event.preventDefault();
+    };
     window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+    document.addEventListener('click', ask, true);
+    return () => {
+      window.removeEventListener('beforeunload', warn);
+      document.removeEventListener('click', ask, true);
+    };
+  }, [dirty, e.leave]);
   useEffect(() => {
     if (tried) list.current?.focus();
   }, [tried]);
