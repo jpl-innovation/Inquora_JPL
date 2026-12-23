@@ -2,8 +2,8 @@
    A coral question mark is someone still asking. When nobody asks, the dots fly into a chart. */
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 412px;
-  column-gap: 52px;
+  grid-template-columns: minmax(0, 1fr) 456px;
+  column-gap: 44px;
 }
 .stage > * {
   grid-column: 1 / -1;
@@ -11,8 +11,21 @@
 .stage > .ask {
   grid-column: 1;
 }
-.stage > .room {
+.stage > .board {
   grid-column: 2;
+}
+/* the school blackboard: the class is drawn on it in chalk */
+.board {
+  --on: #fff;
+  align-self: start;
+  padding: 18px 20px 14px;
+  border: 8px solid #c98a4b;
+  border-radius: 6px;
+  background: var(--color-board);
+  color: #fff;
+}
+.board .link {
+  color: var(--color-yellow);
 }
 .ask {
   display: flex;
@@ -143,7 +156,7 @@
   height: 14px;
   margin: -7px;
   border-radius: 50%;
-  background: var(--color-ink);
+  background: #fff;
   transform: scale(calc(0.66 * var(--k)));
   transition: transform 0.3s var(--ease-settle) calc(var(--d) * 38ms + 0.22s);
 }
@@ -174,7 +187,7 @@
 .desk {
   width: calc(62px * var(--k));
   height: 1.5px;
-  background: var(--color-line);
+  background: rgb(255 255 255 / 0.4);
   transform: translate(calc((var(--g) + 0.5) * 25cqw - 31px * var(--k)), calc(var(--y) + 11px * var(--k)));
   transition: opacity 0.3s;
 }
@@ -196,8 +209,7 @@
 }
 .axes {
   inset: 0;
-  color: var(--color-soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   opacity: 0;
   visibility: hidden;
 }
@@ -211,7 +223,7 @@
   content: "";
   position: absolute;
   left: 44px;
-  background: var(--color-ink);
+  background: #fff;
 }
 .axes::before {
   top: calc(var(--pt) - 4px);
@@ -228,7 +240,6 @@
 }
 .axes b {
   overflow: hidden;
-  color: var(--color-ink);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -284,8 +295,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  color: var(--color-soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.2;
 }
 .cap .link {
@@ -315,9 +325,13 @@
     --pt: 26px;
     --ph: 146px;
     height: 252px;
-    max-width: 520px;
-    margin-top: 14px;
     font-size: 0.9375rem;
+  }
+  .board {
+    max-width: 560px;
+    margin-top: 14px;
+    padding: 14px 10px 12px;
+    border-width: 6px;
   }
 }
 

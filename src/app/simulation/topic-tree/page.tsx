@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Topic Narrowing Tree' };
 
 export default function TopicTreePage() {
   return (
-    <InBrowser>
+    <InBrowser tone="green">
       <TopicTreeExercise />
     </InBrowser>
   );

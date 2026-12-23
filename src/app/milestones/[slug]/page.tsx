@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Cover } from '@/components/art/cover';
 import { QuestionLesson } from '@/components/lesson/question-lesson';
+import { Band } from '@/components/ui/band';
 import { InBrowser } from '@/components/ui/browser';
+import { looks } from '@/components/ui/shelf';
 import { milestones } from '@/content/milestones';
 import { t } from '@/i18n/vi';
 
@@ -23,26 +26,34 @@ export default async function MilestonePage({ params }: PageProps<'/milestones/[
   const { slug, title, skill, exercise } = await find(params);
   if (slug === 'question-builder') {
     return (
-      <InBrowser>
+      <InBrowser tone="yellow">
         <QuestionLesson />
       </InBrowser>
     );
   }
   const m = t.milestoneSoon;
   return (
-    <div className="page pt-8 pb-16">
-      <p lang="en" className="text-soft">
-        {t.soon}
-      </p>
-      <h1 lang="en" className="voice-3 text-[clamp(2.4rem,1.6rem+3.4vw,4rem)] leading-none">
-        {title}
-      </h1>
-      <p className="mt-6 max-w-[60ch]">{m.text}</p>
-      <p className="max-w-[60ch] text-lg font-semibold">{skill}</p>
-      <p className="mt-3">{m.exercise(exercise)}</p>
-      <Link href="/home/" className="btn btn-quiet mt-8">
+    <Band
+      tone="mint"
+      tall
+      art={
+        <Cover {...looks[slug]!}>
+          <span lang="en" className="voice-3 plate-title">
+            {title}
+          </span>
+          <span lang="en" className="plate-line">
+            {t.soon}
+          </span>
+        </Cover>
+      }
+    >
+      <h1 lang="en">{title}</h1>
+      <p className="band-lead">{m.text}</p>
+      <p className="mt-2 max-w-[34em] text-xl font-semibold">{skill}</p>
+      <p className="mt-4">{m.exercise(exercise)}</p>
+      <Link href="/home/" className="btn mt-8">
         {m.back}
       </Link>
-    </div>
+    </Band>
   );
 }

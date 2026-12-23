@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { Cover, toneOf } from '@/components/art/cover';
 import { profileUrl } from '@/components/question-builder/save-box';
 import { StillAsking } from '@/components/ui/still-asking';
 import { t } from '@/i18n/vi';
@@ -12,7 +13,7 @@ export function SavedList() {
   const m = t.myResearch;
   const [{ records, damaged, blocked }] = useState(listSaved);
   return (
-    <div className="mt-8">
+    <div>
       {blocked && (
         <p role="alert" className="flex max-w-[66ch] gap-3">
           <StillAsking />
@@ -26,26 +27,26 @@ export function SavedList() {
         </p>
       )}
       {!blocked && records.length === 0 && (
-        <div className="border-t-[3px] border-line pt-6">
-          <h2 className="voice-0 text-4xl">{m.emptyTitle}</h2>
-          <p className="mt-2">{m.emptyText}</p>
+        <div className="panel cut tone-yellow">
+          <h2 className="section-title">{m.emptyTitle}</h2>
+          <p className="mt-3 text-lg">{m.emptyText}</p>
           <Link href="/milestones/question-builder/" className="btn mt-6 max-sm:w-full">
             {m.emptyAction}
           </Link>
         </div>
       )}
-      <ul>
+      <ul className="desk-books">
         {records.map((r) => (
-          <li key={r.id} className="border-t-[3px] border-ink py-5">
-            <p className="flex flex-wrap gap-x-6 text-base text-soft">
-              <span lang="en">{m.kind}</span>
-              <span>{m.updated(showDate(r.updatedAt))}</span>
-            </p>
-            <h2 lang={r.lang} className="voice-3 mt-1 max-w-[30em] text-3xl leading-tight wrap-anywhere">
-              <Link href={profileUrl(r.id)} className="underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-ink">
-                {r.question}
-              </Link>
-            </h2>
+          <li key={r.id}>
+            <Cover tone={toneOf(r.id)} art="ask">
+              <h2 lang={r.lang} className="voice-3 plate-question">
+                <Link href={profileUrl(r.id)}>{r.question}</Link>
+              </h2>
+              <p lang="en" className="plate-line">
+                {m.kind}
+              </p>
+            </Cover>
+            <p className="mt-3">{m.updated(showDate(r.updatedAt))}</p>
           </li>
         ))}
       </ul>

@@ -7,8 +7,8 @@ export function AiGuide({ draft }: { draft: QuestionDraft }) {
   const a = t.ai;
   const prompt = aiPrompt(draft);
   return (
-    <section aria-labelledby="ai-guide" className="mt-14 border-t-[1.5px] border-line pt-7">
-      <h2 id="ai-guide" lang="en" className="text-2xl">
+    <section aria-labelledby="ai-guide" className="panel cut tone-mint mt-14">
+      <h2 id="ai-guide" lang="en" className="voice-3 text-3xl">
         {a.title}
       </h2>
       <p className="mt-2 max-w-[66ch]">{a.lead}</p>

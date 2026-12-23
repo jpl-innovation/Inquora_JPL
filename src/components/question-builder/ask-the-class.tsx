@@ -139,7 +139,9 @@ export function AskTheClass({ pieces, lang, asks, axes, hint, under }: Props) {
           </p>
         )}
       </div>
-      <Room asks={asks} axes={axes} turn={turn} live={live} onAnother={() => setAsked({ question, turn: turn + 1 })} />
+      <div className="board">
+        <Room asks={asks} axes={axes} turn={turn} live={live} onAnother={() => setAsked({ question, turn: turn + 1 })} />
+      </div>
       <p className="say" aria-live="polite">
         {news}
         {ready === 4 && <span className="sr-only"> {say.chart([0, 1, 2][turn % 3]!)}</span>}

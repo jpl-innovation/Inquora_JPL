@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Inquiry Profile' };
 
 export default function ViewPage() {
   return (
-    <InBrowser>
+    <InBrowser tone="mint">
       <ProfileView />
     </InBrowser>
   );

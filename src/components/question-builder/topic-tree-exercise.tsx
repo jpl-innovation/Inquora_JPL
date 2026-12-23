@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Band } from '@/components/ui/band';
 import { SaveProblem } from '@/components/ui/save-problem';
 import { t } from '@/i18n/vi';
 import { goToPart } from '@/lib/focus';
@@ -20,13 +21,13 @@ export function TopicTreeExercise() {
   }
   return (
     <>
+      <Band tone="green">
+        <h1>{t.simulation.title}</h1>
+      </Band>
       <div className="page pt-6 pb-16">
-        <h1 className="text-[clamp(1.85rem,1.4rem+1.9vw,2.75rem)]">{t.simulation.title}</h1>
-        <div className="mt-4">
-          <QuestionBuilder draft={draft} update={update} />
-        </div>
-        <section aria-labelledby="save" className="mt-14 border-t-[1.5px] border-line pt-7">
-          <h2 id="save" className="text-2xl">
+        <QuestionBuilder draft={draft} update={update} />
+        <section aria-labelledby="save" className="mt-16">
+          <h2 id="save" className="section-title">
             {t.save.exerciseTitle}
           </h2>
           <p className="mt-1 mb-6 max-w-[66ch]">{t.save.exerciseLead}</p>

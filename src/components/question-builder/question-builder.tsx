@@ -62,8 +62,8 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
         />
       </div>
 
-      <section className="mt-14" aria-labelledby={`${uid}-focus`}>
-        <h2 id={`${uid}-focus`} lang="en" className="text-2xl">
+      <section className="panel cut tone-mint mt-12" aria-labelledby={`${uid}-focus`}>
+        <h2 id={`${uid}-focus`} lang="en" className="voice-3 text-3xl">
           {b.focusTitle}
         </h2>
         <p className="mt-1">{b.focusText}</p>
@@ -97,8 +97,8 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
         </div>
       </section>
 
-      <section className="mt-14" aria-labelledby={`${uid}-write`}>
-        <h2 id={`${uid}-write`} className="text-2xl">
+      <section className="panel cut tone-yellow mt-4" aria-labelledby={`${uid}-write`}>
+        <h2 id={`${uid}-write`} className="voice-3 text-3xl">
           {b.writeTitle}
         </h2>
         <p className="mt-1 max-w-[62ch]">
@@ -157,14 +157,14 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
         </div>
       </section>
 
-      <fieldset className="mt-14">
-        <legend className="font-head text-2xl font-[640] [font-stretch:88%]">{b.checksTitle}</legend>
+      <fieldset className="mt-12">
+        <legend className="voice-3 font-head text-3xl">{b.checksTitle}</legend>
         <p className="mt-1">{b.checksText}</p>
-        <div className="mt-4 grid gap-x-8 gap-y-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
           {b.checks.map(({ id, name, text }) => {
             const key = id as keyof QuestionDraft['checks'];
             return (
-              <label key={id} className="flex min-h-11 items-start gap-3 leading-snug">
+              <label key={id} className="tile">
                 <input type="checkbox" checked={draft.checks[key]} onChange={(e) => update({ checks: { ...draft.checks, [key]: e.target.checked } })} />
                 <span>
                   <span className="block font-semibold">{name}</span>

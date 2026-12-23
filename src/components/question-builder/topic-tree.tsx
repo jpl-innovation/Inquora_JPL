@@ -8,12 +8,12 @@ import type { Choice, Path } from '@/lib/types';
 
 const same = (a: Choice | undefined, b: Choice) => a !== undefined && a.id === b.id && a.name.en === b.name.en;
 
-function Name({ choice, level, chosen }: { choice: Choice; level: number; chosen: boolean }) {
+function Name({ choice, level }: { choice: Choice; level: number }) {
   const { en, vi } = choice.name;
   const typedByStudent = choice.id === null;
   return (
     <span className="min-w-0">
-      <b className={`voice-${level} ${chosen ? 'mark' : ''}`} lang={typedByStudent ? undefined : 'en'}>
+      <b className={`voice-${level}`} lang={typedByStudent ? undefined : 'en'}>
         {en}
       </b>
       {en !== vi && <small>{vi}</small>}
@@ -29,7 +29,7 @@ function OwnBranch({ level, value, alone, onPick }: { level: number; value: Choi
   if (!writing && !(alone && !value)) {
     return (
       <button type="button" className="node" aria-pressed={value !== undefined} onClick={() => setWriting(true)}>
-        {value ? <Name choice={value} level={level} chosen /> : <b>{b.own}</b>}
+        {value ? <Name choice={value} level={level} /> : <b>{b.own}</b>}
         {value && <span className="chg">{b.change}</span>}
       </button>
     );
@@ -118,7 +118,7 @@ export function TopicTree({ path, levels, names, own = false, onPick }: Props) {
                     aria-pressed={i === index}
                     onClick={() => (i === index ? setReopened(open ? null : level) : pick(level, option))}
                   >
-                    <Name choice={option} level={level} chosen={i === index} />
+                    <Name choice={option} level={level} />
                     {i === index && <span className="chg">{t.builder.change}</span>}
                   </button>
                 </li>

@@ -14,7 +14,7 @@ export function Intro({ draft, update }: DraftProps) {
   return (
     <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
       <div>
-        <p>
+        <p className="text-xl">
           {i.topic} {i.question}
         </p>
         <h2 className="mt-8 text-2xl">{i.lead}</h2>
@@ -24,7 +24,7 @@ export function Intro({ draft, update }: DraftProps) {
           ))}
         </ul>
         <h2 className="mt-8 text-2xl">{i.exampleLabel}</h2>
-        <p lang="en" className="voice-0 mt-1 font-head text-4xl leading-tight">
+        <p lang="en" className="voice-0 mt-1 font-head text-5xl leading-tight">
           {example.topic}
         </p>
         <p lang="en" className="voice-3 mt-2 font-head text-4xl leading-tight">
@@ -32,11 +32,11 @@ export function Intro({ draft, update }: DraftProps) {
         </p>
         <p className="mt-2 text-soft">{example.questionVi}</p>
       </div>
-      <div>
-        <label htmlFor="first" className="block font-head text-2xl leading-tight font-[640] [font-stretch:88%]">
+      <div className="panel cut tone-sky self-start">
+        <label htmlFor="first" className="block voice-3 font-head text-3xl leading-tight">
           {i.firstLabel}
         </label>
-        <p id="first-hint" className="mt-2 text-base text-soft">
+        <p id="first-hint" className="mt-2 text-base">
           {i.firstHint}
         </p>
         <textarea id="first" aria-describedby="first-hint" className="field mt-3" rows={3} maxLength={300} placeholder={i.firstPlaceholder} value={draft.firstQuestion} onChange={(e) => update({ firstQuestion: e.target.value })} />
@@ -53,7 +53,9 @@ export function Video() {
         {video.recorded ? (
           <video controls className="w-full" src={video.recorded} />
         ) : (
-          <p className="flex aspect-video max-h-56 w-full items-center justify-center rounded-md border-[1.5px] border-dashed border-edge p-6 text-center">{v.placeholder}</p>
+          <p className="board flex aspect-video max-h-72 w-full items-center justify-center text-center text-lg">
+            <span className="max-w-[34ch]">{v.placeholder}</span>
+          </p>
         )}
         <h2 className="mt-8 text-2xl">{v.transcript}</h2>
         {video.transcript.map((line) => (
@@ -62,13 +64,11 @@ export function Video() {
           </p>
         ))}
       </div>
-      <div>
-        <h2 className="text-2xl">{v.keyPoints}</h2>
-        <ul className="mt-2 grid gap-3">
+      <div className="panel cut tone-yellow self-start">
+        <h2 className="voice-3 text-3xl">{v.keyPoints}</h2>
+        <ul className="mt-4 grid list-disc gap-3 pl-5">
           {video.keyPoints.map((point) => (
-            <li key={point} className="border-t-[1.5px] border-line pt-3">
-              {point}
-            </li>
+            <li key={point}>{point}</li>
           ))}
         </ul>
       </div>
@@ -78,24 +78,24 @@ export function Video() {
 
 export function Concepts() {
   const c = t.concepts;
-  const voices = ['voice-0 text-4xl', 'voice-1 text-3xl', 'voice-3 text-4xl'];
+  const steps = ['tone-mint voice-0 text-6xl', 'tone-sky voice-1 text-3xl', 'tone-yellow voice-3 text-[clamp(2rem,1.4rem+2.4vw,3.25rem)]'];
   return (
     <>
       <p className="max-w-[66ch]">{c.lead}</p>
-      <ol className="mt-6">
+      <ol className="mt-6 grid gap-3">
         {concepts.map((x, i) => (
-          <li key={x.term} className="grid gap-x-12 gap-y-3 border-t-[3px] border-ink py-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <li key={x.term} className={`panel cut grid gap-x-12 gap-y-5 lg:grid-cols-[18rem_minmax(0,1fr)] ${steps[i]!.split(' ')[0]}`}>
             <div>
-              <h2 lang="en" className="text-2xl">
+              <h2 lang="en" className="voice-3 text-3xl">
                 {x.term}
               </h2>
               <p className="mt-1">{x.meaning}</p>
             </div>
             <div>
-              <p lang={x.lang} className={`font-head leading-tight ${voices[i]}`}>
-                {i === 2 ? <span className="mark">{x.example}</span> : x.example}
+              <p lang={x.lang} className={`font-head leading-[1.12] ${steps[i]!.split(' ').slice(1).join(' ')}`}>
+                {x.example}
               </p>
-              {i === 2 && <p className="mt-2 text-soft">{example.questionVi}</p>}
+              {i === 2 && <p className="mt-3">{example.questionVi}</p>}
               <details className="mt-1">
                 <summary className="link">
                   {c.more}
@@ -107,10 +107,10 @@ export function Concepts() {
           </li>
         ))}
       </ol>
-      <h2 className="mt-6 text-2xl">{c.narrowingTitle}</h2>
-      <dl className="mt-4 grid gap-x-8 gap-y-6 md:grid-cols-3">
+      <h2 className="section-title mt-14">{c.narrowingTitle}</h2>
+      <dl className="mt-6 grid gap-4 md:grid-cols-3">
         {narrowing.map((x) => (
-          <div key={x.term} className="border-t-[1.5px] border-line pt-3">
+          <div key={x.term} className="tile block p-5">
             <dt>
               <span lang="en" className="font-head text-xl font-[640] [font-stretch:88%]">
                 {x.term}
@@ -137,14 +137,14 @@ export function CaseStudy() {
         <AskTheClass pieces={en} lang="en" under={plain(vi)} asks={asks} axes={axes} hint={readyCount(asks) ? '' : c.opening} />
         <fieldset className="mt-4">
           <legend className="font-semibold">{c.group}</legend>
-          <div className="mt-2 grid gap-x-7 md:grid-cols-3">
+          <div className="mt-3 grid gap-4 md:grid-cols-3">
             {c.parts.map((part) => {
               const id = part.id as keyof CaseParts;
               return (
-                <label key={id} className="flex min-h-11 gap-3 border-t-[1.5px] border-line py-3 leading-snug has-checked:border-t-[3px] has-checked:border-ink has-checked:pt-[10.5px]">
+                <label key={id} className="tile">
                   <input type="checkbox" checked={parts[id]} onChange={(e) => setParts({ ...parts, [id]: e.target.checked })} />
                   <span>
-                    <span lang="en" className={`font-head text-xl font-[640] [font-stretch:88%] ${parts[id] ? 'mark' : ''}`}>
+                    <span lang="en" className="font-head text-xl font-[640] [font-stretch:88%]">
                       {part.name}
                     </span>
                     <span className="block text-base text-soft">{part.meaning}</span>

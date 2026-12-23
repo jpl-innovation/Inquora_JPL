@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { Pile } from '@/components/art/cover-art';
 import { SavedList } from '@/components/research/saved-list';
+import { Band } from '@/components/ui/band';
 import { InBrowser } from '@/components/ui/browser';
 import { t } from '@/i18n/vi';
 
@@ -8,15 +10,17 @@ export const metadata: Metadata = { title: t.myResearch.title };
 export default function MyResearch() {
   const m = t.myResearch;
   return (
-    <div className="page pt-8 pb-16">
-      <h1 lang="en" className="text-[clamp(1.85rem,1.4rem+1.9vw,2.75rem)]">
-        {m.title}
-      </h1>
-      <p className="mt-2 max-w-[66ch]">{m.lead}</p>
-      <InBrowser>
-        <SavedList />
-      </InBrowser>
-      <p className="mt-12 max-w-[72ch] border-t-[1.5px] border-line pt-5">{m.privacy}</p>
-    </div>
+    <>
+      <Band tone="mint" art={<Pile className="pile" />}>
+        <h1 lang="en">{m.title}</h1>
+        <p className="band-lead">{m.lead}</p>
+      </Band>
+      <div className="page grid grid-cols-1 gap-x-14 gap-y-12 pt-12 pb-20 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <InBrowser>
+          <SavedList />
+        </InBrowser>
+        <p>{m.privacy}</p>
+      </div>
+    </>
   );
 }

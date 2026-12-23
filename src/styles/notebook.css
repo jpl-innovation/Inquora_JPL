@@ -1,0 +1,346 @@
+/* The notebook look: flat colour, a cover, and the white name label with cut-in corners. */
+.tone-yellow { --tone: var(--color-yellow); --on: var(--color-ink); }
+.tone-green { --tone: var(--color-green); --on: #fff; --hook: var(--color-yellow); }
+.tone-coral { --tone: var(--color-coral); --on: var(--color-ink); --hook: #fff; }
+.tone-sky { --tone: var(--color-sky); --on: var(--color-ink); }
+.tone-ink { --tone: var(--color-ink); --on: #fff; --head: var(--color-yellow); }
+.tone-mint { --tone: var(--color-mint); --on: var(--color-ink); }
+
+/* the name label's cut-in corners, used for every panel */
+.cut {
+  --cut: 14px;
+  --fill: var(--tone);
+}
+.cut,
+.plate {
+  background:
+    radial-gradient(circle at 0 0, transparent var(--cut), var(--fill) calc(var(--cut) + 0.5px)) 0 0 / 51% 51%,
+    radial-gradient(circle at 100% 0, transparent var(--cut), var(--fill) calc(var(--cut) + 0.5px)) 100% 0 / 51% 51%,
+    radial-gradient(circle at 0 100%, transparent var(--cut), var(--fill) calc(var(--cut) + 0.5px)) 0 100% / 51% 51%,
+    radial-gradient(circle at 100% 100%, transparent var(--cut), var(--fill) calc(var(--cut) + 0.5px)) 100% 100% / 51% 51%;
+  background-repeat: no-repeat;
+}
+.panel {
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px);
+  color: var(--on);
+}
+:is(.tone-sky, .tone-coral, .tone-ink, .tone-green).panel .link { color: var(--on); }
+.slip {
+  --fill: #fff;
+  --on: var(--color-ink);
+  max-width: 340px;
+  padding: 24px 22px;
+  color: var(--color-ink);
+}
+/* something to choose: a slip of white paper that turns yellow */
+.tile {
+  display: flex;
+  gap: 12px;
+  min-height: 44px;
+  padding: 16px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--color-line);
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+.tile:has(:checked) {
+  background: var(--color-yellow);
+  box-shadow: inset 0 0 0 2.5px var(--color-ink);
+}
+@media (hover: hover) {
+  label.tile:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-green); }
+}
+
+/* the menu takes the colour of the band under it */
+body:has([data-band="yellow"]) > header { background: var(--color-yellow); }
+body:has([data-band="coral"]) > header { background: var(--color-coral); }
+body:has([data-band="sky"]) > header { background: var(--color-sky); }
+body:has([data-band="mint"]) > header { background: var(--color-mint); }
+body:has([data-band="green"]) > header { --on: #fff; background: var(--color-green); color: #fff; }
+
+.band {
+  background: var(--tone);
+  color: var(--on);
+}
+.band-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  min-height: 250px;
+  padding-block: clamp(20px, 3vw, 40px) clamp(28px, 4vw, 56px);
+}
+.band h1 {
+  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5.25rem);
+  font-stretch: 75%;
+  font-weight: 760;
+  line-height: 1.02;
+}
+.band-lead {
+  max-width: 34em;
+  margin-top: 16px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+}
+.band-art {
+  flex: none;
+  align-self: stretch;
+  position: relative;
+  width: clamp(200px, 27vw, 380px);
+}
+@media (max-width: 767px) {
+  .band-in { display: block; min-height: 0; }
+  .band-art { width: 100%; margin-top: 20px; }
+}
+
+/* cover */
+.cover {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 4px 14px 14px 4px;
+  background: var(--tone);
+  color: var(--on);
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5.5%;
+  background: rgb(0 0 0 / 0.2);
+}
+.tone-ink.cover::after { background: rgb(255 255 255 / 0.16); }
+.cover > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plate {
+  --on: var(--color-ink);
+  --cut: 5cqi;
+  --fill: #fff;
+  position: absolute;
+  right: 8%;
+  bottom: 6%;
+  left: 13.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36%;
+  max-height: 88%;
+  padding: 7cqi 8cqi 6cqi;
+  color: var(--color-ink);
+}
+.plate-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.0625rem, 10.8cqi, 2.9rem);
+  line-height: 1.04;
+}
+.plate-line {
+  border-top: 2px solid var(--color-ink);
+  padding-top: 5px;
+  font-size: clamp(0.8125rem, 9.6cqi, 1rem);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* a row of notebooks */
+.book {
+  display: block;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s var(--ease-settle);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  align-items: end;
+  gap: 24px;
+}
+.shelf li { display: grid; grid-template-rows: auto 1fr; align-self: end; }
+@media (min-width: 1000px) {
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shelf:has(.open) { grid-template-columns: 1.42fr repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .shelf li { grid-template-rows: auto 8.6em; }
+}
+@media (max-width: 999px) {
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px 16px; }
+  .shelf li { align-self: start; }
+  .shelf .open { grid-column: 1 / -1; }
+  .shelf .open .book { max-width: 380px; }
+}
+@media (hover: hover) {
+  .book:hover { transform: translateY(-10px) rotate(-1.6deg); }
+}
+.book:active { transform: scale(0.985); }
+
+/* front page */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--tone);
+  color: var(--on);
+}
+.hero h1 {
+  font-size: clamp(2.2rem, min(11.4vw, 1.4rem + 7vw), 8.5rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+.hero h1 span { display: block; }
+.hero-in {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(20px, 5vh, 64px);
+}
+/* The picture is placed by its question mark: 940 of its 2600 units are to the right of the middle of it. */
+.hero-art { --h: 330px; position: relative; height: calc(var(--h) - 4px); }
+.hero-art svg {
+  position: absolute;
+  bottom: -4px;
+  right: calc(var(--right) - 940 / 700 * var(--h));
+  height: var(--h);
+  max-width: none;
+  --right: 30%;
+}
+@media (min-width: 900px) {
+  .hero { min-height: min(100svh - 60px, 860px); }
+  .hero .band-lead { max-width: min(30em, 52vw); }
+  .hero-art { --h: min(57vw, 100svh - 80px, 780px); position: absolute; inset: 0; height: auto; }
+  .hero-art svg { --right: calc(max(3.4vw, min(50vw - 560px, 15vw - 96px)) + 0.27 * var(--h)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hook {
+    stroke-dasharray: 1 2;
+    animation: draw 0.9s var(--ease-settle) 0.15s both;
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1.05; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+/* the four jobs of a lesson, as four fields with one label moving along */
+.jobs { display: grid; }
+.jobs > li {
+  display: grid;
+  gap: 24px;
+  align-content: space-between;
+  padding: 32px clamp(16px, 3.4vw, 40px);
+  background: var(--tone);
+  color: var(--on);
+}
+@media (min-width: 1000px) {
+  .jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .jobs > li { min-height: 480px; padding: 40px 28px; }
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 4rem);
+  font-stretch: 75%;
+  font-weight: 760;
+  line-height: 1.04;
+}
+.close {
+  position: relative;
+  overflow: hidden;
+  background: var(--tone);
+  color: var(--on);
+}
+.close .page { position: relative; padding-block: 64px 40px; }
+.close svg { display: block; width: min(100%, 420px); margin: 0 auto -1px; }
+@media (min-width: 900px) {
+  .close .page { min-height: 440px; padding-block: 88px; }
+  .close .band-lead { max-width: 26em; }
+  .close svg { position: absolute; right: max(3vw, 50vw - 600px); bottom: 0; width: min(44vw, 560px); margin: 0; }
+}
+.wordmark {
+  margin-bottom: 0.1em;
+  font: 800 5rem / 0.9 var(--font-head);
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+/* on the front page the name fills the whole width */
+body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
+
+/* a notebook leaning on the coloured band, with what is in it beside it */
+.now { display: grid; gap: 28px; padding-block: 28px 64px; }
+.now-book { width: min(78%, 320px); }
+@media (min-width: 900px) {
+  .now { grid-template-columns: 380px minmax(0, 1fr); align-items: center; gap: 72px; padding-block: 0 88px; }
+  .now-book { width: 100%; margin-top: -32px; rotate: -2.5deg; }
+}
+.crop { aspect-ratio: 300 / 280; width: 100%; }
+
+/* a page with little on it fills the screen with colour instead of leaving it white */
+.band-tall { display: flex; min-height: calc(100svh - 210px); }
+.band-tall .band-art { width: clamp(220px, 36vw, 500px); display: grid; place-items: center; }
+.band-tall .band-art > * { width: 100%; }
+.band-tall .cover { rotate: 2.5deg; }
+/* people stand on the edge of the band */
+.band-art:has(.stand) { place-items: end center; margin-bottom: calc(-1 * clamp(28px, 4vw, 56px)); }
+@media (max-width: 767px) {
+  .band-tall .band-in { display: flex; flex-direction: column; align-items: stretch; }
+  .band-tall .band-art { align-self: center; width: min(100%, 340px); }
+}
+
+/* the lesson: its steps are the index tabs of the notebook */
+.lesson-top .page { display: flex; flex-direction: column-reverse; padding-top: clamp(12px, 2vw, 28px); }
+.lesson-top h1 { margin-bottom: 20px; font-size: clamp(2rem, 1.35rem + 2.8vw, 3.75rem); }
+.tabs { display: flex; gap: 4px; }
+.tabs li { flex: 1 1 0; min-width: 0; }
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 8px 6px;
+  border-radius: 8px 8px 0 0;
+  background: #fff3ad;
+}
+.tab[aria-current] { background: var(--color-paper); font-weight: 600; }
+.tab svg { flex: none; }
+@media (min-width: 1024px) {
+  .tabs li { flex: 1 1 auto; }
+  .tab { justify-content: flex-start; padding-inline: 12px; }
+}
+@media (hover: hover) {
+  .tab:not([aria-current]):hover { background: #fff; }
+}
+
+/* saved work: one notebook for every question */
+.desk-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 258px), 1fr)); gap: 36px 28px; }
+.desk-books > li { position: relative; }
+.desk-books .cover { transition: transform 0.35s var(--ease-settle); }
+.desk-books a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+@media (hover: hover) {
+  .desk-books > li:hover .cover { transform: translateY(-6px) rotate(-1.2deg); }
+}
+.plate-question {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 9;
+  font-family: var(--font-head);
+  font-size: clamp(1.125rem, 7.6cqi, 1.75rem);
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book, .desk-books .cover, .node { transition: none; }
+}
+@media print {
+  .band { background: none; color: var(--color-ink); }
+  .band-in { min-height: 0; padding-block: 0 8px; }
+}
+/* the pile of notebooks runs off the bottom of the band */
+.pile { position: absolute; right: 0; bottom: calc(-1 * clamp(28px, 4vw, 56px)); width: 100%; height: 115%; }
+@media (max-width: 767px) {
+  .pile { position: static; height: auto; max-width: 260px; margin-bottom: -28px; }
+}

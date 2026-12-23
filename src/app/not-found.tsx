@@ -1,15 +1,17 @@
 import Link from 'next/link';
+import { Trio } from '@/components/art/students';
+import { Band } from '@/components/ui/band';
 import { t } from '@/i18n/vi';
 
 export default function NotFound() {
   const n = t.notFound;
   return (
-    <div className="page pt-8 pb-16">
-      <h1 className="text-4xl">{n.title}</h1>
-      <p className="mt-3">{n.text}</p>
-      <Link href="/" className="btn btn-quiet mt-8">
+    <Band tone="sky" tall art={<Trio className="stand" />}>
+      <h1>{n.title}</h1>
+      <p className="band-lead">{n.text}</p>
+      <Link href="/" className="btn mt-8">
         {n.action}
       </Link>
-    </div>
+    </Band>
   );
 }

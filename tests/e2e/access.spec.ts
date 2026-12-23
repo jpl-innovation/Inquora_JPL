@@ -62,6 +62,27 @@ for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 5)], ['fi
   });
 }
 
+test('the big question mark never touches the words beside it', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'the widths are set here');
+  await page.goto('/');
+  for (const [width, height] of [[320, 640], [414, 800], [768, 1024], [899, 800], [900, 700], [1024, 700], [1280, 800], [1440, 1200], [1920, 1000], [2560, 1300]] as const) {
+    await page.setViewportSize({ width, height });
+    const touching = await page.evaluate(() => {
+      const hook = document.querySelector<SVGPathElement>('.hero .hook')!;
+      const line = hook.getBoundingClientRect(); // the middle of the stroke, so add half its width
+      const half = (Number(hook.getAttribute('stroke-width')) * hook.getScreenCTM()!.a) / 2;
+      const mark = { left: line.left - half, right: line.right + half, top: line.top - half, bottom: line.bottom + half };
+      const words = [...document.querySelectorAll('.hero h1 span, .hero p, .hero a')].map((e) => {
+        const range = document.createRange();
+        range.selectNodeContents(e);
+        return { text: e.textContent, box: range.getBoundingClientRect() };
+      });
+      return words.filter(({ box }) => box.right > mark.left && box.left < mark.right && box.bottom > mark.top && box.top < mark.bottom).map((w) => w.text);
+    });
+    expect.soft(touching, `${width} by ${height}`).toEqual([]);
+  }
+});
+
 test('the whole lesson works with the keyboard alone', async ({ page }) => {
   await page.goto('/');
   await expect(question(page)).toBeVisible();

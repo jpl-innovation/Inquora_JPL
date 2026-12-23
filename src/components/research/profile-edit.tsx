@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { QuestionBuilder } from '@/components/question-builder/question-builder';
 import { Reflection } from '@/components/question-builder/reflection';
 import { SelfCheck } from '@/components/question-builder/self-check';
+import { Band } from '@/components/ui/band';
 import { SaveProblem } from '@/components/ui/save-problem';
 import { t } from '@/i18n/vi';
 import { goToPart } from '@/lib/focus';
@@ -57,18 +58,20 @@ export function ProfileEdit({ record, onSaved, onCancel }: Props) {
 
   return (
     <>
-      <div className="page pt-6 pb-10">
-        <h1 ref={title} tabIndex={-1} className="text-[clamp(1.85rem,1.4rem+1.9vw,2.75rem)]">
+      <Band tone="mint">
+        <h1 ref={title} tabIndex={-1}>
           {e.title}
         </h1>
+      </Band>
+      <div className="page pb-10">
         <label htmlFor="first" className="mt-6 block font-semibold">
           {e.firstLabel}
         </label>
         <textarea id="first" className="field mt-2 mb-8 max-w-[46rem]" rows={2} maxLength={300} value={draft.firstQuestion} onChange={(x) => update({ firstQuestion: x.target.value })} />
         <QuestionBuilder draft={draft} update={update} />
-        <h2 className="mt-14 mb-6 text-3xl">{t.selfCheck.title}</h2>
+        <h2 className="section-title mt-16 mb-6">{t.selfCheck.title}</h2>
         <SelfCheck draft={draft} update={update} />
-        <h2 className="mt-14 mb-6 text-3xl">{t.reflection.title}</h2>
+        <h2 className="section-title mt-16 mb-6">{t.reflection.title}</h2>
         <Reflection draft={draft} update={update} />
         {tried && gaps.length > 0 && (
           <div ref={list} tabIndex={-1} className="mt-10">
@@ -84,7 +87,7 @@ export function ProfileEdit({ record, onSaved, onCancel }: Props) {
             </ul>
           </div>
         )}
-        <div className="mt-10 flex flex-wrap gap-4 border-t-[1.5px] border-line pt-6">
+        <div className="mt-10 flex flex-wrap gap-4">
           <button type="button" className="btn" onClick={save}>
             {e.save}
           </button>

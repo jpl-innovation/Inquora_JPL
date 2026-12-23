@@ -24,6 +24,7 @@ export const next = (page: Page) => page.getByRole('button', { name: 'Tiáº¿p tá»
 export async function pick(page: Page, level: number, name: string) {
   const column = page.locator(`[data-level="${level}"]`);
   const branch = column.getByRole('button', { name });
+  await page.locator('.tree').waitFor(); // isVisible() below does not wait for the page
   if (!(await branch.isVisible())) await column.locator('[aria-pressed="true"]').click();
   await branch.click();
 }

@@ -12,11 +12,20 @@ export const t = {
   },
   nav: { label: 'Các phần chính', home: 'Home', community: 'Community', simulation: 'Simulation', myResearch: 'My Research' },
   soon: 'Coming soon',
+  open: 'Đang mở',
 
   landing: {
-    promise: 'Biến điều bạn tò mò thành một câu hỏi nghiên cứu mà bạn trả lời được.',
+    title: ['Từ tò mò đến', 'câu hỏi nghiên cứu'],
+    lead: 'INQUORA giúp học sinh cấp ba tập làm nghiên cứu, kể cả khi chưa có ai hướng dẫn. Miễn phí, không cần tài khoản.',
     start: 'Bắt đầu học',
-    noAccount: 'Không cần tài khoản.',
+    try: 'Thử hỏi một lớp học',
+    demoTitle: 'Hỏi thử cả lớp 10A1',
+    demoText: 'Đây là một lớp giả định. Câu hỏi còn mơ hồ thì cả lớp hỏi lại. Câu hỏi đủ rõ thì 40 bạn cùng trả lời.',
+    shelfTitle: 'Năm cuốn vở, năm kỹ năng',
+    shelfText: 'Cuốn đầu tiên đã mở. Bốn cuốn còn lại đang được viết.',
+    closeTitle: 'Bạn đang tò mò điều gì?',
+    closeText: 'Cứ viết ra, chưa hay cũng được. Cuối bài bạn sẽ thấy câu hỏi của mình đã thay đổi thế nào.',
+    closeAction: 'Viết câu hỏi đầu tiên',
     loopLabel: 'Mỗi bài học gồm bốn việc',
     loop: [
       { name: 'Learn', text: 'Đọc một bài ngắn.' },
@@ -24,14 +33,13 @@ export const t = {
       { name: 'Check', text: 'Tự chấm câu hỏi.' },
       { name: 'Save', text: 'Giữ lại trong trình duyệt này.' },
     ],
-    levels: ['Chủ đề', 'Khía cạnh', 'Yếu tố'],
-    demoNote: (where: string) => `học sinh lớp 10, ${where}`,
   },
 
   home: {
     title: 'Home',
     stage1: 'Stage 1: Basic Research Literacy',
     stage1Text: 'Năm kỹ năng nền tảng, dùng được cả khi bạn không làm nghiên cứu.',
+    later: 'Các milestone tiếp theo',
     begin: 'Bắt đầu',
     continue: 'Tiếp tục',
     reopen: 'Mở lại bài học',

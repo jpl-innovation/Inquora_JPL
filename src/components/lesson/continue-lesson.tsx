@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { useInBrowser } from '@/components/ui/browser';
+import { StillAsking } from '@/components/ui/still-asking';
 import { t } from '@/i18n/vi';
 import { doneSteps } from '@/lib/lesson';
 import { emptyDraft, emptyLesson, readDraft, readLesson, STEPS } from '@/lib/storage';
@@ -19,9 +20,9 @@ export function ContinueLesson() {
   const finished = lesson.completedAt !== null;
   return (
     <>
-      <div className="mt-7 flex gap-1" aria-hidden="true">
+      <div className="mt-7 flex gap-3 sm:gap-4" aria-hidden="true">
         {STEPS.map((step) => (
-          <span key={step} className={`h-3 flex-1 border-b-[3px] ${finished || done.includes(step) ? 'border-ink bg-yellow' : 'border-line'}`} />
+          <StillAsking key={step} done={finished || done.includes(step)} />
         ))}
       </div>
       <p className="mt-2.5 flex flex-wrap gap-x-6">

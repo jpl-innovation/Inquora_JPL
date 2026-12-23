@@ -10,6 +10,7 @@ import { SaveBox } from '@/components/question-builder/save-box';
 import { SelfCheck } from '@/components/question-builder/self-check';
 import { useDraft } from '@/components/question-builder/use-draft';
 import { SaveProblem } from '@/components/ui/save-problem';
+import { StillAsking } from '@/components/ui/still-asking';
 import { topics } from '@/content/question-builder/topics';
 import { t } from '@/i18n/vi';
 import { classAsks } from '@/lib/class';
@@ -103,32 +104,32 @@ export function QuestionLesson() {
 
   return (
     <>
-      <div className="page pt-4 pb-14">
-        <nav aria-label={s.tracker}>
-          <p className="pointer-events-none font-semibold lg:hidden">{s.where(index + 1, STEPS.length, t.steps[step])}</p>
-          <ol className="-mt-7 flex gap-1 lg:mt-0 lg:gap-0">
-            {STEPS.map((id, i) => (
-              <li key={id} className="flex-1 lg:flex-auto">
-                <a
-                  href={`?step=${id}`}
-                  onClick={(e) => jump(e, id)}
-                  aria-current={id === step ? 'step' : undefined}
-                  className={`flex h-11 items-end border-b-[3px] pb-1.5 text-base lg:pr-3 ${i <= index ? 'border-ink' : 'border-line'} ${id === step ? 'font-semibold' : done.includes(id) ? '' : 'text-soft'}`}
-                >
-                  <span className={`max-lg:sr-only ${id === step ? 'mark' : ''}`}>
-                    {t.steps[id]}
-                    {done.includes(id) && <span className="sr-only">, {s.done}</span>}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+      <div data-band="yellow" className="band lesson-top tone-yellow">
+        <div className="page">
+          <nav aria-label={s.tracker}>
+            <p className="mb-2.5 font-semibold lg:hidden">{s.where(index + 1, STEPS.length, t.steps[step])}</p>
+            <ol className="tabs">
+              {STEPS.map((id) => (
+                <li key={id}>
+                  <a href={`?step=${id}`} onClick={(e) => jump(e, id)} aria-current={id === step ? 'step' : undefined} className="tab">
+                    <StillAsking done={done.includes(id)} />
+                    <span className="max-lg:sr-only">
+                      {t.steps[id]}
+                      {done.includes(id) && <span className="sr-only">, {s.done}</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <h1 ref={heading} tabIndex={-1}>
+            {titles[step]}
+          </h1>
+        </div>
+      </div>
 
-        <h1 ref={heading} tabIndex={-1} className="mt-8 text-[clamp(1.85rem,1.4rem+1.9vw,2.75rem)]">
-          {titles[step]}
-        </h1>
-        <div className="mt-4">
+      <div className="page pt-9 pb-14">
+        <div>
           {step === 'intro' && <Intro {...props} />}
           {step === 'video' && <Video />}
           {step === 'concepts' && <Concepts />}
@@ -138,12 +139,12 @@ export function QuestionLesson() {
             <>
               <p className="max-w-[66ch]">{t.selfCheck.lead}</p>
               {draft.question.trim() ? (
-                <div className="my-8">
-                  <h2 className="font-body text-base font-normal text-soft">{t.selfCheck.yours}</h2>
-                  <p lang={draft.lang} className="voice-3 font-head text-4xl leading-tight">
-                    <span className="mark">{draft.question}</span>
+                <div className="panel cut tone-ink my-8">
+                  <h2 className="font-body text-base font-normal">{t.selfCheck.yours}</h2>
+                  <p lang={draft.lang} className="voice-3 mt-1 font-head text-[clamp(1.8rem,1.3rem+2vw,2.9rem)] leading-[1.14]">
+                    {draft.question}
                   </p>
-                  {open.length > 0 && <p className="mt-3 max-w-[66ch] text-base">{t.selfCheck.classNote(open.join(' '))}</p>}
+                  {open.length > 0 && <p className="mt-4 max-w-[66ch] text-base">{t.selfCheck.classNote(open.join(' '))}</p>}
                 </div>
               ) : (
                 <div className="my-8">
@@ -176,7 +177,7 @@ export function QuestionLesson() {
           )}
         </div>
 
-        <div className="mt-12 flex items-center justify-between gap-4 border-t-[1.5px] border-line pt-5">
+        <div className="mt-12 flex items-center justify-between gap-4">
           {index > 0 ? (
             <button type="button" className="btn btn-quiet" onClick={() => go(STEPS[index - 1]!)}>
               {s.back}

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { Pile } from '@/components/art/cover-art';
+import { Band } from '@/components/ui/band';
 import { CopyButton } from '@/components/ui/copy-button';
 import { t } from '@/i18n/vi';
 import { profileRows, profileText, showDate } from '@/lib/profile';
@@ -14,15 +16,15 @@ function Message({ title, text }: { title: string; text?: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []); // also read out when it replaces a profile that was just deleted
   return (
-    <div className="page pt-8 pb-16">
-      <h1 ref={heading} tabIndex={-1} className="text-4xl">
+    <Band tone="mint" tall art={<Pile />}>
+      <h1 ref={heading} tabIndex={-1}>
         {title}
       </h1>
-      {text && <p className="mt-3 max-w-[60ch]">{text}</p>}
-      <Link href="/my-research/" className="btn btn-quiet mt-8">
+      {text && <p className="band-lead">{text}</p>}
+      <Link href="/my-research/" className="btn mt-8">
         {t.profile.back}
       </Link>
-    </div>
+    </Band>
   );
 }
 
@@ -60,16 +62,17 @@ function Profile({ id }: { id: string }) {
   }
 
   return (
-    <article className="page pt-6 pb-16">
-      <Link href="/my-research/" className="link no-print">
-        {p.back}
-      </Link>
-      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 border-b-[3px] border-ink pb-2">
-        <h1 ref={title} tabIndex={-1} className="voice-3 text-3xl">
+    <article>
+      <Band tone="mint">
+        <Link href="/my-research/" className="link no-print">
+          {p.back}
+        </Link>
+        <h1 ref={title} tabIndex={-1}>
           {p.heading}
         </h1>
-        <p>{showDate(record.updatedAt)}</p>
-      </div>
+        <p className="mt-3">{showDate(record.updatedAt)}</p>
+      </Band>
+      <div className="page pb-16">
       <p role="status" className="mt-4 empty:hidden">
         {mode === 'edited' ? t.edit.done : ''}
       </p>
@@ -104,6 +107,7 @@ function Profile({ id }: { id: string }) {
         </button>
         <CopyButton text={profileText(record)} label={p.copy} done={p.copied} failed={p.copyFailed} />
         <DeleteButton record={record} onDeleted={() => setMode('deleted')} />
+      </div>
       </div>
     </article>
   );

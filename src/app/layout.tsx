@@ -27,8 +27,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </noscript>
           {children}
         </main>
-        <footer className="no-print border-t-[1.5px] border-line">
-          <p className="page py-6 text-base text-soft">{t.site.meaning}</p>
+        <footer className="tone-ink no-print bg-ink text-white">
+          <div className="page py-8">
+            <p lang="en" translate="no" aria-hidden="true" className="wordmark">
+              {t.site.name}
+            </p>
+            <p>{t.site.meaning}</p>
+          </div>
         </footer>
       </body>
     </html>
