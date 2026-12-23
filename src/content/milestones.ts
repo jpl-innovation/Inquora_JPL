@@ -13,7 +13,7 @@ export const milestones: Milestone[] = [
     title: 'The Source Detective',
     skill: 'Tìm kiếm, đánh giá độ tin cậy và mức độ liên quan của nguồn thông tin.',
     exercise: 'Interactive Evaluation Table',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     slug: 'evidence-challenge',

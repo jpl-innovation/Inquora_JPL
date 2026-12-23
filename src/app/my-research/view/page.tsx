@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
-import { ProfileView } from '@/components/research/profile-view';
+import { RecordView } from '@/components/research/record-view';
 import { InBrowser } from '@/components/ui/browser';
+import { t } from '@/i18n/vi';
 
-export const metadata: Metadata = { title: 'Inquiry Profile' };
+export const metadata: Metadata = { title: t.myResearch.title };
 
 export default function ViewPage() {
   return (
     <InBrowser tone="mint">
-      <ProfileView />
+      <RecordView />
     </InBrowser>
   );
 }

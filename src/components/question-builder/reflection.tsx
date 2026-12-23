@@ -1,5 +1,6 @@
 'use client';
 
+import { TextArea } from '@/components/ui/text-area';
 import { t } from '@/i18n/vi';
 import type { DraftProps } from './question-builder';
 
@@ -27,15 +28,7 @@ export function Reflection({ draft, update }: DraftProps) {
       </dl>
       <div className="mt-10 grid max-w-[46rem] grid-cols-1 gap-7">
         {rows.map(([words, key]) => (
-          <div key={key}>
-            <label htmlFor={key} className="block font-semibold">
-              {r[words].label}
-            </label>
-            <p id={`${key}-hint`} className="text-base text-soft">
-              {r[words].hint}
-            </p>
-            <textarea id={key} aria-describedby={`${key}-hint`} className="field mt-2" rows={3} maxLength={1000} value={draft[key]} onChange={(e) => update({ [key]: e.target.value })} />
-          </div>
+          <TextArea key={key} id={key} {...r[words]} value={draft[key]} onChange={(text) => update({ [key]: text })} />
         ))}
       </div>
     </>

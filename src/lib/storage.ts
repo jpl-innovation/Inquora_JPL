@@ -1,7 +1,7 @@
 // The only file that touches localStorage. Swap this one for a database later.
 import type {
-  Choice, ExerciseProgress, InquiryProfile, LessonProgress, MilestoneSlug, Path, QuestionDraft, ReadResult, SavedOutput, Score, Slot, StepId,
-  WriteResult,
+  Choice, ExerciseId, ExerciseProgress, InquiryProfile, LessonProgress, MilestoneSlug, Path, QuestionDraft, Ratings, ReadResult, SavedOutput, Score,
+  Slot, SourceDraft, SourceId, SourceSheet, StepId, WriteResult,
 } from './types.ts';
 
 const VERSION = 1;
@@ -13,6 +13,9 @@ export const STEPS: StepId[] = ['intro', 'video', 'concepts', 'case-study', 'sim
 export const emptyDraft = (): QuestionDraft => ({
   lang: 'en', firstQuestion: '', path: [], population: '', context: '', issue: '', question: '', reviewAgain: false,
   checks: { specific: false, clear: false, researchable: false }, scores: {}, reflection: '', usefulTo: '', helpUsed: '',
+});
+export const emptySources = (): SourceDraft => ({
+  firstStop: '', picked: [], ratings: {}, chosen: null, why: '', doubt: '', tradeOff: '', compared: false, scores: {}, reflection: '', helpUsed: '',
 });
 export const emptyLesson = (): LessonProgress => ({ step: 'intro', read: [], seconds: 0, savedId: null, completedAt: null });
 const emptyExercise = (): ExerciseProgress => ({ savedId: null, finishedAt: null });
@@ -92,8 +95,55 @@ function toDraft(data: unknown): QuestionDraft | null {
   return draft;
 }
 
+const SOURCES: SourceId[] = ['journal', 'report', 'website', 'book', 'news'];
+const isSource = (x: unknown): x is SourceId => SOURCES.includes(x as SourceId);
+
+function toSources(data: unknown): SourceDraft | null {
+  if (!isObject(data)) return null;
+  const draft = emptySources();
+  for (const key of ['firstStop', 'why', 'doubt', 'tradeOff', 'reflection', 'helpUsed'] as const) if (isText(data[key])) draft[key] = data[key];
+  if (Array.isArray(data.picked)) draft.picked = [...new Set(data.picked.filter(isSource))].slice(0, 2);
+  if (isObject(data.ratings)) {
+    for (const id of SOURCES) {
+      const from = data.ratings[id];
+      if (!isObject(from)) continue;
+      const ratings: Ratings = {};
+      for (const key of ['currency', 'relevance', 'authority', 'accuracy', 'purpose'] as const) {
+        const score = from[key];
+        if (isScore(score)) ratings[key] = score;
+      }
+      draft.ratings[id] = ratings;
+    }
+  }
+  if (isSource(data.chosen) && draft.picked.includes(data.chosen)) draft.chosen = data.chosen;
+  draft.compared = data.compared === true;
+  if (isObject(data.scores)) {
+    for (const key of ['inspection', 'use-of-evidence', 'justified-choice'] as const) {
+      const score = data.scores[key];
+      if (isScore(score)) draft.scores[key] = score;
+    }
+  }
+  return draft;
+}
+
 function toSaved(data: unknown): SavedOutput | null {
-  if (!isObject(data) || data.kind !== 'inquiry-profile' || !isText(data.id) || !isText(data.createdAt) || !isText(data.updatedAt)) return null;
+  if (!isObject(data)) return null;
+  return data.kind === 'inquiry-profile' ? toProfile(data) : data.kind === 'source-sheet' ? toSheet(data) : null;
+}
+
+function toSheet(data: Raw): SourceSheet | null {
+  if (!isText(data.id) || !isText(data.createdAt) || !isText(data.updatedAt)) return null;
+  const draft = toSources(data);
+  if (!draft || draft.picked.length !== 2 || !draft.chosen) return null;
+  return {
+    ...draft, id: data.id, kind: 'source-sheet', createdAt: data.createdAt, updatedAt: data.updatedAt,
+    madeIn: data.madeIn === 'exercise' ? 'exercise' : 'lesson', exercise: 'evaluation-table',
+    picked: draft.picked as SourceSheet['picked'], chosen: draft.chosen,
+  };
+}
+
+function toProfile(data: Raw): InquiryProfile | null {
+  if (!isText(data.id) || !isText(data.createdAt) || !isText(data.updatedAt)) return null;
   const draft = toDraft(data);
   if (!draft || draft.path.length !== 4 || !draft.question) return null;
   const { path, lang, firstQuestion, population, context, issue, question, checks, scores, reflection, usefulTo, helpUsed } = draft;
@@ -124,11 +174,14 @@ const toExercise = (data: unknown): ExerciseProgress | null =>
 export const readDraft = (slot: Slot) => readOr(`draft:question:${slot}`, toDraft, emptyDraft);
 export const writeDraft = (slot: Slot, draft: QuestionDraft) => write(`draft:question:${slot}`, draft);
 
+export const readSources = (slot: Slot) => readOr(`draft:sources:${slot}`, toSources, emptySources);
+export const writeSources = (slot: Slot, draft: SourceDraft) => write(`draft:sources:${slot}`, draft);
+
 export const readLesson = (slug: MilestoneSlug) => readOr(`progress:lesson:${slug}`, toLesson, emptyLesson).value;
 export const writeLesson = (slug: MilestoneSlug, progress: LessonProgress) => write(`progress:lesson:${slug}`, progress);
 
-export const readExercise = () => readOr('progress:exercise:topic-tree', toExercise, emptyExercise).value;
-export const writeExercise = (progress: ExerciseProgress) => write('progress:exercise:topic-tree', progress);
+export const readExercise = (id: ExerciseId) => readOr(`progress:exercise:${id}`, toExercise, emptyExercise).value;
+export const writeExercise = (id: ExerciseId, progress: ExerciseProgress) => write(`progress:exercise:${id}`, progress);
 
 export const readSaved = (id: string) => read(SAVED + id, toSaved);
 export const writeSaved = (record: SavedOutput) => write(SAVED + record.id, record);

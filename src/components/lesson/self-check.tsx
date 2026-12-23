@@ -1,22 +1,23 @@
 'use client';
 
-import { rubric, scoreNames } from '@/content/question-builder/lesson';
-import { criteria } from '@/lib/profile';
-import type { Score } from '@/lib/types';
-import type { DraftProps } from './question-builder';
+import { scoreNames } from '@/content/question-builder/lesson';
+import type { Rubric, Score } from '@/lib/types';
+
+type Scores<C extends string> = Partial<Record<C, Score>>;
+type Props<C extends string> = { rubric: Rubric<C>; scores: Scores<C>; onChange: (scores: Scores<C>) => void };
 
 /** Three criteria, four plain descriptions each. The student picks; nothing is picked for them. */
-export function SelfCheck({ draft, update }: DraftProps) {
+export function SelfCheck<C extends string>({ rubric, scores, onChange }: Props<C>) {
   return (
     <div id="scores" tabIndex={-1} className="grid gap-10">
-      {criteria.map((c) => (
+      {(Object.keys(rubric) as C[]).map((c) => (
         <fieldset key={c}>
           <legend className="voice-3 font-head text-3xl">{rubric[c].name}</legend>
           <p className="text-soft">{rubric[c].meaning}</p>
           <div className="mt-4 grid gap-3 lg:grid-cols-4">
             {([1, 2, 3, 4] as Score[]).map((n) => (
               <label key={n} className="tile">
-                <input type="radio" name={c} checked={draft.scores[c] === n} onChange={() => update({ scores: { ...draft.scores, [c]: n } })} />
+                <input type="radio" name={c} checked={scores[c] === n} onChange={() => onChange({ ...scores, [c]: n })} />
                 <span>
                   <span className="block font-semibold">
                     {n}. <span lang="en">{scoreNames[n].en}</span>{' '}

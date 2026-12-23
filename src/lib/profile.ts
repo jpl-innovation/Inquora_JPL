@@ -1,7 +1,7 @@
 import { rubric } from '../content/question-builder/lesson.ts';
 import { t } from '../i18n/vi.ts';
 import { isFull } from './path.ts';
-import type { InquiryProfile, QuestionCriterion, QuestionDraft, Slot } from './types.ts';
+import type { InquiryProfile, QuestionCriterion, QuestionDraft, SavedOutput, Slot } from './types.ts';
 
 export const criteria = Object.keys(rubric) as QuestionCriterion[];
 export type Missing = 'path' | 'population' | 'context' | 'issue' | 'question' | 'scores' | 'reflection';
@@ -20,13 +20,17 @@ export function missing(draft: QuestionDraft, madeIn: Slot): Missing[] {
 
 // Phones on plain http (testing over Wi-Fi) have no randomUUID.
 const newId = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+/** The part every saved record has. Saving again keeps the number, the first date and where it was made. */
+export function stamp(madeIn: Slot, before: SavedOutput | null) {
+  const now = new Date().toISOString();
+  return { id: before?.id ?? newId(), createdAt: before?.createdAt ?? now, updatedAt: now, madeIn: before?.madeIn ?? madeIn };
+}
 
 export function toProfile(draft: QuestionDraft, madeIn: Slot, before: InquiryProfile | null): InquiryProfile {
   if (!isFull(draft.path)) throw new Error('toProfile needs a finished path; call missing() first');
   const { lang, firstQuestion, path, population, context, issue, question, checks, scores, reflection, usefulTo, helpUsed } = draft;
-  const now = new Date().toISOString();
   return {
-    id: before?.id ?? newId(), kind: 'inquiry-profile', createdAt: before?.createdAt ?? now, updatedAt: now, madeIn: before?.madeIn ?? madeIn,
+    ...stamp(madeIn, before), kind: 'inquiry-profile',
     lang, firstQuestion, path, population, context, issue, question, checks, scores, reflection, usefulTo, helpUsed,
   };
 }
@@ -44,7 +48,7 @@ export const showDate = (iso: string) => new Intl.DateTimeFormat('vi-VN', { date
 export const showPath = (path: InquiryProfile['path']) => path.map((c) => (c.name.en === c.name.vi ? c.name.en : `${c.name.en} (${c.name.vi})`));
 
 /** The rows of a profile, shared by the page, the printout and the copied text. */
-export function profileRows(p: InquiryProfile): { label: string; text: string }[] {
+export function profileRows(p: InquiryProfile): Row[] {
   const l = t.profile;
   const scores = criteria.filter((c) => p.scores[c]).map((c) => `${rubric[c].name}: ${p.scores[c]}/4`);
   return [
@@ -59,6 +63,7 @@ export function profileRows(p: InquiryProfile): { label: string; text: string }[
   ].filter((row) => row.text.trim());
 }
 
+export type Row = { label: string; text: string };
 export function profileText(p: InquiryProfile): string {
   const l = t.profile;
   return [

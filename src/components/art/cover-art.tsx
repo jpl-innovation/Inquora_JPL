@@ -20,7 +20,7 @@ const art = {
       <rect x="52" y="22" width="150" height="260" fill="var(--color-mint)" />
       <path d="M72 48h110M72 72h84M72 96h110M72 120h96M72 144h110M72 168h70M72 192h110" stroke={INK} strokeWidth="8" />
       <path d="M232 166 300 244" stroke={INK} strokeWidth="32" />
-      <circle cx="184" cy="112" r="68" fill="#fff" stroke={YELLOW} strokeWidth="21" />
+      <circle cx="184" cy="112" r="68" fill="#fff" stroke="var(--ring, var(--color-yellow))" strokeWidth="21" />
       <path d="M140 84h88M150 140h68" stroke={INK} strokeWidth="17" />
       <path d="M132 112h104" stroke={CORAL} strokeWidth="17" />
     </>
@@ -65,6 +65,17 @@ const art = {
       <circle cx="238" cy="44" r="21" fill="#fff" />
       <circle cx="238" cy="188" r="21" fill="#fff" />
       <circle cx="240" cy="116" r="34" fill={YELLOW} />
+    </>
+  ),
+  table: (
+    <>
+      {[[88, 40], [58, 104], [104, 72], [118, 30], [74, 56]].map(([left, right], i) => (
+        <g key={left}>
+          <rect x={140 - left!} y={36 + i * 42} width={left} height="28" fill={INK} />
+          <rect x="178" y={36 + i * 42} width={right} height="28" fill={YELLOW} />
+          <circle cx="159" cy={50 + i * 42} r="11" fill="#fff" />
+        </g>
+      ))}
     </>
   ),
   report: (

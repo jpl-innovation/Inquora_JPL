@@ -2,6 +2,7 @@
 @import "../styles/class.css" layer(components);
 @import "../styles/tree.css" layer(components);
 @import "../styles/notebook.css" layer(components);
+@import "../styles/sources.css" layer(components);
 
 /* One job per colour. Green: can be pressed. Yellow: where you are, or finished. Coral: still unclear.
    Yellow and coral are never used for words: they are too light to read on paper. */

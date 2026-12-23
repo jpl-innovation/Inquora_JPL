@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Cover } from '@/components/art/cover';
 import { QuestionLesson } from '@/components/lesson/question-lesson';
 import { Band } from '@/components/ui/band';
+import { SourceLesson } from '@/components/source-detective/source-lesson';
 import { InBrowser } from '@/components/ui/browser';
 import { looks } from '@/components/ui/shelf';
 import { milestones } from '@/content/milestones';
@@ -28,6 +29,13 @@ export default async function MilestonePage({ params }: PageProps<'/milestones/[
     return (
       <InBrowser tone="yellow">
         <QuestionLesson />
+      </InBrowser>
+    );
+  }
+  if (slug === 'source-detective') {
+    return (
+      <InBrowser tone="green">
+        <SourceLesson />
       </InBrowser>
     );
   }

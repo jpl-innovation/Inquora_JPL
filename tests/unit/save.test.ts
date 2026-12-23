@@ -5,7 +5,7 @@ import { classAsks, classes, nextHint, readyCount } from '../../src/lib/class.ts
 import { doneSteps, stepOf } from '../../src/lib/lesson.ts';
 import { choose, optionsAt, typed } from '../../src/lib/path.ts';
 import { toDraftAgain } from '../../src/lib/profile.ts';
-import { saveProfile } from '../../src/lib/save.ts';
+import { profiles, findSaved, saveProfile } from '../../src/lib/save.ts';
 import * as storage from '../../src/lib/storage.ts';
 import type { InquiryProfile, Path, QuestionDraft } from '../../src/lib/types.ts';
 
@@ -52,8 +52,7 @@ test('a failed save says why and leaves the old record alone', () => {
   const first = save(finished, null);
   full = true;
   assert.deepEqual(saveProfile({ ...finished, question: 'New?' }, 'lesson', first.id), { ok: false, why: 'full' });
-  const kept = storage.readSaved(first.id);
-  assert.ok(kept.ok && kept.value?.question === 'How is it?');
+  assert.equal(findSaved(profiles, first.id)?.question, 'How is it?');
 });
 
 test('an edit in My Research carries over to a lesson that has nothing newer', () => {

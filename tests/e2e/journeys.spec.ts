@@ -18,7 +18,7 @@ test('landing: one choice makes the question more focused, and nothing is stored
 
 test('a new student goes from the landing page to a saved profile, then edits and deletes it', async ({ page }) => {
   await page.goto('/home/');
-  await expect(page.getByText('Đã xong 0/8 bước')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText('Đã xong 0/8 bước');
   await page.goto('/');
   await page.getByRole('link', { name: 'Bắt đầu học' }).click();
 
@@ -143,14 +143,14 @@ test('the browser back button and step links move through the lesson', async ({ 
 
 test('the exercise works on its own and stays out of the lesson', async ({ page }) => {
   await page.goto('/simulation/');
-  await page.locator('main a.btn').click();
+  await page.getByRole('link', { name: /Topic Narrowing Tree/ }).click();
   await briefPath(page);
   await focus(page);
   await page.getByRole('button', { name: 'Bắt đầu từ câu gợi ý' }).click();
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
   await page.goto('/home/');
-  await expect(page.getByText('Đã xong 0/8 bước')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText('Đã xong 0/8 bước');
   await page.goto('/my-research/');
   await expect(page.getByRole('listitem').filter({ hasText: 'Inquiry Profile' })).toHaveCount(1);
   await page.goto('/simulation/');

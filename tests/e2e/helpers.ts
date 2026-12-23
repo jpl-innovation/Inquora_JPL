@@ -65,6 +65,39 @@ export async function finish(page: Page) {
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
 }
+
+export const SOURCES = '/milestones/source-detective/';
+export const CRITERIA = ['currency', 'relevance', 'authority', 'accuracy', 'purpose'] as const;
+export const line = (page: Page, source: string, criterion: string) => page.locator(`#line-${source}-${criterion}`);
+/** Finds the line that answers the question on the bar, then rates it. */
+export async function rate(page: Page, source: string, criterion: string, value: number) {
+  await line(page, source, criterion).click();
+  await page.locator(`.rate label:has([name="${source}-${criterion}"])`).nth(value - 1).click();
+}
+/** Two sources taken, ten ratings, a choice and the three reasons. */
+export async function weigh(page: Page) {
+  await page.getByRole('checkbox', { name: /Bài báo khoa học/ }).check();
+  await page.getByRole('checkbox', { name: /Trang web cá nhân/ }).check();
+  for (const [i, c] of CRITERIA.entries()) await rate(page, 'journal', c, [4, 4, 4, 3, 4][i]!);
+  for (const [i, c] of CRITERIA.entries()) await rate(page, 'website', c, [3, 3, 1, 2, 1][i]!); // accuracy is read differently
+  await page.getByRole('radio', { name: /Nguồn A/ }).check();
+  await page.getByLabel('Vì sao bạn chọn nguồn này?').fill('Bài hỏi 412 học sinh và in cả phiếu hỏi.');
+  await page.getByLabel('Vì sao bạn không chọn nguồn kia?').fill('Con số 90% không ghi lấy từ đâu.');
+  await page.getByLabel('Nguồn bạn chọn còn thiếu gì?').fill('Chỉ hỏi ở một thành phố.');
+}
+/** The Source Detective from the simulation step to "saved". */
+export async function finishSheet(page: Page) {
+  await page.goto(`${SOURCES}?step=simulation`);
+  await weigh(page);
+  await next(page);
+  for (const group of ['Source Inspection', 'Use of Evidence', 'Justified Choice']) await page.getByRole('group', { name: group }).getByRole('radio').nth(2).check();
+  await next(page);
+  await page.getByLabel('Lần tới tìm tài liệu, bạn sẽ kiểm tra điều gì trước?').fill('Ai viết, và con số lấy từ đâu.');
+  await next(page);
+  await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
+  await expect(page.getByText('Đã lưu Source Evaluation Sheet.')).toBeVisible();
+}
+
 /** How far the page scrolls sideways, once it has had a moment to settle. */
 export const sideways = (page: Page) =>
   page.evaluate(async () => {

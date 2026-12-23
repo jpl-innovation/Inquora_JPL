@@ -1,9 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
-import { briefPath, expect, finish, focus, LESSON, question, sideways, test } from './helpers.ts';
+import { briefPath, expect, finish, finishSheet, focus, LESSON, question, sideways, SOURCES, test, weigh } from './helpers.ts';
 
-const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/my-research/', '/milestones/source-detective/', '/no-such-page/'];
-const STEPS = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${LESSON}?step=${s}`);
+const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/simulation/evaluation-table/', '/my-research/', '/milestones/evidence-challenge/', '/no-such-page/'];
+const steps = (lesson: string) => ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${lesson}?step=${s}`);
+const STEPS = steps(LESSON);
+const SOURCE_STEPS = steps(SOURCES);
 
 async function check(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -19,12 +21,41 @@ test('axe finds nothing on any page', async ({ page }) => {
   }
 });
 
-test('axe finds nothing on any step before work is done', async ({ page }) => {
+for (const [name, urls] of [['The Question Builder', STEPS], ['The Source Detective', SOURCE_STEPS]] as const) {
+  test(`axe finds nothing on any step before work is done: ${name}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const url of urls) {
+      await page.goto(url);
+      await check(page, url);
+    }
+  });
+}
+
+test('axe finds nothing while sources are weighed', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const url of STEPS) {
+  await page.goto(SOURCE_STEPS[3]!);
+  for (const box of await page.getByRole('checkbox').all()) await box.check();
+  await check(page, 'case study, everything open');
+  await page.goto(SOURCE_STEPS[4]!);
+  await weigh(page);
+  await check(page, 'weighed');
+  await page.getByRole('button', { name: 'Xem INQUORA đọc thế nào' }).click();
+  await page.getByText(/chỗ giống nhau/).click();
+  await check(page, 'INQUORA’s reading');
+});
+
+test('axe finds nothing once two sources are weighed, or in the sheet', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await finishSheet(page);
+  for (const url of [...SOURCE_STEPS.slice(5), '/my-research/', '/home/', '/simulation/']) {
     await page.goto(url);
-    await check(page, url);
+    await check(page, `${url} finished`);
   }
+  await page.goto('/my-research/');
+  await page.locator('main h2 a').click();
+  await check(page, 'sheet');
+  await page.getByRole('button', { name: 'Sửa', exact: true }).click();
+  await check(page, 'edit sheet');
 });
 
 test('axe finds nothing once the work is done, or in the profile', async ({ page }) => {
@@ -44,13 +75,13 @@ test('axe finds nothing once the work is done, or in the profile', async ({ page
   await check(page, 'edit');
 });
 
-for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 5)], ['finished work', []]] as const) {
+for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 5)], ['source steps', SOURCE_STEPS.slice(0, 4)], ['finished work', []], ['finished sheet', []]] as const) {
   test(`nothing scrolls sideways from 320 to 1920 pixels wide: ${name}`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone', 'the widths are set here');
     const list: string[] = [...urls];
     if (!list.length) {
-      await finish(page);
-      list.push(...STEPS.slice(4), (await page.getByRole('link', { name: 'Xem Inquiry Profile' }).getAttribute('href'))!);
+      await (name === 'finished work' ? finish : finishSheet)(page);
+      list.push(...(name === 'finished work' ? STEPS : SOURCE_STEPS).slice(4), (await page.getByRole('link', { name: /^Xem (Inquiry|Source)/ }).getAttribute('href'))!);
     }
     for (const url of list) {
       await page.goto(url);
@@ -187,10 +218,11 @@ test('the class sits still until something changes', async ({ page }) => {
 });
 
 test('tap targets are at least 44 pixels high', async ({ page }) => {
-  for (const url of ['/', '/home/', `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, '/my-research/']) {
+  for (const url of ['/', '/home/', `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/my-research/']) {
     await page.goto(url);
     await page.waitForLoadState('networkidle');
-    const small = await page.locator('button:visible, a:visible, summary:visible, input:not([type=radio]):not([type=checkbox]):visible, textarea:visible').evaluateAll((all) =>
+    if (url.startsWith(SOURCES)) await weigh(page);
+    const small = await page.locator('button:visible, a:visible, summary:visible, input:not([type=radio]):not([type=checkbox]):visible, textarea:visible, select:visible, .rate label:visible').evaluateAll((all) =>
       all.filter((el) => el.getAttribute('href') !== '#main' && el.getBoundingClientRect().height < 43.5).map((el) => `${el.textContent} ${el.getBoundingClientRect().height}`),
     );
     expect.soft(small, url).toEqual([]);
@@ -221,12 +253,14 @@ test('Vietnamese is drawn with our own fonts in headings and in text', async ({ 
   }
 });
 
-test('the printed page is the diary page only', async ({ page }) => {
-  await finish(page);
-  await page.getByRole('link', { name: 'Xem Inquiry Profile' }).click();
-  await expect(page.getByRole('article')).toBeVisible();
-  await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('header')).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Sửa', exact: true })).toBeHidden();
-  await expect(page.getByText('Nhận xét của thầy cô')).toBeVisible();
-});
+for (const [name, make] of [['Inquiry Profile', finish], ['Source Evaluation Sheet', finishSheet]] as const) {
+  test(`the printed page is the student's work only: ${name}`, async ({ page }) => {
+    await make(page);
+    await page.getByRole('link', { name: `Xem ${name}` }).click();
+    await expect(page.getByRole('article')).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('header')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Sửa', exact: true })).toBeHidden();
+    await expect(page.getByText('Nhận xét của thầy cô')).toBeVisible();
+  });
+}

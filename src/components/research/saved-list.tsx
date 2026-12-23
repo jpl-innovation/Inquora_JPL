@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Cover, toneOf } from '@/components/art/cover';
-import { profileUrl } from '@/components/question-builder/save-box';
+import { arts, Cover, toneOf } from '@/components/art/cover';
+import { recordUrl } from '@/components/lesson/save-box';
 import { StillAsking } from '@/components/ui/still-asking';
 import { t } from '@/i18n/vi';
 import { showDate } from '@/lib/profile';
+import { titleOf } from '@/lib/sheet';
 import { listSaved } from '@/lib/storage';
 
 export function SavedList() {
@@ -38,12 +39,12 @@ export function SavedList() {
       <ul className="desk-books">
         {records.map((r) => (
           <li key={r.id}>
-            <Cover tone={toneOf(r.id)} art="ask">
-              <h2 lang={r.lang} className="voice-3 plate-question">
-                <Link href={profileUrl(r.id)}>{r.question}</Link>
+            <Cover tone={toneOf(r.id)} art={arts[r.kind]}>
+              <h2 lang={titleOf(r).lang} className="voice-3 plate-question">
+                <Link href={recordUrl(r.id)}>{titleOf(r).text}</Link>
               </h2>
               <p lang="en" className="plate-line">
-                {m.kind}
+                {t.works[r.kind].name}
               </p>
             </Cover>
             <p className="mt-3">{m.updated(showDate(r.updatedAt))}</p>

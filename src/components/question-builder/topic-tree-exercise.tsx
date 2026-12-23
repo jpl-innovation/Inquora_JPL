@@ -1,52 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { Band } from '@/components/ui/band';
-import { SaveProblem } from '@/components/ui/save-problem';
+import { ExercisePage } from '@/components/lesson/exercise-page';
 import { t } from '@/i18n/vi';
-import { goToPart } from '@/lib/focus';
-import { readExercise, writeExercise } from '@/lib/storage';
-import type { ExerciseProgress } from '@/lib/types';
+import { profiles } from '@/lib/save';
+import { emptyDraft } from '@/lib/storage';
 import { QuestionBuilder } from './question-builder';
-import { SaveBox } from './save-box';
-import { useDraft } from './use-draft';
 
-/** The lesson's exercise on its own, with its own draft and progress. */
 export function TopicTreeExercise() {
-  const { draft, update, reset, problem, retry } = useDraft('exercise');
-  const [progress, setProgress] = useState(readExercise);
-  function note(next: ExerciseProgress) {
-    setProgress(next);
-    writeExercise(next);
-  }
   return (
-    <>
-      <Band tone="green">
-        <h1>{t.simulation.title}</h1>
-      </Band>
-      <div className="page pt-6 pb-16">
-        <QuestionBuilder draft={draft} update={update} />
-        <section aria-labelledby="save" className="mt-16">
-          <h2 id="save" className="section-title">
-            {t.save.exerciseTitle}
-          </h2>
-          <p className="mt-1 mb-6 max-w-[66ch]">{t.save.exerciseLead}</p>
-          <SaveBox
-            draft={draft}
-            madeIn="exercise"
-            savedId={progress.savedId}
-            onSaved={(record) => note({ savedId: record.id, finishedAt: progress.finishedAt ?? record.updatedAt })}
-            onFix={goToPart}
-            onNew={() => {
-              reset();
-              note({ ...progress, savedId: null });
-              window.scrollTo(0, 0);
-              goToPart('path');
-            }}
-          />
-        </section>
-      </div>
-      <SaveProblem why={problem} onRetry={retry} />
-    </>
+    <ExercisePage work={profiles} title={t.simulation.title} tone="yellow" label={(draft) => draft.question} fresh={(draft) => ({ ...emptyDraft(), lang: draft.lang })} start="path">
+      {(props) => <QuestionBuilder {...props} />}
+    </ExercisePage>
   );
 }

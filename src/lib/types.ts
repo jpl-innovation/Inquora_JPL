@@ -68,6 +68,46 @@ export type QuestionDraft = {
 };
 export type Slot = 'lesson' | 'exercise';
 
+// Sources
+export type Craap = 'currency' | 'relevance' | 'authority' | 'accuracy' | 'purpose';
+export type SourceId = 'journal' | 'report' | 'website' | 'book' | 'news';
+export type SourceGroup = 'academic' | 'institutional' | 'general';
+export type Clue = {
+  text: string; // the line printed in the source
+  found: string; // what it tells a careful reader
+  fair: [lowest: Score, highest: Score];
+  why: string;
+};
+export type Source = {
+  id: SourceId;
+  group: SourceGroup;
+  kind: string;
+  year: number;
+  title: string;
+  publisher: string;
+  order: Craap[]; // how the lines are laid out on its page
+  clues: Record<Craap, Clue>;
+  strength: string;
+  limit: string;
+  use: string;
+  rank: number; // how far it can carry this one research question
+};
+export type SourceCriterion = 'inspection' | 'use-of-evidence' | 'justified-choice';
+export type Ratings = Partial<Record<Craap, Score>>;
+export type SourceDraft = {
+  firstStop: string; // where the student looked before this lesson
+  picked: SourceId[]; // at most two
+  ratings: Partial<Record<SourceId, Ratings>>;
+  chosen: SourceId | null;
+  why: string;
+  doubt: string;
+  tradeOff: string;
+  compared: boolean; // true once the student has asked to see INQUORA's reading
+  scores: Partial<Record<SourceCriterion, Score>>;
+  reflection: string;
+  helpUsed: string;
+};
+
 // Progress, kept apart from drafts and saved work
 export type LessonProgress = {
   step: StepId;
@@ -76,13 +116,16 @@ export type LessonProgress = {
   savedId: string | null;
   completedAt: string | null;
 };
+export type ExerciseId = 'topic-tree' | 'evaluation-table';
 export type ExerciseProgress = { savedId: string | null; finishedAt: string | null };
 
-// Saved work, told apart by `kind`. Release 2 adds the Source Evaluation Sheet to the union.
+// Saved work, told apart by `kind`.
 type Saved<K extends string> = { id: string; kind: K; createdAt: string; updatedAt: string; madeIn: Slot };
 export type InquiryProfile = Saved<'inquiry-profile'> &
   Omit<QuestionDraft, 'path' | 'reviewAgain'> & { path: Required<Path> };
-export type SavedOutput = InquiryProfile;
+export type SourceSheet = Saved<'source-sheet'> &
+  Omit<SourceDraft, 'picked' | 'chosen'> & { exercise: 'evaluation-table'; picked: [SourceId, SourceId]; chosen: SourceId };
+export type SavedOutput = InquiryProfile | SourceSheet;
 
 export type WriteProblem = 'blocked' | 'full';
 export type WriteResult = { ok: true } | { ok: false; why: WriteProblem };

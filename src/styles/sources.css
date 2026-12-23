@@ -1,0 +1,166 @@
+/* The Source Detective: made-up pages to read, a bar that asks, and two sides to weigh. */
+
+/* the list to choose from */
+.source-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 206px), 1fr)); gap: 16px; }
+.source-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--color-line);
+  line-height: 1.4;
+}
+.source-card:has(:checked) { background: var(--color-yellow); box-shadow: inset 0 0 0 2.5px var(--color-ink); }
+.source-card:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.source-card:has(:disabled) { background: transparent; }
+@media (hover: hover) {
+  .source-card:not(:has(:disabled), :has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-green); }
+}
+.source-top {
+  display: block;
+  padding: 12px 16px;
+  background: var(--tone);
+  color: var(--on);
+  font-weight: 600;
+}
+
+/* one source: the bar stays in sight while the page is read */
+.ask-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 188px;
+  padding: 12px 16px 14px;
+  border-radius: 6px 6px 0 0;
+  background: var(--color-ink);
+  color: #fff;
+}
+.letter {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #fff;
+  font: 760 1.5rem / 1 var(--font-head);
+}
+.letter.rated { background: #fff; color: var(--color-ink); }
+.letter[aria-pressed="true"] { background: var(--color-yellow); box-shadow: none; color: var(--color-ink); }
+.ask-bar :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.paper {
+  overflow: hidden;
+  border-radius: 0 0 6px 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--color-line);
+}
+.line {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 8px 10px 4px;
+  border-radius: 6px;
+  text-align: start;
+  cursor: pointer;
+}
+.gutter { display: grid; justify-items: center; }
+@media (min-width: 640px) {
+  .ask-bar { min-height: 130px; }
+}
+@media (hover: hover) {
+  .line:hover { background: var(--color-mint); }
+}
+.rate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 0 14px;
+  padding-inline: 4px;
+}
+.rate legend { padding: 0; }
+.rate label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: 68px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--color-edge);
+  cursor: pointer;
+}
+.rate label:has(:checked) { background: var(--color-yellow); box-shadow: inset 0 0 0 2.5px var(--color-ink); }
+.rate label:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+@media (hover: hover) {
+  .rate label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-green); }
+}
+
+/* the two sides of the scales */
+.balance-head p { padding: 14px 18px 16px; background: var(--tone); color: var(--on); }
+.balance > ul > li { padding-block: 20px; }
+.blocks { display: flex; gap: 5px; }
+.blocks i { width: clamp(28px, 9vw, 46px); height: 24px; box-shadow: inset 0 0 0 1.5px var(--color-edge); }
+.blocks i.on { background: var(--tone); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.bars { display: grid; gap: 6px; }
+.score { font-weight: 600; }
+@media (max-width: 899px) {
+  .balance-head { display: none; }
+  .balance > ul > li { display: grid; gap: 14px; }
+  .balance > ul > li + li { border-top: 2px solid var(--color-ink); }
+}
+@media (min-width: 900px) {
+  .balance-head { display: grid; grid-template-columns: 1fr 1fr; }
+  .balance-head p:first-child { text-align: right; }
+  .balance > ul > li { display: grid; grid-template-columns: minmax(0, 1fr) 11rem minmax(0, 1fr); gap: 24px; }
+  .balance h3 { grid-area: 1 / 2; text-align: center; }
+  .side { grid-area: 1 / 3; }
+  .side:nth-of-type(1) { grid-area: 1 / 1; text-align: right; }
+  .side:nth-of-type(1) .blocks { flex-direction: row-reverse; }
+  .side-name { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+}
+
+/* the five letters */
+.letters { display: grid; gap: 14px 24px; }
+.letters li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 16px; }
+.letters .big {
+  display: grid;
+  place-items: center;
+  height: 84px;
+  background: var(--color-green);
+  color: #fff;
+  font: 800 4.25rem / 1 var(--font-head);
+  font-stretch: 75%;
+}
+@media (min-width: 900px) {
+  .letters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .letters li { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
+  .letters .big { height: 190px; font-size: 11rem; }
+}
+
+/* two web pages: one dressed up, one plain */
+.web { overflow: hidden; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.web-bar { padding: 8px 16px; background: var(--color-mint); font-size: 1rem; }
+.web-hero { padding: 24px 20px 4px; }
+.web h2 { font-family: var(--font-body); font-size: 1.375rem; font-weight: 600; letter-spacing: 0; }
+.shiny .web-hero {
+  display: grid;
+  align-items: end;
+  min-height: 240px;
+  padding-bottom: 20px;
+  background: radial-gradient(circle at calc(100% - 80px) 76px, var(--color-yellow) 0 54px, transparent 55px), var(--color-coral);
+}
+.shiny h2 { max-width: 12em; font: 800 clamp(1.8rem, 1.3rem + 1.8vw, 2.75rem) / 1.06 var(--font-head); font-stretch: 75%; }
+.hidden-line { display: inline-block; width: min(100%, 13em); height: 0.7em; background: var(--color-mint); }
+
+/* the tabs of a green lesson */
+.lesson-top.tone-green .tab { background: var(--color-mint); color: var(--color-ink); }
+.lesson-top.tone-green .tab[aria-current] { background: var(--color-paper); }
+@media (hover: hover) {
+  .lesson-top.tone-green .tab:not([aria-current]):hover { background: #fff; }
+}
+@media print {
+  .blocks i.on, .balance-head p { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .balance > ul > li { break-inside: avoid; }
+}

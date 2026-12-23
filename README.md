@@ -1,6 +1,9 @@
 # INQUORA
 
-A free web app that teaches Vietnamese high school students to do research without a mentor. Release 1 holds the first milestone, The Question Builder.
+A free web app that teaches Vietnamese high school students to do research without a mentor. Two of its five milestones are open:
+
+- **The Question Builder**: turn a broad topic into a research question a made-up class can answer.
+- **The Source Detective**: read two made-up sources line by line, rate them with the CRAAP Test and choose one.
 
 ## Run it
 
@@ -20,17 +23,18 @@ The finished site in `out/` is plain files, so any static host can serve it.
 | To change | Open |
 |---|---|
 | Interface words | `src/i18n/vi.ts` |
-| Lesson text and the rubric | `src/content/question-builder/lesson.ts` |
+| Lesson text and the rubrics | `lesson.ts` in `src/content/question-builder/` and `src/content/source-detective/` |
 | Topics and branches | `src/content/question-builder/topics.ts` |
 | Words the class finds vague | `src/content/question-builder/vague-words.ts` |
+| The five sources, their clues and INQUORA's reading | `src/content/source-detective/sources.ts` |
 | Milestones and their status | `src/content/milestones.ts` |
 | Colours and type | `src/app/globals.css` |
 | How work is stored | `src/lib/storage.ts` (the only file that touches localStorage) |
 
-When the intro video is recorded, put the file in `public/` and set `video.recorded` in `lesson.ts` to its address.
+When a lesson's intro video is recorded, put the file in `public/` and set `video.recorded` in that lesson's `lesson.ts` to its address.
 
 ## Good to know
 
 - Student work stays in the browser it was written in. Nothing is sent anywhere.
-- The class and its answers are made up, and the page says so.
+- The class, its answers and all five sources are made up, and the pages say so.
 - To add a language, copy `vi.ts` and pass the new words in; the lesson content needs its own copy too.

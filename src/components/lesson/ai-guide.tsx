@@ -1,11 +1,8 @@
 import { CopyButton } from '@/components/ui/copy-button';
 import { t } from '@/i18n/vi';
-import { aiPrompt } from '@/lib/ai-prompt';
-import type { QuestionDraft } from '@/lib/types';
 
-export function AiGuide({ draft }: { draft: QuestionDraft }) {
+export function AiGuide({ prompt }: { prompt: string }) {
   const a = t.ai;
-  const prompt = aiPrompt(draft);
   return (
     <section aria-labelledby="ai-guide" className="panel cut tone-mint mt-14">
       <h2 id="ai-guide" lang="en" className="voice-3 text-3xl">
