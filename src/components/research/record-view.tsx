@@ -26,7 +26,7 @@ function Message({ title, text }: { title: string; text?: string }) {
         {title}
       </h1>
       {text && <p className="band-lead">{text}</p>}
-      <Link href="/my-research/" className="btn mt-8">
+      <Link href="/my-research/" transitionTypes={['back']} className="btn mt-8">
         {t.profile.back}
       </Link>
     </Band>
@@ -109,7 +109,7 @@ function SavedRecord({ id }: { id: string }) {
 
   useEffect(() => {
     if (mode === 'edited') title.current?.focus();
-    if (mode !== 'view') window.scrollTo(0, 0);
+    if (mode !== 'view') window.scrollTo({ top: 0, behavior: 'instant' });
   }, [mode]);
 
   if (!got.ok) return got.why === 'blocked' ? <Message title={t.myResearch.title} text={t.myResearch.blocked} /> : <Message title={p.unreadableTitle} text={p.unreadableText} />;
@@ -137,8 +137,8 @@ function SavedRecord({ id }: { id: string }) {
 
   return (
     <article>
-      <Band tone="mint">
-        <Link href="/my-research/" className="link no-print">
+      <Band tone="mint" book={record.id}>
+        <Link href="/my-research/" transitionTypes={['back']} className="link no-print">
           {p.back}
         </Link>
         <h1 ref={title} tabIndex={-1}>

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { arts, Cover, toneOf } from '@/components/art/cover';
 import { recordUrl } from '@/components/lesson/save-box';
 import { StillAsking } from '@/components/ui/still-asking';
+import { Opens } from '@/components/ui/turn';
 import { t } from '@/i18n/vi';
 import { showDate } from '@/lib/profile';
 import { titleOf } from '@/lib/sheet';
@@ -39,14 +40,18 @@ export function SavedList() {
       <ul className="desk-books">
         {records.map((r) => (
           <li key={r.id}>
-            <Cover tone={toneOf(r.id)} art={arts[r.kind]}>
-              <h2 lang={titleOf(r).lang} className="voice-3 plate-question">
-                <Link href={recordUrl(r.id)}>{titleOf(r).text}</Link>
-              </h2>
-              <p lang="en" className="plate-line">
-                {t.works[r.kind].name}
-              </p>
-            </Cover>
+            <Link href={recordUrl(r.id)} className="book">
+              <Opens name={r.id}>
+                <Cover tone={toneOf(r.id)} art={arts[r.kind]}>
+                  <h2 lang={titleOf(r).lang} className="voice-3 plate-question">
+                    {titleOf(r).text}
+                  </h2>
+                  <p lang="en" className="plate-line">
+                    {t.works[r.kind].name}
+                  </p>
+                </Cover>
+              </Opens>
+            </Link>
             <p className="mt-3">{m.updated(showDate(r.updatedAt))}</p>
           </li>
         ))}

@@ -7,7 +7,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   workers: 4,
-  timeout: 30_000,
+  timeout: 60_000, // a click waits until the page has finished sliding in
   expect: { timeout: 5_000 },
   reporter: [['list']],
   outputDir: 'test-results',

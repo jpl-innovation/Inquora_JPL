@@ -78,6 +78,7 @@ export function TopicTree({ path, levels, names, own = false, onPick }: Props) {
   for (let n = path.length; n < levels; n++) ahead[n] = optionsAt(topics, ahead.slice(0, n) as Path, n)[0];
 
   function pick(level: number, choice: Choice) {
+    ref.current!.dataset.live = ''; // from now on new branches grow in
     setReopened(null);
     if (!same(path[level], choice)) onPick(level, choice);
     if (choice.id !== null) return;

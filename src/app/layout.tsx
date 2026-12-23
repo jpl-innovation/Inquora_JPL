@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Be_Vietnam_Pro, Bricolage_Grotesque } from 'next/font/google';
+import { Ink } from '@/components/ui/ink';
 import { SiteNav } from '@/components/ui/site-nav';
+import { Pages } from '@/components/ui/turn';
 import { t } from '@/i18n/vi';
 import './globals.css';
 
@@ -15,7 +17,7 @@ export const viewport: Viewport = { themeColor: '#f7f9f8' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="vi" className={`${heading.variable} ${body.variable}`}>
+    <html lang="vi" data-scroll-behavior="smooth" className={`${heading.variable} ${body.variable}`}>
       <body className="flex min-h-svh flex-col">
         <a href="#main" className="btn no-print absolute top-2 left-2 z-20 not-focus:sr-only">
           {t.site.skip}
@@ -25,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <noscript>
             <p className="page py-6 font-semibold">{t.site.noScript}</p>
           </noscript>
-          {children}
+          <Pages>{children}</Pages>
         </main>
         <footer className="tone-ink no-print bg-ink text-white">
           <div className="page py-8">
@@ -35,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <p>{t.site.meaning}</p>
           </div>
         </footer>
+        <Ink />
       </body>
     </html>
   );

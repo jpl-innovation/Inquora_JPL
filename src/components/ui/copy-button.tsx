@@ -21,7 +21,7 @@ export function CopyButton({ text, label, done, failed }: Props) {
         {label}
       </button>
       <p role="status" className="mt-2 empty:hidden">
-        {result === 'done' ? done : result === 'failed' ? failed : ''}
+        {result && <span className="swap block">{result === 'done' ? done : failed}</span>}
       </p>
       {result === 'failed' && <textarea readOnly aria-label={label} className="field mt-2 max-h-72 text-base" value={text} ref={(el) => { el?.focus(); el?.select(); }} />}
     </div>

@@ -54,7 +54,7 @@ test('axe finds nothing once two sources are weighed, or in the sheet', async ({
     await check(page, `${url} finished`);
   }
   await page.goto('/my-research/');
-  await page.locator('main h2 a').click();
+  await page.locator('main a:has(h2)').click();
   await check(page, 'sheet');
   await page.getByRole('button', { name: 'Sửa', exact: true }).click();
   await check(page, 'edit sheet');
@@ -73,7 +73,7 @@ test('axe finds nothing in the profile, its dialog or its edit form', async ({ p
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await finish(page);
   await page.goto('/my-research/');
-  await page.locator('main h2 a').click();
+  await page.locator('main a:has(h2)').click();
   await check(page, 'profile');
   await page.getByRole('button', { name: 'Xóa', exact: true }).click();
   await check(page, 'delete dialog');
@@ -102,6 +102,7 @@ for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 5)], ['so
 
 test('the big question mark never touches the words beside it', async ({ page }, info) => {
   test.skip(info.project.name === 'phone', 'the widths are set here');
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // measured where the words stand, not on their way there
   await page.goto('/');
   for (const [width, height] of [[320, 640], [414, 800], [768, 1024], [899, 800], [900, 700], [1024, 700], [1280, 800], [1440, 1200], [1920, 1000], [2560, 1300]] as const) {
     await page.setViewportSize({ width, height });
@@ -157,6 +158,7 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
   for (const step of ['video', 'concepts', 'case-study']) {
     await press(go);
     await expect(page).toHaveURL(new RegExp(`step=${step}`));
+    await expect(page.locator('h1')).toBeFocused();
   }
   await press(page.getByRole('checkbox', { name: 'Specific issue' }), 'Space');
   await expect(question(page)).not.toHaveAttribute('data-level', '0');

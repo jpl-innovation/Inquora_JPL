@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useDeferredValue, useState, ViewTransition } from 'react';
 import type { DraftOf } from '@/components/lesson/use-draft';
 import { groups, sourceList } from '@/content/source-detective/sources';
 import { t } from '@/i18n/vi';
@@ -15,7 +15,11 @@ export function Pick({ draft, update }: DraftOf<SourceDraft>) {
   const s = t.sources;
   const [group, setGroup] = useState<SourceGroup | ''>('');
   const [years, setYears] = useState<Years | ''>('');
-  const shown = sourceList.filter((x) => (!group || x.group === group) && (!years || x.year >= 2024 === (years === 'new')));
+  const wanted = useDeferredValue(`${group}/${years}`); // the cards that stay glide to their new places
+  const shown = sourceList.filter((x) => {
+    const [kind, when] = wanted.split('/');
+    return (!kind || x.group === kind) && (!when || x.year >= 2024 === (when === 'new'));
+  });
   const full = draft.picked.length === 2;
   return (
     <section aria-labelledby="pick-title">
@@ -71,19 +75,21 @@ export function Pick({ draft, update }: DraftOf<SourceDraft>) {
           {shown.map(({ id, kind, title, publisher, year }) => {
             const place = draft.picked.indexOf(id);
             return (
-              <label key={id} className={`source-card tone-${toneOfSource[id]}`}>
-                <span className="source-top">{kind}</span>
-                <span className="block p-4">
-                  <span className="flex min-h-7 items-center gap-2.5">
-                    <input type="checkbox" checked={place >= 0} disabled={full && place < 0} onChange={() => update(take(draft, id))} />
-                    <span className="font-semibold">{place >= 0 ? s.source(place) : ''}</span>
+              <ViewTransition key={id} default="card">
+                <label className={`source-card tone-${toneOfSource[id]}`}>
+                  <span className="source-top">{kind}</span>
+                  <span className="block p-4">
+                    <span className="flex min-h-7 items-center gap-2.5">
+                      <input type="checkbox" checked={place >= 0} disabled={full && place < 0} onChange={() => update(take(draft, id))} />
+                      <span className="font-semibold">{place >= 0 ? s.source(place) : ''}</span>
+                    </span>
+                    <span className="voice-3 mt-2 block font-head text-[1.4rem] leading-[1.18]">{title}</span>
+                    <span className="mt-3 block text-base">
+                      {publisher}, {year}
+                    </span>
                   </span>
-                  <span className="voice-3 mt-2 block font-head text-[1.4rem] leading-[1.18]">{title}</span>
-                  <span className="mt-3 block text-base">
-                    {publisher}, {year}
-                  </span>
-                </span>
-              </label>
+                </label>
+              </ViewTransition>
             );
           })}
         </div>

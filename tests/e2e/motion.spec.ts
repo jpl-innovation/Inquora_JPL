@@ -1,0 +1,166 @@
+import type { Page } from '@playwright/test';
+import { expect, finish, LESSON, next, SOURCES, test, weigh } from './helpers.ts';
+
+const KINDS = '.btn, .link, .brand, nav a, .tab, .book, .tile, .node, .source-card, .rate label, .line, .letter, .field, summary';
+const PLACES = ['/', '/home/', '/simulation/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`];
+/** How many things move by themselves. What is tied to the scroll stands still when the page does. */
+const moving = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline).length);
+const sliding = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition-new')))).toBe(true);
+const settled = (page: Page) => expect.poll(() => moving(page)).toBe(0);
+
+/** One visible control of every kind on the page, marked so that it can be found again. */
+async function oneOfEach(page: Page) {
+  await page.waitForLoadState('networkidle');
+  return page.evaluate((kinds) => {
+    const usable = (e: HTMLElement) => e.checkVisibility({ visibilityProperty: true }) && !e.matches('[href="#main"], :disabled, :has(:disabled)');
+    const found = [...new Set(kinds.split(', ').flatMap((kind) => [...document.querySelectorAll<HTMLElement>(kind)].filter(usable).slice(0, 1)))];
+    found.forEach((e, i) => (e.dataset.try = String(i)));
+    return found.map((e, i) => ({ i, name: `${e.tagName}.${e.className} ${e.textContent!.trim().slice(0, 24)}` }));
+  }, KINDS);
+}
+
+for (const url of PLACES) {
+  const open = async (page: Page) => {
+    await page.goto(url);
+    if (url.startsWith(SOURCES)) await weigh(page);
+    return oneOfEach(page);
+  };
+
+  test(`pointing at a control never moves it or changes its size: ${url}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'there is no pointer to rest on a phone');
+    for (const { i, name } of await open(page)) {
+      const control = page.locator(`[data-try="${i}"]`);
+      await control.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.mouse.move(0, 0);
+      await settled(page);
+      const box = () => control.evaluate((e) => { const { x, y, width, height } = e.getBoundingClientRect(); return [x, y, width, height].map(Math.round); });
+      const before = await box();
+      await control.hover();
+      for (const wait of [60, 160, 500]) {
+        await page.waitForTimeout(wait);
+        expect.soft(await box(), name).toEqual(before);
+      }
+    }
+  });
+
+  test(`a press on the very edge still counts while the control is smaller: ${url}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'pressed with a mouse');
+    const controls = await open(page);
+    await page.evaluate(() => {
+      // Only the click itself is of interest, not where it leads.
+      window.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); (e.target as Element).closest<HTMLElement>('[data-try]')?.setAttribute('data-clicked', ''); }, { capture: true });
+    });
+    for (const { i, name } of controls) {
+      const control = page.locator(`[data-try="${i}"]`);
+      await control.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const { x, y, height } = (await control.boundingBox())!;
+      const edge = await control.evaluate((e) => (e.matches('.now-book') ? 14 : 2)); // that one stands at an angle
+      await page.mouse.move(x + edge, y + height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(170);
+      await page.mouse.up();
+      expect.soft(await control.getAttribute('data-clicked'), name).toBe('');
+    }
+  });
+}
+
+test('steps slide, start at the top with the title in focus, and Back returns', async ({ page }) => {
+  await page.goto(`${LESSON}?step=concepts`);
+  await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 9999, behavior: 'instant' }));
+  await next(page);
+  await sliding(page);
+  await settled(page);
+  await expect(page.locator('h1')).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=case-study');
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
+  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=concepts');
+});
+
+test('a second press never waits for the first change to finish', async ({ page }) => {
+  await page.goto(`${LESSON}?step=intro`);
+  await page.addStyleTag({ content: '::view-transition-old(*), ::view-transition-new(*) { animation-duration: 60s !important; }' });
+  for (const i of [1, 2, 4]) {
+    await page.locator('.tab').nth(i).click();
+    await expect(page.locator('.tab').nth(i)).toHaveAttribute('aria-current', 'step');
+  }
+});
+
+test('presses that come faster than the page can change never load it again', async ({ page }) => {
+  await page.goto(`${LESSON}?step=intro`);
+  await page.locator('.tab').first().click(); // the page listens
+  await page.waitForLoadState('networkidle');
+  const loads: string[] = [];
+  page.on('request', (r) => r.isNavigationRequest() && loads.push(r.url()));
+  for (const gap of [0, 5, 15]) {
+    await page.evaluate(async (gap) => {
+      for (const i of [1, 2, 5, 3, 6, 0, 4]) {
+        document.querySelectorAll<HTMLElement>('.tab')[i]!.click();
+        await new Promise((r) => setTimeout(r, gap));
+      }
+    }, gap);
+    await expect(page.locator('.tab').nth(4)).toHaveAttribute('aria-current', 'step');
+    await settled(page);
+  }
+  expect(loads).toEqual([]);
+});
+
+test('a press on what is still sliding in counts', async ({ page }, info) => {
+  await page.goto(`${LESSON}?step=simulation`);
+  await page.addStyleTag({ content: '::view-transition-old(*), ::view-transition-new(*) { animation-duration: 60s !important; }' });
+  await page.locator('.tab').nth(5).click();
+  await sliding(page);
+  const tile = page.locator('.tile').nth(1);
+  await tile.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const { x, y, width, height } = (await tile.boundingBox())!;
+  // Straight at the place and held for a moment, the way a hand does it: locator.click() would wait for the slide to end.
+  if (info.project.name === 'phone') await page.touchscreen.tap(x + width / 2, y + height / 2);
+  else await page.mouse.click(x + width / 2, y + height / 2, { delay: 70 });
+  await expect(tile.getByRole('radio')).toBeChecked();
+});
+
+test('the marks sit on the current item at every width', async ({ page }, info) => {
+  await page.goto(`${LESSON}?step=concepts`);
+  const off = () => page.evaluate(() => [['nav .glides, nav.glides', '.here'], ['.tabs', '[aria-current]']].map(([boxes, at]) => {
+    const box = document.querySelector(boxes!)!, mark = box.querySelector<HTMLElement>(':scope > .glide')!, item = box.querySelector(at!)!.getBoundingClientRect(), outer = box.getBoundingClientRect();
+    const px = (name: string) => parseFloat(getComputedStyle(mark).getPropertyValue(name));
+    return Math.max(Math.abs(outer.left + px('--l') - item.left), Math.abs(outer.right - px('--e') - item.right));
+  }));
+  for (const width of info.project.name === 'phone' ? [320, 360, 414] : [1280, 900, 640, 1600]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect.poll(async () => Math.max(...(await off())), { message: `${width}` }).toBeLessThanOrEqual(1);
+  }
+  await page.locator('.tab').nth(5).click();
+  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=self-assessment');
+  await expect.poll(async () => Math.max(...(await off()))).toBeLessThanOrEqual(1);
+});
+
+test('the whole cover of saved work opens it', async ({ page }) => {
+  await finish(page);
+  await page.goto('/my-research/');
+  const cover = page.locator('main .book').first();
+  const box = (await cover.boundingBox())!;
+  await cover.click({ position: { x: box.width / 2, y: 30 } }); // the picture, well above the words
+  await expect(page.getByRole('article')).toBeVisible();
+});
+
+test('with reduced motion nothing moves, and everything still works', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/home/');
+  const still = async (what: string) => expect.soft(await moving(page), what).toBe(0);
+  await still('the page');
+  await page.locator('.open-book .btn').first().hover();
+  await still('a button');
+  await page.locator('.open-book .btn').first().click();
+  await expect(page.locator('.tab').first()).toBeVisible();
+  await still('a lesson');
+  await next(page);
+  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=video');
+  await still('a step');
+  await page.goto(`${LESSON}?step=simulation`);
+  await page.locator('[data-level="0"] .node').first().click();
+  await expect(page.locator('[data-level="1"] .node').first()).toBeVisible();
+  await still('a branch');
+});

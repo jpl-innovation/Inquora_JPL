@@ -7,6 +7,7 @@ import { Band } from '@/components/ui/band';
 import { SourceLesson } from '@/components/source-detective/source-lesson';
 import { InBrowser } from '@/components/ui/browser';
 import { looks } from '@/components/ui/shelf';
+import { Opens } from '@/components/ui/turn';
 import { milestones } from '@/content/milestones';
 import { t } from '@/i18n/vi';
 
@@ -45,21 +46,23 @@ export default async function MilestonePage({ params }: PageProps<'/milestones/[
       tone="mint"
       tall
       art={
-        <Cover {...looks[slug]!}>
-          <span lang="en" className="voice-3 plate-title">
-            {title}
-          </span>
-          <span lang="en" className="plate-line">
-            {t.soon}
-          </span>
-        </Cover>
+        <Opens name={slug}>
+          <Cover {...looks[slug]!}>
+            <span lang="en" className="voice-3 plate-title">
+              {title}
+            </span>
+            <span lang="en" className="plate-line">
+              {t.soon}
+            </span>
+          </Cover>
+        </Opens>
       }
     >
       <h1 lang="en">{title}</h1>
       <p className="band-lead">{m.text}</p>
       <p className="mt-2 max-w-[34em] text-xl font-semibold">{skill}</p>
       <p className="mt-4">{m.exercise(exercise)}</p>
-      <Link href="/home/" className="btn mt-8">
+      <Link href="/home/" transitionTypes={['back']} className="btn mt-8">
         {m.back}
       </Link>
     </Band>

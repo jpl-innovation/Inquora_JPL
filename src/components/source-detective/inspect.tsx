@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Glide } from '@/components/ui/glide';
 import { StillAsking } from '@/components/ui/still-asking';
 import { CRAAP, craap, sources } from '@/content/source-detective/sources';
 import { t } from '@/i18n/vi';
@@ -36,29 +37,32 @@ export function Inspect({ id, place, ratings, start, onRate }: Props) {
           <h3 id={`${id}-name`} className="voice-3 text-2xl">
             {s.source(place)}
           </h3>
-          <ul aria-label={s.letters} className="flex gap-1.5">
-            {CRAAP.map((c) => (
-              <li key={c}>
-                <button
-                  type="button"
-                  className={`letter ${ratings[c] ? 'rated' : ''}`}
-                  aria-pressed={look === c}
-                  onClick={() => {
-                    setLook(c);
-                    setOpen(ratings[c] ? c : null);
-                    setWrong(false);
-                  }}
-                >
-                  <span aria-hidden="true">{c[0]!.toUpperCase()}</span>
-                  <span className="sr-only">
-                    <span lang="en">{craap[c].name}</span>, {ratings[c] ? `${ratings[c]}/4` : s.unrated}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div className="letters-row glides">
+            <ul aria-label={s.letters} className="flex gap-1.5">
+              {CRAAP.map((c) => (
+                <li key={c}>
+                  <button
+                    type="button"
+                    className={`letter ${ratings[c] ? 'rated' : ''}`}
+                    aria-pressed={look === c}
+                    onClick={() => {
+                      setLook(c);
+                      setOpen(ratings[c] ? c : null);
+                      setWrong(false);
+                    }}
+                  >
+                    <span aria-hidden="true">{c[0]!.toUpperCase()}</span>
+                    <span className="sr-only">
+                      <span lang="en">{craap[c].name}</span>, {ratings[c] ? `${ratings[c]}/4` : s.unrated}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <Glide at='[aria-pressed="true"]' now={look} />
+          </div>
         </div>
-        <p className="mt-2 text-lg leading-snug font-semibold">
+        <p key={look} className="swap mt-2 text-lg leading-snug font-semibold">
           {look ? (
             <>
               <span lang="en">{craap[look].name}:</span> {craap[look].ask}

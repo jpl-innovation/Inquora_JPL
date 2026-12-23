@@ -1,0 +1,283 @@
+/* How everything feels when it is pointed at, pressed, opened or left. Nothing here changes how a page looks at rest.
+   Pointing at something never changes the size or place of what is pointed at, only a layer inside it: a control that
+   moves away from the pointer starts to flicker. */
+
+/* Ink spreads from the pointer. --ink-x and --ink-y are set by components/ui/ink.tsx. */
+@property --ink-r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --ink-x { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
+@property --ink-y { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
+:where(.btn, .tile, .node, .source-card, .rate label) { position: relative; isolation: isolate; }
+:where(.btn, .tile, .node, .source-card, .rate label)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-yellow);
+  box-shadow: inset 0 0 0 2.5px var(--color-ink);
+  clip-path: circle(var(--ink-r) at var(--ink-x) var(--ink-y));
+}
+:is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked))::before { --ink-r: 150%; }
+.btn::before { inset: -2px; background: var(--ink); box-shadow: none; }
+.btn:active::before { --ink-r: 150%; }
+.btn:active { color: var(--on-ink); }
+@media (hover: hover) {
+  .btn:hover::before { --ink-r: 150%; }
+  .btn:hover { color: var(--on-ink); }
+}
+
+/* What marks the current item glides to the next one: the edge in front leaves first, the edge behind catches up. */
+@property --l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --e { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.glides { position: relative; isolation: isolate; }
+.glide {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glide, currentColor);
+  --e: 9999px; /* not there until it has been told where to be */
+  clip-path: inset(var(--t, 0px) var(--e) var(--b, 0px) var(--l) round var(--round, 0px));
+  pointer-events: none;
+}
+.here { border-bottom: 3px solid; }
+.glides:has(> .glide[data-on]) .here { border-color: transparent; }
+
+/* A line drawn from the left under the words, leaving to the right. */
+.link { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; }
+.link::after {
+  --below: calc((1lh - 1.265em) / 2 + 0.265em); /* from the words' baseline to the bottom of their line */
+  content: "";
+  align-self: stretch;
+  flex: none;
+  height: 3px;
+  margin-block: calc(5px - var(--below)) calc(var(--below) - 8px);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+.brand { position: relative; }
+.brand::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+.line { position: relative; isolation: isolate; }
+.line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-mint);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+@media (hover: hover) {
+  .link:hover::after, .brand:hover::after, .line:hover::before { transform: none; transform-origin: 0 50%; }
+}
+
+/* A notebook opens on its spine and shows its first page. The page is always there, under the cover. */
+.book { position: relative; perspective: 1100px; perspective-origin: 50% 100%; }
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 2px 3px 2px 2px;
+  border-radius: 3px 12px 12px 3px;
+  background: repeating-linear-gradient(transparent 0 26px, var(--color-sky) 26px 27.5px) 0 14px, #fff;
+}
+.book .cover { transform-origin: 0 50%; }
+.book:active .cover { transform: rotateY(-14deg); }
+@media (hover: hover) {
+  .book:hover .cover, .open-book:has(.btn:hover) .now-book .cover { transform: rotateY(-31deg); }
+  .book:hover:active .cover { transform: rotateY(-22deg); }
+}
+
+/* The question mark of something still open. Answered, the hook goes in and its dot grows into a head. */
+.still path { stroke-dasharray: 1 2; }
+.still circle { transform-origin: 11px 28.6px; }
+.still.done path { stroke-dashoffset: -1.05; }
+.still.done circle { transform: translateY(-11.6px) scale(2.5); }
+
+@media (hover: hover) {
+  .node:hover > span:first-child, .source-card:not(:has(:disabled)):hover > :last-child { transform: translateX(5px); }
+  .rate label:hover .voice-3 { transform: translateY(-3px); }
+  .tab:not([aria-current]):hover::before { transform: scaleY(1.11); }
+  :is(.tab, .line):hover .still { transform: rotate(-11deg); }
+  .field:hover { border-color: var(--color-ink); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-by="pointerdown"] { scroll-behavior: smooth; } /* never for the keyboard: focus has to be seen at once (see ui/turn.tsx) */
+  body > header { transition: background-color 0.5s var(--ease-turn), color 0.5s var(--ease-turn); }
+
+  /* Pressed: in at once, back with a little spring. While it is smaller, a clear edge keeps the click inside it. */
+  :is(.btn, .link, .tab, .letter, .node, .rate label) { --press: 0.97; }
+  :is(label.tile, .source-card, .line) { --press: 0.985; }
+  :is(.btn, .link, .tab, .letter, .node, .rate label, label.tile, .source-card, .line) {
+    transition: scale 0.42s var(--ease-spring), color 0.22s 0.03s, box-shadow 0.22s;
+  }
+  :is(.btn, .link, .tab, .letter, .node, .rate label, label.tile, .source-card, .line):active {
+    scale: var(--press);
+    transition: scale 0.12s ease-out, color 0.1s, box-shadow 0.1s;
+  }
+  :is(.btn, .tab, .letter, .node, .rate label, label.tile, .source-card, .line):active::after,
+  .link:active::before { content: ""; position: absolute; inset: -8px; z-index: -1; }
+  .source-card:has(:disabled) { --press: 1; }
+  label > input { transition: scale 0.42s var(--ease-spring); }
+  label:active > input { scale: 0.82; }
+  .field { transition: border-color 0.2s; }
+
+  :where(.btn, .tile, .node, .source-card, .rate label)::before {
+    transition: --ink-r 0.45s var(--ease-ink), --ink-x 0.45s var(--ease-ink), --ink-y 0.45s var(--ease-ink);
+  }
+  .btn:is(:hover, :active)::before,
+  :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked))::before {
+    transition: --ink-r 0.6s var(--ease-ink);
+  }
+
+  .glide[data-way="right"] { transition: --e 0.24s var(--ease-ink), --l 0.4s var(--ease-turn); }
+  .glide[data-way="left"] { transition: --l 0.24s var(--ease-ink), --e 0.4s var(--ease-turn); }
+
+  .link::after, .brand::after { transition: transform 0.5s var(--ease-ink); }
+  .line::before { transition: transform 0.45s var(--ease-ink); }
+  .book .cover { transition: transform 0.65s var(--ease-ink); }
+  .node > span:first-child, .source-card > :last-child, .rate label .voice-3 { transition: transform 0.45s var(--ease-ink); }
+  .tab::before { transition: transform 0.35s var(--ease-spring); }
+  .still { transition: transform 0.42s var(--ease-spring); }
+  .still path { transition: stroke-dashoffset 0.34s ease-in; }
+  .still circle { transition: transform 0.42s var(--ease-spring) 0.24s; }
+
+  /* Things that come into being where the student pressed. */
+  .tree[data-live] .rows > li {
+    transition: opacity 0.3s, translate 0.5s var(--ease-ink);
+    transition-delay: calc(0.12s + var(--i, 0) * 0.045s);
+    @starting-style { opacity: 0; translate: -18px 0; }
+  }
+  .rows > li:nth-child(2) { --i: 1; }
+  .rows > li:nth-child(3) { --i: 2; }
+  .rows > li:nth-child(4) { --i: 3; }
+  .rows > li:nth-child(n + 5) { --i: 4; }
+  .tree[data-live] .rows > li.more::after {
+    transition: scale 0.3s var(--ease-ink) 0.06s;
+    transform-origin: 0 50%;
+    @starting-style { scale: 0 1; }
+  }
+  .rate label {
+    transition: scale 0.42s var(--ease-spring), box-shadow 0.22s, opacity 0.25s, translate 0.45s var(--ease-ink);
+    @starting-style { opacity: 0; translate: 0 -12px; }
+  }
+  .rate label:not(:active):nth-of-type(2) { transition-delay: 0s, 0s, 0.04s, 0.04s; }
+  .rate label:not(:active):nth-of-type(3) { transition-delay: 0s, 0s, 0.08s, 0.08s; }
+  .rate label:not(:active):nth-of-type(4) { transition-delay: 0s, 0s, 0.12s, 0.12s; }
+  .swap {
+    transition: opacity 0.25s, translate 0.4s var(--ease-ink);
+    @starting-style { opacity: 0; translate: 14px 0; }
+  }
+  .rises {
+    transition: opacity 0.25s, translate 0.45s var(--ease-ink);
+    @starting-style { opacity: 0; translate: 0 100%; }
+  }
+  .landed { animation: land 0.65s var(--ease-spring) both; }
+  @keyframes land {
+    from { transform: translateY(-26px) rotate(-5deg); }
+  }
+
+  /* "Read more" opens and closes, where the browser can measure it. Elsewhere it is simply open. */
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 0.45s var(--ease-ink), content-visibility 0.45s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+
+  dialog, dialog::backdrop {
+    opacity: 0;
+    transition: opacity 0.22s, translate 0.35s var(--ease-ink), display 0.35s allow-discrete, overlay 0.35s allow-discrete;
+  }
+  dialog { translate: 0 14px; }
+  dialog[open], dialog[open]::backdrop { opacity: 1; translate: 0 0; }
+  @starting-style {
+    dialog[open], dialog[open]::backdrop { opacity: 0; }
+    dialog[open] { translate: 0 28px; }
+  }
+
+  /* Large titles rise out of their own line. The room above and below keeps Vietnamese accents whole. */
+  .hero h1 span, .rise { animation: rise 0.85s var(--ease-ink) both; }
+  .hero h1 span:nth-child(2) { animation-delay: 0.07s; }
+  .hero h1 span:nth-child(n + 3) { animation-delay: 0.14s; }
+  @keyframes rise {
+    from { transform: translateY(115%); clip-path: inset(-30% -10% 85% -10%); }
+    to { transform: none; clip-path: inset(-30% -10% -30% -10%); }
+  }
+
+  /* Tied to the scroll by the browser itself, so no script runs while the page moves. */
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .shelf > li { animation: stand linear both; animation-timeline: view(); animation-range: entry 0% entry calc(45% + var(--at, 0) * 13%); }
+      .shelf > li:nth-child(2) { --at: 1; }
+      .shelf > li:nth-child(3) { --at: 2; }
+      .shelf > li:nth-child(4) { --at: 3; }
+      .shelf > li:nth-child(5) { --at: 4; }
+      .jobs .slip { animation: slide-label linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      .close svg { animation: stand linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+      .balance li { view-timeline: --row block; }
+      .blocks i { position: relative; isolation: isolate; }
+      .blocks i.on { background: none; }
+      .blocks i.on::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--tone);
+        transform-origin: 0 50%;
+        animation: fill linear both;
+        animation-timeline: --row;
+        animation-range: entry 10% entry 100%;
+      }
+      .side:nth-of-type(1) .blocks i.on::before { transform-origin: var(--from, 0) 50%; }
+    }
+    @keyframes stand { from { transform: translateY(90px); } }
+    @keyframes slide-label { from { transform: translateY(56px) rotate(-4deg); } }
+    @keyframes fill { from { transform: scaleX(0); } }
+  }
+}
+
+/* From one page, or one step, to the next. What was there leaves quickly, what comes slides in from the side it lies on. */
+::view-transition { pointer-events: none; }
+::view-transition-group(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-old(.turn), ::view-transition-old(.turn-back) {
+  animation: vt-out 0.14s ease-out both, vt-leave 0.45s var(--ease-ink) both;
+}
+::view-transition-new(.turn), ::view-transition-new(.turn-back) {
+  animation: vt-in 0.26s ease-out 0.1s both, vt-come 0.5s var(--ease-ink) both;
+}
+::view-transition-old(.turn), ::view-transition-new(.turn) { --from: 72px; --to: -44px; }
+::view-transition-old(.turn-back), ::view-transition-new(.turn-back) { --from: -72px; --to: 44px; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-leave { to { transform: translateX(var(--to)); } }
+@keyframes vt-come { from { transform: translateX(var(--from)); } }
+
+/* A notebook grows into the coloured top of the page it opens, and goes back into its place. */
+::view-transition-group(.open) { z-index: 1; animation-duration: 0.55s; animation-timing-function: var(--ease-turn); }
+::view-transition-image-pair(.open) { overflow: clip; }
+::view-transition-old(.open), ::view-transition-new(.open) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  mix-blend-mode: normal;
+}
+::view-transition-old(.open) { animation: none; } /* stays whole underneath, so the page never shows through it */
+::view-transition-new(.open) { animation: vt-in 0.32s ease-out 0.06s both; }
+::view-transition-group(.card) { animation-duration: 0.45s; animation-timing-function: var(--ease-ink); }
+::view-transition-old(.card), ::view-transition-new(.card) { animation-duration: 0.22s; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

@@ -4,13 +4,12 @@
 .source-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 206px), 1fr)); gap: 16px; }
 .source-card {
   display: block;
-  overflow: hidden;
   border-radius: 6px;
   background: #fff;
   box-shadow: inset 0 0 0 1.5px var(--color-line);
   line-height: 1.4;
 }
-.source-card:has(:checked) { background: var(--color-yellow); box-shadow: inset 0 0 0 2.5px var(--color-ink); }
+.source-card .source-top { border-radius: 6px 6px 0 0; }
 .source-card:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
 .source-card:has(:disabled) { background: transparent; }
 @media (hover: hover) {
@@ -36,6 +35,7 @@
   color: #fff;
 }
 .letter {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
@@ -46,6 +46,8 @@
 }
 .letter.rated { background: #fff; color: var(--color-ink); }
 .letter[aria-pressed="true"] { background: var(--color-yellow); box-shadow: none; color: var(--color-ink); }
+.letters-row { --glide: var(--color-yellow); --round: 4px; }
+.letters-row:has([data-on]) .letter[aria-pressed="true"] { background: none; }
 .ask-bar :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .paper {
   overflow: hidden;
@@ -68,9 +70,6 @@
 @media (min-width: 640px) {
   .ask-bar { min-height: 130px; }
 }
-@media (hover: hover) {
-  .line:hover { background: var(--color-mint); }
-}
 .rate {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -91,7 +90,6 @@
   box-shadow: inset 0 0 0 1.5px var(--color-edge);
   cursor: pointer;
 }
-.rate label:has(:checked) { background: var(--color-yellow); box-shadow: inset 0 0 0 2.5px var(--color-ink); }
 .rate label:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 2px; }
 @media (hover: hover) {
   .rate label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-green); }
@@ -155,10 +153,10 @@
 .hidden-line { display: inline-block; width: min(100%, 13em); height: 0.7em; background: var(--color-mint); }
 
 /* the tabs of a green lesson */
-.lesson-top.tone-green .tab { background: var(--color-mint); color: var(--color-ink); }
-.lesson-top.tone-green .tab[aria-current] { background: var(--color-paper); }
+.lesson-top.tone-green .tab { --tab: var(--color-mint); color: var(--color-ink); }
+.lesson-top.tone-green .tab[aria-current] { --tab: var(--color-paper); }
 @media (hover: hover) {
-  .lesson-top.tone-green .tab:not([aria-current]):hover { background: #fff; }
+  .lesson-top.tone-green .tab:not([aria-current]):hover { --tab: #fff; }
 }
 @media print {
   .blocks i.on, .balance-head p { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

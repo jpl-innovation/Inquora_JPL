@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { arts, Cover, toneOf, type Tone } from '@/components/art/cover';
 import { Gaps } from '@/components/ui/gaps';
 import { SaveProblem } from '@/components/ui/save-problem';
+import { Opens } from '@/components/ui/turn';
 import { t } from '@/i18n/vi';
 import { findSaved, save as keep, type Work } from '@/lib/save';
 import type { SavedOutput, Slot, WriteProblem } from '@/lib/types';
@@ -74,11 +75,13 @@ export function SaveBox<D, R extends SavedOutput, G extends string>({ work, draf
         )}
         <SaveProblem why={problem} onRetry={save} />
       </div>
-      <div aria-hidden="true" className="w-full max-w-[280px] md:order-first">
-        <Cover tone={record ? toneOf(record.id) : tone} art={arts[work.kind]}>
-          <span className="voice-3 plate-question">{label.trim() || '…'}</span>
-          <span className="plate-line">{w.name}</span>
-        </Cover>
+      <div aria-hidden="true" className={`w-full max-w-[280px] md:order-first ${saved ? 'landed' : ''}`}>
+        <Opens name={record?.id ?? 'new'}>
+          <Cover tone={record ? toneOf(record.id) : tone} art={arts[work.kind]}>
+            <span className="voice-3 plate-question">{label.trim() || '…'}</span>
+            <span className="plate-line">{w.name}</span>
+          </Cover>
+        </Opens>
       </div>
     </div>
   );

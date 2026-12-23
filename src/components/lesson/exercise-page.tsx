@@ -32,7 +32,7 @@ export function ExercisePage<D, R extends SavedOutput, G extends string>({ work,
   }
   return (
     <>
-      <Band tone="green">
+      <Band tone="green" book={work.exercise}>
         <h1>{title}</h1>
       </Band>
       <div className="page pt-6 pb-16">
@@ -54,8 +54,8 @@ export function ExercisePage<D, R extends SavedOutput, G extends string>({ work,
             onNew={() => {
               replace(fresh(draft));
               note({ ...progress, savedId: null });
-              window.scrollTo(0, 0);
-              goToPart(start);
+              window.scrollTo({ top: 0, behavior: 'instant' });
+              goToPart(start, 'instant');
             }}
           />
         </section>

@@ -3,6 +3,7 @@ import { Cover, type Tone } from '@/components/art/cover';
 import type { ArtName } from '@/components/art/cover-art';
 import { t } from '@/i18n/vi';
 import type { Milestone } from '@/lib/types';
+import { Opens } from './turn';
 
 export const looks: Record<string, { tone: Tone; art: ArtName }> = {
   'question-builder': { tone: 'yellow', art: 'ask' },
@@ -19,14 +20,16 @@ export function Shelf({ items, as: Title = 'h3' }: { items: Milestone[]; as?: 'h
       {items.map(({ slug, title, skill, status }) => (
         <li key={slug} className={status === 'available' ? 'open' : ''}>
           <Link href={`/milestones/${slug}/`} className="book">
-            <Cover {...looks[slug]!}>
-              <Title lang="en" className="voice-3 plate-title">
-                {title}
-              </Title>
-              <p lang={status === 'available' ? undefined : 'en'} className="plate-line">
-                {status === 'available' ? t.open : t.soon}
-              </p>
-            </Cover>
+            <Opens name={slug}>
+              <Cover {...looks[slug]!}>
+                <Title lang="en" className="voice-3 plate-title">
+                  {title}
+                </Title>
+                <p lang={status === 'available' ? undefined : 'en'} className="plate-line">
+                  {status === 'available' ? t.open : t.soon}
+                </p>
+              </Cover>
+            </Opens>
           </Link>
           <p className="mt-4 pr-2">{skill}</p>
         </li>
