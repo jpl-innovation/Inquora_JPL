@@ -1,20 +1,25 @@
 'use client';
 
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Pile } from '@/components/art/cover-art';
+import { PosterSheet } from '@/components/project/poster-sheet';
+import { ReportPaper } from '@/components/project/report-paper';
 import { Balance } from '@/components/source-detective/balance';
 import { Band } from '@/components/ui/band';
 import { CopyButton } from '@/components/ui/copy-button';
 import { question, sources } from '@/content/source-detective/sources';
 import { t } from '@/i18n/vi';
-import { profileRows, profileText, showDate, type Row } from '@/lib/profile';
-import { profiles, sheets } from '@/lib/save';
-import { sheetRows, sheetText, titleOf } from '@/lib/sheet';
+import { profileRows, showDate, type Row } from '@/lib/profile';
+import { textOf, titleOf } from '@/lib/record';
+import { openProject, profiles, sheets, works } from '@/lib/save';
+import { sheetRows } from '@/lib/sheet';
 import { deleteSaved, readSaved } from '@/lib/storage';
-import type { InquiryProfile, SavedOutput, SourceSheet } from '@/lib/types';
-import { ProfileForm, SheetForm } from './edit-forms';
+import type { InquiryProfile, SavedOutput, SourceSheet, Worksheet } from '@/lib/types';
+import { workRows, workTitle } from '@/lib/worksheet';
+import { ProfileForm, SheetForm, WorkForm } from './edit-forms';
+import { History } from './history';
 import { RecordEdit } from './record-edit';
 
 function Message({ title, text }: { title: string; text?: string }) {
@@ -100,6 +105,33 @@ function Sheet({ record }: { record: SourceSheet }) {
   );
 }
 
+function Work({ record }: { record: Worksheet }) {
+  const rows = workRows(record.kind, record);
+  const project = record.kind === 'research-project';
+  const title = workTitle(record.kind, record);
+  return (
+    <>
+      <h2 className={small}>{project ? 'Research question' : rows[0]?.label}</h2>
+      <p className={title.length > 160 ? 'mt-1 max-w-[60ch] text-xl whitespace-pre-line wrap-anywhere' : large}>
+        <span className="mark">{title}</span>
+      </p>
+      {t.workView.madeUp[record.kind] && <p className="mt-3">{t.workView.madeUp[record.kind]}</p>}
+      {project ? (
+        <>
+          <ReportPaper draft={record} className="mt-10" />
+          <PosterSheet draft={record} className="mt-10" />
+          <details className="no-print mt-8">
+            <summary className="link">{t.project.all}</summary>
+            <Rows rows={rows} />
+          </details>
+        </>
+      ) : (
+        <Rows rows={rows.filter((row, i) => i > 0 || row.text.trim() !== title)} />
+      )}
+    </>
+  );
+}
+
 function SavedRecord({ id }: { id: string }) {
   const p = t.profile;
   const [got] = useState(() => readSaved(id));
@@ -115,7 +147,6 @@ function SavedRecord({ id }: { id: string }) {
   if (!got.ok) return got.why === 'blocked' ? <Message title={t.myResearch.title} text={t.myResearch.blocked} /> : <Message title={p.unreadableTitle} text={p.unreadableText} />;
   if (mode === 'deleted') return <Message title={t.myResearch.deleted} />;
   if (!record) return <Message title={p.notFoundTitle} text={p.notFoundText} />;
-  const isSheet = record.kind === 'source-sheet';
   if (mode === 'edit') {
     const after = {
       onCancel: () => setMode('view'),
@@ -124,15 +155,10 @@ function SavedRecord({ id }: { id: string }) {
         setMode('edited');
       },
     };
-    return isSheet ? (
-      <RecordEdit work={sheets} record={record} {...after}>
-        {(props) => <SheetForm {...props} />}
-      </RecordEdit>
-    ) : (
-      <RecordEdit work={profiles} record={record} {...after}>
-        {(props) => <ProfileForm {...props} />}
-      </RecordEdit>
-    );
+    if (record.kind === 'source-sheet') return <RecordEdit work={sheets} record={record} {...after}>{(props) => <SheetForm {...props} />}</RecordEdit>;
+    if (record.kind === 'inquiry-profile') return <RecordEdit work={profiles} record={record} {...after}>{(props) => <ProfileForm {...props} />}</RecordEdit>;
+    const { kind } = record;
+    if (kind !== 'research-project') return <RecordEdit work={works[kind]} record={record} {...after}>{(props) => <WorkForm {...props} kind={kind} />}</RecordEdit>;
   }
 
   return (
@@ -142,7 +168,7 @@ function SavedRecord({ id }: { id: string }) {
           {p.back}
         </Link>
         <h1 ref={title} tabIndex={-1}>
-          {isSheet ? t.sheet.heading : p.heading}
+          {record.kind === 'source-sheet' ? t.sheet.heading : record.kind === 'inquiry-profile' ? p.heading : t.works[record.kind].name}
         </h1>
         <p className="mt-3">{showDate(record.updatedAt)}</p>
       </Band>
@@ -150,19 +176,40 @@ function SavedRecord({ id }: { id: string }) {
         <p role="status" className="mt-4 empty:hidden">
           {mode === 'edited' ? t.edit.done : ''}
         </p>
-        {isSheet ? <Sheet record={record} /> : <Profile record={record} />}
+        {record.kind === 'source-sheet' ? <Sheet record={record} /> : record.kind === 'inquiry-profile' ? <Profile record={record} /> : <Work record={record} />}
         <div className="no-print mt-9 flex flex-wrap items-start gap-4">
-          <button type="button" className="btn" onClick={() => setMode('edit')}>
-            {p.edit}
-          </button>
+          {record.kind === 'research-project' ? (
+            <KeepGoing record={record} />
+          ) : (
+            <button type="button" className="btn" onClick={() => setMode('edit')}>
+              {p.edit}
+            </button>
+          )}
           <button type="button" className="btn btn-quiet" onClick={() => window.print()}>
             {p.print}
           </button>
-          <CopyButton text={isSheet ? sheetText(record) : profileText(record)} label={p.copy} done={p.copied} failed={p.copyFailed} />
+          <CopyButton text={textOf(record)} label={p.copy} done={p.copied} failed={p.copyFailed} />
           <DeleteButton record={record} onDeleted={() => setMode('deleted')} />
         </div>
+        <History key={record.updatedAt} record={record} />
       </div>
     </article>
+  );
+}
+
+/** A project is worked on in its pathway, so it goes back on the desk first. */
+function KeepGoing({ record }: { record: Worksheet }) {
+  const router = useRouter();
+  return (
+    <button
+      type="button"
+      className="btn"
+      onClick={() => {
+        if (openProject(record) || (window.confirm(t.project.swap) && openProject(record, true))) router.push('/milestones/research-report/');
+      }}
+    >
+      {t.project.keepGoing}
+    </button>
   );
 }
 

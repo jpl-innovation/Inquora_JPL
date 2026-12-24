@@ -1,6 +1,9 @@
+import { tools } from './vi-tools.ts';
+
 // Every interface word. Section and milestone names stay in English, as in the team's plan.
 // For another language, copy this file, keep the keys, and choose between the two in one place.
 export const t = {
+  ...tools,
   site: {
     name: 'INQUORA',
     title: 'INQUORA: học cách đặt câu hỏi nghiên cứu',
@@ -11,8 +14,8 @@ export const t = {
     noScript: 'INQUORA cần JavaScript để chạy. Hãy bật JavaScript trong trình duyệt rồi tải lại trang.',
   },
   nav: { label: 'Các phần chính', home: 'Home', community: 'Community', simulation: 'Simulation', myResearch: 'My Research' },
-  soon: 'Coming soon',
-  open: 'Đang mở',
+  milestone: (n: number) => `Milestone ${n}`,
+  startHere: 'Bắt đầu từ đây',
 
   landing: {
     title: ['Từ tò mò đến', 'câu hỏi nghiên cứu'],
@@ -22,7 +25,7 @@ export const t = {
     demoTitle: 'Hỏi thử cả lớp 10A1',
     demoText: 'Đây là một lớp giả định. Câu hỏi còn mơ hồ thì cả lớp hỏi lại. Câu hỏi đủ rõ thì 40 bạn cùng trả lời.',
     shelfTitle: 'Năm cuốn vở, năm kỹ năng',
-    shelfText: 'Hai cuốn đầu đã mở. Ba cuốn còn lại đang được viết.',
+    shelfText: 'Đi từ câu hỏi đầu tiên tới một bản viết ngắn có nguồn, có bằng chứng.',
     closeTitle: 'Bạn đang tò mò điều gì?',
     closeText: 'Cứ viết ra, chưa hay cũng được. Cuối bài bạn sẽ thấy câu hỏi của mình đã thay đổi thế nào.',
     closeAction: 'Viết câu hỏi đầu tiên',
@@ -39,8 +42,13 @@ export const t = {
     title: 'Home',
     stage1: 'Stage 1: Basic Research Literacy',
     stage1Text: 'Năm kỹ năng nền tảng, dùng được cả khi bạn không làm nghiên cứu.',
-    later: 'Ba cuốn tiếp theo',
-    laterText: 'Đang được viết. Bạn có thể xem trước mỗi cuốn sẽ dạy gì.',
+    stage1Done: (n: number, all: number) => `Bạn đã xong ${n}/${all} milestone.`,
+    nextLesson: (name: string) => `Nên học tiếp: ${name}`,
+    allDone: 'Bạn đã xong cả Stage 1. Giờ hãy làm dự án của riêng bạn.',
+    toStage2: 'Mở Research Report',
+    bridge: 'Rồi đến nghiên cứu của chính bạn',
+    bridgeText: 'Ở Stage 2, bạn dùng cả năm kỹ năng này để làm một báo cáo và một poster về điều bạn tò mò.',
+    bridgeAction: 'Xem Stage 2',
     begin: 'Bắt đầu',
     continue: 'Tiếp tục',
     reopen: 'Mở lại bài học',
@@ -49,13 +57,7 @@ export const t = {
     progress: (done: number, all: number) => `Đã xong ${done}/${all} bước`,
     minutes: (n: number) => (n < 1 ? 'Đã học chưa tới 1 phút' : `Đã học ${n} phút`),
     stage2: 'Stage 2: Specialised Research Application',
-    stage2Text: 'Áp dụng những kỹ năng đó vào một dự án hoàn chỉnh, theo một trong hai hướng.',
-  },
-
-  milestoneSoon: {
-    text: 'Milestone này chưa mở. Khi mở, bạn sẽ tập kỹ năng:',
-    exercise: (name: string) => `Phần thực hành: ${name}`,
-    back: 'Về Home',
+    stage2Text: 'Áp dụng những kỹ năng đó vào một dự án hoàn chỉnh, theo một trong hai hướng. Research Report đi trước, Research Poster dùng lại những gì bạn đã làm.',
   },
 
   steps: {
@@ -67,6 +69,18 @@ export const t = {
     'self-assessment': 'Tự chấm',
     reflection: 'Nhìn lại',
     save: 'Lưu',
+    'read-report': 'Báo cáo mẫu',
+    ask: 'Câu hỏi',
+    literature: 'Tài liệu',
+    method: 'Phương pháp',
+    data: 'Dữ liệu',
+    write: 'Viết',
+    'read-poster': 'Poster mẫu',
+    findings: 'Ý chính',
+    chart: 'Biểu đồ',
+    design: 'Thiết kế',
+    present: 'Trình bày',
+    finish: 'Lưu',
   },
   shell: {
     tracker: 'Các bước của bài',
@@ -369,6 +383,62 @@ export const t = {
         reflection: 'Viết điều bạn sẽ kiểm tra lần tới',
       },
     },
+    'evidence-argument': {
+      name: 'Evidence-based Argument',
+      lead: 'Evidence-based Argument ghi lại claim, bằng chứng bạn chọn và cách bạn nối chúng với nhau.',
+      exerciseTitle: 'Giữ lại lập luận này',
+      again: 'Viết một lập luận mới',
+      missing: {
+        statements: 'Phân loại đủ bốn câu',
+        scale: 'Xếp đủ năm bằng chứng',
+        link: 'Viết bằng chứng nối với claim thế nào',
+        verdicts: 'Đánh giá đủ ba kết luận',
+        claim: 'Viết Claim',
+        evidence: 'Viết Evidence',
+        reasoning: 'Viết Reasoning',
+        scores: 'Tự chấm đủ các tiêu chí',
+        reflection: 'Trả lời câu hỏi ở bước Nhìn lại',
+      },
+    },
+    'citation-record': {
+      name: 'Citation & Ethics Record',
+      lead: 'Citation & Ethics Record giữ danh sách tài liệu, in-text citations và đoạn bạn viết lại. Lần tới viết bài, bạn có thể chép từ đây.',
+      exerciseTitle: 'Giữ lại danh sách này',
+      again: 'Bắt đầu danh sách mới',
+      missing: {
+        list: 'Thêm ít nhất một nguồn vào danh sách',
+        paraphrase: 'Viết lại đoạn văn gốc',
+        mistakes: 'Tìm lỗi ở cả năm mẫu',
+        scores: 'Tự chấm đủ các tiêu chí',
+        reflection: 'Trả lời câu hỏi ở bước Nhìn lại',
+      },
+    },
+    'knowledge-brief': {
+      name: 'Knowledge Brief',
+      lead: 'Bản brief được lưu cùng ba nguồn và ghi chú của bạn. Bạn có thể in ra để đưa cho người khác đọc.',
+      exerciseTitle: 'Giữ lại bản brief này',
+      again: 'Viết một bản brief mới',
+      missing: {
+        sources: 'Chọn đủ ba nguồn',
+        points: 'Ghi ý chính của cả ba nguồn',
+        themes: 'Xếp cả ba nguồn vào nhóm',
+        same: 'Viết điểm giống nhau',
+        differ: 'Viết điểm khác nhau',
+        topic: 'Viết Topic & Background',
+        findings: 'Viết Key Findings',
+        support: 'Viết Supporting Evidence',
+        takeaways: 'Viết Key Takeaways',
+        scores: 'Tự chấm đủ các tiêu chí',
+        reflection: 'Trả lời câu hỏi ở bước Nhìn lại',
+      },
+    },
+    'research-project': {
+      name: 'Research Project',
+      lead: '',
+      exerciseTitle: '',
+      again: 'Bắt đầu dự án mới',
+      missing: { question: 'Viết câu hỏi nghiên cứu ở bước Câu hỏi' },
+    },
   },
   save: {
     exerciseLead: 'Lưu vào My Research. Phần thực hành này không tính vào tiến độ của bài học.',
@@ -393,9 +463,20 @@ export const t = {
     exercises: {
       'topic-tree': { name: 'Topic Narrowing Tree', text: 'Đi từ một chủ đề rộng đến một câu hỏi nghiên cứu, với một lớp học giả định góp ý.' },
       'evaluation-table': { name: 'Interactive Evaluation Table', text: 'Soi hai nguồn giả định theo CRAAP Test, rồi chọn một nguồn cho câu hỏi nghiên cứu.' },
+      'evidence-workspace': { name: 'Claim & Evidence Workspace', text: 'Đặt bằng chứng lên cân, xem kết luận có đi quá xa không, rồi viết một lập luận.' },
+      'citation-builder': { name: 'Citation Builder', text: 'Tạo trích dẫn APA 7, viết lại một đoạn văn bằng lời của bạn, và tìm lỗi.' },
+      'brief-editor': { name: 'Knowledge Brief Editor', text: 'Gom ba nguồn thành một bản viết ngắn, có trích dẫn.' },
     },
     done: 'Bạn đã làm xong bài này.',
-    soonText: 'Những bài thực hành khác sẽ mở cùng với milestone của chúng.',
+    search: { label: 'Tìm bài thực hành', hint: 'Ví dụ: biểu đồ, trích dẫn, câu hỏi' },
+    skill: 'Kỹ năng',
+    anySkill: 'Mọi kỹ năng',
+    skills: { question: 'Đặt câu hỏi', sources: 'Tìm và đọc tài liệu', design: 'Thiết kế nghiên cứu', evidence: 'Bằng chứng và dữ liệu', writing: 'Viết và trích dẫn', present: 'Trình bày' },
+    found: (n: number) => `${n} bài thực hành`,
+    none: 'Không có bài nào khớp.',
+    clear: 'Xem lại tất cả',
+    projectTitle: 'Thực hành với dự án của bạn',
+    projectText: 'Những công cụ này dùng số liệu và câu hỏi của chính bạn. Bài làm nằm chung trong một dự án.',
   },
 
   myResearch: {
@@ -403,9 +484,14 @@ export const t = {
     lead: 'Những gì bạn đã lưu.',
     privacy:
       'Bài của bạn chỉ nằm trong trình duyệt này, trên thiết bị này. Ai mở được trình duyệt này cũng xem được. Xóa dữ liệu duyệt web sẽ xóa luôn bài, và Safari có thể tự xóa nếu bạn lâu không quay lại. Hãy in hoặc chép ra một bản để giữ.',
-    emptyTitle: 'Chưa có gì ở đây',
-    emptyText: 'Khi bạn lưu một Inquiry Profile hoặc một Source Evaluation Sheet, nó sẽ hiện ở trang này.',
-    emptyAction: 'Viết câu hỏi đầu tiên',
+    emptyText: 'Mỗi bài học cho bạn một sản phẩm. Khi bạn lưu, nó sẽ hiện ở trang này.',
+    portfolio: 'Learning Portfolio',
+    portfolioText: (n: number) => `Năm sản phẩm của Stage 1. Bạn đã có ${n}/5.`,
+    projects: 'Research Project Workspace',
+    projectsText: 'Mỗi dự án giữ chung câu hỏi, tài liệu, phương pháp, dữ liệu, báo cáo và poster.',
+    projectNone: 'Chưa có dự án nào được lưu.',
+    projectStart: 'Bắt đầu một dự án',
+    make: (name: string) => `Làm ${name}`,
     updated: (date: string) => `Cập nhật ${date}`,
     open: 'Mở',
     damaged: (n: number) => `${n} bản lưu bị hỏng nên không mở được. Chúng vẫn được giữ trong trình duyệt, không bị xóa.`,
@@ -455,9 +541,7 @@ export const t = {
 
   community: {
     title: 'Community',
-    lead: 'Đây sẽ là nơi bạn hỏi, chia sẻ ý tưởng và góp ý cho nhau theo từng chủ đề.',
-    text: 'Phần này chưa mở, nên chưa có nhóm hay bài viết nào. Trong lúc chờ, bạn có thể lưu câu hỏi của mình rồi in ra để hỏi bạn bè hoặc thầy cô.',
-    action: 'Viết câu hỏi của bạn',
+    lead: 'Đưa bài của bạn cho một bạn học đọc, và góp ý cho bài của bạn ấy theo rubric của INQUORA.',
   },
   notFound: { title: 'Không có trang này', text: 'Đường dẫn có thể đã đổi hoặc gõ nhầm.', action: 'Về trang đầu' },
 };

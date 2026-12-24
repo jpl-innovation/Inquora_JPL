@@ -1,0 +1,14 @@
+import type { Rubric } from '../../lib/types.ts';
+
+/** One criterion for each working step of the two pathways. */
+export const pathRubric = {
+  question: { name: 'Research Question', meaning: 'Câu hỏi có làm được không', levels: { 1: 'Câu hỏi của mình còn là một chủ đề rộng.', 2: 'Câu hỏi đã hẹp, nhưng chưa rõ hỏi ai hoặc ở đâu.', 3: 'Câu hỏi nói rõ điều cần xem, hỏi ai và ở đâu.', 4: 'Câu hỏi rõ, và mình chắc là làm được với thời gian và số người mình có.' } },
+  literature: { name: 'Literature Review', meaning: 'Các tài liệu có được nối với nhau không', levels: { 1: 'Mình mới đọc một tài liệu.', 2: 'Mình tóm tắt từng tài liệu, chưa so sánh.', 3: 'Mình nêu được điểm giống, điểm khác và research gap.', 4: 'Mình nêu research gap, và câu hỏi của mình trả lời đúng chỗ đó.' } },
+  method: { name: 'Methodology', meaning: 'Phương pháp có hợp với câu hỏi không', levels: { 1: 'Mình chưa nói rõ sẽ làm thế nào.', 2: 'Mình có phương pháp, nhưng thiếu bước hoặc thiếu số người.', 3: 'Người khác đọc và làm lại được.', 4: 'Người khác làm lại được, và mình nói rõ cách bảo vệ người tham gia.' } },
+  data: { name: 'Data Analysis', meaning: 'Dữ liệu có được đọc đúng không', levels: { 1: 'Mình mới nhập số, chưa nói chúng cho thấy gì.', 2: 'Mình mô tả, nhưng nói quá so với dữ liệu.', 3: 'Mình mô tả đúng xu hướng và kèm con số.', 4: 'Mình mô tả đúng, và nói cả những điểm không theo xu hướng.' } },
+  report: { name: 'Report Writing', meaning: 'Báo cáo có mạch lạc không', levels: { 1: 'Báo cáo còn thiếu nhiều phần.', 2: 'Đủ phần, nhưng các phần chưa khớp nhau.', 3: 'Mỗi phần làm đúng việc của nó, và kết luận trả lời câu hỏi.', 4: 'Như mức 3, và phần bàn luận nêu cả hạn chế lẫn cách giải thích khác.' } },
+  findings: { name: 'Key Findings', meaning: 'Có chọn đúng điều quan trọng không', levels: { 1: 'Mình chép nguyên phần kết quả.', 2: 'Mình đã rút gọn, nhưng còn chi tiết thừa.', 3: 'Mỗi ý ngắn và trả lời câu hỏi nghiên cứu.', 4: 'Mỗi ý ngắn, có con số, và người lạ đọc cũng hiểu.' } },
+  chart: { name: 'Data Visualisation', meaning: 'Biểu đồ có rõ và trung thực không', levels: { 1: 'Người xem chưa biết biểu đồ nói về gì.', 2: 'Có biểu đồ, nhưng tiêu đề chưa nói điều cần thấy.', 3: 'Đúng loại biểu đồ, có tên trục, tiêu đề rõ.', 4: 'Như mức 3, và người xem hiểu trong năm giây.' } },
+  design: { name: 'Poster Design', meaning: 'Poster có dễ đọc không', levels: { 1: 'Poster nhiều chữ, khó biết đọc từ đâu.', 2: 'Có bố cục, nhưng mọi phần to như nhau.', 3: 'Phần kết quả nổi bật, đọc theo thứ tự hợp lý.', 4: 'Như mức 3, và mỗi khối chỉ giữ điều cần thiết.' } },
+  present: { name: 'Presentation', meaning: 'Trả lời câu hỏi có thuyết phục không', levels: { 1: 'Mình chưa trả lời được các câu hỏi hay gặp.', 2: 'Mình trả lời được, nhưng còn chung chung.', 3: 'Mình trả lời bằng chi tiết trong nghiên cứu.', 4: 'Mình trả lời bằng chi tiết, và nói thật điều mình chưa biết.' } },
+} satisfies Rubric<string>;

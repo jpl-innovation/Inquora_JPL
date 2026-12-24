@@ -1,0 +1,191 @@
+import type { Page } from '@playwright/test';
+import { poster, report } from '../../src/content/stage-two/sample.ts';
+import { book, choose, everything, expect, finished, next, seed, test } from './helpers.ts';
+
+const REPORT = '/milestones/research-report/';
+const POSTER = '/milestones/research-poster/';
+const { texts } = finished['research-project'];
+const fill = async (page: Page, ...ids: string[]) => {
+  for (const id of ids) await page.locator(`[id="${id}"]`).fill(texts[id]!);
+};
+const paste = (page: Page, cell: string, text: string) =>
+  page.locator(cell).evaluate((el, text) => {
+    const data = new DataTransfer();
+    data.setData('text', text);
+    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+  }, text);
+const columns = (page: Page) => page.locator('.poster-column').evaluateAll((all) => all.map((column) => [...column.querySelectorAll('h3')].map((h) => h.textContent)));
+
+test('Research Report: from a sample to a saved project', async ({ page }) => {
+  await page.goto(REPORT);
+  for (const { name } of report.parts) await page.locator('.piece').getByRole('button', { name }).click();
+  await expect(page.getByText('Đã xem 6/6 phần')).toBeVisible();
+  await next(page);
+  await fill(page, 'topic', 'problem', 'population', 'context', 'question');
+  await page.getByRole('checkbox', { name: /Thời gian/ }).check();
+  await next(page);
+
+  await page.getByRole('button', { name: 'Thêm một nghiên cứu' }).click();
+  await page.getByRole('button', { name: 'Thêm một nghiên cứu' }).click();
+  for (const i of [0, 1]) {
+    await page.locator(`#study-${i}-source`).fill(`Nguồn ${i + 1} (2023)`);
+    await page.locator(`#study-${i}-result`).fill('Ngủ ít hơn.');
+  }
+  await fill(page, 'same', 'differ', 'gap');
+  await next(page);
+
+  // the method and the score of the method are two choices, and both stay
+  await page.getByRole('radio', { name: /^Survey/ }).check();
+  await page.getByRole('group', { name: 'Methodology' }).getByRole('radio').nth(2).check();
+  await expect(page.getByRole('radio', { name: /^Survey/ })).toBeChecked();
+  await fill(page, 'who', 'measure', 'tool', 'steps', 'ethics');
+  await next(page);
+
+  await paste(page, '#cell-0-x', 'Số phút\tĐiểm ngủ\n10\t9\n20\t8\n40\t7\n60\t6,5\n90\t5\n120\t4');
+  await expect(page.locator('#yName')).toHaveValue('Điểm ngủ');
+  await expect(page.locator('#cell-3-y')).toHaveValue('6,5');
+  await expect(page.getByText('Các chấm đi xuống khá rõ')).toBeVisible();
+  await page.locator('#cell-5-y').fill('bốn');
+  await expect(page.getByText('1 hàng có cột thứ hai không phải là số')).toBeVisible();
+  await page.locator('#cell-5-y').fill('4');
+  await page.locator('#cell-5-y').press('ArrowUp');
+  await expect(page.locator('#cell-4-y')).toBeFocused();
+  await choose(page, 'view', 'Trung bình từng nhóm');
+  await fill(page, 'reading');
+  await next(page);
+
+  await page.getByRole('button', { name: 'Đưa mọi phần đã làm vào những ô còn trống' }).click();
+  await expect(page.locator('[id="r:methodology"]')).toHaveValue(/Survey[^]*24 học sinh/);
+  await expect(page.locator('[id="r:results"]')).toHaveValue(/Điểm ngủ/);
+  await fill(page, 'r:title', 'r:discussion', 'r:conclusion');
+  await next(page);
+
+  await expect(page.getByText('6/6 bước đã có bài')).toBeVisible();
+  await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
+  await expect(page.getByText('Đã lưu Research Project.')).toBeVisible();
+  await page.getByRole('link', { name: 'Xem Research Project' }).click();
+  await expect(page.getByRole('article', { name: 'Báo cáo của bạn' })).toContainText(texts['r:title']!);
+  await page.goto('/my-research/');
+  await expect(book(page, 'Research Project')).toHaveCount(1);
+  await page.goto('/home/');
+  await expect(page.getByRole('region', { name: 'Research Report' })).toContainText('Bạn đã hoàn thành milestone này.');
+});
+
+test('Research Poster: findings, chart, blocks that move, questions, save', async ({ page }) => {
+  await seed(page, { 'draft:research-project:exercise': { ...finished['research-project'], list: finished['research-project'].list.filter((row) => row.row !== 'finding'), picks: { method: 'survey' }, texts: { ...texts, 'chart:title': '', 'say:why': '', 'say:who': '' } } });
+  await page.goto(POSTER);
+  for (const { name } of poster.areas) await page.locator('.piece').getByRole('button', { name }).click();
+  await expect(page.getByText('Đã xem 6/6 phần')).toBeVisible();
+  await next(page);
+
+  const from = page.getByRole('region', { name: 'Câu lấy từ báo cáo của bạn' }).getByRole('checkbox');
+  for (const i of [0, 1, 2]) await from.nth(i).check();
+  await expect(from.nth(3)).toBeDisabled();
+  const second = await page.locator('#finding-1').inputValue();
+  await page.getByRole('button', { name: /^Lên\s?: Ý 2/ }).click();
+  await expect(page.locator('#finding-0')).toHaveValue(second);
+  await from.nth(2).uncheck();
+  await expect(page.getByText('Ý chính cho poster: 2/3')).toBeVisible();
+  await next(page);
+
+  await page.getByRole('radio', { name: /^Biểu đồ cột/ }).check();
+  await page.getByRole('group', { name: 'Data Visualisation' }).getByRole('radio').nth(3).check();
+  await expect(page.getByRole('radio', { name: /^Biểu đồ cột/ })).toBeChecked();
+  await fill(page, 'chart:title');
+  await next(page);
+
+  expect(await columns(page)).toEqual([['Research question', 'Method'], ['Biểu đồ', 'Key findings'], ['Conclusion', 'References']]);
+  const right = page.getByRole('button', { name: 'Sang phải: Research question' });
+  await right.focus();
+  await page.keyboard.press('Enter');
+  expect(await columns(page)).toEqual([['Method'], ['Research question', 'Biểu đồ', 'Key findings'], ['Conclusion', 'References']]);
+  await expect(right).toBeFocused(); // so it can be pressed again
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter'); // there is no fourth column
+  expect(await columns(page)).toEqual([['Method'], ['Biểu đồ', 'Key findings'], ['Research question', 'Conclusion', 'References']]);
+  await choose(page, 'columns', 'Hai cột, dọc');
+  expect((await columns(page)).map((c) => c.length)).toEqual([1, 5]);
+  await choose(page, 'colour', 'Mực');
+  await expect(page.locator('.poster')).toHaveClass(/tone-ink/);
+  await page.locator('[id="p:title"]').fill('Lướt lâu, ngủ kém');
+  await expect(page.locator('.poster-title')).toHaveText('Lướt lâu, ngủ kém');
+  await next(page);
+
+  for (const answer of ['Vì bạn mình hay buồn ngủ.', 'Nhìn riêng trường mình.', 'Hỏi được nhiều bạn.']) {
+    await page.getByLabel('Câu trả lời của bạn').fill(answer);
+    await page.getByRole('button', { name: 'Câu tiếp theo' }).click();
+    await expect(page.getByLabel('Câu trả lời của bạn')).toHaveValue('');
+  }
+  await expect(page.getByText('Đã trả lời 3 câu.')).toBeVisible();
+  await next(page);
+  await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
+  await expect(page.getByText('Đã lưu Research Project.')).toBeVisible();
+  await page.getByRole('link', { name: 'Xem Research Project' }).click();
+  await expect(page.getByRole('article', { name: 'Poster của bạn' })).toContainText('Lướt lâu, ngủ kém');
+});
+
+test('poster blocks can be dragged', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'fingers use the buttons on the blocks');
+  await seed(page, everything);
+  await page.goto(`${POSTER}?step=design`);
+  await page.locator('.poster').scrollIntoViewIfNeeded();
+  const [block, target] = [await page.locator('.is-method h3').boundingBox(), await page.locator('.is-references').boundingBox()];
+  await page.mouse.move(block!.x + 5, block!.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(target!.x + 40, target!.y + 20, { steps: 8 });
+  await page.mouse.up();
+  expect(await columns(page)).toEqual([['Research question'], ['Biểu đồ', 'Key findings'], ['Conclusion', 'Method', 'References']]);
+  await page.reload();
+  expect((await columns(page))[2]).toEqual(['Conclusion', 'Method', 'References']);
+});
+
+test('the one-minute clock runs and can be stopped', async ({ page }) => {
+  await page.clock.install();
+  await page.goto(`${POSTER}?step=present`);
+  await page.getByRole('button', { name: 'Bấm giờ một phút' }).click();
+  await expect(page.getByRole('timer')).toHaveText('Còn 60 giây');
+  for (let i = 0; i < 3; i++) await page.clock.runFor(1000);
+  await expect(page.getByRole('timer')).toHaveText('Còn 57 giây');
+  for (let i = 0; i < 58; i++) await page.clock.runFor(1000);
+  await expect(page.getByText('Hết giờ. Ghi lại ý chính nhé.')).toBeVisible();
+});
+
+test('made-up data says so, and clearing the table asks first', async ({ page }) => {
+  await page.goto(`${REPORT}?step=data`);
+  await page.getByRole('button', { name: 'Thử với số liệu giả định' }).click();
+  await expect(page.getByText('Đây là số liệu giả định để luyện tập.')).toBeVisible();
+  page.once('dialog', (d) => d.dismiss());
+  await page.getByRole('button', { name: 'Xóa hết số liệu' }).click();
+  await expect(page.locator('#cell-0-y')).not.toHaveValue('');
+  page.once('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Xóa hết số liệu' }).click();
+  await expect(page.locator('#cell-0-y')).toHaveValue('');
+  await expect(page.getByText('Đây là số liệu giả định để luyện tập.')).toHaveCount(0);
+});
+
+test('a saved project opens again, but asks before it replaces unsaved work', async ({ page }) => {
+  await seed(page, everything);
+  await seed(page, { 'saved:other': { ...(everything['saved:research-project'] as object), id: 'other', texts: { ...texts, question: 'Câu hỏi thứ hai?' } } });
+  await page.goto('/my-research/view/?id=other');
+  await page.getByRole('button', { name: 'Tiếp tục dự án này' }).click(); // the first project is saved, so nothing is lost
+  await expect(page).toHaveURL(/research-report/);
+  await page.goto(`${REPORT}?step=ask`);
+  await expect(page.locator('#question')).toHaveValue('Câu hỏi thứ hai?');
+  await page.locator('#question').fill('Đang viết dở?');
+  await page.goto('/my-research/view/?id=research-project');
+  page.once('dialog', (d) => d.dismiss());
+  await page.getByRole('button', { name: 'Tiếp tục dự án này' }).click();
+  await page.goto(`${REPORT}?step=ask`);
+  await expect(page.locator('#question')).toHaveValue('Đang viết dở?');
+});
+
+test('a printed poster is the poster and nothing else', async ({ page }) => {
+  await seed(page, everything);
+  await page.goto(`${POSTER}?step=design`);
+  await expect(page.locator('.poster')).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  for (const gone of [page.locator('header').first(), page.locator('.poster-tools').first(), page.getByRole('button', { name: 'In poster hoặc lưu PDF' }), page.locator('[id="p:title"]')]) await expect(gone).toBeHidden();
+  await expect(page.locator('.poster')).toBeVisible();
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true }).catch(() => null);
+  if (pdf) expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+});

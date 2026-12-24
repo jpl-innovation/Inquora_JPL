@@ -5,9 +5,10 @@ import { classAsks, classes, nextHint, readyCount } from '../../src/lib/class.ts
 import { doneSteps, stepOf } from '../../src/lib/lesson.ts';
 import { choose, optionsAt, typed } from '../../src/lib/path.ts';
 import { toDraftAgain } from '../../src/lib/profile.ts';
-import { profiles, findSaved, saveProfile } from '../../src/lib/save.ts';
+import { profiles, findSaved, openProject, save as saveAny, saveProfile, works } from '../../src/lib/save.ts';
 import * as storage from '../../src/lib/storage.ts';
-import type { InquiryProfile, Path, QuestionDraft } from '../../src/lib/types.ts';
+import type { InquiryProfile, Path, QuestionDraft, WorkDraft, Worksheet } from '../../src/lib/types.ts';
+import { finished as samples, record } from '../samples.ts';
 
 const box = new Map<string, string>();
 let full = false;
@@ -101,4 +102,36 @@ test('the made-up classes have 40 answers each and disagree with one another', (
     for (const [x, y] of points) assert.ok(x >= 0 && x <= 1 && y >= 0 && y <= 1);
   }
   assert.equal(new Set(classes.map((c) => Math.sign(c.slope))).size, 3);
+});
+
+test('a saved project goes back on the desk, but never over unsaved work', () => {
+  const work = works['research-project'];
+  const first = record('research-project', 'one');
+  storage.writeSaved(first);
+  assert.equal(openProject(first), true);
+  assert.equal(storage.readExercise('research-project').savedId, 'one');
+  assert.equal(work.read('exercise').value.texts.question, first.texts.question);
+
+  work.write('exercise', { ...work.toDraft(first), reflection: 'mới viết' });
+  assert.equal(openProject(first), true); // the same project: what is newer stays
+  assert.equal(work.read('exercise').value.reflection, 'mới viết');
+
+  const second = { ...record('research-project', 'two'), reflection: 'hai' };
+  assert.equal(openProject(second), false);
+  assert.equal(work.read('exercise').value.reflection, 'mới viết');
+  assert.equal(openProject(second, true), true);
+  assert.equal(work.read('exercise').value.reflection, 'hai');
+});
+
+test('saving again keeps how the work read before, ten times at most', () => {
+  const work = works['evidence-argument'];
+  let id: string | null = null;
+  for (let i = 0; i < 13; i++) {
+    const got: ReturnType<typeof saveAny<WorkDraft, Worksheet, string>> = saveAny(work, { ...samples['evidence-argument'], texts: { ...samples['evidence-argument'].texts, claim: `Claim ${i}` } }, 'lesson', id);
+    assert.ok(got.ok);
+    id = got.record.id;
+  }
+  const kept = storage.readVersions(id!);
+  assert.equal(kept.length, 10);
+  assert.match(kept[0]!.text, /Claim 11/);
 });

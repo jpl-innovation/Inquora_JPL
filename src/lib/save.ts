@@ -1,7 +1,9 @@
 import { isSaved, missing, toDraftAgain, toProfile, type Missing } from './profile.ts';
+import { textOf } from './record.ts';
 import { isSheetSaved, sheetGaps, toSheet, toSourcesAgain, type SheetGap } from './sheet.ts';
 import * as storage from './storage.ts';
-import type { ExerciseId, InquiryProfile, MilestoneSlug, QuestionDraft, SavedOutput, Slot, SourceDraft, SourceSheet, WriteProblem, WriteResult } from './types.ts';
+import type { ExerciseId, InquiryProfile, MilestoneSlug, QuestionDraft, SavedOutput, Slot, SourceDraft, SourceSheet, WorkDraft, WorkKind, Worksheet, WriteProblem, WriteResult } from './types.ts';
+import { isWorkSaved, toWorkAgain, toWorksheet, workGaps } from './worksheet.ts';
 
 /** What one lesson makes: how its draft is kept, what it still needs, and how it becomes a saved record. */
 export type Work<D, R extends SavedOutput, Gap extends string> = {
@@ -25,6 +27,18 @@ export const sheets: Work<SourceDraft, SourceSheet, SheetGap> = {
   read: storage.readSources, write: storage.writeSources, gaps: sheetGaps, toRecord: toSheet, toDraft: toSourcesAgain, same: isSheetSaved,
 };
 
+const worksheet = (kind: WorkKind, lesson: MilestoneSlug, exercise: ExerciseId): Work<WorkDraft, Worksheet, string> => ({
+  kind, lesson, exercise,
+  read: (slot) => storage.readWork(kind, slot), write: (slot, draft) => storage.writeWork(kind, slot, draft),
+  gaps: workGaps(kind), toRecord: toWorksheet(kind), toDraft: toWorkAgain, same: isWorkSaved,
+});
+export const works = {
+  'evidence-argument': worksheet('evidence-argument', 'evidence-challenge', 'evidence-workspace'),
+  'citation-record': worksheet('citation-record', 'citation-clinic', 'citation-builder'),
+  'knowledge-brief': worksheet('knowledge-brief', 'knowledge-brief', 'brief-editor'),
+  'research-project': worksheet('research-project', 'research-report', 'research-project'), // always in the `exercise` slot: both pathways share it
+};
+
 type Outcome<R> = { ok: true; record: R } | { ok: false; why: WriteProblem };
 
 export function findSaved<D, R extends SavedOutput, G extends string>(work: Work<D, R, G>, id: string | null): R | null {
@@ -38,7 +52,10 @@ export function save<D, R extends SavedOutput, G extends string>(work: Work<D, R
   const record = work.toRecord(draft, madeIn, before);
   const result = storage.writeSaved(record);
   if (!result.ok) return result;
-  if (before) keepDraftsInStep(work, before, record);
+  if (before) {
+    if (!work.same(draft, before)) storage.keepVersion(record.id, { at: before.updatedAt, text: textOf(before) });
+    keepDraftsInStep(work, before, record);
+  }
   return { ok: true, record };
 }
 export const saveProfile = (draft: QuestionDraft, madeIn: Slot, savedId: string | null) => save(profiles, draft, madeIn, savedId);
@@ -56,5 +73,19 @@ function follow<D, R extends SavedOutput, G extends string>(work: Work<D, R, G>,
   if (work.same(draft, after)) return true;
   if (!work.same(draft, before)) return false; // it holds newer work of its own, so it becomes a separate record
   work.write(slot, work.toDraft(after));
+  return true;
+}
+
+/** Puts a saved project back on the desk. False when that would lose newer work that is not saved yet. */
+export function openProject(record: Worksheet, anyway = false): boolean {
+  const work = works['research-project'];
+  const { savedId } = storage.readExercise(work.exercise);
+  const draft = work.read('exercise').value;
+  const now = findSaved(work, savedId);
+  const safe = isWorkSaved(draft, now ?? storage.emptyWork());
+  if (savedId === record.id) return true; // it is already there, with anything newer in it
+  if (!safe && !anyway) return false;
+  work.write('exercise', work.toDraft(record));
+  storage.writeExercise(work.exercise, { savedId: record.id, finishedAt: record.updatedAt });
   return true;
 }

@@ -2,8 +2,10 @@ import { HOOK } from './students';
 
 const INK = 'var(--color-ink)';
 const CORAL = 'var(--color-coral)';
-const YELLOW = 'var(--color-yellow)';
-const SKY = 'var(--color-sky)';
+const YELLOW = 'var(--art-yellow, var(--color-yellow))';
+const SKY = 'var(--art-sky, var(--color-sky))';
+const BRANCH = 'var(--art-coral, var(--color-coral))';
+const LINE = 'var(--art-ink, var(--color-ink))'; // drawn straight on the cover, not on paper
 
 /* Every picture is made from the same parts: a thick stroke and a round dot. Drawn on 300 by 400. */
 const art = {
@@ -19,7 +21,7 @@ const art = {
     <>
       <rect x="52" y="22" width="150" height="260" fill="var(--color-mint)" />
       <path d="M72 48h110M72 72h84M72 96h110M72 120h96M72 144h110M72 168h70M72 192h110" stroke={INK} strokeWidth="8" />
-      <path d="M232 166 300 244" stroke={INK} strokeWidth="32" />
+      <path d="M232 166 300 244" stroke={LINE} strokeWidth="32" />
       <circle cx="184" cy="112" r="68" fill="#fff" stroke="var(--ring, var(--color-yellow))" strokeWidth="21" />
       <path d="M140 84h88M150 140h68" stroke={INK} strokeWidth="17" />
       <path d="M132 112h104" stroke={CORAL} strokeWidth="17" />
@@ -27,11 +29,11 @@ const art = {
   ),
   evidence: (
     <>
-      <path d="M156 34V400" stroke={INK} strokeWidth="15" />
-      <path d="M56 38 256 66" stroke={INK} strokeWidth="15" strokeLinecap="round" />
+      <path d="M156 34V400" stroke={LINE} strokeWidth="15" />
+      <path d="M56 38 256 66" stroke={LINE} strokeWidth="15" strokeLinecap="round" />
       <circle cx="156" cy="52" r="19" fill={YELLOW} />
-      <path d="M56 46 26 140M56 46l30 94M256 74l-32 114M256 74l30 114" stroke={INK} strokeWidth="5" />
-      <path d="M18 142h76M212 190h84" stroke={INK} strokeWidth="13" strokeLinecap="round" />
+      <path d="M56 46 26 140M56 46l30 94M256 74l-32 114M256 74l30 114" stroke={LINE} strokeWidth="5" />
+      <path d="M18 142h76M212 190h84" stroke={LINE} strokeWidth="13" strokeLinecap="round" />
       <path d="M56 68v36" stroke="#fff" strokeWidth="17" />
       <circle cx="56" cy="123" r="9.5" fill="#fff" />
       {[[228, 171], [254, 171], [280, 171], [241, 148], [267, 148], [254, 125]].map(([x, y]) => (
@@ -42,13 +44,13 @@ const art = {
   citation: (
     <>
       {[78, 198].map((x) => (
-        <path key={x} transform={`translate(${x} 4)`} d="M54 22C4 34-48 76-48 142a48 48 0 1 0 48-48c-3 0-7 0-10 1 7-20 28-36 64-43z" fill={x === 78 ? INK : '#fff'} />
+        <path key={x} transform={`translate(${x} 4)`} d="M54 22C4 34-48 76-48 142a48 48 0 1 0 48-48c-3 0-7 0-10 1 7-20 28-36 64-43z" fill={x === 78 ? LINE : '#fff'} />
       ))}
     </>
   ),
   brief: (
     <>
-      {([[44, 40, YELLOW], [98, 28, CORAL], [156, 40, SKY], [212, 28, '#fff'], [264, 44, CORAL]] as const).map(([x, y, fill]) => (
+      {([[44, 40, YELLOW], [98, 28, BRANCH], [156, 40, SKY], [212, 28, '#fff'], [264, 44, BRANCH]] as const).map(([x, y, fill]) => (
         <g key={x}>
           <path d={`M${x} ${y}C${x} 104 156 84 156 160`} fill="none" stroke={fill} strokeWidth="9" />
           <circle cx={x} cy={y} r="19" fill={fill} />
@@ -60,8 +62,8 @@ const art = {
   tree: (
     <>
       <path d="M62 116H146M146 44V188M146 44H232M146 188H232" stroke="#fff" strokeWidth="8" fill="none" />
-      <path d="M62 116H236" stroke={INK} strokeWidth="15" />
-      <circle cx="66" cy="116" r="40" fill={INK} />
+      <path d="M62 116H236" stroke={LINE} strokeWidth="15" />
+      <circle cx="66" cy="116" r="40" fill={LINE} />
       <circle cx="238" cy="44" r="21" fill="#fff" />
       <circle cx="238" cy="188" r="21" fill="#fff" />
       <circle cx="240" cy="116" r="34" fill={YELLOW} />
@@ -71,7 +73,7 @@ const art = {
     <>
       {[[88, 40], [58, 104], [104, 72], [118, 30], [74, 56]].map(([left, right], i) => (
         <g key={left}>
-          <rect x={140 - left!} y={36 + i * 42} width={left} height="28" fill={INK} />
+          <rect x={140 - left!} y={36 + i * 42} width={left} height="28" fill={LINE} />
           <rect x="178" y={36 + i * 42} width={right} height="28" fill={YELLOW} />
           <circle cx="159" cy={50 + i * 42} r="11" fill="#fff" />
         </g>

@@ -11,7 +11,7 @@ import { classAsks } from '@/lib/class';
 import { doneSteps, stepOf } from '@/lib/lesson';
 import { profiles } from '@/lib/save';
 import { emptyDraft } from '@/lib/storage';
-import type { StepId } from '@/lib/types';
+import type { LessonStep } from '@/lib/types';
 import { AiGuide } from './ai-guide';
 import { LessonShell, useLesson } from './lesson-shell';
 import { CaseStudy, Concepts, Intro } from './reading';
@@ -20,7 +20,7 @@ import { SelfCheck } from './self-check';
 import { useDraft } from './use-draft';
 import { Video } from './video';
 
-const titles: Record<StepId, string> = {
+const titles: Record<LessonStep, string> = {
   intro: t.intro.title,
   video: t.video.title,
   concepts: t.concepts.title,

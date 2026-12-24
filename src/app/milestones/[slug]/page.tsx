@@ -1,22 +1,35 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Cover } from '@/components/art/cover';
+import type { ComponentType } from 'react';
+import { CitationLesson } from '@/components/citation-clinic/citation-lesson';
+import { EvidenceLesson } from '@/components/evidence-challenge/evidence-lesson';
+import { BriefLesson } from '@/components/knowledge-brief/brief-lesson';
 import { QuestionLesson } from '@/components/lesson/question-lesson';
-import { Band } from '@/components/ui/band';
+import { PosterPath } from '@/components/project/poster-path';
+import { ReportPath } from '@/components/project/report-path';
 import { SourceLesson } from '@/components/source-detective/source-lesson';
 import { InBrowser } from '@/components/ui/browser';
 import { looks } from '@/components/ui/shelf';
-import { Opens } from '@/components/ui/turn';
-import { milestones } from '@/content/milestones';
-import { t } from '@/i18n/vi';
+import { milestones, stageTwo } from '@/content/milestones';
+import type { MilestoneSlug } from '@/lib/types';
+
+const all = [...milestones, ...stageTwo];
+const lessons: Record<MilestoneSlug, ComponentType> = {
+  'question-builder': QuestionLesson,
+  'source-detective': SourceLesson,
+  'evidence-challenge': EvidenceLesson,
+  'citation-clinic': CitationLesson,
+  'knowledge-brief': BriefLesson,
+  'research-report': ReportPath,
+  'research-poster': PosterPath,
+};
 
 export const dynamicParams = false;
-export const generateStaticParams = () => milestones.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => all.map(({ slug }) => ({ slug }));
 
 const find = async (params: PageProps<'/milestones/[slug]'>['params']) => {
   const { slug } = await params;
-  return milestones.find((m) => m.slug === slug) ?? notFound();
+  return all.find((m) => m.slug === slug) ?? notFound();
 };
 
 export async function generateMetadata({ params }: PageProps<'/milestones/[slug]'>): Promise<Metadata> {
@@ -25,46 +38,11 @@ export async function generateMetadata({ params }: PageProps<'/milestones/[slug]
 }
 
 export default async function MilestonePage({ params }: PageProps<'/milestones/[slug]'>) {
-  const { slug, title, skill, exercise } = await find(params);
-  if (slug === 'question-builder') {
-    return (
-      <InBrowser tone="yellow">
-        <QuestionLesson />
-      </InBrowser>
-    );
-  }
-  if (slug === 'source-detective') {
-    return (
-      <InBrowser tone="green">
-        <SourceLesson />
-      </InBrowser>
-    );
-  }
-  const m = t.milestoneSoon;
+  const { slug } = await find(params);
+  const Lesson = lessons[slug];
   return (
-    <Band
-      tone="mint"
-      tall
-      art={
-        <Opens name={slug}>
-          <Cover {...looks[slug]!}>
-            <span lang="en" className="voice-3 plate-title">
-              {title}
-            </span>
-            <span lang="en" className="plate-line">
-              {t.soon}
-            </span>
-          </Cover>
-        </Opens>
-      }
-    >
-      <h1 lang="en">{title}</h1>
-      <p className="band-lead">{m.text}</p>
-      <p className="mt-2 max-w-[34em] text-xl font-semibold">{skill}</p>
-      <p className="mt-4">{m.exercise(exercise)}</p>
-      <Link href="/home/" transitionTypes={['back']} className="btn mt-8">
-        {m.back}
-      </Link>
-    </Band>
+    <InBrowser tone={looks[slug]!.tone}>
+      <Lesson />
+    </InBrowser>
   );
 }

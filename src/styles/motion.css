@@ -6,8 +6,8 @@
 @property --ink-r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 @property --ink-x { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
 @property --ink-y { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
-:where(.btn, .tile, .node, .source-card, .rate label) { position: relative; isolation: isolate; }
-:where(.btn, .tile, .node, .source-card, .rate label)::before {
+:where(.btn, .tile, .node, .source-card, .rate label, .choice) { position: relative; isolation: isolate; }
+:where(.btn, .tile, .node, .source-card, .rate label, .choice)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -17,7 +17,7 @@
   box-shadow: inset 0 0 0 2.5px var(--color-ink);
   clip-path: circle(var(--ink-r) at var(--ink-x) var(--ink-y));
 }
-:is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked))::before { --ink-r: 150%; }
+:is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked))::before { --ink-r: 150%; }
 .btn::before { inset: -2px; background: var(--ink); box-shadow: none; }
 .btn:active::before { --ink-r: 150%; }
 .btn:active { color: var(--on-ink); }
@@ -104,7 +104,7 @@
 
 @media (hover: hover) {
   .node:hover > span:first-child, .source-card:not(:has(:disabled)):hover > :last-child { transform: translateX(5px); }
-  .rate label:hover .voice-3 { transform: translateY(-3px); }
+  .rate label:hover .voice-3, .choice:hover .voice-3 { transform: translateY(-3px); }
   .tab:not([aria-current]):hover::before { transform: scaleY(1.11); }
   :is(.tab, .line):hover .still { transform: rotate(-11deg); }
   .field:hover { border-color: var(--color-ink); }
@@ -115,27 +115,27 @@
   body > header { transition: background-color 0.5s var(--ease-turn), color 0.5s var(--ease-turn); }
 
   /* Pressed: in at once, back with a little spring. While it is smaller, a clear edge keeps the click inside it. */
-  :is(.btn, .link, .tab, .letter, .node, .rate label) { --press: 0.97; }
+  :is(.btn, .link, .tab, .letter, .node, .rate label, .choice) { --press: 0.97; }
   :is(label.tile, .source-card, .line) { --press: 0.985; }
-  :is(.btn, .link, .tab, .letter, .node, .rate label, label.tile, .source-card, .line) {
+  :is(.btn, .link, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line) {
     transition: scale 0.42s var(--ease-spring), color 0.22s 0.03s, box-shadow 0.22s;
   }
-  :is(.btn, .link, .tab, .letter, .node, .rate label, label.tile, .source-card, .line):active {
+  :is(.btn, .link, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line):active {
     scale: var(--press);
     transition: scale 0.12s ease-out, color 0.1s, box-shadow 0.1s;
   }
-  :is(.btn, .tab, .letter, .node, .rate label, label.tile, .source-card, .line):active::after,
+  :is(.btn, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line):active::after,
   .link:active::before { content: ""; position: absolute; inset: -8px; z-index: -1; }
   .source-card:has(:disabled) { --press: 1; }
   label > input { transition: scale 0.42s var(--ease-spring); }
   label:active > input { scale: 0.82; }
   .field { transition: border-color 0.2s; }
 
-  :where(.btn, .tile, .node, .source-card, .rate label)::before {
+  :where(.btn, .tile, .node, .source-card, .rate label, .choice)::before {
     transition: --ink-r 0.45s var(--ease-ink), --ink-x 0.45s var(--ease-ink), --ink-y 0.45s var(--ease-ink);
   }
   .btn:is(:hover, :active)::before,
-  :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked))::before {
+  :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked))::before {
     transition: --ink-r 0.6s var(--ease-ink);
   }
 
@@ -145,7 +145,7 @@
   .link::after, .brand::after { transition: transform 0.5s var(--ease-ink); }
   .line::before { transition: transform 0.45s var(--ease-ink); }
   .book .cover { transition: transform 0.65s var(--ease-ink); }
-  .node > span:first-child, .source-card > :last-child, .rate label .voice-3 { transition: transform 0.45s var(--ease-ink); }
+  .node > span:first-child, .source-card > :last-child, .rate label .voice-3, .choice .voice-3 { transition: transform 0.45s var(--ease-ink); }
   .tab::before { transition: transform 0.35s var(--ease-spring); }
   .still { transition: transform 0.42s var(--ease-spring); }
   .still path { transition: stroke-dashoffset 0.34s ease-in; }

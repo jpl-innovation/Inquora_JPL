@@ -1,14 +1,19 @@
 // The only file that touches localStorage. Swap this one for a database later.
 import type {
-  Choice, ExerciseId, ExerciseProgress, InquiryProfile, LessonProgress, MilestoneSlug, Path, QuestionDraft, Ratings, ReadResult, SavedOutput, Score,
-  Slot, SourceDraft, SourceId, SourceSheet, StepId, WriteResult,
+  Choice, ExerciseId, ExerciseProgress, Feedback, Fields, InquiryProfile, LessonProgress, LessonStep, MilestoneSlug, Path, PathSlug, QuestionDraft, Ratings, ReadResult, SavedOutput, Score,
+  Slot, SourceDraft, SourceId, SourceSheet, StepId, Version, WorkDraft, WorkKind, Worksheet, WriteResult,
 } from './types.ts';
 
 const VERSION = 1;
 const PREFIX = 'inquora:';
 const SAVED = 'saved:';
 
-export const STEPS: StepId[] = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'];
+export const STEPS: LessonStep[] = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'];
+const PATHS: Record<PathSlug, StepId[]> = {
+  'research-report': ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'],
+  'research-poster': ['read-poster', 'findings', 'chart', 'design', 'present', 'finish'],
+};
+export const stepsOf = (slug: MilestoneSlug): StepId[] => (slug in PATHS ? PATHS[slug as PathSlug] : STEPS);
 
 export const emptyDraft = (): QuestionDraft => ({
   lang: 'en', firstQuestion: '', path: [], population: '', context: '', issue: '', question: '', reviewAgain: false,
@@ -17,7 +22,8 @@ export const emptyDraft = (): QuestionDraft => ({
 export const emptySources = (): SourceDraft => ({
   firstStop: '', picked: [], ratings: {}, chosen: null, why: '', doubt: '', tradeOff: '', compared: false, scores: {}, reflection: '', helpUsed: '',
 });
-export const emptyLesson = (): LessonProgress => ({ step: 'intro', read: [], seconds: 0, savedId: null, completedAt: null });
+export const emptyWork = (): WorkDraft => ({ texts: {}, picks: {}, list: [], scores: {}, reflection: '', helpUsed: '' });
+export const emptyLesson = (steps: StepId[] = STEPS): LessonProgress => ({ step: steps[0]!, read: [], seconds: 0, savedId: null, completedAt: null });
 const emptyExercise = (): ExerciseProgress => ({ savedId: null, finishedAt: null });
 
 // ---- raw access ----
@@ -126,8 +132,35 @@ function toSources(data: unknown): SourceDraft | null {
   return draft;
 }
 
+const only = <T>(x: unknown, is: (v: unknown) => v is T): Record<string, T> =>
+  isObject(x) ? Object.fromEntries(Object.entries(x).filter((e): e is [string, T] => is(e[1]))) : {};
+const toFields = (x: unknown): Fields => only(x, isText);
+
+function toWork(data: unknown): WorkDraft | null {
+  if (!isObject(data)) return null;
+  return {
+    texts: toFields(data.texts), picks: toFields(data.picks), list: Array.isArray(data.list) ? data.list.filter(isObject).map(toFields) : [],
+    scores: only(data.scores, isScore), reflection: isText(data.reflection) ? data.reflection : '', helpUsed: isText(data.helpUsed) ? data.helpUsed : '',
+  };
+}
+const WORKS: WorkKind[] = ['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'];
+export const isWorkKind = (x: unknown): x is WorkKind => WORKS.includes(x as WorkKind);
+function toWorksheet(data: Raw): Worksheet | null {
+  const work = toWork(data);
+  if (!work || !isWorkKind(data.kind) || !isText(data.id) || !isText(data.createdAt) || !isText(data.updatedAt)) return null;
+  return { ...work, id: data.id, kind: data.kind, createdAt: data.createdAt, updatedAt: data.updatedAt, madeIn: data.madeIn === 'exercise' ? 'exercise' : 'lesson' };
+}
+
+export function toFeedback(x: unknown): Feedback | null {
+  if (!isObject(x) || !isText(x.good) || !isText(x.ask)) return null;
+  return { from: isText(x.from) ? x.from : '', at: isText(x.at) && !Number.isNaN(Date.parse(x.at)) ? x.at : new Date().toISOString(), scores: only(x.scores, isScore), good: x.good, ask: x.ask };
+}
+const toVersion = (x: unknown): Version | null => (isObject(x) && isText(x.at) && isText(x.text) ? { at: x.at, text: x.text } : null);
+const listOf = <T>(parse: (x: unknown) => T | null) => (data: unknown) => (Array.isArray(data) ? data.map(parse).filter((x) => x !== null) : null);
+
 function toSaved(data: unknown): SavedOutput | null {
   if (!isObject(data)) return null;
+  if (isWorkKind(data.kind)) return toWorksheet(data);
   return data.kind === 'inquiry-profile' ? toProfile(data) : data.kind === 'source-sheet' ? toSheet(data) : null;
 }
 
@@ -154,11 +187,11 @@ function toProfile(data: Raw): InquiryProfile | null {
   };
 }
 
-function toLesson(data: unknown): LessonProgress | null {
+function toLesson(data: unknown, steps: StepId[]): LessonProgress | null {
   if (!isObject(data)) return null;
-  const isStep = (x: unknown): x is StepId => STEPS.includes(x as StepId);
+  const isStep = (x: unknown): x is StepId => steps.includes(x as StepId);
   return {
-    step: isStep(data.step) ? data.step : 'intro',
+    step: isStep(data.step) ? data.step : steps[0]!,
     read: Array.isArray(data.read) ? data.read.filter(isStep) : [],
     seconds: typeof data.seconds === 'number' && data.seconds >= 0 ? data.seconds : 0,
     savedId: isText(data.savedId) ? data.savedId : null,
@@ -177,7 +210,16 @@ export const writeDraft = (slot: Slot, draft: QuestionDraft) => write(`draft:que
 export const readSources = (slot: Slot) => readOr(`draft:sources:${slot}`, toSources, emptySources);
 export const writeSources = (slot: Slot, draft: SourceDraft) => write(`draft:sources:${slot}`, draft);
 
-export const readLesson = (slug: MilestoneSlug) => readOr(`progress:lesson:${slug}`, toLesson, emptyLesson).value;
+export const readWork = (kind: WorkKind, slot: Slot) => readOr(`draft:${kind}:${slot}`, toWork, emptyWork);
+export const writeWork = (kind: WorkKind, slot: Slot, draft: WorkDraft) => write(`draft:${kind}:${slot}`, draft);
+
+export const readFeedback = (id: string) => readOr(`feedback:${id}`, listOf(toFeedback), () => []).value;
+export const writeFeedback = (id: string, all: Feedback[]) => write(`feedback:${id}`, all);
+export const readVersions = (id: string) => readOr(`versions:${id}`, listOf(toVersion), () => []).value;
+/** Newest first. shortcut: ten versions are kept, raise it if students ask for older ones. */
+export const keepVersion = (id: string, version: Version) => write(`versions:${id}`, [version, ...readVersions(id)].slice(0, 10));
+
+export const readLesson = (slug: MilestoneSlug) => readOr(`progress:lesson:${slug}`, (data) => toLesson(data, stepsOf(slug)), () => emptyLesson(stepsOf(slug))).value;
 export const writeLesson = (slug: MilestoneSlug, progress: LessonProgress) => write(`progress:lesson:${slug}`, progress);
 
 export const readExercise = (id: ExerciseId) => readOr(`progress:exercise:${id}`, toExercise, emptyExercise).value;
@@ -187,7 +229,7 @@ export const readSaved = (id: string) => read(SAVED + id, toSaved);
 export const writeSaved = (record: SavedOutput) => write(SAVED + record.id, record);
 export function deleteSaved(id: string): WriteResult {
   try {
-    localStorage.removeItem(PREFIX + SAVED + id);
+    for (const key of [SAVED, 'feedback:', 'versions:']) localStorage.removeItem(PREFIX + key + id);
     return { ok: true };
   } catch {
     return { ok: false, why: 'blocked' };

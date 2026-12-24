@@ -1,0 +1,111 @@
+/* Stage 2: a sample to take apart, a matrix, a plan, a spreadsheet and a poster. */
+
+/* sample report and poster: the whole part can be pressed */
+.piece { position: relative; border-radius: 4px; padding: 10px 14px 14px; margin-inline: -14px; }
+.piece + .piece { margin-top: 6px; }
+.piece > h3 { font-size: 1.5rem; font-stretch: 75%; font-weight: 760; }
+.piece > h3 button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; text-align: start; }
+.piece > h3 button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.piece > h3 button:focus-visible { outline: none; }
+.piece > h3 button:focus-visible::after { outline: 3px solid var(--color-ink); }
+.piece > p { margin-top: 0.5em; }
+.piece > .panel { position: relative; z-index: 1; }
+.piece[data-open] { background: #fff8d2; }
+@media (hover: hover) {
+  .piece:not([data-open]):hover { background: var(--color-mint); }
+}
+.as-poster { display: grid; gap: 10px; background: #fff; }
+.as-poster .piece { margin: 0; background: var(--color-mint); }
+.as-poster .piece[data-open] { background: #fff8d2; }
+.as-poster .at-title { background: var(--color-sky); }
+.as-poster .at-title > p { font: 760 clamp(1.7rem, 1.2rem + 2vw, 2.9rem) / 1.08 var(--font-head); font-stretch: 75%; }
+.as-poster .at-results > p { font: 760 1.6rem / 1.2 var(--font-head); font-stretch: 75%; }
+.as-poster .at-references > p { font-size: 1rem; }
+@media (min-width: 1024px) {
+  .as-poster { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+  .as-poster .at-title { grid-column: 1 / -1; }
+  .as-poster .at-results { grid-area: 2 / 2 / 4 / 3; }
+  .as-poster :is(.at-conclusion, .at-references) { grid-column: 1 / -1; }
+}
+
+/* the literature matrix: a table on a wide screen, a card for each study on a narrow one */
+.matrix-head { display: none; }
+.matrix-row { display: grid; gap: 14px; border-top: 2px solid var(--color-ink); padding-block: 14px 8px; }
+.matrix-row + .matrix-row { margin-top: 18px; }
+.matrix-row > legend { float: left; margin-bottom: 4px; }
+.matrix-row > .link { justify-self: start; }
+.matrix-label { display: block; margin-bottom: 4px; font-weight: 600; }
+@media (min-width: 1024px) {
+  .matrix-head, .matrix-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 10px; }
+  .matrix-head { padding-bottom: 10px; }
+  .matrix-row > legend { grid-column: 1 / -1; }
+  .matrix-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  .matrix-row > .link { grid-column: 1 / -1; }
+  .matrix textarea { min-height: 150px; }
+}
+
+/* the research plan */
+.canvas { display: grid; gap: 12px; }
+.canvas > div { border-radius: 6px; padding: 20px; background: var(--color-mint); }
+@media (min-width: 900px) {
+  .canvas { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .canvas > div { grid-column: span 2; }
+  .canvas > :nth-child(n + 4) { grid-column: span 3; }
+}
+
+/* the spreadsheet */
+.cells { max-height: 26rem; overflow-y: auto; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--color-edge); }
+.cells table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cells th { background: var(--color-mint); font-weight: 400; font-variant-numeric: tabular-nums; }
+.cells tr + tr > * { border-top: 1px solid var(--color-line); }
+.cells td + td { border-left: 1px solid var(--color-line); }
+.cells input { display: block; width: 100%; min-height: 44px; padding: 6px 12px; font-variant-numeric: tabular-nums; }
+.cells input:focus-visible { outline: 3px solid var(--color-ink); outline-offset: -3px; }
+
+/* the poster: sizes follow its own width, so the screen shows what the printer makes */
+.poster-frame { container: poster / inline-size; }
+.poster { --unit: 16px; overflow: hidden; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--color-line); font-size: var(--unit); line-height: 1.45; }
+.poster > header { padding: calc(var(--unit) * 1.5); background: var(--tone); color: var(--on); }
+.poster-title { font: 800 calc(var(--unit) * 2.6) / 1.06 var(--font-head); font-stretch: 75%; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere; }
+.poster-by { margin-top: 0.6em; font-size: 1.1em; }
+.poster-columns { display: grid; gap: calc(var(--unit) * 0.75); padding: calc(var(--unit) * 0.75); }
+.poster-column { display: flex; flex-direction: column; gap: calc(var(--unit) * 0.75); min-height: 60px; border-radius: 4px; }
+.poster-column[data-over] { box-shadow: 0 0 0 3px var(--color-ink); }
+.poster-column:has([data-held]) { position: relative; z-index: 3; }
+.poster-block { position: relative; flex: 1 0 auto; padding: calc(var(--unit) * 1.1); border-radius: 3px; background: var(--color-paper); overflow-wrap: anywhere; }
+.poster-block[data-card] { cursor: grab; user-select: none; -webkit-user-select: none; }
+.poster-block[data-held] { z-index: 5; cursor: grabbing; box-shadow: 0 0 0 3px var(--color-ink); }
+.poster-block h3 { margin-bottom: 0.35em; font-size: 1.45em; font-stretch: 75%; font-weight: 760; line-height: 1.1; }
+.poster-block ul { display: grid; gap: 0.5em; padding-left: 1.1em; list-style: disc; }
+.poster-block.is-findings ul { padding: 0; list-style: none; }
+.poster-block p { white-space: pre-line; }
+.poster-question { font: 640 1.35em / 1.25 var(--font-head); font-stretch: 85%; }
+.poster-strong { margin-bottom: 0.5em; font-size: 1.2em; font-weight: 600; line-height: 1.3; }
+.poster-small { margin-top: 0.6em; font-size: max(0.85em, 13px); }
+.poster-empty { color: var(--color-soft); }
+.poster-tools { display: flex; margin: -4px 0 8px -10px; }
+.poster-tools button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: var(--color-green); }
+.poster-tools button[aria-disabled="true"] { color: var(--color-line); cursor: default; }
+@media (hover: hover) {
+  .poster-tools button:not([aria-disabled="true"]):hover { background: var(--color-mint); }
+}
+@container poster (min-width: 640px) {
+  .poster { --unit: clamp(13px, 1.4cqi, 30px); }
+  .of-3 .poster-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); }
+  .of-2 .poster-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@page poster { size: A3 landscape; margin: 10mm; }
+@page poster-tall { size: A3 portrait; margin: 10mm; }
+@media print {
+  .page-sheet { box-shadow: none; padding: 0; }
+  .poster-frame { page: poster; break-inside: avoid; }
+  .poster-frame:has(.of-2) { page: poster-tall; }
+  .poster, .poster * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chart :is(.dot, .bar) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* from the editor only the poster is printed */
+  body:has(.poster-editor) *:not(:has(.poster), .poster-frame, .poster, .poster *) { display: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster-block[data-card] { transition: translate 0.3s var(--ease-ink); }
+  .poster-block[data-held] { transition: none; }
+}

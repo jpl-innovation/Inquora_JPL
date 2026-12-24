@@ -1,4 +1,4 @@
-import { expect, finish, focus, LESSON, next, pick, question, score, briefPath, test, type } from './helpers.ts';
+import { book, expect, finish, focus, LESSON, next, pick, question, score, briefPath, test, type } from './helpers.ts';
 
 const WORKED = 'How is social media use before bedtime related to sleep quality among high school students at my school?';
 
@@ -64,7 +64,7 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await page.reload();
   await expect(page.getByRole('article')).toContainText('after 10 pm');
   await page.getByRole('link', { name: 'My Research', exact: true }).click();
-  await expect(page.getByRole('listitem').filter({ hasText: 'Inquiry Profile' })).toHaveCount(1);
+  await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
 
   // delete
   await page.getByRole('link', { name: /after 10 pm/ }).click();
@@ -77,7 +77,7 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await page.getByRole('button', { name: 'Xóa', exact: true }).click();
   await dialog.getByRole('button', { name: 'Xóa bản này' }).click();
   await page.getByRole('link', { name: 'Về My Research' }).click();
-  await expect(page.getByRole('link', { name: 'Viết câu hỏi đầu tiên' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Làm Inquiry Profile' })).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('saved')))).toEqual([]);
 });
 
@@ -152,7 +152,7 @@ test('the exercise works on its own and stays out of the lesson', async ({ page 
   await page.goto('/home/');
   await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText('Đã xong 0/8 bước');
   await page.goto('/my-research/');
-  await expect(page.getByRole('listitem').filter({ hasText: 'Inquiry Profile' })).toHaveCount(1);
+  await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/simulation/');
   await expect(page.getByText('Bạn đã làm xong bài này.')).toBeVisible();
 });
@@ -164,7 +164,7 @@ test('"a new question" keeps the saved one and starts empty', async ({ page }) =
   await page.goto(`${LESSON}?step=simulation`);
   await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0);
   await page.goto('/my-research/');
-  await expect(page.getByRole('listitem').filter({ hasText: 'Inquiry Profile' })).toHaveCount(1);
+  await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/home/');
   await expect(page.getByText('Bạn đã hoàn thành milestone này.')).toBeVisible();
 });

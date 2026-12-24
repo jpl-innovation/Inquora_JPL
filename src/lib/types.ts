@@ -7,8 +7,10 @@ export type MilestoneSlug =
   | 'source-detective'
   | 'evidence-challenge'
   | 'citation-clinic'
-  | 'knowledge-brief';
-export type StepId =
+  | 'knowledge-brief'
+  | PathSlug;
+export type PathSlug = 'research-report' | 'research-poster';
+export type LessonStep =
   | 'intro'
   | 'video'
   | 'concepts'
@@ -17,6 +19,9 @@ export type StepId =
   | 'self-assessment'
   | 'reflection'
   | 'save';
+export type ReportStep = 'read-report' | 'ask' | 'literature' | 'method' | 'data' | 'write';
+export type PosterStep = 'read-poster' | 'findings' | 'chart' | 'design' | 'present';
+export type StepId = LessonStep | ReportStep | PosterStep | 'finish';
 export type Score = 1 | 2 | 3 | 4;
 export type Rubric<C extends string> = Record<C, { name: string; meaning: string; levels: Record<Score, string> }>;
 export type Milestone = {
@@ -24,7 +29,6 @@ export type Milestone = {
   title: string;
   skill: string;
   exercise: string;
-  status: 'available' | 'coming-soon';
 };
 
 // Topic branches
@@ -108,6 +112,18 @@ export type SourceDraft = {
   helpUsed: string;
 };
 
+// Worksheets: lessons 3 to 5 and the Stage 2 project all keep their work in this one shape.
+export type WorkKind = 'evidence-argument' | 'citation-record' | 'knowledge-brief' | 'research-project';
+export type Fields = Record<string, string>;
+export type WorkDraft = {
+  texts: Fields; // what the student wrote
+  picks: Fields; // what the student chose, by the id of the thing that was asked
+  list: Fields[]; // references, or the rows of a project, told apart by `row`
+  scores: Partial<Record<string, Score>>;
+  reflection: string;
+  helpUsed: string;
+};
+
 // Progress, kept apart from drafts and saved work
 export type LessonProgress = {
   step: StepId;
@@ -116,7 +132,7 @@ export type LessonProgress = {
   savedId: string | null;
   completedAt: string | null;
 };
-export type ExerciseId = 'topic-tree' | 'evaluation-table';
+export type ExerciseId = 'topic-tree' | 'evaluation-table' | 'evidence-workspace' | 'citation-builder' | 'brief-editor' | 'research-project';
 export type ExerciseProgress = { savedId: string | null; finishedAt: string | null };
 
 // Saved work, told apart by `kind`.
@@ -125,7 +141,13 @@ export type InquiryProfile = Saved<'inquiry-profile'> &
   Omit<QuestionDraft, 'path' | 'reviewAgain'> & { path: Required<Path> };
 export type SourceSheet = Saved<'source-sheet'> &
   Omit<SourceDraft, 'picked' | 'chosen'> & { exercise: 'evaluation-table'; picked: [SourceId, SourceId]; chosen: SourceId };
-export type SavedOutput = InquiryProfile | SourceSheet;
+export type Worksheet = Saved<WorkKind> & WorkDraft;
+export type SavedOutput = InquiryProfile | SourceSheet | Worksheet;
+
+/** What a friend wrote back about a saved piece of work. */
+export type Feedback = { from: string; at: string; scores: Partial<Record<string, Score>>; good: string; ask: string };
+/** How a piece of work read before it was changed. */
+export type Version = { at: string; text: string };
 
 export type WriteProblem = 'blocked' | 'full';
 export type WriteResult = { ok: true } | { ok: false; why: WriteProblem };

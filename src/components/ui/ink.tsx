@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-const PICKED = '.tile, .node, .source-card, .rate label';
+const PICKED = '.tile, .node, .source-card, .rate label, .choice';
 
 /** Tells a control where the pointer touched it: a button's ink starts there and drains to where the pointer left. */
 export function Ink() {

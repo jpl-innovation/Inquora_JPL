@@ -8,54 +8,98 @@ import { StillAsking } from '@/components/ui/still-asking';
 import { Opens } from '@/components/ui/turn';
 import { t } from '@/i18n/vi';
 import { showDate } from '@/lib/profile';
-import { titleOf } from '@/lib/sheet';
+import { titleOf } from '@/lib/record';
+import { profiles, sheets, works } from '@/lib/save';
 import { listSaved } from '@/lib/storage';
+import type { SavedOutput } from '@/lib/types';
 
+const outputs = [profiles, sheets, works['evidence-argument'], works['citation-record'], works['knowledge-brief']];
+
+function Books({ records }: { records: SavedOutput[] }) {
+  return (
+    <ul className="desk-books mt-8">
+      {records.map((r) => (
+        <li key={r.id}>
+          <Link href={recordUrl(r.id)} className="book">
+            <Opens name={r.id}>
+              <Cover tone={toneOf(r.id)} art={arts[r.kind]}>
+                <h3 lang={titleOf(r).lang} className="voice-3 plate-question">
+                  {titleOf(r).text}
+                </h3>
+                <p lang="en" className="plate-line">
+                  {t.works[r.kind].name}
+                </p>
+              </Cover>
+            </Opens>
+          </Link>
+          <p className="mt-3">{t.myResearch.updated(showDate(r.updatedAt))}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The five outputs of Stage 1, then the projects of Stage 2. */
 export function SavedList() {
   const m = t.myResearch;
   const [{ records, damaged, blocked }] = useState(listSaved);
+  const projects = records.filter((r) => r.kind === 'research-project');
+  const learned = records.filter((r) => r.kind !== 'research-project');
+  const have = new Set(learned.map((r) => r.kind));
+  if (blocked)
+    return (
+      <p role="alert" className="flex max-w-[66ch] gap-3">
+        <StillAsking />
+        {m.blocked}
+      </p>
+    );
   return (
     <div>
-      {blocked && (
-        <p role="alert" className="flex max-w-[66ch] gap-3">
-          <StillAsking />
-          {m.blocked}
-        </p>
-      )}
       {damaged > 0 && (
         <p className="mb-6 flex max-w-[66ch] gap-3">
           <StillAsking />
           {m.damaged(damaged)}
         </p>
       )}
-      {!blocked && records.length === 0 && (
-        <div className="panel cut tone-yellow">
-          <h2 className="section-title">{m.emptyTitle}</h2>
-          <p className="mt-3 text-lg">{m.emptyText}</p>
-          <Link href="/milestones/question-builder/" className="btn mt-6 max-sm:w-full">
-            {m.emptyAction}
-          </Link>
-        </div>
-      )}
-      <ul className="desk-books">
-        {records.map((r) => (
-          <li key={r.id}>
-            <Link href={recordUrl(r.id)} className="book">
-              <Opens name={r.id}>
-                <Cover tone={toneOf(r.id)} art={arts[r.kind]}>
-                  <h2 lang={titleOf(r).lang} className="voice-3 plate-question">
-                    {titleOf(r).text}
-                  </h2>
-                  <p lang="en" className="plate-line">
-                    {t.works[r.kind].name}
-                  </p>
-                </Cover>
-              </Opens>
+      <section aria-labelledby="portfolio">
+        <h2 id="portfolio" lang="en" className="section-title">
+          {m.portfolio}
+        </h2>
+        <p className="mt-3">{records.length ? m.portfolioText(have.size) : m.emptyText}</p>
+        <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
+          {outputs.map(({ kind, lesson }) => (
+            <li key={kind} className="flex min-h-[48px] items-center gap-3">
+              <StillAsking done={have.has(kind)} />
+              {have.has(kind) ? (
+                <span lang="en" className="font-semibold">
+                  {t.works[kind].name}
+                </span>
+              ) : (
+                <Link href={`/milestones/${lesson}/`} className="link">
+                  {m.make(t.works[kind].name)}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+        {learned.length > 0 && <Books records={learned} />}
+      </section>
+      <section aria-labelledby="projects" className="mt-16">
+        <h2 id="projects" lang="en" className="section-title">
+          {m.projects}
+        </h2>
+        <p className="mt-3 max-w-[66ch]">{m.projectsText}</p>
+        {projects.length > 0 ? (
+          <Books records={projects} />
+        ) : (
+          <>
+            <p className="mt-2">{m.projectNone}</p>
+            <Link href="/milestones/research-report/" className="btn mt-5 max-sm:w-full">
+              {m.projectStart}
             </Link>
-            <p className="mt-3">{m.updated(showDate(r.updatedAt))}</p>
-          </li>
-        ))}
-      </ul>
+          </>
+        )}
+      </section>
     </div>
   );
 }

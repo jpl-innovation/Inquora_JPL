@@ -2,7 +2,7 @@ import { rubric } from '../content/source-detective/lesson.ts';
 import { CRAAP, craap, question, sources } from '../content/source-detective/sources.ts';
 import { t } from '../i18n/vi.ts';
 import { showDate, stamp, type Row } from './profile.ts';
-import type { Craap, Lang, SavedOutput, Score, Slot, SourceCriterion, SourceDraft, SourceId, SourceSheet } from './types.ts';
+import type { Craap, Score, Slot, SourceCriterion, SourceDraft, SourceId, SourceSheet } from './types.ts';
 
 export const sourceCriteria = Object.keys(rubric) as SourceCriterion[];
 export type SheetGap = 'picked' | 'ratings' | 'chosen' | 'why' | 'doubt' | 'tradeOff' | 'scores' | 'reflection';
@@ -64,10 +64,6 @@ export function isSheetSaved(draft: SourceDraft, record: SourceSheet | SourceDra
     ]);
   return pick(draft) === pick(record);
 }
-
-/** What to write on the label of a saved notebook. */
-export const titleOf = (r: SavedOutput): { text: string; lang: Lang } =>
-  r.kind === 'source-sheet' ? { text: sources[r.chosen].title, lang: 'vi' } : { text: r.question, lang: r.lang };
 
 /** The rows of a sheet, shared by the page, the printout and the copied text. The ratings have their own table. */
 export function sheetRows(s: SourceSheet): Row[] {

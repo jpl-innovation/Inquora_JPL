@@ -2,13 +2,12 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Cover, type Tone } from '@/components/art/cover';
 import type { ArtName } from '@/components/art/cover-art';
-import { t } from '@/i18n/vi';
 import { Opens } from './turn';
 
-type Props = { href: string; id: string; tone: Tone; art: ArtName; title: string; text: string; children: ReactNode };
+type Props = { href: string; id: string; tone: Tone; art: ArtName; line: string; title: string; text: string; children: ReactNode };
 
 /** A notebook that can be opened, leaning on the band above, with what is in it beside it. */
-export function OpenBook({ href, id, tone, art, title, text, children }: Props) {
+export function OpenBook({ href, id, tone, art, line, title, text, children }: Props) {
   return (
     <section aria-labelledby={id} className="open-book">
       <Link href={href} tabIndex={-1} aria-hidden="true" className="book now-book">
@@ -17,7 +16,7 @@ export function OpenBook({ href, id, tone, art, title, text, children }: Props) 
             <span lang="en" className="voice-3 plate-title">
               {title}
             </span>
-            <span className="plate-line">{t.open}</span>
+            <span className="plate-line">{line}</span>
           </Cover>
         </Opens>
       </Link>

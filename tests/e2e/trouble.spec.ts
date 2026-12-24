@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { briefPath, expect, finish, LESSON, question, score, sideways, test, type } from './helpers.ts';
+import { book, briefPath, expect, finish, LESSON, question, score, sideways, test, type } from './helpers.ts';
 
 const breakStorage = (page: Page) =>
   page.evaluate(() => {
@@ -54,7 +54,7 @@ test('a damaged record is reported and the others still open', async ({ page }) 
   await finish(page);
   await page.evaluate(() => localStorage.setItem('inquora:saved:broken', '{oops'));
   await page.goto('/my-research/');
-  await expect(page.getByRole('listitem').filter({ hasText: 'Inquiry Profile' })).toHaveCount(1);
+  await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await expect(page.getByText('1 bản lưu bị hỏng')).toBeVisible();
   await page.goto('/my-research/view/?id=broken');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

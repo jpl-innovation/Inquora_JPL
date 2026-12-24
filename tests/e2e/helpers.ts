@@ -1,4 +1,6 @@
 import { expect, test as base, type Page } from '@playwright/test';
+import type { WorkKind } from '../../src/lib/types.ts';
+import { finished, record } from '../samples.ts';
 
 /** Every test also fails on a page error, a console error or a missing file. */
 export const test = base.extend<{ clean: void }>({
@@ -112,3 +114,25 @@ export const sideways = (page: Page) =>
     for (let i = 0; i < 6 && extra() > 0; i++) await new Promise((r) => setTimeout(r, 50));
     return extra();
   });
+
+/** A saved piece of work on the My Research page. */
+export const book = (page: Page, kind: string) => page.locator('.desk-books > li').filter({ hasText: kind });
+/** Presses an answer drawn as a button: the radio itself is only there for keyboards and screen readers. */
+export const choose = (page: Page, name: string, answer: string) =>
+  page.locator(`label:has(input[name="${name}"])`).filter({ has: page.getByText(answer, { exact: true }) }).click();
+/** Puts data in the browser as if it had been left there earlier. */
+export async function seed(page: Page, data: Record<string, unknown>) {
+  await page.goto('/home/');
+  await page.evaluate((all) => {
+    for (const [key, value] of Object.entries(all)) localStorage.setItem(`inquora:${key}`, JSON.stringify({ v: 1, data: value }));
+  }, data);
+}
+export const KINDS = Object.keys(finished) as WorkKind[];
+/** Every new kind of work: finished in its lesson, in its exercise, and saved. */
+export const everything: Record<string, unknown> = {
+  ...Object.fromEntries(KINDS.flatMap((kind) => [[`draft:${kind}:lesson`, finished[kind]], [`draft:${kind}:exercise`, finished[kind]], [`saved:${kind}`, record(kind, kind)]])),
+  'progress:exercise:research-project': { savedId: 'research-project', finishedAt: '2026-12-20T09:00:00.000Z' },
+  'feedback:evidence-argument': [{ from: 'Minh', at: '2026-12-21T09:00:00.000Z', scores: { claim: 3 }, good: 'Bạn nói rõ con số nằm ở nhóm nào.', ask: 'Khảo sát hỏi bao nhiêu người?' }],
+  'versions:evidence-argument': [{ at: '2026-12-19T09:00:00.000Z', text: 'Claim\nNgủ nhiều thì điểm cao.' }],
+};
+export { finished, record };

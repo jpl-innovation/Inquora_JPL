@@ -9,16 +9,16 @@ import { StillAsking } from '@/components/ui/still-asking';
 import { Opens, Turn } from '@/components/ui/turn';
 import { t } from '@/i18n/vi';
 import { goToPart } from '@/lib/focus';
-import { isStep } from '@/lib/lesson';
-import { readLesson, STEPS, writeLesson } from '@/lib/storage';
+import { readLesson, stepsOf, writeLesson } from '@/lib/storage';
 import type { LessonProgress, MilestoneSlug, StepId } from '@/lib/types';
 
 /** Where the student is in a lesson, how to move, and how long the lesson has been open. */
-export function useLesson(slug: MilestoneSlug, name: string, titles: Record<StepId, string>) {
+export function useLesson(slug: MilestoneSlug, name: string, titles: Partial<Record<StepId, string>>) {
+  const steps = stepsOf(slug);
   const asked = useSearchParams().get('step');
   const [progress, setProgress] = useState(() => readLesson(slug));
   const latest = useRef(progress);
-  const step = isStep(asked) ? asked : progress.step;
+  const step = steps.find((id) => id === asked) ?? progress.step;
   const shown = useRef(step);
   const goal = useRef<string | null>(null); // a part of the next step to open it at
 
@@ -30,7 +30,7 @@ export function useLesson(slug: MilestoneSlug, name: string, titles: Record<Step
   function go(to: StepId, part?: string) {
     goal.current = part ?? null;
     startTransition(() => {
-      if (STEPS.indexOf(to) < STEPS.indexOf(step)) addTransitionType('back');
+      if (steps.indexOf(to) < steps.indexOf(step)) addTransitionType('back');
       window.history.pushState(null, '', `?step=${to}`);
     });
   }
@@ -62,7 +62,7 @@ export function useLesson(slug: MilestoneSlug, name: string, titles: Record<Step
     goal.current = null;
   }, [step, asked, slug, titles, name]);
 
-  return { slug, title: titles[step], step, go, progress, note };
+  return { slug, title: titles[step]!, step, go, progress, note };
 }
 
 type Props = { lesson: ReturnType<typeof useLesson>; tone: Tone; done: StepId[]; children: ReactNode };
@@ -70,8 +70,9 @@ type Props = { lesson: ReturnType<typeof useLesson>; tone: Tone; done: StepId[];
 /** The frame of every lesson: the step tabs, the title, Back and Next. */
 export function LessonShell({ lesson: { slug, title, step, go, progress, note }, tone, done, children }: Props) {
   const s = t.shell;
-  const index = STEPS.indexOf(step);
-  const next = STEPS[index + 1];
+  const steps = stepsOf(slug);
+  const index = steps.indexOf(step);
+  const next = steps[index + 1];
   function jump(event: MouseEvent, to: StepId) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // let the browser open a new tab
     event.preventDefault();
@@ -83,10 +84,10 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
         <div data-band={tone} className={`band lesson-top tone-${tone}`}>
           <div className="page">
             <nav aria-label={s.tracker}>
-              <p className="mb-2.5 font-semibold lg:hidden">{s.where(index + 1, STEPS.length, t.steps[step])}</p>
+              <p className="mb-2.5 font-semibold lg:hidden">{s.where(index + 1, steps.length, t.steps[step])}</p>
               <div className="tabs glides">
                 <ol className="flex w-full gap-1">
-                  {STEPS.map((id) => (
+                  {steps.map((id) => (
                     <li key={id}>
                       <a href={`?step=${id}`} onClick={(e) => jump(e, id)} aria-current={id === step ? 'step' : undefined} className="tab">
                         <StillAsking done={done.includes(id)} />
@@ -114,7 +115,7 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
         <Turn id={step}>{children}</Turn>
         <div className="mt-12 flex items-center justify-between gap-4">
           {index > 0 ? (
-            <button type="button" className="btn btn-quiet" onClick={() => go(STEPS[index - 1]!)}>
+            <button type="button" className="btn btn-quiet" onClick={() => go(steps[index - 1]!)}>
               {s.back}
             </button>
           ) : (

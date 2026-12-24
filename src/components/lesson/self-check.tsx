@@ -17,7 +17,7 @@ export function SelfCheck<C extends string>({ rubric, scores, onChange }: Props<
           <div className="mt-4 grid gap-3 lg:grid-cols-4">
             {([1, 2, 3, 4] as Score[]).map((n) => (
               <label key={n} className="tile">
-                <input type="radio" name={c} checked={scores[c] === n} onChange={() => onChange({ ...scores, [c]: n })} />
+                <input type="radio" name={`score-${c}`} checked={scores[c] === n} onChange={() => onChange({ ...scores, [c]: n })} />
                 <span>
                   <span className="block font-semibold">
                     {n}. <span lang="en">{scoreNames[n].en}</span>{' '}

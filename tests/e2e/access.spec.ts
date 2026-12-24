@@ -1,13 +1,26 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
-import { briefPath, expect, finish, finishSheet, focus, LESSON, question, sideways, SOURCES, test, weigh } from './helpers.ts';
+import { briefPath, everything, expect, finish, finishSheet, focus, LESSON, question, seed, sideways, SOURCES, test, weigh } from './helpers.ts';
 
 test.describe.configure({ timeout: 90_000 }); // one test here checks up to nine pages
 
-const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/simulation/evaluation-table/', '/my-research/', '/milestones/evidence-challenge/', '/no-such-page/'];
+const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/simulation/evaluation-table/', '/my-research/', '/simulation/evidence-workspace/', '/simulation/citation-builder/', '/simulation/brief-editor/', '/no-such-page/'];
 const steps = (lesson: string) => ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${lesson}?step=${s}`);
 const STEPS = steps(LESSON);
 const SOURCE_STEPS = steps(SOURCES);
+const path = (slug: string, names: string[]) => names.map((s) => `/milestones/${slug}/?step=${s}`);
+const NEW: Record<string, string[]> = {
+  'The Evidence Challenge': steps('/milestones/evidence-challenge/'),
+  'The Citation Clinic': steps('/milestones/citation-clinic/'),
+  'The Knowledge Brief': steps('/milestones/knowledge-brief/'),
+  'Research Report': path('research-report', ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish']),
+  'Research Poster': path('research-poster', ['read-poster', 'findings', 'chart', 'design', 'present', 'finish']),
+  'saved work': [...['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'].map((id) => `/my-research/view/?id=${id}`), '/my-research/', '/community/?work=evidence-argument', '/home/'],
+};
+
+const TAPPED = 'button:visible, a:visible, summary:visible, input:not([type=radio]):not([type=checkbox]):visible, textarea:visible, select:visible, .rate label:visible, .tile:visible, .choice:visible';
+const tooSmall = (all: Element[]) =>
+  all.filter((el) => el.getAttribute('href') !== '#main' && el.getBoundingClientRect().height < 43.5).map((el) => `${el.textContent} ${el.getBoundingClientRect().height}`);
 
 async function check(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -33,6 +46,34 @@ for (const [name, urls] of [['The Question Builder', STEPS], ['The Source Detect
   });
 }
 
+for (const [name, urls] of Object.entries(NEW)) {
+  for (const full of name === 'saved work' ? [true] : [false, true]) {
+    test(`axe finds nothing, ${full ? 'with finished work' : 'before work is done'}: ${name}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      if (full) await seed(page, everything);
+      for (const url of urls) {
+        await page.goto(url);
+        await expect(page.locator('h1')).toBeVisible();
+        await check(page, url);
+      }
+    });
+  }
+  test(`nothing new scrolls sideways or is hard to tap: ${name}`, async ({ page }, info) => {
+    await seed(page, everything);
+    for (const url of urls) {
+      await page.goto(url);
+      await expect(page.locator('h1')).toBeVisible();
+      expect.soft(await page.locator(TAPPED).evaluateAll(tooSmall), url).toEqual([]);
+      if (info.project.name === 'phone') continue; // the widths are set here
+      for (const width of [320, 414, 768, 980, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect.soft(await sideways(page), `${url} at ${width}`).toBe(0);
+      }
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
+  });
+}
+
 test('axe finds nothing while sources are weighed', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(SOURCE_STEPS[3]!);
@@ -54,7 +95,9 @@ test('axe finds nothing once two sources are weighed, or in the sheet', async ({
     await check(page, `${url} finished`);
   }
   await page.goto('/my-research/');
-  await page.locator('main a:has(h2)').click();
+  await page.locator('main a:has(h3)').click();
+  await expect(page.getByRole('article').first()).toBeVisible();
+  await expect(page).toHaveTitle(/INQUORA/);
   await check(page, 'sheet');
   await page.getByRole('button', { name: 'Sửa', exact: true }).click();
   await check(page, 'edit sheet');
@@ -73,7 +116,9 @@ test('axe finds nothing in the profile, its dialog or its edit form', async ({ p
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await finish(page);
   await page.goto('/my-research/');
-  await page.locator('main a:has(h2)').click();
+  await page.locator('main a:has(h3)').click();
+  await expect(page.getByRole('article').first()).toBeVisible();
+  await expect(page).toHaveTitle(/INQUORA/);
   await check(page, 'profile');
   await page.getByRole('button', { name: 'Xóa', exact: true }).click();
   await check(page, 'delete dialog');
@@ -231,10 +276,7 @@ test('tap targets are at least 44 pixels high', async ({ page }) => {
     await page.goto(url);
     await page.waitForLoadState('networkidle');
     if (url.startsWith(SOURCES)) await weigh(page);
-    const small = await page.locator('button:visible, a:visible, summary:visible, input:not([type=radio]):not([type=checkbox]):visible, textarea:visible, select:visible, .rate label:visible').evaluateAll((all) =>
-      all.filter((el) => el.getAttribute('href') !== '#main' && el.getBoundingClientRect().height < 43.5).map((el) => `${el.textContent} ${el.getBoundingClientRect().height}`),
-    );
-    expect.soft(small, url).toEqual([]);
+    expect.soft(await page.locator(TAPPED).evaluateAll(tooSmall), url).toEqual([]);
   }
 });
 

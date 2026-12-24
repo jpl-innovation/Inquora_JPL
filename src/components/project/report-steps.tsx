@@ -1,0 +1,431 @@
+'use client';
+
+import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { StillAsking } from '@/components/ui/still-asking';
+import { Note } from '@/components/worksheet/note';
+import { write } from '@/components/worksheet/reading';
+import { Part, WriteArea } from '@/components/worksheet/write-area';
+import { findings } from '@/content/knowledge-brief/lesson';
+import { sources } from '@/content/source-detective/sources';
+import { feasible, methods } from '@/content/stage-two/guide';
+import { sampleData, sampleNames } from '@/content/stage-two/sample';
+import { t } from '@/i18n/vi';
+import { plain, reference, sortRefs } from '@/lib/citation';
+import { correlation, pattern, show, summary, toNumber, toPoints, toRows } from '@/lib/data';
+import { goToPart } from '@/lib/focus';
+import { causeWord } from '@/lib/hints';
+import { columnNames, firstVersion, rowsOf, sections, setRows, studyFields, type Section } from '@/lib/project';
+import { listSaved } from '@/lib/storage';
+import type { Fields, SourceId } from '@/lib/types';
+import type { ToolProps } from './path-frame';
+import { ProjectChart } from './project-chart';
+import { ReportPaper } from './report-paper';
+
+const p = t.project;
+
+/** From a topic to a question the student can really answer. */
+export function Ask(props: ToolProps) {
+  const { draft, update } = props;
+  const [saved] = useState(() => listSaved().records.flatMap((r) => (r.kind === 'inquiry-profile' ? [r] : [])));
+  return (
+    <>
+      {saved.length > 0 && (
+        <details className="mb-8">
+          <summary className="link">{p.useSaved}</summary>
+          <ul className="mt-2 grid gap-3 md:grid-cols-2">
+            {saved.map((r) => (
+              <li key={r.id} className="judge">
+                <p lang={r.lang} className="font-semibold wrap-anywhere">
+                  {r.question}
+                </p>
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => {
+                    update({ texts: { ...draft.texts, topic: r.path[0].name.vi, problem: r.issue, population: r.population, context: r.context, question: r.question } });
+                    goToPart('question');
+                  }}
+                >
+                  {p.useThis}
+                  <span className="sr-only">: {r.question}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <div className="grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-2">
+        <WriteArea {...props} id="topic" ask={p.topic} rows={2} max={200} />
+        <WriteArea {...props} id="problem" ask={p.problem} rows={2} />
+        <WriteArea {...props} id="population" ask={p.population} rows={2} max={300} />
+        <WriteArea {...props} id="context" ask={p.context} rows={2} max={300} />
+      </div>
+      <div className="panel cut tone-yellow mt-10">
+        <WriteArea {...props} id="question" ask={p.question} rows={3} max={400} />
+      </div>
+      <fieldset className="mt-12">
+        <legend>
+          <h2 className="section-title">{p.feasible}</h2>
+        </legend>
+        <p className="mt-3">{p.feasibleText}</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {feasible.map(({ id, name, meaning }) => (
+            <label key={id} className="tile">
+              <input type="checkbox" checked={Boolean(draft.picks[`can:${id}`])} onChange={(e) => update({ picks: { ...draft.picks, [`can:${id}`]: e.target.checked ? 'yes' : '' } })} />
+              <span>
+                <span className="block font-semibold">{name}</span>
+                <span className="text-base">{meaning}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </>
+  );
+}
+
+/** One row for each study, the same five things about all of them. */
+export function Literature(props: ToolProps) {
+  const { draft, update } = props;
+  const rows = rowsOf(draft, 'study');
+  const set = (next: Fields[]) => update(setRows(draft, 'study', next));
+  const sample = () =>
+    set((['journal', 'report', 'book'] as SourceId[]).map((id) => ({ source: plain(reference(findings[id].ref)), aim: '', method: findings[id].data, result: findings[id].found, limit: sources[id].limit })));
+  return (
+    <>
+      {rows.length === 0 && <p className="mb-4">{p.studiesEmpty}</p>}
+      {rows.length > 0 && (
+        <div className="matrix">
+          <div aria-hidden="true" className="matrix-head">
+            {studyFields.map((field) => (
+              <p key={field}>
+                <span className="block font-semibold">{p.fields[field].label}</span>
+                <span className="text-base">{p.fields[field].hint}</span>
+              </p>
+            ))}
+          </div>
+          {rows.map((row, i) => (
+            <fieldset key={i} className="matrix-row">
+              <legend className="font-semibold">{p.study(i + 1)}</legend>
+              {studyFields.map((field) => (
+                <div key={field}>
+                  <label htmlFor={`study-${i}-${field}`} className="matrix-label">
+                    {p.fields[field].label}
+                    <span className="sr-only">, {p.study(i + 1)}</span>
+                  </label>
+                  <textarea
+                    id={`study-${i}-${field}`}
+                    className="field"
+                    rows={4}
+                    maxLength={1000}
+                    value={row[field] ?? ''}
+                    onChange={(e) => set(rows.map((r, at) => (at === i ? { ...r, [field]: e.target.value } : r)))}
+                  />
+                </div>
+              ))}
+              <button type="button" className="link" onClick={() => set(rows.filter((_, at) => at !== i))}>
+                {p.removeStudy}
+                <span className="sr-only">: {p.study(i + 1)}</span>
+              </button>
+            </fieldset>
+          ))}
+        </div>
+      )}
+      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-2">
+        <button type="button" className="btn max-sm:w-full" onClick={() => set([...rows, {}])}>
+          {p.addStudy}
+        </button>
+        {rows.length === 0 && (
+          <button type="button" className="link" onClick={sample}>
+            {p.addSample}
+          </button>
+        )}
+      </div>
+      <Part id="columns" title={p.readColumns} text={p.readColumnsText}>
+        <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-3 lg:items-end">
+          {(['same', 'differ', 'gap'] as const).map((key) => (
+            <WriteArea key={key} {...props} id={key} ask={p[key]} rows={4} />
+          ))}
+        </div>
+      </Part>
+    </>
+  );
+}
+
+/** The method, and a plan clear enough for somebody else to repeat. */
+export function Method(props: ToolProps) {
+  const { draft, update } = props;
+  return (
+    <>
+      <fieldset>
+        <legend>
+          <h2 className="section-title">{p.method.label}</h2>
+        </legend>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          {methods.map(({ id, name, vi, meaning, fits }) => (
+            <label key={id} className="tile">
+              <input type="radio" name="method" checked={draft.picks.method === id} onChange={() => update({ picks: { ...draft.picks, method: id } })} />
+              <span>
+                <span lang="en" className="voice-3 font-head text-2xl leading-none">
+                  {name}
+                </span>{' '}
+                {vi}
+                <span className="mt-1.5 block">{meaning}</span>
+                <span className="mt-1.5 block text-base">{fits}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Part id="canvas" title={p.canvas} text={p.canvasText}>
+        <div className="canvas mt-6">
+          {(['who', 'measure', 'tool', 'steps', 'ethics'] as const).map((key) => (
+            <WriteArea key={key} {...props} id={key} ask={key === 'steps' ? p.stepsField : p[key]} rows={4} max={2000} />
+          ))}
+        </div>
+        <p className="mt-5 max-w-[66ch]">{p.askTeacher}</p>
+      </Part>
+    </>
+  );
+}
+
+const MOST = 200;
+/** A small spreadsheet: type or paste two columns, look at them, then say what they show. */
+export function Data(props: ToolProps) {
+  const { draft, update } = props;
+  const names = columnNames(draft);
+  const kept = rowsOf(draft, 'data');
+  const rows = kept.length < 5 ? [...kept, ...Array.from({ length: 5 - kept.length }, () => ({}) as Fields)] : kept;
+  const [full, setFull] = useState(false);
+  const table = useRef<HTMLTableElement>(null);
+  const set = (next: Fields[]) => {
+    setFull(next.length > MOST);
+    return setRows(draft, 'data', next.slice(0, MOST));
+  };
+  const points = toPoints(kept);
+  const ys = kept.flatMap((row) => toNumber(row.y) ?? []);
+  const wrong = kept.filter((row) => row.y?.trim() && toNumber(row.y) === null).length;
+  const stats = summary(ys);
+  const r = correlation(points);
+  const view = draft.picks.view || (points.length > 2 || !kept.length ? 'scatter' : 'groups');
+
+  function paste(event: ClipboardEvent, at: number) {
+    const text = event.clipboardData.getData('text');
+    if (!/[\t\n]/.test(text.trim())) return; // one cell: the browser does it
+    event.preventDefault();
+    const fresh = toRows(text);
+    const title = fresh[0] && toNumber(fresh[0].y) === null && fresh.length > 1 && toNumber(fresh[1]!.y) !== null ? fresh.shift()! : null; // a first line of column names
+    update({ ...set([...rows.slice(0, at), ...fresh, ...rows.slice(at + fresh.length)]), ...(title && { texts: { ...draft.texts, xName: title.x, yName: title.y } }) });
+  }
+  function down(event: KeyboardEvent<HTMLInputElement>, at: number, column: 'x' | 'y') {
+    if (event.key !== 'Enter' && event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    table.current?.querySelector<HTMLInputElement>(`#cell-${at + (event.key === 'ArrowUp' ? -1 : 1)}-${column}`)?.focus();
+  }
+
+  return (
+    <>
+      <div className="grid grid-cols-1 items-start gap-x-12 gap-y-10 lg:grid-cols-[25rem_minmax(0,1fr)]">
+        <section aria-labelledby="sheet-title">
+          <h2 id="sheet-title" className="section-title">
+            {p.sheetTitle}
+          </h2>
+          <p className="mt-3">{p.sheetText}</p>
+          {draft.picks.sample && <Note>{p.sampleOn}</Note>}
+          <div className="mt-5 grid grid-cols-2 gap-2 pl-12">
+            {([['xName', p.columnX, sampleNames.x], ['yName', p.columnY, sampleNames.y]] as const).map(([key, label, example]) => (
+              <div key={key} className="flex flex-col">
+                <label htmlFor={key} className="mb-1 text-base font-semibold">
+                  {label}
+                </label>
+                <textarea id={key} rows={2} maxLength={80} placeholder={example} className="field mt-auto min-h-[84px]" value={draft.texts[key] ?? ''} onChange={(e) => write(props, key)(e.target.value.replaceAll('\n', ' '))} />
+              </div>
+            ))}
+          </div>
+          <div className="cells mt-3" tabIndex={-1}>
+            <table ref={table}>
+              <colgroup>
+                <col className="w-12" />
+                <col />
+                <col />
+              </colgroup>
+              <thead className="sr-only">
+                <tr>
+                  <td />
+                  <th scope="col">{names.x}</th>
+                  <th scope="col">{names.y}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, i) => (
+                  <tr key={i}>
+                    <th scope="row" aria-label={p.row(i + 1)}>
+                      {i + 1}
+                    </th>
+                    {(['x', 'y'] as const).map((column) => (
+                      <td key={column}>
+                        <input
+                          id={`cell-${i}-${column}`}
+                          aria-label={`${names[column]}, ${p.row(i + 1)}`}
+                          autoComplete="off"
+                          maxLength={60}
+                          value={row[column] ?? ''}
+                          onPaste={(e) => paste(e, i)}
+                          onKeyDown={(e) => down(e, i, column)}
+                          onChange={(e) => update(set(rows.map((r, at) => (at === i ? { ...r, [column]: e.target.value } : r))))}
+                        />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-x-7">
+            <button type="button" className="link" onClick={() => update(set([...rows, ...Array.from({ length: 5 }, () => ({}))]))}>
+              {p.addRows}
+            </button>
+            {kept.some((row) => row.x || row.y) ? (
+              <button type="button" className="link" onClick={() => window.confirm(p.clearSure) && update({ ...set([]), picks: { ...draft.picks, sample: '' } })}>
+                {p.clearRows}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="link"
+                onClick={() =>
+                  update({
+                    ...set(sampleData.map(([x, y]) => ({ x: String(x), y: String(y) }))),
+                    texts: { ...draft.texts, xName: sampleNames.x, yName: sampleNames.y },
+                    picks: { ...draft.picks, sample: 'yes' },
+                  })
+                }
+              >
+                {p.sampleRows}
+              </button>
+            )}
+          </div>
+          <div role="status">
+            {full && <Note>{p.max}</Note>}
+            {wrong > 0 && <Note>{p.notNumbers(wrong)}</Note>}
+          </div>
+        </section>
+
+        <section aria-labelledby="see-title" className="lg:sticky lg:top-6">
+          <h2 id="see-title" className="section-title">
+            {p.seeTitle}
+          </h2>
+          <fieldset className="mt-4">
+            <legend className="sr-only">{p.view}</legend>
+            <div className="flex flex-wrap gap-2">
+              {(['scatter', 'groups'] as const).map((id) => (
+                <label key={id} className="choice min-h-[48px] px-4">
+                  <input type="radio" name="view" className="sr-only" checked={view === id} onChange={() => update({ picks: { ...draft.picks, view: id } })} />
+                  <span className="font-semibold leading-tight">{p.views[id]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="judge mt-4">{view === 'scatter' && ys.length > 0 && points.length === 0 ? <p>{p.needNumbers}</p> : <ProjectChart draft={draft} kind={view} />}</div>
+          {stats && (
+            <>
+              <h3 className="mt-7 text-xl">{p.statsOf(names.y)}</h3>
+              <dl className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(96px,1fr))] gap-x-4 gap-y-3">
+                {(Object.keys(p.stats) as (keyof typeof p.stats)[]).map((key) => (
+                  <div key={key}>
+                    <dt className="text-base">{p.stats[key]}</dt>
+                    <dd className="voice-3 font-head text-4xl leading-none">{show(stats[key])}</dd>
+                  </div>
+                ))}
+              </dl>
+              {r !== null && (
+                <>
+                  <p className="mt-6 text-lg font-semibold">{p.patterns[pattern(r)]}</p>
+                  <p className="mt-1 text-base">{p.r(show(r, 2))}</p>
+                </>
+              )}
+            </>
+          )}
+        </section>
+      </div>
+      <WriteArea {...props} id="reading" ask={p.reading} rows={4} max={2000} className="mt-12 max-w-[50rem]" />
+    </>
+  );
+}
+
+const count = (text = '') => text.trim().split(/\s+/).filter(Boolean).length;
+/** The report, one section after another, starting from what the earlier steps already hold. */
+export function Write(props: ToolProps) {
+  const { draft, update } = props;
+  const [said, setSaid] = useState('');
+  const [refs] = useState(() => {
+    const saved = listSaved().records.flatMap((r) => (r.kind === 'citation-record' ? r.list : []));
+    return [...new Set(sortRefs(saved).map((ref) => plain(reference(ref))))];
+  });
+  const text = (id: Section) => draft.texts[`r:${id}`]?.trim() ?? '';
+  const ready = Object.fromEntries(sections.flatMap((id) => (text(id) ? [] : [[`r:${id}`, firstVersion(draft, id)]])).filter(([, x]) => x));
+  const cause = causeWord(text('results'));
+  const unused = refs.filter((ref) => !text('references').includes(ref));
+  return (
+    <div className="grid grid-cols-1 items-start gap-x-14 gap-y-10 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <nav aria-label={p.preview} className="lg:sticky lg:top-6">
+        <ul className="grid max-lg:grid-cols-2">
+          {sections.map((id) => (
+            <li key={id} className="flex min-h-[44px] items-center gap-3">
+              <StillAsking done={Boolean(text(id))} />
+              <button type="button" lang="en" className="link" onClick={() => goToPart(`r:${id}`)}>
+                {p.sections[id].name}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {Object.keys(ready).length > 0 && (
+          <button
+            type="button"
+            className="btn mt-5 w-full"
+            onClick={() => {
+              update({ texts: { ...draft.texts, ...ready } });
+              setSaid(p.brought);
+            }}
+          >
+            {p.bringAll}
+          </button>
+        )}
+        <p role="status" className="mt-3">
+          {said}
+        </p>
+      </nav>
+      <div>
+        <div className="grid grid-cols-1 gap-10">
+          {sections.map((id) => {
+            const { name, vi, hint } = p.sections[id];
+            const first = ready[`r:${id}`];
+            return (
+              <WriteArea key={id} {...props} id={`r:${id}`} ask={{ label: `${name} (${vi})`, hint }} rows={id === 'title' ? 2 : 6} max={id === 'title' ? 300 : 12_000}>
+                <div className="flex flex-wrap items-center justify-between gap-x-6">
+                  {first ? (
+                    <button type="button" className="link" onClick={() => write(props, `r:${id}`)(first)}>
+                      {p.bring}
+                      <span className="sr-only">: {name}</span>
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="text-base text-soft">{p.words(count(draft.texts[`r:${id}`]))}</span>
+                </div>
+                {id === 'results' && cause && <Note>{p.causeInResults(cause)}</Note>}
+                {id === 'references' && unused.length > 0 && (
+                  <button type="button" className="link" onClick={() => write(props, 'r:references')([text('references'), ...unused].filter(Boolean).join('\n'))}>
+                    {p.useRefs}
+                  </button>
+                )}
+              </WriteArea>
+            );
+          })}
+        </div>
+        <h2 className="section-title mt-16">{p.preview}</h2>
+        <ReportPaper draft={draft} className="mt-6" />
+      </div>
+    </div>
+  );
+}

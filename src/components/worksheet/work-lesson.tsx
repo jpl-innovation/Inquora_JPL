@@ -1,0 +1,107 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import type { Tone } from '@/components/art/cover';
+import { AiGuide } from '@/components/lesson/ai-guide';
+import { ExercisePage } from '@/components/lesson/exercise-page';
+import { LessonShell, useLesson } from '@/components/lesson/lesson-shell';
+import { SaveBox } from '@/components/lesson/save-box';
+import { SelfCheck } from '@/components/lesson/self-check';
+import { useDraft, type DraftOf } from '@/components/lesson/use-draft';
+import { Video } from '@/components/lesson/video';
+import { SaveProblem } from '@/components/ui/save-problem';
+import type { LessonContent } from '@/content/lesson-type';
+import { t } from '@/i18n/vi';
+import { aiWorkPrompt } from '@/lib/ai-prompt';
+import { doneWorkSteps, stepOf } from '@/lib/lesson';
+import { works } from '@/lib/save';
+import { emptyWork } from '@/lib/storage';
+import type { MilestoneSlug, WorkDraft, WorkKind } from '@/lib/types';
+import { workTitle } from '@/lib/worksheet';
+import { WorkConcepts, WorkIntro, WorkReflection } from './reading';
+
+type Tool = (props: DraftOf<WorkDraft>) => ReactNode;
+type Props = { slug: MilestoneSlug; kind: WorkKind; name: string; tone: Tone; content: LessonContent; Case: () => ReactNode; Tool: Tool };
+
+/** Lessons 3 to 5: the same eight steps, with a case study and a practice tool of their own. */
+export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Props) {
+  const work = works[kind];
+  const { draft, update, replace, problem, retry } = useDraft(work, 'lesson');
+  const lesson = useLesson(slug, name, content.titles);
+  const { step, go, progress, note } = lesson;
+  const props = { draft, update };
+  const made = workTitle(kind, draft);
+  const c = t.workCheck;
+
+  return (
+    <>
+      <LessonShell lesson={lesson} tone={tone} done={doneWorkSteps(kind, progress, draft)}>
+        {step === 'intro' && <WorkIntro {...props} lesson={content} />}
+        {step === 'video' && <Video video={content.video} />}
+        {step === 'concepts' && <WorkConcepts concepts={content.concepts} />}
+        {step === 'case-study' && <Case />}
+        {step === 'simulation' && <Tool {...props} />}
+        {step === 'self-assessment' && (
+          <>
+            <p className="max-w-[66ch]">{made ? c.lead : c.none}</p>
+            {!made && (
+              <button type="button" className="link mb-8" onClick={() => go('simulation')}>
+                {c.go}
+              </button>
+            )}
+            {made && (
+              <div className="panel cut tone-ink my-8">
+                <h2 className="font-body text-base font-normal">{t.works[kind].name}</h2>
+                <p className="voice-3 mt-1 line-clamp-6 font-head text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)] leading-[1.18] wrap-anywhere">{made}</p>
+              </div>
+            )}
+            <SelfCheck rubric={content.rubric} scores={draft.scores} onChange={(scores) => update({ scores })} />
+            <AiGuide prompt={aiWorkPrompt(kind, draft)} />
+          </>
+        )}
+        {step === 'reflection' && <WorkReflection {...props} ask={content.reflection} now={made} />}
+        {step === 'save' && (
+          <>
+            <p className="mb-8 max-w-[66ch]">{t.works[kind].lead}</p>
+            <SaveBox
+              work={work}
+              draft={draft}
+              label={made}
+              tone={tone}
+              madeIn="lesson"
+              savedId={progress.savedId}
+              onSaved={(record) => note({ savedId: record.id, completedAt: progress.completedAt ?? record.updatedAt })}
+              onFix={(gap) => go(stepOf(gap), gap)}
+              onNew={() => {
+                replace(emptyWork());
+                note({ savedId: null });
+                go('intro');
+              }}
+            />
+          </>
+        )}
+      </LessonShell>
+      <SaveProblem why={problem} onRetry={retry} />
+    </>
+  );
+}
+
+/** The tool of a lesson on its own, with a self-check that can be skipped. */
+export function WorkExercise({ kind, tone, start, content, Tool }: Pick<Props, 'kind' | 'tone' | 'content' | 'Tool'> & { start: string }) {
+  return (
+    <ExercisePage work={works[kind]} title={content.titles.simulation} tone={tone} label={(draft) => workTitle(kind, draft)} fresh={emptyWork} start={start}>
+      {(props) => (
+        <>
+          <Tool {...props} />
+          <section aria-labelledby="self-check" className="mt-16">
+            <h2 id="self-check" className="section-title">
+              {t.workCheck.exercise}
+            </h2>
+            <p className="mt-3 mb-8 max-w-[66ch]">{t.workCheck.exerciseLead}</p>
+            <SelfCheck rubric={content.rubric} scores={props.draft.scores} onChange={(scores) => props.update({ scores })} />
+          </section>
+        </>
+      )}
+    </ExercisePage>
+  );
+}

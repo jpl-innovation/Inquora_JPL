@@ -5,33 +5,36 @@ import { useMemo } from 'react';
 import { useInBrowser } from '@/components/ui/browser';
 import { StillAsking } from '@/components/ui/still-asking';
 import { t } from '@/i18n/vi';
-import { keptSteps, type LessonSlug } from '@/lib/lesson';
-import { emptyLesson, readLesson, STEPS } from '@/lib/storage';
+import { keptSteps } from '@/lib/lesson';
+import { emptyLesson, readLesson, stepsOf } from '@/lib/storage';
+import type { MilestoneSlug } from '@/lib/types';
 
 /** Progress and the one Continue button. Shows a new student's version until saved progress can be read. */
-export function ContinueLesson({ slug }: { slug: LessonSlug }) {
+export function ContinueLesson({ slug, name }: { slug: MilestoneSlug; name: string }) {
   const h = t.home;
+  const steps = stepsOf(slug);
   const ready = useInBrowser();
   const { lesson, done } = useMemo(() => {
-    const lesson = ready ? readLesson(slug) : emptyLesson();
+    const lesson = ready ? readLesson(slug) : emptyLesson(stepsOf(slug));
     return { lesson, done: ready ? keptSteps(slug, lesson) : [] };
   }, [ready, slug]);
-  const fresh = done.length === 0 && lesson.step === 'intro';
+  const fresh = done.length === 0 && lesson.step === steps[0];
   const finished = lesson.completedAt !== null;
   return (
     <>
       <div className="flex gap-3" aria-hidden="true">
-        {STEPS.map((step) => (
+        {steps.map((step) => (
           <StillAsking key={step} done={finished || done.includes(step)} />
         ))}
       </div>
       <p className="mt-2.5 flex flex-wrap gap-x-6">
-        <span>{finished ? h.finished : h.progress(done.length, STEPS.length)}</span>
+        <span>{finished ? h.finished : h.progress(done.length, steps.length)}</span>
         {!fresh && <span className="text-soft">{h.minutes(Math.floor(lesson.seconds / 60))}</span>}
       </p>
       <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
         <Link href={`/milestones/${slug}/`} className="btn max-sm:w-full">
           {finished ? h.reopen : fresh ? h.begin : h.continue}
+          <span className="sr-only">: {name}</span>
         </Link>
         {!fresh && !finished && <span>{h.nextUp(t.steps[lesson.step])}</span>}
       </p>

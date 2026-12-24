@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 
-type Props = { text: string; label: string; done: string; failed: string };
+type Props = { text: string; label: string; done: string; failed: string; plain?: boolean };
 
 /** Copies text. Where the browser refuses, shows the text already selected instead. */
-export function CopyButton({ text, label, done, failed }: Props) {
+export function CopyButton({ text, label, done, failed, plain }: Props) {
   const [result, setResult] = useState<'' | 'done' | 'failed'>('');
   async function copy() {
     try {
@@ -17,7 +17,7 @@ export function CopyButton({ text, label, done, failed }: Props) {
   }
   return (
     <div>
-      <button type="button" className="btn btn-quiet" onClick={copy}>
+      <button type="button" className={plain ? 'link' : 'btn btn-quiet'} onClick={copy}>
         {label}
       </button>
       <p role="status" className="mt-2 empty:hidden">

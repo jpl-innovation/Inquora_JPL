@@ -1,4 +1,4 @@
-import { expect, finish, finishSheet, line, LESSON, next, rate, SOURCES, test, weigh } from './helpers.ts';
+import { book, expect, finish, finishSheet, line, LESSON, next, rate, SOURCES, test, weigh } from './helpers.ts';
 
 const TITLE = 'Dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ của học sinh THPT';
 
@@ -41,7 +41,7 @@ test('a new student goes from Home to a saved sheet, then edits and deletes it',
   await expect(page.getByText('Đã lưu thay đổi.')).toBeVisible();
   await page.reload();
   await expect(sheet).toContainText('Học sinh tự khai nên có thể nhớ sai.');
-  await expect(sheet.getByRole('listitem').filter({ hasText: 'Accuracy' })).toContainText('1/4 Yếu');
+  await expect(sheet.getByRole('listitem').filter({ hasText: 'Accuracy' }).first()).toContainText('1/4 Yếu');
   await page.goto(`${SOURCES}?step=simulation`);
   await expect(page.getByLabel('Nguồn bạn chọn còn thiếu gì?')).toHaveValue('Học sinh tự khai nên có thể nhớ sai.');
   await page.goto('/home/');
@@ -151,8 +151,8 @@ test('both lessons keep their own work, side by side in My Research', async ({ p
   const after = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
   for (const [key, value] of before) expect(after[key], key).toBe(value);
   await page.goto('/my-research/');
-  await expect(page.getByRole('listitem').filter({ hasText: 'Inquiry Profile' })).toHaveCount(1);
-  await expect(page.getByRole('listitem').filter({ hasText: 'Source Evaluation Sheet' })).toHaveCount(1);
+  await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
+  await expect(book(page, 'Source Evaluation Sheet')).toHaveCount(1);
   await page.goto(`${LESSON}?step=save`);
   await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
 });
