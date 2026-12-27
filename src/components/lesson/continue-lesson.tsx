@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { useInBrowser } from '@/components/ui/browser';
+import { Peek } from '@/components/ui/logo';
 import { StillAsking } from '@/components/ui/still-asking';
 import { t } from '#words';
 import { keptSteps } from '@/lib/lesson';
@@ -33,6 +34,7 @@ export function ContinueLesson({ slug, name }: { slug: MilestoneSlug; name: stri
       </p>
       <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
         <Link href={`/milestones/${slug}/`} className="btn max-sm:w-full">
+          <Peek />
           {finished ? h.reopen : fresh ? h.begin : h.continue}
           <span className="sr-only">: {name}</span>
         </Link>

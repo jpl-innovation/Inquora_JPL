@@ -42,8 +42,17 @@ export function SiteNav() {
           </ul>
           <Glide at=".here" now={place} line={3} follow="span" />
         </nav>
-        <LanguageSwitch />
-        <ThemeSwitch />
+        <div className="tools">
+          <LanguageSwitch />
+          <ThemeSwitch />
+          <Link href="/settings/" aria-label={t.settings.title} title={t.settings.title} aria-current={path === '/settings/' ? 'page' : undefined} className="icon-button sliders">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" stroke="currentColor" strokeWidth="2.4">
+              <path d="M1.5 7.5h21M1.5 16.5h21" />
+              <circle className="slide" cx="8" cy="7.5" r="3.4" />
+              <circle className="slide back" cx="16" cy="16.5" r="3.4" />
+            </svg>
+          </Link>
+        </div>
       </div>
     </header>
   );

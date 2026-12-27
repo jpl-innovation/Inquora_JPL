@@ -1,12 +1,13 @@
 import type { Page } from '@playwright/test';
 import { expect, finish, LESSON, next, SOURCES, test, weigh } from './helpers.ts';
 
-const KINDS = '.btn, .link, .brand, nav a, .tab, .book, .tile, .node, .source-card, .rate label, .line, .letter, .field, summary';
-const PLACES = ['/', '/home/', '/simulation/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`];
+const KINDS = '.btn, .link, .brand, nav a, .languages [aria-pressed="false"], .icon-button, .tab, .book, label.tile, button.node, .choice, .step-button, .mtree-branch, .mtree-node, .ex-list button, .piece h3 button, .hard-word, .source-card, .rate label, .line, .letter, .field, summary';
+const PLACES = ['/', '/home/', '/simulation/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/simulation/question-mission/', '/simulation/report-explorer/', '/settings/'];
 /** How many things move by themselves. What is tied to the scroll stands still when the page does. */
 const moving = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline).length);
 const sliding = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition-new')))).toBe(true);
-const settled = (page: Page) => expect.poll(() => moving(page)).toBe(0);
+/** Everything has come to rest. What never stops, a classmate's blink, does not count. */
+const settled = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline && a.effect!.getTiming().iterations !== Infinity).length)).toBe(0);
 
 /** One visible control of every kind on the page, marked so that it can be found again. */
 async function oneOfEach(page: Page) {
@@ -18,6 +19,19 @@ async function oneOfEach(page: Page) {
     return found.map((e, i) => ({ i, name: `${e.tagName}.${e.className} ${e.textContent!.trim().slice(0, 24)}` }));
   }, KINDS);
 }
+
+/** The part of two pictures that is clearly not the same. */
+const changed = (page: Page, a: Buffer, b: Buffer) => page.evaluate(async (pictures) => {
+  const [one, two] = await Promise.all(pictures.map(async (data) => {
+    const image = await createImageBitmap(new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))]));
+    const pen = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+    pen.drawImage(image, 0, 0);
+    return pen.getImageData(0, 0, image.width, image.height).data;
+  }));
+  let count = 0;
+  for (let i = 0; i < one!.length; i += 4) if (Math.abs(one![i]! - two![i]!) + Math.abs(one![i + 1]! - two![i + 1]!) + Math.abs(one![i + 2]! - two![i + 2]!) > 24) count++;
+  return count / (one!.length / 4);
+}, [a.toString('base64'), b.toString('base64')]);
 
 for (const url of PLACES) {
   const open = async (page: Page) => {
@@ -41,6 +55,26 @@ for (const url of PLACES) {
         expect.soft(await box(), name).toEqual(before);
       }
     }
+  });
+
+  test(`pointing at a control changes what is seen: ${url}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'there is no pointer to rest on a phone');
+    const weak: string[] = [];
+    for (const { i, name } of await open(page)) {
+      const control = page.locator(`[data-try="${i}"]`);
+      if (await control.evaluate((e) => e.matches('.field, [aria-current], :has(.here), [aria-pressed="true"], :has(:checked)'))) continue; // a box to write in only gets a darker edge
+      await control.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.mouse.move(0, 0);
+      await settled(page);
+      const { x, y, width, height } = (await control.boundingBox())!;
+      const clip = { x: Math.max(0, x - 8), y: Math.max(0, y - 8), width: width + 16, height: height + 16 };
+      const before = await page.screenshot({ clip });
+      await control.hover();
+      await page.waitForTimeout(300);
+      const seen = await changed(page, before, await page.screenshot({ clip }));
+      if (seen < 0.035) weak.push(`${name}: ${(seen * 100).toFixed(1)}%`);
+    }
+    expect(weak).toEqual([]);
   });
 
   test(`a press on the very edge still counts while the control is smaller: ${url}`, async ({ page }, info) => {

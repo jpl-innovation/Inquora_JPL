@@ -7,7 +7,7 @@ import { isDark, setTheme, watchTheme } from '@/lib/theme';
 export function ThemeSwitch() {
   const dark = useSyncExternalStore(watchTheme, isDark, () => false);
   return (
-    <button type="button" aria-pressed={dark} aria-label={t.nav.dark} title={t.nav.dark} className="sky-switch grid size-11 place-items-center" onClick={(e) => setTheme(!dark, e.currentTarget)}>
+    <button type="button" aria-pressed={dark} aria-label={t.nav.dark} title={t.nav.dark} className="icon-button sky-switch" onClick={(e) => setTheme(!dark, e.currentTarget)}>
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
         <mask id="moon">
           <rect width="24" height="24" fill="#fff" />

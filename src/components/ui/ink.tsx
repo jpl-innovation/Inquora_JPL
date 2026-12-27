@@ -10,9 +10,8 @@ export function Ink() {
     const place = (event: PointerEvent) => {
       const at = (event.target as Element).closest<HTMLElement>(event.type === 'pointerdown' ? PICKED : '.btn');
       if (!at || (event.type !== 'pointerdown' && at.contains(event.relatedTarget as Node | null))) return;
-      const box = at.getBoundingClientRect();
-      at.style.setProperty('--ink-x', `${event.clientX - box.left}px`);
-      at.style.setProperty('--ink-y', `${event.clientY - box.top}px`);
+      if (event.type === 'pointerout' && at.getAnimations({ subtree: true }).length) return; // half drawn: it would jump
+      at.style.setProperty('--ink-x', `${event.clientX - at.getBoundingClientRect().left}px`);
     };
     const events = ['pointerover', 'pointerout', 'pointerdown'] as const;
     for (const name of events) document.addEventListener(name, place, { passive: true });

@@ -1,3 +1,21 @@
+/** The eyes alone, looking over the top edge of a main button when it is pointed at (styles/motion.css). */
+export function Peek() {
+  return (
+    <span className="peek" aria-hidden="true">
+      <svg viewBox="0 0 46 24" width="46" height="24" stroke="#14231f" strokeWidth="2.5">
+        <g fill="#fff">
+          <circle cx="12" cy="13" r="10.5" />
+          <circle cx="34" cy="13" r="10.5" />
+        </g>
+        <g fill="#e0a100">
+          <circle cx="15" cy="12" r="4.5" />
+          <circle cx="37" cy="12" r="4.5" />
+        </g>
+      </svg>
+    </span>
+  );
+}
+
 /** Curious: a Q with two eyes. The ring takes the colour of the words around it, the eyes are gold. Beside the name, so it is not read out. */
 export function Logo({ className }: { className?: string }) {
   return (

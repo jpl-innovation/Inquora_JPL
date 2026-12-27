@@ -34,19 +34,19 @@ function fill(box: HTMLElement, words: Part[][]) {
   );
 }
 
-/** Sets the question as large as its box allows, line by line, and moves it to its new width and weight. */
+/** Sets the question as large as its box allows, line by line. Its lines squeeze in from the width before (styles/class.css).
+ *  Never move the font's own width and weight: every frame draws all the letters again, which stops the page for up to half a second. */
 export function drawQuestion(el: HTMLElement, pieces: Piece[], level: Level, animate = true) {
   const box = el.parentElement!;
   const before = el.dataset.level === undefined ? null : VOICE[Number(el.dataset.level) as Level];
   const [stretch, weight] = VOICE[level];
   const changed = el.dataset.level !== String(level);
   const moves = animate && changed && before !== null && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const look = (s: number, w: number) => Object.assign(el.style, { fontStretch: `${s}%`, fontWeight: String(w) });
 
   el.classList.remove('done', 'long');
   el.classList.toggle('still', !moves);
-  el.style.transition = 'none';
-  look(stretch, weight);
+  Object.assign(el.style, { fontStretch: `${stretch}%`, fontWeight: String(weight) });
+  if (before) el.style.setProperty('--was', String(before[0] / stretch));
 
   const words = toWords(pieces);
   el.replaceChildren(
@@ -64,7 +64,7 @@ export function drawQuestion(el: HTMLElement, pieces: Piece[], level: Level, ani
   };
   let low = 20;
   if (fits(low)) {
-    for (let high = 150, i = 0; i < 10; i++) {
+    for (let high = 150, i = 0; i < 8; i++) {
       const middle = (low + high) / 2;
       if (fits(middle)) low = middle;
       else high = middle;
@@ -94,10 +94,7 @@ export function drawQuestion(el: HTMLElement, pieces: Piece[], level: Level, ani
     fill(el, words);
   }
 
-  if (moves) look(before[0], before[1]);
-  void el.offsetWidth; // apply the start state before the transition is switched on
-  el.style.transition = '';
-  look(stretch, weight);
+  void el.offsetWidth; // the marker starts from nothing
   el.classList.toggle('done', level === 3);
   el.dataset.level = String(level);
 }

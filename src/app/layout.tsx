@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Be_Vietnam_Pro, Bricolage_Grotesque } from 'next/font/google';
-import Link from 'next/link';
 import { Ink } from '@/components/ui/ink';
 import { SiteNav } from '@/components/ui/site-nav';
 import { Pages } from '@/components/ui/turn';
@@ -41,9 +40,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               {t.site.name}
             </p>
             <p>{t.site.meaning}</p>
-            <Link href="/settings/" className="footer-link">
-              {t.settings.title}
-            </Link>
           </div>
         </footer>
         <Ink />

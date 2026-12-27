@@ -1,0 +1,78 @@
+/* A notebook that is pointed at is pulled off the shelf: it rises and opens, its first page slides out, a ribbon pops up,
+   and the picture on the cover does its own job once. The others step back. The link itself stays where it is. */
+.book { position: relative; perspective: 1100px; perspective-origin: 50% 100%; }
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 2px 3px 2px 2px;
+  border-radius: 3px 12px 12px 3px;
+  background: repeating-linear-gradient(transparent 0 26px, var(--color-sky) 26px 27.5px) 0 14px, #fff;
+  box-shadow: inset 0 0 0 1.5px #14231f4d;
+  transform-origin: 0 100%;
+}
+.book::after {
+  content: "";
+  position: absolute;
+  left: 13%;
+  bottom: calc(100% - 10px);
+  z-index: -1;
+  width: 20px;
+  height: 34px;
+  background: var(--color-coral);
+  clip-path: polygon(0 0, 50% 26%, 100% 0, 100% 100%, 0 100%);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.book { isolation: isolate; }
+.book .cover { transform-origin: 0 50%; }
+.book:active .cover { transform: translateY(-6px) rotateY(-16deg); }
+
+.book:focus-visible .cover, .open-book:has(.btn:focus-visible) .now-book .cover { transform: translateY(-14px) rotateY(-27deg); }
+.book:focus-visible::before, .open-book:has(.btn:focus-visible) .now-book::before { transform: translate(9px, -14px) rotate(2.5deg); }
+.book:focus-visible::after, .open-book:has(.btn:focus-visible) .now-book::after { transform: translate(9px, -14px); }
+.shelf:has(.book:focus-visible) .book:not(:focus-visible) { opacity: 0.55; }
+@media (hover: hover) {
+  .book:hover .cover, .open-book:has(.btn:hover) .now-book .cover { transform: translateY(-14px) rotateY(-27deg); }
+  .book:hover::before, .open-book:has(.btn:hover) .now-book::before { transform: translate(9px, -14px) rotate(2.5deg); }
+  .book:hover::after, .open-book:has(.btn:hover) .now-book::after { transform: translate(9px, -14px); }
+  .book:hover:active .cover { transform: translateY(-8px) rotateY(-18deg); }
+  .shelf:has(.book:hover) .book:not(:hover) { opacity: 0.55; }
+}
+
+.a-write, .a-pop, .a-grow, .a-swell { transform-box: fill-box; transform-origin: 50% 50%; }
+.a-write { transform-origin: 0 50%; }
+.a-grow { transform-origin: 50% 100%; }
+.a-beam { transform-origin: 156px 52px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .book { transition: opacity 0.24s 0.04s; }
+  .book .cover, .book::before { transition: transform 0.42s var(--ease-settle); }
+  .book::before { transition-duration: 0.5s; }
+  .book::after { transition: transform 0.2s ease-out; }
+  .book:is(:hover, :focus-visible)::after, .open-book:has(.btn:is(:hover, :focus-visible)) .now-book::after { transition: transform 0.4s var(--ease-spring) 0.14s; }
+
+  :is(.book:is(:hover, :focus-visible), .open-book:has(.btn:is(:hover, :focus-visible)) .now-book) {
+    .a-write, .a-grow, .a-pop, .a-hop, .a-drop, .a-swell, .a-search, .a-beam, .a-pan {
+      animation: var(--does) var(--for, 0.45s) var(--ease-settle) calc(0.12s + var(--n, 0) * var(--apart, 0.09s)) backwards;
+    }
+    .a-write { --does: a-write; }
+    .a-grow { --does: a-grow; }
+    .a-pop { --does: a-pop; --apart: 0.05s; animation-timing-function: var(--ease-spring); }
+    .a-hop { --does: a-hop; --for: 0.55s; --apart: 0.14s; }
+    .a-drop { --does: a-drop; --for: 0.5s; --apart: 0.05s; }
+    .a-swell { --does: a-swell; --for: 0.5s; --n: 4; }
+    .a-search { --does: a-search; --for: 1s; animation-timing-function: var(--ease-turn); }
+    .a-beam { --does: a-beam; --for: 1s; animation-timing-function: ease-in-out; }
+    .a-pan { --does: a-pan; --for: 1s; animation-timing-function: ease-in-out; }
+  }
+  @keyframes a-write { from { transform: scaleX(0); } }
+  @keyframes a-grow { from { transform: scaleY(0); } }
+  @keyframes a-pop { from { transform: scale(0); } }
+  @keyframes a-hop { 40% { translate: 0 -30px; } }
+  @keyframes a-drop { 45% { translate: 0 26px; } }
+  @keyframes a-swell { 45% { transform: scale(1.24); } }
+  @keyframes a-search { 30% { translate: -34px 74px; } 62% { translate: 22px 40px; } }
+  /* the ends of the beam are 100 from its middle, so a pan moves as far as the beam's sine says */
+  @keyframes a-beam { 28% { transform: rotate(-14deg); } 56% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); } }
+  @keyframes a-pan { 28% { translate: 0 calc(var(--way) * 24px); } 56% { translate: 0 calc(var(--way) * -10px); } 80% { translate: 0 calc(var(--way) * 5px); } }
+}

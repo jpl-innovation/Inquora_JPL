@@ -11,6 +11,7 @@
 @import "../styles/mission-sheet.css" layer(components);
 @import "../styles/mission-chart.css" layer(components);
 @import "../styles/motion.css" layer(components);
+@import "../styles/books.css" layer(components);
 @import "../styles/theory.css" layer(components);
 @import "../styles/header.css" layer(components);
 @import "../styles/dark.css" layer(components);
@@ -162,8 +163,8 @@
     box-decoration-break: clone;
   }
   .btn {
-    --ink: var(--color-green-deep); /* what spreads over it, and the words on that */
-    --on-ink: #fff;
+    --ink: var(--color-yellow); /* what is drawn over it when it is pointed at, and the words on that */
+    --on-ink: var(--color-night);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -193,9 +194,9 @@
     text-decoration: underline 1.5px;
     text-underline-offset: 5px;
   }
+  .tone-yellow .btn { --ink: #fff; }
   :is(.tone-green, .tone-ink) .btn {
     --ink: #fff;
-    --on-ink: var(--color-night);
     border-color: var(--color-yellow);
     background: var(--color-yellow);
     color: var(--color-night);

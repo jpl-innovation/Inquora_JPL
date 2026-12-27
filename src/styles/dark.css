@@ -47,7 +47,7 @@
   }
   /* the words on them, and on everything that has turned yellow */
   html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster),
-  html[data-theme="dark"] :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked)) {
+  html[data-theme="dark"] :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked), :is(label.tile, .source-card, .rate label, .choice):not(:has(:disabled)):active, button.node:active) {
     --color-ink: #14231f;
     --wake: #ffc83d;
     --color-soft: #46534f;
@@ -61,7 +61,6 @@
   /* a green button is lost on a coloured field in the dark */
   html[data-theme="dark"] :is(.tone-yellow, .tone-sky, .tone-mint) .btn:not(.btn-quiet, .slip *) {
     --ink: #fff;
-    --on-ink: var(--color-night);
     border-color: var(--color-yellow);
     background: var(--color-yellow);
     color: var(--color-night);
@@ -78,7 +77,7 @@
 [data-theme="dark"] .sky-switch .rays { transform: rotate(45deg) scale(0.3); opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sky-switch :is(circle, path) { transition: transform 0.6s var(--ease-spring), opacity 0.25s; }
+  .sky-switch :is(circle, path) { transition: transform 0.6s var(--ease-spring), rotate 0.5s var(--ease-spring), opacity 0.25s; }
   /* The new look spreads over the page from the switch, like the ink of a button. */
   html[data-changing]::view-transition-old(root) { display: block; mix-blend-mode: normal; }
   html[data-changing]::view-transition-new(root) { mix-blend-mode: normal; animation: flood 0.5s var(--ease-turn) both; }

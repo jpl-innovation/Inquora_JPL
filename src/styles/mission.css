@@ -80,7 +80,6 @@
 @media screen { html[data-theme="dark"] .mate-face { --head: #4a7564; } } /* night on night cannot be seen */
 .me-stage { display: grid; place-items: end center; padding: 24px 12px 0; }
 .me-stage .mate-face { width: 160px; height: 160px; }
-.footer-link { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: 5px; }
 @media (prefers-reduced-motion: no-preference) {
   .me-stage .mate-face { transform-origin: 50% 100%; animation: hop 0.45s var(--ease-spring); }
   @keyframes hop { from { transform: translateY(14px) scale(1.06, 0.88); } }

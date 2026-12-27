@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ClassScene, Trio } from '@/components/art/students';
 import { LandingDemo } from '@/components/question-builder/landing-demo';
+import { Peek } from '@/components/ui/logo';
 import { Shelf } from '@/components/ui/shelf';
 import { milestones } from '#content/milestones';
 import { example, rubric } from '#content/question-builder/lesson';
@@ -52,6 +53,7 @@ export default function Landing() {
           <p className="band-lead">{l.lead}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-1">
             <Link href={LESSON} className="btn max-sm:w-full">
+              <Peek />
               {l.start}
             </Link>
             <a href="#ask" className="link text-ink">
@@ -110,6 +112,7 @@ export default function Landing() {
           </h2>
           <p className="band-lead">{l.closeText}</p>
           <Link href={LESSON} className="btn mt-7 max-sm:w-full">
+            <Peek />
             {l.closeAction}
           </Link>
         </div>

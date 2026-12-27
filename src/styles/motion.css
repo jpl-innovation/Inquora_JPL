@@ -2,10 +2,8 @@
    Pointing at something never changes the size or place of what is pointed at, only a layer inside it: a control that
    moves away from the pointer starts to flicker. */
 
-/* Ink spreads from the pointer. --ink-x and --ink-y are set by components/ui/ink.tsx. */
-@property --ink-r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-@property --ink-x { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
-@property --ink-y { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
+/* Yellow is drawn over a control like a highlighter, both ways from the pointer. --ink-x is set by components/ui/ink.tsx.
+   Only a transform moves, so the graphics card does it alone and it stays smooth while the page is busy with the press. */
 :where(.btn, .tile, .node, .source-card, .rate label, .choice) { position: relative; isolation: isolate; }
 :where(.btn, .tile, .node, .source-card, .rate label, .choice)::before {
   content: "";
@@ -15,16 +13,23 @@
   border-radius: inherit;
   background: var(--color-yellow);
   box-shadow: inset 0 0 0 2.5px var(--color-night);
-  clip-path: circle(var(--ink-r) at var(--ink-x) var(--ink-y));
+  transform: scaleX(0);
+  transform-origin: var(--ink-x, 50%) 50%;
 }
-:is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked))::before { --ink-r: 150%; }
-.btn::before { inset: -2px; background: var(--ink); box-shadow: none; }
-.btn:active::before { --ink-r: 150%; }
-.btn:active { color: var(--on-ink); }
+/* from the moment the finger is down, not when the page has answered */
+:is(label.tile, .source-card, .rate label, .choice):not(:has(:disabled)):active::before, button.node:active::before,
+:is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked))::before { transform: none; }
+.btn::before { inset: -2px; background: var(--ink); }
+.btn:is(:active, :focus-visible):not(:disabled, [aria-disabled="true"]) { color: var(--on-ink); }
+.btn:is(:active, :focus-visible):not(:disabled, [aria-disabled="true"])::before { transform: none; }
 @media (hover: hover) {
-  .btn:hover::before { --ink-r: 150%; }
-  .btn:hover { color: var(--on-ink); }
+  .btn:hover:not(:disabled, [aria-disabled="true"]) { color: var(--on-ink); }
+  .btn:hover:not(:disabled, [aria-disabled="true"])::before { transform: none; }
 }
+/* the two eyes of the logo look over the edge of a main button */
+.peek { position: absolute; bottom: calc(100% + 2px); left: 20px; width: 46px; height: 17px; overflow: clip; pointer-events: none; }
+.peek svg { display: block; transform: translateY(105%); }
+.btn:focus-visible .peek svg { transform: none; }
 
 /* What marks the current item glides to the next one: the edge in front leaves first, the edge behind catches up. */
 @property --l { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -76,25 +81,28 @@
   transform: scaleX(0);
   transform-origin: 100% 50%;
 }
-@media (hover: hover) {
-  .link:hover::after, .brand:hover::after, .line:hover::before { transform: none; transform-origin: 0 50%; }
-}
-
-/* A notebook opens on its spine and shows its first page. The page is always there, under the cover. */
-.book { position: relative; perspective: 1100px; perspective-origin: 50% 100%; }
-.book::before {
+/* and a marker behind them */
+.link:not(.inline)::before {
   content: "";
   position: absolute;
-  inset: 2px 3px 2px 2px;
-  border-radius: 3px 12px 12px 3px;
-  background: repeating-linear-gradient(transparent 0 26px, var(--color-sky) 26px 27.5px) 0 14px, #fff;
+  inset: 5px -8px;
+  z-index: -1;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.13;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
 }
-.book .cover { transform-origin: 0 50%; }
-.book:active .cover { transform: rotateY(-14deg); }
+.link { isolation: isolate; }
+:is(.link, .brand):focus-visible::after, .link:focus-visible::before { transform: none; transform-origin: 0 50%; }
 @media (hover: hover) {
-  .book:hover .cover, .open-book:has(.btn:hover) .now-book .cover { transform: rotateY(-31deg); }
-  .book:hover:active .cover { transform: rotateY(-22deg); }
+  .link:hover::after, .link:hover::before, .brand:hover::after, .line:hover::before { transform: none; transform-origin: 0 50%; }
 }
+
+/* A round button with a picture: a disc swells behind the picture and the picture answers in its own way. */
+.icon-button { display: grid; position: relative; isolation: isolate; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.icon-button::before { content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: 50%; background: currentColor; opacity: 0.16; transform: scale(0); }
+.icon-button:is(:focus-visible, [aria-current])::before { transform: none; }
 
 /* Something still open is an empty ring. Done, the ring fills from the middle and two eyes open. */
 .still .ring { fill: none; stroke: var(--color-ink); stroke-width: 3; }
@@ -105,10 +113,21 @@
 .still.done :is(.head, .wake) { transform: none; }
 
 @media (hover: hover) {
-  .node:hover > span:first-child, .source-card:not(:has(:disabled)):hover > :last-child { transform: translateX(5px); }
-  .rate label:hover .voice-3, .choice:hover .voice-3 { transform: translateY(-3px); }
-  .tab:not([aria-current]):hover::before { transform: scaleY(1.11); }
-  :is(.tab, .line):hover .still { transform: scale(1.14); }
+  /* a pale wash of the yellow that a press will bring, and the words step forward */
+  :is(button.node:not([aria-pressed="true"]), :is(label.tile, .choice, .rate label, .source-card):not(:has(:checked, :disabled)), .mtree-branch:not([aria-pressed="true"]), button.mtree-node,
+    .ex-list button:not([aria-pressed="true"]), .step-button:not(:disabled), .poster-tools button:not([aria-disabled="true"]), .piece:not([data-open]), .hard-word):hover {
+    background-color: color-mix(in srgb, var(--color-yellow) var(--wash, 34%), var(--color-sheet));
+  }
+  html[data-theme="dark"] { --wash: 20%; }
+  .node:hover > span:first-child, .source-card:not(:has(:disabled)):hover > :last-child { transform: translateX(8px); }
+  .rate label:hover .voice-3, .choice:hover .voice-3 { transform: translateY(-4px); }
+  :is(label.tile, .choice):hover > input { scale: 1.2; }
+  .tab:not([aria-current]):hover::before { transform: scaleY(1.16); }
+  :is(.tab, .line):hover .still { transform: scale(1.22); }
+  .letter:not([aria-pressed="true"]):hover { background: var(--color-yellow); color: var(--color-night); }
+  .icon-button:hover::before { transform: none; }
+  .btn:hover .peek svg { transform: none; }
+  .book-button:hover svg { transform: scale(1.18) rotate(-7deg); }
   .field:hover { border-color: var(--color-ink); }
 }
 
@@ -120,7 +139,7 @@
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice) { --press: 0.97; }
   :is(label.tile, .source-card, .line) { --press: 0.985; }
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line) {
-    transition: scale 0.42s var(--ease-spring), color 0.22s 0.03s, box-shadow 0.22s;
+    transition: scale 0.42s var(--ease-spring), color 0.2s 0.04s, background-color 0.18s, box-shadow 0.22s;
   }
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line):active {
     scale: var(--press);
@@ -128,25 +147,26 @@
   }
   :is(.btn, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line):active::after,
   .link:active::before { content: ""; position: absolute; inset: -8px; z-index: -1; }
+  .link:active::before { border: solid transparent; border-width: 13px 0; background-clip: padding-box; }
   .source-card:has(:disabled) { --press: 1; }
   label > input { transition: scale 0.42s var(--ease-spring); }
   label:active > input { scale: 0.82; }
   .field { transition: border-color 0.2s; }
 
-  :where(.btn, .tile, .node, .source-card, .rate label, .choice)::before {
-    transition: --ink-r 0.45s var(--ease-ink), --ink-x 0.45s var(--ease-ink), --ink-y 0.45s var(--ease-ink);
-  }
-  .btn:is(:hover, :active)::before,
-  :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked))::before {
-    transition: --ink-r 0.6s var(--ease-ink);
-  }
+  :where(.btn, .tile, .node, .source-card, .rate label, .choice)::before { transition: transform 0.34s var(--ease-turn); }
+  .btn::before { transition-duration: 0.28s; }
+  .peek svg { transition: transform 0.2s ease-in; }
+  .btn:is(:hover, :focus-visible) .peek svg { transition: transform 0.42s var(--ease-spring) 0.16s; }
+  .book-button svg { transition: transform 0.42s var(--ease-spring); }
+  .icon-button::before { transition: transform 0.32s var(--ease-settle); }
+  :is(.mtree-branch, .mtree-node, .ex-list button, .step-button, .poster-tools button, .piece, .hard-word) { transition: background-color 0.18s, box-shadow 0.18s; }
 
   .glide[data-way="right"] { transition: --e 0.24s var(--ease-ink), --l 0.4s var(--ease-turn); }
   .glide[data-way="left"] { transition: --l 0.24s var(--ease-ink), --e 0.4s var(--ease-turn); }
 
-  .link::after, .brand::after { transition: transform 0.5s var(--ease-ink); }
+  .link::before, .link::after, .brand::after { transition: transform 0.4s var(--ease-settle); }
+  .link::after { transition-delay: 0.05s; }
   .line::before { transition: transform 0.45s var(--ease-ink); }
-  .book .cover { transition: transform 0.65s var(--ease-ink); }
   .node > span:first-child, .source-card > :last-child, .rate label .voice-3, .choice .voice-3 { transition: transform 0.45s var(--ease-ink); }
   .tab::before { transition: transform 0.35s var(--ease-spring); }
   .still { transition: transform 0.42s var(--ease-spring); }
@@ -169,12 +189,12 @@
     @starting-style { scale: 0 1; }
   }
   .rate label {
-    transition: scale 0.42s var(--ease-spring), box-shadow 0.22s, opacity 0.25s, translate 0.45s var(--ease-ink);
+    transition: scale 0.42s var(--ease-spring), background-color 0.18s, box-shadow 0.22s, opacity 0.25s, translate 0.45s var(--ease-ink);
     @starting-style { opacity: 0; translate: 0 -12px; }
   }
-  .rate label:not(:active):nth-of-type(2) { transition-delay: 0s, 0s, 0.04s, 0.04s; }
-  .rate label:not(:active):nth-of-type(3) { transition-delay: 0s, 0s, 0.08s, 0.08s; }
-  .rate label:not(:active):nth-of-type(4) { transition-delay: 0s, 0s, 0.12s, 0.12s; }
+  .rate label:not(:active):nth-of-type(2) { transition-delay: 0s, 0s, 0s, 0.04s, 0.04s; }
+  .rate label:not(:active):nth-of-type(3) { transition-delay: 0s, 0s, 0s, 0.08s, 0.08s; }
+  .rate label:not(:active):nth-of-type(4) { transition-delay: 0s, 0s, 0s, 0.12s, 0.12s; }
   /* Written in from the left. Nothing is clipped once it is there. */
   .swap { animation: write 0.35s var(--ease-turn) backwards; }
   @keyframes write {

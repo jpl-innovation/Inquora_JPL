@@ -36,6 +36,8 @@
   display: flex;
   align-items: center;
   min-height: 300px;
+  overflow-x: clip; /* a line is wider for a moment while it squeezes in */
+  overflow-clip-margin: 8px;
 }
 .ask.two .qbox {
   min-height: 236px;
@@ -48,9 +50,6 @@
   text-wrap: balance;
   overflow-wrap: normal; /* so a word that is too long is noticed when the size is chosen */
   visibility: hidden;
-  transition:
-    font-stretch 0.5s var(--ease-settle),
-    font-weight 0.5s var(--ease-settle);
 }
 .q[data-level] {
   visibility: visible;
@@ -73,6 +72,11 @@
   padding-right: 0.08em;
   background: linear-gradient(var(--color-marker), var(--color-marker)) 0 72% / 0% 58% no-repeat;
   white-space: nowrap;
+  transform-origin: 0 50%;
+  animation: squeeze 0.45s var(--ease-settle) calc(var(--i) * 0.05s) backwards;
+}
+@keyframes squeeze {
+  from { opacity: 0; transform: scaleX(var(--was, 1)); }
 }
 .q.done .ln {
   background-size: 100% 58%;
@@ -80,6 +84,7 @@
 }
 .q.still .ln {
   transition: none;
+  animation: none;
 }
 .under {
   margin-top: 10px;
@@ -343,5 +348,6 @@
   .room *,
   .room *::before {
     transition: none !important;
+    animation: none !important;
   }
 }
