@@ -1,4 +1,5 @@
-// The only file that touches the student's work in localStorage (the look is in theme.ts). Swap this one for a database later.
+// The only file that touches the student's work in the browser (the look is in theme.ts, and keep.ts says which box it goes in). Swap this one for a database later.
+import { box as place, ours, tellAnswer } from './keep.ts';
 import { MISSIONS } from './missions/ids.ts';
 import type {
   Choice, ExerciseId, ExerciseProgress, Feedback, Fields, Hair, Highlight, InquiryProfile, LessonProgress, LessonStep, Me, MilestoneSlug, Path, PathSlug, QuestionDraft, Ratings, ReadResult, SavedOutput, Score, Shirt,
@@ -34,7 +35,7 @@ const emptyExercise = (): ExerciseProgress => ({ savedId: null, finishedAt: null
 function read<T>(key: string, parse: (data: unknown) => T | null): ReadResult<T> {
   let raw: string | null;
   try {
-    raw = localStorage.getItem(PREFIX + key);
+    raw = place().getItem(PREFIX + key);
   } catch {
     return { ok: false, why: 'blocked' };
   }
@@ -51,7 +52,7 @@ function read<T>(key: string, parse: (data: unknown) => T | null): ReadResult<T>
 
 function write(key: string, data: unknown): WriteResult {
   try {
-    localStorage.setItem(PREFIX + key, JSON.stringify({ v: VERSION, data }));
+    place().setItem(PREFIX + key, JSON.stringify({ v: VERSION, data }));
     return { ok: true };
   } catch (e) {
     return { ok: false, why: e instanceof DOMException && /quota/i.test(e.name) ? 'full' : 'blocked' };
@@ -64,7 +65,7 @@ function readOr<T>(key: string, parse: (data: unknown) => T | null, empty: () =>
   if (got.ok) return { value: got.value ?? empty(), blocked: false };
   if (got.why === 'unreadable') {
     try {
-      localStorage.setItem(`${PREFIX}damaged:${key}`, localStorage.getItem(PREFIX + key)!);
+      place().setItem(`${PREFIX}damaged:${key}`, place().getItem(PREFIX + key)!);
     } catch {
       // no room for a copy; starting fresh is all that is left
     }
@@ -235,7 +236,7 @@ export const writeHighlights = (page: MilestoneSlug, all: Highlight[]) => write(
 /** As it is kept, so that a page can tell whether it changed. */
 export function rawHighlights(page: MilestoneSlug): string {
   try {
-    return localStorage.getItem(`${PREFIX}highlights:${page}`) ?? '';
+    return place().getItem(`${PREFIX}highlights:${page}`) ?? '';
   } catch {
     return '';
   }
@@ -259,7 +260,8 @@ export const writeMe = (me: Me) => write('me', me);
 /** Takes everything of the student out of this browser. The look of the site stays. */
 export function eraseAll(): WriteResult {
   try {
-    for (const key of Object.keys(localStorage)) if (key.startsWith(PREFIX) && key !== `${PREFIX}theme`) localStorage.removeItem(key);
+    for (const place of [localStorage, sessionStorage]) for (const key of ours(place)) if (key !== `${PREFIX}theme`) place.removeItem(key);
+    tellAnswer(); // the answer went too, so the question is asked again
     return { ok: true };
   } catch {
     return { ok: false, why: 'blocked' };
@@ -270,7 +272,7 @@ export const readSaved = (id: string) => read(SAVED + id, toSaved);
 export const writeSaved = (record: SavedOutput) => write(SAVED + record.id, record);
 export function deleteSaved(id: string): WriteResult {
   try {
-    for (const key of [SAVED, 'feedback:', 'versions:']) localStorage.removeItem(PREFIX + key + id);
+    for (const key of [SAVED, 'feedback:', 'versions:']) place().removeItem(PREFIX + key + id);
     return { ok: true };
   } catch {
     return { ok: false, why: 'blocked' };
@@ -280,7 +282,7 @@ export function deleteSaved(id: string): WriteResult {
 /** Every saved record, newest first. Each is stored on its own, so a damaged one cannot take the rest with it. */
 export function listSaved(): { records: SavedOutput[]; damaged: number; blocked: boolean } {
   try {
-    const ids = Object.keys(localStorage).filter((k) => k.startsWith(PREFIX + SAVED)).map((k) => k.slice((PREFIX + SAVED).length));
+    const ids = Object.keys(place()).filter((k) => k.startsWith(PREFIX + SAVED)).map((k) => k.slice((PREFIX + SAVED).length));
     const all = ids.map(readSaved);
     const records = all.flatMap((r) => (r.ok && r.value ? [r.value] : []));
     records.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
@@ -317,11 +319,11 @@ export function readItem(key: string, raw: unknown): unknown {
 export function allItems(): Record<string, unknown> | null {
   try {
     const all: Record<string, unknown> = {};
-    for (const name of Object.keys(localStorage)) {
+    for (const name of Object.keys(place())) {
       const key = name.startsWith(PREFIX) ? name.slice(PREFIX.length) : '';
       if (!readerOf(key)) continue;
       try {
-        all[key] = JSON.parse(localStorage.getItem(name)!);
+        all[key] = JSON.parse(place().getItem(name)!);
       } catch {
         // damaged: another browser could not read it either
       }
@@ -335,18 +337,20 @@ export function allItems(): Record<string, unknown> | null {
 /** Writes all of it, or none of it: when there is no room left, everything goes back to how it was. */
 export function writeAll(items: Map<string, unknown>): WriteResult {
   const before = new Map<string, string | null>();
+  let here: Storage | undefined; // one box from start to end, whatever is in it on the way
   for (const [key, data] of items) {
     let result: WriteResult;
     try {
-      before.set(key, localStorage.getItem(PREFIX + key));
+      here ??= place();
+      before.set(key, here.getItem(PREFIX + key));
       result = write(key, data);
     } catch {
       result = { ok: false, why: 'blocked' };
     }
     if (result.ok) continue;
     try {
-      for (const name of before.keys()) localStorage.removeItem(PREFIX + name); // first make room again
-      for (const [name, raw] of before) if (raw !== null) localStorage.setItem(PREFIX + name, raw);
+      for (const name of before.keys()) here?.removeItem(PREFIX + name); // first make room again
+      for (const [name, raw] of before) if (raw !== null) here?.setItem(PREFIX + name, raw);
     } catch {
       // blocked: nothing was written either
     }

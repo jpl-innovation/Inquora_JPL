@@ -80,7 +80,7 @@ const mission: Mission = {
               why: 'Cột hợp để so sánh các nhóm, nhưng chưa phải lựa chọn tốt nhất cho mục tiêu của câu này.',
             },
             { id: 'line', text: 'Biểu đồ đường (Line graph)', right: true, why: 'Các ngày có thứ tự thời gian, đường cho thấy lên và xuống.' },
-            { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: 'Phút trung bình của từng ngày không phải là phần của một tổng thể cần cho xem.' },
+            { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: 'Số phút trung bình mỗi ngày không phải là một phần của cùng một tổng thể.' },
             { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Scatter plot cần hai con số đo trên từng người.' },
           ],
         },
@@ -128,7 +128,7 @@ const mission: Mission = {
             {
               id: 'line',
               text: 'Biểu đồ đường (Line graph)',
-              why: 'Nối các em lại thành đường ngụ ý em này dẫn sang em kia. Mỗi em là một điểm riêng.',
+              why: 'Mỗi điểm biểu diễn số liệu của một học sinh. Nối các điểm lại dễ khiến người xem tưởng đây là những lần đo liên tiếp của cùng một người.',
             },
             { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: 'Biểu đồ tròn chỉ dùng khi các phần cộng thành một tổng thể.' },
             { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', right: true, why: 'Hai biến đều là số, mỗi điểm là một học sinh.' },
@@ -175,7 +175,7 @@ const mission: Mission = {
           id: 'q6',
           question: 'Muốn so sánh tỷ lệ ngủ kém giữa ba nhóm, nên dùng dạng nào?',
           options: [
-            { id: 'bar', text: 'Biểu đồ cột (Bar chart)', right: true, why: 'Ba tỷ lệ thuộc ba nhóm khác nhau, không cộng thành 100%, nên dùng cột.' },
+            { id: 'bar', text: 'Biểu đồ cột (Bar chart)', right: true, why: 'Mỗi tỷ lệ được tính riêng cho một nhóm. Dùng biểu đồ cột để so sánh các tỷ lệ này vì chúng không phải là các phần của cùng một tổng thể 100%.' },
             { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Đường nối ngụ ý có thứ tự hoặc liên tục. Số liệu này có như vậy không?' },
             { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: '20%, 35,7% và 62,5% cộng lại hơn 100%: mỗi số tính trên một nhóm riêng.' },
             { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Scatter plot cần hai con số đo trên từng người.' },
@@ -189,14 +189,14 @@ const mission: Mission = {
       title: 'Dựng một biểu đồ trung thực',
       say: {
         who: 'linh',
-        text: 'Giờ đến biểu đồ thật sự lên poster. Mọi mục đang để trống. Thử cả lựa chọn mà bạn nghi là chưa ổn để xem bản vẽ đổi thế nào.',
+        text: 'Giờ bạn hãy tạo biểu đồ để đưa lên poster. Các mục đều đang để trống. Thử cả những lựa chọn bạn còn phân vân rồi xem biểu đồ thay đổi thế nào.',
       },
       blocks: [
         {
           type: 'chart',
           id: 'chart',
           title: 'Chart Builder: dựng biểu đồ cho poster',
-          text: 'Nhiệm vụ: cho phần Results (kết quả) của poster, giờ ngủ trung bình khác nhau thế nào giữa ba nhóm thời gian dùng máy? Bản vẽ làm đúng theo lựa chọn của bạn, kể cả khi chưa ổn.',
+          text: 'Hãy vẽ biểu đồ cho phần Results (kết quả) của poster để so sánh số giờ ngủ trung bình giữa ba nhóm có thời gian dùng máy khác nhau. Biểu đồ sẽ hiển thị theo lựa chọn của bạn, kể cả khi lựa chọn đó chưa phù hợp.',
           made: 'Số liệu giả định',
           table: {
             caption: 'Số liệu giả định của ba nhóm',
@@ -252,7 +252,7 @@ const mission: Mission = {
                 {
                   id: 'poor',
                   text: 'Tỷ lệ ngủ kém',
-                  why: 'Một kết quả khác cũng đáng vẽ, nhưng câu hỏi hỏi giờ ngủ trung bình.',
+                  why: 'Tỷ lệ ngủ kém cũng đáng chú ý, nhưng ở đây bạn cần so sánh số giờ ngủ trung bình.',
                   values: [20, 35.7, 62.5],
                 },
                 { id: 'hours', text: 'Giờ ngủ trung bình', right: true, why: 'Đúng điều câu hỏi muốn so sánh.', values: [7.4, 6.8, 5.9] },
@@ -286,7 +286,7 @@ const mission: Mission = {
               options: [
                 { id: 'short', text: 'Nhóm', why: 'Nhóm theo cái gì, đơn vị nào?' },
                 { id: 'full', text: 'Thời gian dùng máy trước khi ngủ (phút)', right: true, why: 'Có tên và đơn vị.' },
-                { id: 'none', text: '(để trống)', why: 'Ba nhãn 30, 60 không còn nghĩa nếu thiếu đơn vị.', blank: true },
+                { id: 'none', text: '(để trống)', why: 'Nếu thiếu đơn vị, người xem không biết 30 và 60 là phút hay giờ.', blank: true },
               ],
             },
             {
@@ -303,7 +303,7 @@ const mission: Mission = {
         {
           type: 'write',
           id: 'caption',
-          label: 'Viết một câu chú thích đặt dưới biểu đồ',
+          label: 'Viết chú thích một câu cho biểu đồ',
           hint: 'Người xem cần thấy gì? Một hoặc hai câu.',
           tips: [
             'Nhóm nào ngủ nhiều nhất, ít nhất, hơn kém bao nhiêu giờ?',
@@ -316,7 +316,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'Mới có {word} chữ. Nói thêm nhóm nào khác nhóm nào, bao nhiêu giờ.' },
           ],
           sample: {
-            text: 'Trong số liệu giả định này, nhóm dùng máy trên 60 phút trước khi ngủ ngủ trung bình 5,9 giờ, ít hơn 1,5 giờ so với nhóm dưới 30 phút.',
+            text: 'Trong bộ số liệu giả định này, nhóm dùng máy trên 60 phút trước khi đi ngủ có thời lượng ngủ trung bình là 5,9 giờ, ít hơn 1,5 giờ so với nhóm dùng máy dưới 30 phút.',
             why: 'Có số, có đơn vị, nói rõ là giả định và không nói nguyên nhân.',
           },
         },
@@ -332,6 +332,6 @@ const mission: Mission = {
       { label: 'Dạng mình chọn cho sáu bộ số liệu', of: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'] },
     ],
   },
-  close: 'Chọn biểu đồ theo điều người đọc cần thấy, và để trục nói thật.',
+  close: 'Chọn biểu đồ phù hợp với điều người đọc cần thấy. Đặt thang đo trên trục sao cho người xem thấy đúng mức chênh lệch giữa các nhóm.',
 };
 export default mission;

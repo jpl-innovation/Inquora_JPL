@@ -12,7 +12,7 @@ const mission: Mission = {
       id: 'meet',
       name: 'Meet it',
       title: 'What is this study about?',
-      say: { who: 'linh', text: 'Hi! The school newspaper asked our team to check a story: “Science proves social media makes students sleep badly.” It points to a study. I found the original, so let’s read it together.' },
+      say: { who: 'linh', text: 'Hi. The school newspaper asked our team to check a story: “Science proves social media makes students sleep badly.” It points to a study. I found the original, so let’s read it together.' },
       blocks: [
         { type: 'read', id: 'meet-read', paper: ['background', 'question'] },
         {
@@ -20,8 +20,8 @@ const mission: Mission = {
           id: 'about',
           question: 'What does this study mainly look at?',
           options: [
-            { id: 'timetable', text: 'How the school timetable affects grades.', why: 'The study is not about timetables or grades. Read the Research question again: which two things are put side by side?' },
-            { id: 'sleep', text: 'How using social media is related to teenagers’ sleep.', right: true, why: 'It looks at how using social media is related to bedtime and to how well teenagers feel they sleep, and whether parents’ rules change anything.', then: 'So this is the study the story talks about. Now let’s see how they did it.' },
+            { id: 'timetable', text: 'How the school timetable affects grades.', why: 'The study is not about timetables or grades. Read the Research Question again: which two things are being linked?' },
+            { id: 'sleep', text: 'How using social media is related to teenagers’ sleep.', right: true, why: 'The researchers looked at how social media use related to bedtime and how well students said they slept. They also checked whether parents’ rules changed those links.', then: 'So this is the study the story talks about. Now let’s see how they did it.' },
             { id: 'income', text: 'How parents’ income is related to their children’s education.', why: 'Parents do appear in the study, but through their rules before sleep, not their income.' },
           ],
         },
@@ -31,7 +31,7 @@ const mission: Mission = {
       id: 'inspect',
       name: 'Method',
       title: 'How did they do the study?',
-      say: { who: 'khoi', text: 'The method is my part. You know who took part and how they answered. But one thing is missing before we can say who this [[sample|sample]] speaks for.' },
+      say: { who: 'khoi', text: 'I’m looking at the method. You know who took part and how they answered. We need one more detail to judge who this [[sample|sample]] might represent.' },
       blocks: [
         {
           type: 'read',
@@ -44,7 +44,7 @@ const mission: Mission = {
             ['Design', '[[Longitudinal|longitudinal]], asked twice, one year apart'],
             ['How data was collected', 'A questionnaire that students [[answered themselves|self-report]]'],
           ],
-          source: 'Shortened from the Methods of the original',
+          source: 'Shortened from the Methods section of the original study',
         },
         {
           type: 'ask',
@@ -52,7 +52,7 @@ const mission: Mission = {
           who: 'khoi',
           question: 'What else would help you understand the sample better?',
           options: [
-            { id: 'chosen', text: 'How the participants were chosen.', right: true, why: 'How people were chosen tells you how much they are like other teenagers, and whether the results may apply anywhere else.', then: 'I looked it up in the original. They came from six secondary schools and answered on a computer during school hours. One school withdrew along the way. So this is not every teenager, and certainly not students in Vietnam.' },
+            { id: 'chosen', text: 'How the participants were chosen.', right: true, why: 'Knowing how the researchers chose the participants helps you judge how similar they are to other teenagers and whether the results might apply elsewhere.', then: 'I looked it up in the original. They came from six secondary schools and answered on a computer during school hours. One school withdrew along the way. So we cannot assume the results apply to all young people or to students in Vietnam.' },
             { id: 'opinion', text: 'Whether the authors like social media.', why: 'That might be interesting, but it does not tell you who was asked.' },
             { id: 'apps', text: 'Which apps the students like most.', why: 'That is another question about social media. It does not tell you how this group was chosen.' },
           ],
@@ -63,14 +63,14 @@ const mission: Mission = {
       id: 'evidence',
       name: 'Evidence',
       title: 'Is that what the evidence says?',
-      say: { who: 'an', text: 'I drafted a sentence for the post. Can you put it next to the two real results for me? Does the evidence hold it up?' },
+      say: { who: 'an', text: 'I drafted a sentence for the post. Can you compare it with the two findings and see whether the evidence supports it?' },
       blocks: [
         {
           type: 'read',
           id: 'evidence-read',
           title: 'Two results from the study',
           rows: [
-            ['Bedtime', 'Students who used social media more often tended to go to sleep later one year on. [[β|beta]] = 0.14, [[p|p-value]] < 0.001'],
+            ['Bedtime', 'At the follow-up a year later, students who had used social media more often tended to go to bed later. [[β|beta]] = 0.14, [[p|p-value]] < 0.001'],
             ['Sleep quality', 'How often they used social media did not predict how well they felt they slept one year on. Not [[statistically significant|significant]].'],
           ],
           source: 'Results 3.3, Table 2',
@@ -80,10 +80,10 @@ const mission: Mission = {
           type: 'ask',
           id: 'supported',
           who: 'an',
-          question: 'Do the results hold up this sentence?',
+          question: 'Do the results support this claim?',
           options: [
             { id: 'yes', text: 'Yes, that is what the results show.', why: 'Read the second row again. For sleep quality the study found no statistically significant relationship. And “proves … makes” is about a cause.' },
-            { id: 'no', text: 'No, the sentence goes further than the results.', right: true, why: 'The study only found that using social media often [[predicts|predict]] a later bedtime. For sleep quality it did not. Asking the same questions twice is also not enough to say that one causes the other.', then: 'Good thing I asked. I’ll change it to: “Students who use social media more often tend to go to sleep later one year on.”' },
+            { id: 'no', text: 'No, the sentence goes further than the results.', right: true, why: 'The study found that more frequent social media use [[predicts|predict]] a later bedtime. The result for sleep quality was not statistically significant. Asking the same questions twice is also not enough to say that one causes the other.', then: 'Good thing I asked. I’ll change it to: “In this study, students who used social media more often tended to go to bed later the following year.”' },
           ],
         },
       ],
@@ -99,7 +99,7 @@ const mission: Mission = {
           id: 'verdict-read',
           title: 'What we know so far',
           rows: [
-            ['Size', '2,021 teenagers, asked twice in one year'],
+            ['Size', '2,021 young people surveyed twice, one year apart'],
             ['Data', 'Students answered a questionnaire about themselves'],
             ['Found', 'Using social media more often goes together with a later bedtime'],
             ['Does not tell us', 'Whether one causes the other'],
@@ -112,7 +112,7 @@ const mission: Mission = {
           options: [
             { id: 'proves', text: 'The study proves that social media causes sleep problems in all teenagers.', why: 'Two words go too far: “causes” and “all”. The study found a relationship, in one group of Dutch students.' },
             { id: 'useless', text: 'The study cannot be trusted, because it only used a questionnaire.', why: 'Questionnaires have weak points, but that does not make them worthless. Asking more than two thousand students, twice, still tells us a lot.' },
-            { id: 'careful', text: 'The study has valuable evidence, but it must be read within the limits of its method.', right: true, why: 'A study with limits is still useful. A good reader can say both: what it shows, and what it does not show.', then: 'I’ll send this to the newspaper right away. Can you add a sentence in your own words?' },
+            { id: 'careful', text: 'The study gives us useful evidence, but we need to consider the limits of how the researchers collected it.', right: true, why: 'A study with limits is still useful. A good reader can say both: what it shows, and what it does not show.', then: 'I’ll send this to the newspaper right away. Can you add a sentence in your own words?' },
           ],
         },
         {
@@ -130,7 +130,7 @@ const mission: Mission = {
           ],
           good: 'No word seems to go too far. Read it aloud once and see whether a friend understands it.',
           sample: {
-            text: 'A study of 2,021 Dutch students shows that those who used social media more often tended to go to sleep later one year on. It does not tell us whether social media is the cause, and it did not find the same for sleep quality.',
+            text: 'In a study of 2,021 students in the Netherlands, those who used social media more often tended to go to bed later at the one-year follow-up. The study could not establish the cause and found no statistically significant link with sleep quality.',
             why: 'It says who was asked and what was found, and it stops where the evidence stops.',
           },
         },
@@ -144,7 +144,7 @@ const mission: Mission = {
       { label: 'My answer to the school newspaper', of: ['reply'] },
       { label: 'What the study looks at', of: ['about'] },
       { label: 'What else to know about the sample', of: ['missing'] },
-      { label: 'Is “social media makes students sleep badly” held up?', of: ['supported'] },
+      { label: 'Does the evidence support the claim that social media makes students sleep badly?', of: ['supported'] },
       { label: 'My verdict on the study', of: ['verdict'] },
     ],
   },

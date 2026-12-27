@@ -1,5 +1,6 @@
 import type { LessonWork, Lang } from '../lib/types.ts';
 import { mission, missionWorks } from './en-missions.ts';
+import { footer, keep } from './en-keep.ts';
 import { settings } from './en-settings.ts';
 import { tools } from './en-tools.ts';
 import type { Same } from './same-shape.ts';
@@ -9,6 +10,8 @@ import type { t as vi } from './vi.ts';
 export const t: Same<typeof vi> = {
   ...tools,
   mission,
+  footer,
+  keep,
   settings,
   lang: 'en' as Lang,
   locale: 'en-GB',
@@ -32,7 +35,7 @@ export const t: Same<typeof vi> = {
     start: 'Start learning',
     try: 'Try asking a class',
     demoTitle: 'Try asking class 10A1',
-    demoText: 'This class is made up. If your question is unclear, the class asks you back. If it is clear enough, all 40 students answer.',
+    demoText: 'This class is made up. If your question is unclear, the class asks you to explain what you mean. If it is clear enough, all 40 students answer.',
     shelfTitle: 'Five notebooks, five skills',
     shelfText: 'Go from your first question to a short piece of writing with sources and evidence.',
     closeTitle: 'What are you curious about?',
@@ -146,7 +149,7 @@ export const t: Same<typeof vi> = {
     title: 'One example, three levels',
     lead: 'The same idea gets clearer as you go down. This is an example for learning, not a research result.',
     more: 'How can you tell?',
-    narrowingTitle: 'Three places to narrow',
+    narrowingTitle: 'Three ways to narrow your topic',
     example: (text: string) => `Example: ${text}`,
   },
   caseStudy: {
@@ -193,7 +196,7 @@ export const t: Same<typeof vi> = {
     all: 'All 40 students are ready. Your question names the factor, the result, who, and where or when.',
     others: [
       'Same question, another class. This time there is no clear pattern.',
-      'Now the dots go up again. Only real answers can show which is true.',
+      'This time, the dots slope upwards. Only real answers can show which pattern is actually true.',
       'Back to the first class. Three classes, three different results: that is why we need research.',
     ],
     questionNow: 'Your question now:',
@@ -203,7 +206,7 @@ export const t: Same<typeof vi> = {
 
   builder: {
     levels: ['Topic', 'Angle', 'Factor', 'Result'],
-    levelHints: ['What interests you?', 'From which side?', 'Something that can differ between people', 'What you want to know it is linked to'],
+    levelHints: ['What interests you?', 'From which angle?', 'Something that can differ between people', 'Which result might be linked to that factor?'],
     own: 'Write my own',
     ownLabel: (level: string) => `Your ${level.toLowerCase()}`,
     ownDone: 'Done',
@@ -214,11 +217,11 @@ export const t: Same<typeof vi> = {
     focusTitle: 'Research focus',
     focusText: 'Tell us three more things. The class answers when you stop typing.',
     population: { label: 'Population', hint: 'Population: who will you ask?', tips: ['Who exactly will you ask? Which grade?', 'Can you reach them?'], example: { en: 'Grade 10 students', vi: 'học sinh lớp 10' } },
-    context: { label: 'Context', hint: 'Context: where or when?', tips: ['At school, at home or some other time?', 'Is there a time period that matters?'], example: { en: 'during exam weeks', vi: 'trong tuần thi' } },
-    issue: { label: 'Specific issue', hint: 'Specific issue: what exactly are you looking at?', tips: ['What can differ between people?', 'What do you want to know it is linked to?'], example: 'use before bedtime and sleep quality', use: (text: string) => `Use: ${text}` },
+    context: { label: 'Context', hint: 'Context: where or when?', tips: ['At school, at home or somewhere else?', 'Is there a time period that matters?'], example: { en: 'during exam weeks', vi: 'trong tuần thi' } },
+    issue: { label: 'Specific issue', hint: 'Specific issue: what exactly are you looking at?', tips: ['What can differ between people?', 'What else might be linked to the factor you chose?'], example: 'use before bedtime and sleep quality', use: (text: string) => `Use: ${text}` },
     writeTitle: 'Write your question',
-    writeText: 'The large sentence above is a suggestion. Rewrite it your own way.',
-    causeNote: 'The suggestion says “related to” because a survey shows that two things go together. It does not prove that one causes the other.',
+    writeText: 'The sentence above is a suggestion. Rewrite it in your own words.',
+    causeNote: 'The suggestion uses “related to” because a survey can show a link between two things. That link alone cannot prove that one causes the other.',
     questionLabel: 'Your research question',
     questionTips: ['If a classmate reads it, do they know who to ask and what to ask?', 'Can it be answered with only “yes” or “no”?', 'Is there a word that people could understand differently?'],
     useSuggestion: 'Start from the suggestion',
@@ -247,9 +250,9 @@ export const t: Same<typeof vi> = {
     intro: 'Which source can you trust?',
     video: 'Three source types, five clues',
     concepts: 'Understand a source before using it',
-    'case-study': 'Good looks do not mean trust',
+    'case-study': 'Can you trust a site just because it looks professional?',
     simulation: 'Check two sources, pick one',
-    'self-assessment': 'Score how you judged',
+    'self-assessment': 'Rate how you evaluated the sources',
     reflection: 'Look back at how you search',
     save: 'Keep your source sheet',
   },
@@ -257,7 +260,7 @@ export const t: Same<typeof vi> = {
     credibility: 'Source credibility is how much you can rely on the information in a source.',
     lead: 'After this lesson, you can:',
     craap: 'Five clues to look for',
-    craapText: 'The CRAAP Test is five questions for checking a source.',
+    craapText: 'The CRAAP Test is five questions for checking a source, created by Sarah Blakeslee (Meriam Library, California State University, Chico).',
     firstLabel: 'When you need information, where do you go first?',
     firstHint: 'Be honest. You will read it again at the end. You can skip this.',
     firstPlaceholder: 'For example: search on Google and open the first result',
@@ -289,7 +292,7 @@ export const t: Same<typeof vi> = {
     any: 'All',
     years: { new: '2024 or later', old: 'Before 2024' },
     count: (n: number, picked: number) => `${n} ${n === 1 ? 'source' : 'sources'}. ${picked}/2 picked.`,
-    full: 'To change, unpick one source first.',
+    full: 'To choose a different source, deselect one first.',
     none: 'No sources match.',
     clear: 'Show all again',
     source: (i: number) => `Source ${'AB'[i]}`,
@@ -371,7 +374,7 @@ export const t: Same<typeof vi> = {
     declare: 'If you enter a competition, note which parts AI helped with and ask your teacher about the competition rules.',
     agesTitle: 'Which tool are you old enough to use?',
     ages: [
-      'ChatGPT: age 13 and up. Under 18 needs a parent’s permission.',
+      'ChatGPT: age 13 and up. If you are under 18, you need a parent’s permission.',
       'Gemini: needs a Google account. In Vietnam that is age 15 and up.',
       'Claude: age 18 and up.',
     ],
@@ -414,7 +417,7 @@ export const t: Same<typeof vi> = {
     'source-sheet': {
       name: 'Source Evaluation Sheet',
       title: 'Keep your source sheet',
-      lead: 'The Source Evaluation Sheet records two sources, your ten scores and why you picked one. Next time you search for real, you can open it and follow it.',
+      lead: 'The Source Evaluation Sheet records two sources, your ten scores and why you picked one. Next time you look for real sources, use this sheet as a guide.',
       exerciseTitle: 'Keep this sheet',
       again: 'Compare two other sources',
       missing: {
@@ -530,9 +533,9 @@ export const t: Same<typeof vi> = {
     lead: 'What you have saved.',
     privacy:
       'Your work is only in this browser, on this device. Anyone who can open this browser can see it. Clearing browsing data deletes it too, and Safari may delete it if you stay away for a long time. Download your work as a file to keep it.',
-    emptyText: 'Each lesson gives you one piece of work. When you save it, it appears on this page.',
+    emptyText: 'In each lesson, you create something you can save. Once you save it, it appears on this page.',
     portfolio: 'Learning Portfolio',
-    portfolioText: (n: number) => `The five pieces of work from Stage 1. You have ${n}/5.`,
+    portfolioText: (n: number) => `The five things you make in Stage 1. You have ${n}/5.`,
     missions: 'Missions you have done',
     missionsText: 'The research missions you finished and saved.',
     projects: 'Research Project Workspace',
@@ -555,7 +558,7 @@ export const t: Same<typeof vi> = {
     contents: 'Contents',
     print: 'Save as PDF or print',
     how: 'In the print window, choose “Save as PDF” in the printer box. Before you send it, check for private details you do not want to share.',
-    none: 'You have not saved any work yet. Save one in a lesson or a practice, then come back here.',
+    none: 'You have not saved any work yet. Save your work in a lesson or practice exercise, then come back here.',
   },
   carry: {
     title: 'Keep your own copy',
@@ -570,8 +573,8 @@ export const t: Same<typeof vi> = {
     found: 'What is in the file',
     added: 'Will be added',
     copies: 'Different from the one here, so it will be added as a second copy',
-    same: (n: number) => (n === 1 ? '1 piece of work is already here and stays as it is.' : `${n} pieces of work are already here and stay as they are.`),
-    drafts: (n: number) => (n === 1 ? '1 unfinished piece of work will be opened again.' : `${n} unfinished pieces of work will be opened again.`),
+    same: (n: number) => (n === 1 ? '1 item is already here and stays as it is.' : `${n} items are already here and stay as they are.`),
+    drafts: (n: number) => (n === 1 ? '1 draft will be reopened.' : `${n} drafts will be reopened.`),
     kept: (names: string) => `Unfinished work for ${names} is already here, so the one here is kept.`,
     unread: (n: number) => (n === 1 ? '1 item in the file could not be read, so it was skipped.' : `${n} items in the file could not be read, so they were skipped.`),
     safe: 'Work already here is not replaced or deleted. Only add your own file.',

@@ -22,6 +22,10 @@ npm start        # serves out/ at http://localhost:4173
 
 The finished site in `out/` is plain files, so any static host can serve it.
 
+## Whose work this is
+
+© 2026 JPL Innovation for the parts the team created. No licence is given to reuse the code. The study, the CRAAP Test, the fonts and the programs belong to others: `src/content/legal.ts` (the page `/credits/`) names them and `public/licences.txt` holds the licences. Add a line there whenever something new by somebody else is used.
+
 ## Publish it
 
 Every push to `main` checks, builds and publishes the site to GitHub Pages (`.github/workflows/publish.yml`). If a check fails, the site that is already online stays as it is.

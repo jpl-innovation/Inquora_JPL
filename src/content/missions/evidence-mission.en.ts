@@ -2,9 +2,9 @@ import type { Mission, Rule } from '../../lib/missions/type.ts';
 
 // Checks used by more than one box.
 const noCause: Rule = { rule: 'cause', say: 'You wrote “{word}”. That word is about cause, but the study only shows that one thing predicts the other. Try “goes with” or “predicts”.' };
-const noProve: Rule = { rule: 'like', re: "(?<!(not|n[’']t) )\\b(proves|proved|prove)\\b", say: '“{word}” is too strong. A survey asked twice “shows” or “finds”, it does not yet “prove”.' };
+const noProve: Rule = { rule: 'like', re: "(?<!(not|n[’']t) )\\b(proves|proved|prove)\\b", say: '“{word}” is too strong. Asking the same people twice can “show” a pattern, but that alone cannot “prove” it.' };
 const noAll: Rule = { rule: 'like', re: '\\b(all|every) (teen\\w*|adolescents?|students?|young people)|\\beveryone\\b|\\beverybody\\b', say: '“{word}” is wider than the group that was asked. They were secondary school students in the Netherlands.' };
-const noNoLink: Rule = { rule: 'like', re: '\\bno (link|relationship|connection|association)\\b|\\bnot (related|linked|connected)\\b', say: '“{word}” goes further than the result. The study only says one “did not predict” the other: not enough evidence, which is not the same as nothing to do with each other.' };
+const noNoLink: Rule = { rule: 'like', re: '\\bno (link|relationship|connection|association)\\b|\\bnot (related|linked|connected)\\b', say: '“{word}” goes further than the result. The study only says one “did not predict” the other. That means there was not enough evidence, not that the two have nothing to do with each other.' };
 
 const mission: Mission = {
   lesson: 'evidence-challenge',
@@ -18,17 +18,17 @@ const mission: Mission = {
       id: 'detective',
       name: 'Sort',
       title: 'What kind of sentence is this?',
-      say: { who: 'linh', text: 'Hi! Today you are our team’s analyst. I collected six sentences about a study on social media and sleep. Before we trust any of them, I need to know what kind of sentence each one is.' },
+      say: { who: 'linh', text: 'Hi. Today you’ll analyse six sentences about a study on social media and sleep. Before you decide whether to trust each one, work out what kind of statement it is.' },
       blocks: [
         {
           type: 'read',
           id: 'brief',
           title: 'Research brief',
           rows: [
-            ['The question', 'How are [[how often they use|frequency]] social media and [[problematic use|problematic]] related to bedtime and sleep quality? Do parents’ rules [[change|moderate]] that?'],
+            ['The question', 'How do [[frequency of use|frequency]] and [[problematic use|problematic]] of social media relate to bedtime and sleep quality? Do parents’ rules [[change|moderate]] either link?'],
             ['Who took part', '2,021 teenagers in the Netherlands, aged 11 to 17'],
             ['How', '[[Longitudinal|longitudinal]]: a computer questionnaire in February 2017 and February 2018'],
-            ['Three kinds of sentence', 'Fact: can be checked. Claim: needs evidence to hold it up. Opinion: the speaker’s judgement or wish'],
+            ['Three kinds of sentence', 'Fact: can be checked. Claim: needs evidence to back it up. Opinion: the speaker’s judgement or wish'],
           ],
           source: 'Van den Eijnden and others, 2021',
         },
@@ -56,10 +56,10 @@ const mission: Mission = {
     {
       id: 'match',
       name: 'Match',
-      title: 'Which evidence holds up the claim?',
-      say: { who: 'khoi', text: 'I pinned a claim on the board. Every card is about this study, but not every card holds the claim up. Can you sort them for me?' },
+      title: 'Which evidence supports the claim?',
+      say: { who: 'khoi', text: 'I pinned a claim on the board. Every card is about this study, but not every card supports the claim. Can you sort them for me?' },
       blocks: [
-        { type: 'read', id: 'claim-board', board: true, title: 'The claim to check', text: ['Teenagers who use social media more often are associated with later bedtimes.'] },
+        { type: 'read', id: 'claim-board', board: true, title: 'The claim to check', text: ['Among teenagers, using social media more often is associated with later bedtimes.'] },
         {
           type: 'sort',
           id: 'match-cards',
@@ -74,7 +74,7 @@ const mission: Mission = {
             { id: 'b', short: 'Card B', text: 'B. How often they used social media at the first survey significantly predicted a later bedtime one year later (β = 0.14, p < 0.001).', source: 'Results 3.3, Table 2', answer: ['direct'], why: 'The same two things as the claim, with numbers. This is direct evidence.' },
             { id: 'c', short: 'Card C', text: 'C. At the second survey, 81.8% of participants said they went to sleep at 10 p.m. or later.', source: 'Results, descriptive statistics', answer: ['context'], why: 'The card is about bedtime, but it does not compare heavy and light users. You cannot tell what bedtime goes with.' },
             { id: 'd', short: 'Card D', text: 'D. The study also looked at whether parents’ rules before sleep change the relationship between social media and sleep.', source: 'Introduction', answer: ['context'], why: 'This is another question the study asked. Asking a question is not yet a result.' },
-            { id: 'e', short: 'Card E', text: 'E. How often they used social media did not significantly predict their own rating of sleep quality at the second survey.', source: 'Results 3.3, Table 2', answer: ['scope'], why: 'This does not knock down the bedtime claim. It reminds you not to stretch it into “social media is related to every side of sleep”.' },
+            { id: 'e', short: 'Card E', text: 'E. How often they used social media did not significantly predict their own rating of sleep quality at the second survey.', source: 'Results 3.3, Table 2', answer: ['scope'], why: 'This does not knock down the bedtime claim. It reminds you not to stretch it into “social media is related to every aspect of sleep”.' },
           ],
         },
       ],
@@ -104,9 +104,9 @@ const mission: Mission = {
           who: 'an',
           question: 'Are these results automatically true for all teenagers?',
           options: [
-            { id: 'big', text: 'Yes, because the study asked more than two thousand people, which is a lot.', why: 'Many people make chance matter less, but they do not make the [[sample|sample]] like every teenager. Two thousand in one country is still one country.' },
+            { id: 'big', text: 'Yes, because the study asked more than two thousand people, which is a lot.', why: 'A larger [[sample|sample]] can reduce the role of chance. But even two thousand students from a few schools in one country may not represent young people everywhere.' },
             { id: 'limited', text: 'Not necessarily, because it asked a few schools in one country and many dropped out.', right: true, why: 'The sample is large but narrow. Those who dropped out also differed from those who stayed: older, using social media more often and going to sleep later.' },
-            { id: 'adults', text: 'No, because everyone who took part was an adult, so it says nothing about teenagers.', why: 'Participants were 11 to 17, all teenagers. Check the first row of the table.' },
+            { id: 'adults', text: 'No, because everyone who took part was an adult, so it says nothing about teenagers.', why: 'Participants were aged 11 to 17, so none were adults. Check the first row of the table.' },
           ],
         },
         {
@@ -115,7 +115,7 @@ const mission: Mission = {
           who: 'an',
           question: 'What is a weak point of questionnaires people answer about themselves?',
           options: [
-            { id: 'recall', text: 'Students may misremember or misdescribe their own habits and their sleep.', right: true, why: 'Nobody measured sleep with a device. The authors also suggest that later studies use more objective measures.' },
+            { id: 'recall', text: 'Students may remember their habits and sleep patterns incorrectly or report them inaccurately.', right: true, why: 'Nobody measured sleep with a device. The authors also suggest that later studies use more objective measures.' },
             { id: 'longitudinal', text: 'Questionnaires cannot be used in studies that follow people over time.', why: 'They can. This study handed one out twice, a year apart.' },
             { id: 'invalid', text: 'Self-reported numbers make the whole study worthless and unusable.', why: 'A weak point does not wipe out the value. We still use the results and say that students reported them.' },
           ],
@@ -170,7 +170,7 @@ const mission: Mission = {
           kinds: [
             { id: 'assoc', name: 'Prediction', vi: 'Association: go together' },
             { id: 'causal', name: 'Cause', vi: 'Causation: one brings about the other' },
-            { id: 'none', name: 'Not significant', vi: 'No prediction found' },
+            { id: 'none', name: 'Not significant', vi: 'Not enough evidence to say it predicts the outcome' },
           ],
           cards: [
             { id: 'fa', short: 'Finding A', text: 'Finding A: frequency of use and bedtime', answer: ['assoc'], why: 'There is a significant predictive relationship. But nobody changed the students’ social media use to test it, so we cannot speak of a cause.' },
@@ -193,7 +193,7 @@ const mission: Mission = {
             { id: 'b-ok', short: 'Reading 1 of B', text: 'B: In this model, frequency of use was not found to predict sleep quality.', answer: ['ok'], why: 'It says what was seen and where it was seen: in this model.' },
             { id: 'b-over', short: 'Reading 2 of B', text: 'B: The study shows social media is safe for sleep quality.', answer: ['over'], why: 'Not predicting is different from “safe”. Missing evidence for a relationship is not evidence that there is nothing.' },
             { id: 'c-over', short: 'Reading 1 of C', text: 'C: Problematic use has nothing to do with bedtime.', answer: ['over'], why: 'On its own, problematic use did predict a later bedtime (β = 0.07, p < 0.01). Only when looked at with frequency is it no longer significant.' },
-            { id: 'c-ok', short: 'Reading 2 of C', text: 'C: Looked at together, frequency of use still predicts a later bedtime.', answer: ['ok'], why: 'True for the combined model: only frequency stayed statistically significant.' },
+            { id: 'c-ok', short: 'Reading 2 of C', text: 'C: When researchers considered both types of use together, frequency of use still predicted a later bedtime.', answer: ['ok'], why: 'True for the combined model: only frequency stayed statistically significant.' },
           ],
         },
         {
@@ -233,7 +233,7 @@ const mission: Mission = {
             { rule: 'short', least: 12, say: 'Only {word} words so far. Try to answer both halves of the question.' },
           ],
           good: 'Your claim covers both results and has no cause words. Now find the cards that hold it up.',
-          sample: { text: 'Teenagers who use social media more often tend to go to bed later one year on, but how often they use it did not predict their sleep quality.', why: 'It answers both halves and says “predict”, not “cause”.' },
+          sample: { text: 'In this study, students who used social media more often tended to go to bed later a year on. How often they used it did not significantly predict their sleep quality.', why: 'It answers both halves and says “predict”, not “cause”.' },
         },
         {
           type: 'ask',
@@ -244,7 +244,7 @@ const mission: Mission = {
             { id: 'a', text: 'A. The study analysed 2,021 teenagers aged 11 to 17 in the Netherlands.', why: 'This is background. You may mention it so readers know who was asked, but it does not answer the question.' },
             { id: 'b', text: 'B. Frequency of use predicted a later bedtime (β = 0.14, p < 0.001).', right: true, why: 'Directly supports the bedtime half.' },
             { id: 'c', text: 'C. Frequency of use did not significantly predict sleep quality (β = −0.04).', right: true, why: 'Answers the sleep quality half. A result that is not significant is still an answer.' },
-            { id: 'd', text: 'D. In the combined model, frequency still predicted later bedtime (β = 0.13, p < 0.001), problematic use did not.', right: true, why: 'Shows the bedtime result stays when problematic use is counted too.' },
+            { id: 'd', text: 'D. In the combined model, frequency still predicted later bedtime (β = 0.13, p < 0.001), while problematic use did not.', right: true, why: 'Shows the bedtime result stays when problematic use is counted too.' },
             { id: 'e', text: 'E. Students reported the data themselves, and health and caffeine were not assessed.', why: 'You need this card, but for your Limitation. It does not support the claim.' },
           ],
         },
@@ -307,7 +307,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'Only {word} words so far. Say how that limit changes the way to read the results.' },
           ],
           good: 'The limit is clear. Readers know where to be careful.',
-          sample: { text: 'Students reported the data themselves, so it may not be exact. The study also does not prove that social media is the cause of later bedtimes.', why: 'It names a weak point in the data and blocks a cause reading in advance.' },
+          sample: { text: 'Students reported the data themselves, so it may not be exact. The study also does not prove that social media is the cause of later bedtimes.', why: 'It points out a weakness in the data and makes clear that the study cannot establish cause and effect.' },
         },
       ],
     },
@@ -344,8 +344,8 @@ const mission: Mission = {
           ],
           good: 'You have results, numbers and a limit. Read it aloud once: do the sentences connect?',
           sample: {
-            text: 'Among the Dutch teenagers asked, those who used social media more often tended to go to bed later one year on (β = 0.14, p < 0.001). Sleep quality is different: frequency of use did not predict it (β = −0.04). So we should speak about bedtime only, not sleep as a whole. Students reported the data themselves, and the study does not tell us the cause.',
-            why: 'Four pieces in one paragraph: claim, numbers, reasoning, limit. You do not need to write the same, only to be complete and measured.',
+            text: 'Among the Dutch teenagers asked, those who used social media more often tended to go to bed later one year on (β = 0.14, p < 0.001). Frequency of use did not significantly predict sleep quality (β = −0.04). So we should speak about bedtime only, not sleep as a whole. Students reported the data themselves, and the study does not tell us the cause.',
+            why: 'Four pieces in one paragraph: claim, numbers, reasoning, limit. Use your own words. Include all four parts and keep your conclusions within what the evidence supports.',
           },
           self: ['My Claim matches the results.', 'My numbers are right and sit with the right result.', 'I can explain why the evidence supports the Claim.', 'I state a limit and do not overclaim.'],
         },
@@ -364,6 +364,6 @@ const mission: Mission = {
       { label: 'Evidence cards I chose', of: ['cards'] },
     ],
   },
-  close: 'Evidence only supports what it measured. Say it fully, say its limit, and never turn “predicts” into “causes”.',
+  close: 'Say what the researchers measured, what they found and where the study has limits. Never turn “predicts” into “causes”.',
 };
 export default mission;

@@ -11,7 +11,8 @@ export default defineConfig({
   expect: { timeout: 5_000 },
   reporter: [['list']],
   outputDir: 'test-results',
-  use: { baseURL: site ?? 'http://localhost:4173', channel: 'chrome', actionTimeout: 5_000, screenshot: 'only-on-failure', trace: 'retain-on-failure' },
+  use: { baseURL: site ?? 'http://localhost:4173', storageState: { cookies: [], origins: [{ origin: new URL(site ?? 'http://localhost:4173').origin, localStorage: [{ name: 'inquora:keep', value: 'yes' }] }] }, // the question about keeping work is answered; permission.spec.ts starts without that
+    channel: 'chrome', actionTimeout: 5_000, screenshot: 'only-on-failure', trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
     { name: 'phone', use: { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },

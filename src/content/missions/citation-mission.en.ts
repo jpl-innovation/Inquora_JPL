@@ -19,7 +19,7 @@ const mission: Mission = {
       id: 'find',
       name: 'Find it',
       title: 'Does this idea need a source?',
-      say: { who: 'linh', text: 'Hi! Our team is writing about social media before bed, and we have two research articles. Before we write, can you help me see which sentences need a source, and which source?' },
+      say: { who: 'linh', text: 'Hi. Our team has two research articles about using social media before bed. Can you help us decide which sentences need a citation and which article to cite?' },
       blocks: [
         {
           type: 'read',
@@ -59,7 +59,7 @@ const mission: Mission = {
           ],
           cards: [
             { id: 'aim', short: 'Opening sentence', text: 'This paper explores the relationship between social media use and students’ sleep quality.', answer: ['none'], why: 'It says what our own paper will do. It borrows nobody’s result or idea.' },
-            { id: 'linked', short: 'The association', text: 'Researchers identified an association between nighttime social media use and lower sleep quality.', answer: ['a'], why: 'This is the finding of Source A, even though the words are different.' },
+            { id: 'linked', short: 'The association', text: 'Researchers found that students who used social media in the half hour before bed tended to report poorer sleep.', answer: ['a'], why: 'This is the finding of Source A, even though the words are different.' },
             { id: 'share', short: 'The 62% figure', text: 'A study found that 62% of surveyed students used social media before sleeping at least four nights per week.', answer: ['b'], why: 'The figure is someone else’s work. It comes from the passage in Source B.' },
             { id: 'worth', short: 'Why this topic', text: 'This topic is worth investigating because digital habits are part of everyday life.', answer: ['none'], why: 'This is the team’s own reason, and something most people know.' },
           ],
@@ -70,7 +70,7 @@ const mission: Mission = {
       id: 'use',
       name: 'Use it',
       title: 'Quote or paraphrase?',
-      say: { who: 'khoi', text: 'There are two ways to bring evidence in: copy the exact words, or tell it in your own. Both need a source. Let’s try both.' },
+      say: { who: 'khoi', text: 'You can quote the author’s exact words or paraphrase the idea in your own words. Cite the source either way. Let’s try both.' },
       blocks: [
         {
           type: 'ask',
@@ -87,7 +87,7 @@ const mission: Mission = {
           id: 'quote',
           label: 'Quote this sentence from Source A, with quotation marks and a citation',
           hint: `Original, page 38 (made-up source): ${quoteA}.`,
-          tips: ['Is every word inside the quotation marks the same as the original?', 'Does the bracket have the authors, the year and the page?', 'Where does the full stop go?'],
+          tips: ['Is every word inside the quotation marks the same as the original?', 'Do the brackets have the authors, the year and the page?', 'Where does the full stop go?'],
           max: 400,
           rules: [
             { rule: 'unlike', re: '[“"][^”"]+[”"]', say: 'There are no quotation marks yet. Without them the reader thinks these are your words.' },
@@ -97,7 +97,7 @@ const mission: Mission = {
             { rule: 'like', re: '\\.\\s*[”"]\\s*\\(', say: 'Take out the full stop before the closing quotation mark. It goes after the citation.' },
           ],
           good: 'Quotation marks, authors, year and page are all there.',
-          sample: { text: `“${quoteA}” (Nguyen & Tran, 2023, p. 38).`, why: 'The author’s words sit inside quotation marks, the citation follows, and the full stop comes last.' },
+          sample: { text: `“${quoteA}” (Nguyen & Tran, 2023, p. 38).`, why: 'The authors’ words sit inside quotation marks, the citation follows, and the full stop comes last.' },
         },
         { type: 'read', id: 'patch-read', board: true, title: 'An’s draft (Source B, made up)', text: ['62% of participants said they used social media within 30 minutes before going to sleep a minimum of four nights each week (Le & Pham, 2024).'] },
         {
@@ -119,13 +119,13 @@ const mission: Mission = {
           tips: ['With the original covered, how would you tell this to a friend?', 'Are the figure, the time window and the number of nights still right?', 'Does the reader know whose finding this is?'],
           max: 400,
           rules: [
-            { rule: 'copied', from: findingB, say: 'You kept “{word}”. A few new words on the old frame is still copying. Try starting the sentence another way.' },
+            { rule: 'copied', from: findingB, say: 'You kept “{word}”. Changing a few words but keeping the original sentence structure still counts as copying. Try starting the sentence another way.' },
             { rule: 'unlike', re: '62\\s*(%|percent)|six (in|out of) ten', say: 'Your sentence has lost the figure of 62%. A paraphrase keeps the meaning.' },
             { rule: 'unlike', re: 'four|4 (nights|days|evenings|times)', say: 'The detail about four nights a week is missing. Without it the claim is wider than the original.' },
             { rule: 'unlike', re: 'Le\\s*&\\s*Pham,\\s*2024|Le and Pham\\s*\\(2024', say: 'A paraphrase still needs its source: (Le & Pham, 2024) or Le and Pham (2024).' },
           ],
           good: 'No copied run of words, and the source is there. Read it again: is the meaning the same?',
-          sample: { text: 'According to Le and Pham (2024), 62% of the students surveyed went online in the half hour before sleep on four or more nights a week.', why: 'The opening and the wording are new, the figure and conditions are unchanged, and the authors are named.' },
+          sample: { text: 'According to Le and Pham (2024), 62% of the students surveyed said that on four or more nights a week, they used social media in the half hour before bed.', why: 'The opening and the wording are new, the figure and conditions are unchanged, and the authors are named.' },
         },
       ],
     },
@@ -133,7 +133,7 @@ const mission: Mission = {
       id: 'intext',
       name: 'In text',
       title: 'Write the in-text citations',
-      say: { who: 'an', text: 'An APA 7 citation in the text is short, but one mark can change it. I need four of them. Can you choose?' },
+      say: { who: 'an', text: 'An APA 7 in-text citation is short, but even one punctuation mark can make a difference. I need four citations. Can you pick the right one for each question?' },
       blocks: [
         {
           type: 'ask',
@@ -171,7 +171,7 @@ const mission: Mission = {
           id: 'three',
           question: 'How do you cite this three-author article in brackets?',
           options: [
-            { id: 'all', text: '(Bui, Dang, & Ho, 2022)', why: 'APA 7 does not list all three in the text. From three authors on, give the first one and “et al.”.' },
+            { id: 'all', text: '(Bui, Dang, & Ho, 2022)', why: 'APA 7 does not list all three authors in the text. For three or more authors, write the first author’s surname followed by “et al.”' },
             { id: 'etal', text: '(Bui et al., 2022)', right: true, why: '“et al.” means “and others”. Use it from the first citation when there are three or more authors. The reference list still names them all.' },
             { id: 'two', text: '(Bui & Dang, 2022)', why: 'The reader would think there are only two authors, and the third one disappears.' },
           ],
@@ -199,7 +199,7 @@ const mission: Mission = {
             { id: 'volume', text: '8' },
           ],
           answer: ['author', 'year', 'title', 'journal', 'volume', 'issue', 'pages'],
-          why: 'Authors, year, article title, journal, volume, issue, pages. The article title has a capital only at the start and on names. When you type it, put the journal name and volume in italics; the issue (2) follows the volume closely and is not in italics.',
+          why: 'Authors, year, article title, journal, volume, issue, pages. The article title has a capital only at the start and on names. When you type it, put the journal name and volume in italics; the issue (2) comes straight after the volume with no space and is not in italics.',
         },
         {
           type: 'ask',
@@ -243,8 +243,8 @@ const mission: Mission = {
             { id: 'fine', name: 'No error', vi: '' },
           ],
           cards: [
-            { id: 'one', short: 'Sentence 1', text: 'Many students are used to holding their phones before sleep, and this paper looks at that habit.', answer: ['fine'], why: 'It introduces the topic and borrows nobody’s result yet.' },
-            { id: 'two', short: 'Sentence 2', text: 'Nearly two thirds of the students surveyed go online right before bed at least four evenings a week.', answer: ['cite'], why: 'The words are new, but the figure belongs to Le and Pham. Add (Le & Pham, 2024).' },
+            { id: 'one', short: 'Sentence 1', text: 'Many students use their phones before bed. This paper explores that habit.', answer: ['fine'], why: 'It introduces the topic and borrows nobody’s result yet.' },
+            { id: 'two', short: 'Sentence 2', text: 'Nearly two thirds of the students surveyed reported using social media in the half hour before bed at least four nights a week.', answer: ['cite'], why: 'The words are new, but the figure belongs to Le and Pham. Add (Le & Pham, 2024).' },
             { id: 'three', short: 'Sentence 3', text: `${quoteA}.`, answer: ['quotes', 'cite'], why: 'This is copied word for word from Source A. It needs quotation marks and (Nguyen & Tran, 2023, p. 38).' },
             { id: 'four', short: 'Sentence 4', text: 'Therefore, using social media before bed makes students sleep badly (Nguyen & Tran, 2023).', answer: ['claim'], why: 'It has a citation, but Source A only says the two things go together, not that one causes the other.' },
           ],
@@ -262,7 +262,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'The sentence has only {word} words. Say who, and what goes with what.' },
           ],
           good: 'No word claiming a cause, and the source is still there.',
-          sample: { text: 'Students who said they went online just before bed also tended to rate their sleep lower (Nguyen & Tran, 2023).', why: '“Also tended to” says the two go together, which is as far as the source goes.' },
+          sample: { text: 'Students who said they used social media in the half hour before bed also tended to say they slept less well (Nguyen & Tran, 2023).', why: '“Also tended to” says the two go together, which is as far as the source goes.' },
         },
       ],
     },
@@ -284,8 +284,8 @@ const mission: Mission = {
           insert: [
             { name: 'Add the quotation', of: 'quote' },
             { name: 'Add the paraphrase', of: 'say' },
-            { name: 'Add the Source A bracket', of: 'paren' },
-            { name: 'Add the Source B names', of: 'narr' },
+            { name: 'Insert Source A citation', of: 'paren' },
+            { name: 'Insert Source B authors', of: 'narr' },
           ],
           rules: [
             { rule: 'unlike', re: '[“"][^”"]{20,}[”"]', say: 'The paragraph has no direct quotation in quotation marks yet.' },
@@ -300,7 +300,7 @@ const mission: Mission = {
           ],
           good: 'None of the errors we look for turned up. This only checks a few fixed things. It is not a plagiarism detector.',
           sample: {
-            text: `Using a phone before bed is familiar to many students. Le and Pham (2024) found that 62% of those surveyed went online in the half hour before sleep on four or more nights a week. Another study noted: “${quoteA}” (Nguyen & Tran, 2023, p. 38). These two results do not show that one thing causes the other.`,
+            text: `Using a phone before bed is familiar to many students. Le and Pham (2024) found that 62% of those surveyed reported using social media in the half hour before bed on four or more nights a week. Another study noted: “${quoteA}” (Nguyen & Tran, 2023, p. 38). These two results do not show that one thing causes the other.`,
             why: 'It has the writer’s own opening, a paraphrase, a quotation, and an ending that goes no further than the evidence.',
           },
           self: ['Every source in the paragraph has an entry in the list.', 'I compared the quotation with the original word for word.', 'The list is alphabetical: Le before Nguyen.'],
@@ -321,6 +321,6 @@ const mission: Mission = {
       { label: 'Which sentence needs which source', of: ['needs'] },
     ],
   },
-  close: 'If you borrow an idea or words, name whose they are. Changing a few words is not yet writing it your own way.',
+  close: 'If you use someone else’s ideas or words, credit the source. Changing just a few words does not count as paraphrasing.',
 };
 export default mission;

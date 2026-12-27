@@ -5,25 +5,25 @@ const cain: [string, string][] = [
   ['Đăng ở', 'Sleep Medicine 11, 735-742 (2010). DOI 10.1016/j.sleep.2010.02.006'],
   ['Hỏi gì', 'Các nghiên cứu về thiết bị điện tử và giấc ngủ của trẻ em, thanh thiếu niên đã thấy gì?'],
   ['Cách làm', 'Một [[bài tổng quan|review]]: gom 36 bài đã có, gồm tivi, máy tính, trò chơi, Internet, điện thoại, nhạc.'],
-  ['Thấy gì', 'Hai điều liên quan đều nhất với việc dùng thiết bị là đi ngủ muộn hơn và tổng thời gian ngủ ngắn hơn. Bài cũng đề xuất một mô hình giải thích.'],
+  ['Thấy gì', 'Hai kết quả được ghi nhận nhất quán nhất qua các nghiên cứu là người dùng thiết bị thường đi ngủ muộn hơn và ngủ ít hơn. Bài cũng đề xuất một mô hình giải thích.'],
 ];
 const woods: [string, string][] = [
   ['Đăng ở', 'Journal of Adolescence 51, 41-49 (2016). DOI 10.1016/j.adolescence.2016.05.008'],
   ['Hỏi gì', 'Dùng mạng xã hội liên hệ thế nào với giấc ngủ, lòng tự trọng, lo âu và trầm cảm?'],
   ['Cách làm', '467 thanh thiếu niên ở Scotland. Đo mức dùng nói chung, dùng buổi đêm, và mức gắn bó cảm xúc với mạng xã hội.'],
-  ['Thấy gì', 'Em dùng nhiều hơn thì ngủ kém hơn, tự trọng thấp hơn, lo âu và trầm cảm cao hơn. Dùng ban đêm vẫn dự đoán ngủ kém sau khi tính tới lo âu, trầm cảm, tự trọng.'],
+  ['Thấy gì', 'Những bạn dùng mạng xã hội nhiều hơn thường ngủ kém hơn, ít tự tin vào giá trị bản thân hơn và có mức lo âu, trầm cảm cao hơn. Ngay cả khi đã tính đến lo âu, trầm cảm và lòng tự trọng, việc dùng mạng xã hội ban đêm vẫn dự đoán được chất lượng giấc ngủ kém hơn.'],
 ];
 const schuur: [string, string][] = [
-  ['Đăng ở', 'Health Communication 34, 552-559 (lên mạng 2018). DOI 10.1080/10410236.2017.1422101'],
+  ['Đăng ở', 'Health Communication 34, 552-559 (đăng trực tuyến 2018). DOI 10.1080/10410236.2017.1422101'],
   ['Hỏi gì', 'Dùng mạng xã hội và căng thẳng vì mạng xã hội liên hệ thế nào với việc khó vào giấc và buồn ngủ ban ngày, xét cả một thời điểm và theo thời gian?'],
   ['Cách làm', '1.441 em 11 đến 15 tuổi, khảo sát ba đợt cách nhau ba đến bốn tháng.'],
-  ['Thấy gì', 'Cùng một thời điểm: cả hai đi cùng với khó vào giấc và buồn ngủ, nhưng khi xét chung, mức dùng không còn thêm được gì. Theo thời gian: chỉ căng thẳng dự đoán được, và chỉ ở các bạn nữ.'],
+  ['Thấy gì', 'Ở từng đợt khảo sát, cả mức dùng mạng xã hội và căng thẳng vì mạng xã hội đều liên quan đến khó ngủ và buồn ngủ ban ngày. Khi xét cả hai cùng lúc, mức dùng không giúp dự đoán chính xác hơn. Qua các đợt khảo sát, chỉ căng thẳng dự đoán được hai vấn đề này về sau, và chỉ ở nhóm nữ.'],
 ];
 const pieters: [string, string][] = [
   ['Đăng ở', 'Behavioral Sleep Medicine 12, 427-443 (2014). DOI 10.1080/15402002.2012.694381'],
-  ['Hỏi gì', 'Dùng phương tiện trong giờ trước khi ngủ liên hệ thế nào với giấc ngủ, và sự kiểm soát của cha mẹ có thay đổi điều đó?'],
+  ['Hỏi gì', 'Việc dùng các thiết bị như tivi, điện thoại hay máy tính trong một giờ trước khi ngủ có liên hệ thế nào với giấc ngủ? Sự kiểm soát của cha mẹ có làm thay đổi mối liên hệ đó không?'],
   ['Cách làm', 'Hỏi một lần, 1.926 học sinh Bỉ, trung bình 16,9 tuổi.'],
-  ['Thấy gì', 'Trừ tivi, dùng phương tiện đi cùng với ngủ muộn hơn và lâu vào giấc hơn. Ngày đi học, sự kiểm soát của cha mẹ làm mối liên hệ giữa giờ ngủ với máy tính và máy nghe nhạc khác đi.'],
+  ['Thấy gì', 'Ngoại trừ việc xem tivi, dùng thiết bị trước khi ngủ có liên quan đến việc đi ngủ muộn hơn và mất nhiều thời gian hơn để ngủ thiếp đi. Vào ngày đi học, mối liên hệ giữa giờ đi ngủ và việc dùng máy tính hoặc máy nghe nhạc khác nhau tùy mức độ kiểm soát của cha mẹ.'],
 ];
 const scott: [string, string][] = [
   ['Đăng ở', 'Current Sleep Medicine Reports 5, 141-149 (2019). DOI 10.1007/s40675-019-00148-9'],
@@ -46,7 +46,7 @@ const mission: Mission = {
       id: 'shelf',
       name: 'Tủ sách',
       title: 'Hai nghiên cứu đầu tiên',
-      say: { who: 'linh', text: 'Chào bạn! Muốn hỏi câu mới, mình phải biết người ta đã làm gì. Literature review (tổng quan tài liệu) là đặt nhiều nghiên cứu cạnh nhau. Đọc hai bài đầu nhé, chú ý cách làm của từng bài.' },
+      say: { who: 'linh', text: 'Chào bạn. Muốn hỏi câu mới, mình phải biết người ta đã làm gì. Tổng quan tài liệu (literature review) là đặt nhiều nghiên cứu cạnh nhau. Đọc hai bài đầu nhé, chú ý cách làm của từng bài.' },
       blocks: [
         { type: 'read', id: 'cain', title: 'Cain và Gradisar (2010): Electronic media use and sleep in school-aged children and adolescents', rows: cain, source: 'Kể lại từ tóm tắt của bài' },
         { type: 'read', id: 'woods', title: 'Woods và Scott (2016): #Sleepyteens', rows: woods, source: 'Kể lại từ tóm tắt của bài. Theo bài Hà Lan 2021, đây là khảo sát một lần.' },
@@ -90,7 +90,7 @@ const mission: Mission = {
           options: [
             { id: 'use', text: 'Dùng mạng xã hội nhiều dự đoán được mọi loại rắc rối giấc ngủ ở tất cả các em.', why: 'Tóm tắt không nói vậy. Theo thời gian, chỉ căng thẳng vì mạng xã hội dự đoán được, ở nữ.' },
             { id: 'none', text: 'Không có gì dự đoán được ở bất kỳ ai, dù đo cái gì đi nữa.', why: 'Có một điều dự đoán được: căng thẳng vì mạng xã hội, ở các bạn nữ.' },
-            { id: 'stress', text: 'Căng thẳng vì mạng xã hội dự đoán khó vào giấc và buồn ngủ về sau, nhưng chỉ ở nữ.', right: true, why: 'Vì thế tác giả khuyên chú ý cách các em cảm nhận và đối phó, không chỉ đếm số lần dùng.' },
+            { id: 'stress', text: 'Chỉ ở nhóm nữ, căng thẳng vì mạng xã hội dự đoán được tình trạng khó vào giấc và buồn ngủ ban ngày ở các đợt khảo sát sau.', right: true, why: 'Vì thế tác giả khuyên chú ý cách các em cảm nhận và đối phó, không chỉ đếm số lần dùng.' },
           ],
         },
       ],
@@ -114,7 +114,7 @@ const mission: Mission = {
             { id: 'c', short: 'Cain và Gradisar', text: 'Cain và Gradisar (2010)', answer: ['review'], why: 'Họ gom 36 bài đã công bố.' },
             { id: 'w', short: 'Woods và Scott', text: 'Woods và Scott (2016)', answer: ['cross'], why: 'Một lần hỏi. Không biết điều gì có trước.' },
             { id: 'p', short: 'Pieters', text: 'Pieters và cộng sự (2014)', answer: ['cross'], why: 'Tóm tắt ghi rõ là cắt ngang.' },
-            { id: 's', short: 'Van der Schuur', text: 'Van der Schuur và cộng sự (2018)', answer: ['time'], why: 'Có ba đợt khảo sát, nên xét được cả theo thời gian (ngoài cả cùng thời điểm).' },
+            { id: 's', short: 'Van der Schuur', text: 'Van der Schuur và cộng sự (2018)', answer: ['time'], why: 'Ba đợt khảo sát cho phép nhóm nghiên cứu xem xét mối liên hệ trong từng đợt và theo dõi sự thay đổi qua các đợt.' },
             { id: 'e', short: 'Bài Hà Lan 2021', text: 'Van den Eijnden và cộng sự (2021), bài Hà Lan', answer: ['time'], why: 'Hỏi hai lần cách nhau một năm.' },
           ],
         },
@@ -129,8 +129,8 @@ const mission: Mission = {
             rows: [
               ['Cain và Gradisar 2010', 'Gom hiểu biết về thiết bị và giấc ngủ', 'Tổng quan 36 bài', 'Ngủ muộn hơn, ngủ ít hơn', 'Riêng về mạng xã hội; điều gì có trước'],
               ['Woods và Scott 2016', 'Mạng xã hội, giấc ngủ và tâm trạng', 'Cắt ngang, 467 em', 'Dùng nhiều, nhất là đêm, đi cùng ngủ kém', 'Điều gì có trước; giờ đi ngủ'],
-              ['Van der Schuur và cs 2018', 'Mức dùng, căng thẳng và giấc ngủ', '3 đợt, 1.441 em', 'Căng thẳng dự đoán được ở nữ', 'Giờ đi ngủ, chất lượng giấc ngủ'],
-              ['Pieters và cs 2014', 'Phương tiện trước khi ngủ và cha mẹ', 'Cắt ngang, 1.926 em', 'Đi cùng ngủ muộn; cha mẹ có thể đổi mối liên hệ', 'Điều gì có trước; riêng mạng xã hội'],
+              ['Van der Schuur và cs 2018', 'Mức dùng, căng thẳng và giấc ngủ', '3 đợt, 1.441 em', 'Ở nữ, căng thẳng dự đoán khó ngủ và buồn ngủ ban ngày', 'Giờ đi ngủ, chất lượng giấc ngủ'],
+              ['Pieters và cs 2014', 'Việc dùng thiết bị trước giờ ngủ và vai trò của cha mẹ', 'Cắt ngang, 1.926 em', 'Đi cùng ngủ muộn; cha mẹ có thể đổi mối liên hệ', 'Điều gì có trước; riêng mạng xã hội'],
             ],
           },
         },
@@ -155,7 +155,7 @@ const mission: Mission = {
       id: 'themes',
       name: 'Chủ đề',
       title: 'Nhóm theo chủ đề',
-      say: { who: 'linh', text: 'Bài tổng quan hay không đi lần lượt từng bài, mà đi theo chủ đề. Bài này đồng ý với bài kia chỗ nào, và khác chỗ nào?' },
+      say: { who: 'linh', text: 'Khi viết tổng quan tài liệu, bạn hãy nhóm các phát hiện theo chủ đề. Với mỗi chủ đề, các nghiên cứu có kết quả nào giống nhau, kết quả nào khác nhau?' },
       blocks: [
         {
           type: 'sort',
@@ -180,7 +180,7 @@ const mission: Mission = {
           question: 'Đặt cạnh nhau, câu nào đúng?',
           options: [
             { id: 'link', text: 'Nhiều bài thấy dùng thiết bị hay mạng xã hội đi cùng với ngủ muộn hơn hoặc kém hơn.', right: true, why: 'Đó là điểm chung: Cain và Gradisar, Woods và Scott, Pieters đều thấy mối liên hệ ở cùng một thời điểm.' },
-            { id: 'follow', text: 'Khi theo dõi theo thời gian, bức tranh yếu hơn và phụ thuộc vào cái được đo.', right: true, why: 'Van der Schuur thấy chủ yếu là căng thẳng, và chỉ ở nữ, chứ không phải mức dùng nói chung.' },
+            { id: 'follow', text: 'Khi theo dõi cùng một nhóm qua nhiều đợt, các nhà nghiên cứu thấy mối liên hệ yếu hơn và kết quả tùy thuộc vào yếu tố được đo.', right: true, why: 'Van der Schuur thấy chủ yếu là căng thẳng, và chỉ ở nữ, chứ không phải mức dùng nói chung.' },
             { id: 'same', text: 'Mọi nghiên cứu đo cùng một thứ nên có thể cộng kết quả lại với nhau.', why: 'Không. Bài đo tivi và máy tính, bài đo mạng xã hội, bài đo buồn ngủ ban ngày. Phải để ý đo cái gì.' },
             { id: 'proof', text: 'Vì nhiều bài đồng ý nên mạng xã hội chắc chắn là nguyên nhân ngủ kém.', why: 'Nhiều khảo sát một lần cùng thấy một điều vẫn không cho biết điều nào có trước.' },
           ],
@@ -191,14 +191,14 @@ const mission: Mission = {
       id: 'gap',
       name: 'Khoảng trống',
       title: 'Còn thiếu gì, và ai lấp?',
-      say: { who: 'khoi', text: 'Giờ mới tìm được khoảng trống. Nhóm mình xem thêm bài Hà Lan 2021 (van den Eijnden và cộng sự) làm gì sau các bài này.' },
+      say: { who: 'khoi', text: 'Giờ bạn có thể xác định Research Gap (khoảng trống nghiên cứu). Nhóm mình xem thêm bài Hà Lan 2021 (van den Eijnden và cộng sự) làm gì sau các bài này.' },
       blocks: [
         {
           type: 'read',
           id: 'dutch',
           title: 'Bài Hà Lan 2021 làm gì?',
           rows: [
-            ['Người tham gia', '2.021 em 11 đến 17 tuổi ở Hà Lan'],
+            ['Người tham gia', '2.021 học sinh từ 11 đến 17 tuổi ở Hà Lan'],
             ['Cách làm', 'Hỏi hai lần cách nhau một năm'],
             ['Đo', 'Tần suất dùng, dùng có vấn đề, giờ đi ngủ, chất lượng giấc ngủ, quy định của cha mẹ'],
             ['Thấy gì', 'Tần suất dùng [[dự đoán|predict]] ngủ muộn hơn (β = 0,14) nhưng không dự đoán được chất lượng giấc ngủ'],
@@ -247,7 +247,7 @@ const mission: Mission = {
         {
           type: 'write',
           id: 'statement',
-          label: 'Đoạn nêu khoảng trống nghiên cứu của bạn',
+          label: 'Research Gap Statement của bạn',
           hint: 'Ba đến năm câu: đã biết gì, còn thiếu gì, nghiên cứu mới làm gì.',
           tips: ['Nhiều bài cùng thấy điều gì?', 'Điều gì còn chưa rõ, cụ thể ở đâu?', 'Bài Hà Lan xử lý khoảng trống ấy bằng cách nào?'],
           rows: 6,
@@ -276,7 +276,7 @@ const mission: Mission = {
           text: [
             'Cain và Gradisar 2010, tổng quan 36 bài: thiết bị liên hệ với ngủ muộn và ngủ ít.',
             'Woods và Scott 2016, cắt ngang, 467 em: dùng mạng xã hội, nhất là ban đêm, đi cùng ngủ kém.',
-            'Van der Schuur và cộng sự 2018, ba đợt, 1.441 em: căng thẳng vì mạng xã hội dự đoán về sau, chỉ ở nữ.',
+            'Van der Schuur và cộng sự 2018, ba đợt, 1.441 em: chỉ ở nhóm nữ, căng thẳng vì mạng xã hội dự đoán được tình trạng khó vào giấc và buồn ngủ ban ngày về sau.',
             'Pieters và cộng sự 2014, cắt ngang, 1.926 em: kiểm soát của cha mẹ làm mối liên hệ khác đi.',
             'Scott và Woods 2019: chưa đọc được tóm tắt, cần đọc trước khi trích.',
             'Van den Eijnden và cộng sự 2021, hai đợt, 2.021 em: tần suất dùng dự đoán ngủ muộn hơn, không dự đoán chất lượng giấc ngủ.',

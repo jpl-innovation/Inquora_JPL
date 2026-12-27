@@ -10,9 +10,8 @@
 .marker[aria-pressed="true"] { border-color: var(--color-night); background: var(--color-yellow); color: var(--color-night); }
 
 /* the book of theory */
-.btn.book-button { position: fixed; right: 16px; bottom: 16px; z-index: 8; gap: 10px; min-width: 56px; min-height: 56px; padding: 8px 12px; }
-body:has(.book-button) footer { padding-bottom: 72px; }
-body:has([role="alert"].sticky) .book-button { bottom: 170px; }
+.btn.book-button { position: fixed; right: 16px; bottom: calc(16px + var(--bar, 0px)); z-index: 8; gap: 10px; min-width: 56px; min-height: 56px; padding: 8px 12px; }
+body:has([role="alert"].sticky) .book-button { bottom: calc(170px + var(--bar, 0px)); }
 .theory { position: fixed; inset: 0 0 0 auto; z-index: 15; width: min(27rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0; overflow-y: auto; overscroll-behavior: contain; border-left: 2px solid var(--color-line); background: var(--color-paper); color: var(--color-ink); }
 .theory::backdrop { background: color-mix(in srgb, var(--color-night) 50%, transparent); }
 .theory-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; border-bottom: 2px solid var(--color-line); background: var(--color-paper); }

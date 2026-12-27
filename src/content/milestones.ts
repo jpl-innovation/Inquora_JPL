@@ -4,31 +4,31 @@ export const milestones: Milestone[] = [
   {
     slug: 'question-builder',
     title: 'The Question Builder',
-    skill: 'Nhận diện vấn đề, thu hẹp chủ đề và xây dựng câu hỏi nghiên cứu rõ ràng.',
+    skill: 'Xác định vấn đề, thu hẹp chủ đề và đặt Research Question (câu hỏi nghiên cứu) rõ ràng.',
     exercise: 'Topic Narrowing Tree',
   },
   {
     slug: 'source-detective',
     title: 'The Source Detective',
-    skill: 'Tìm kiếm, đánh giá độ tin cậy và mức độ liên quan của nguồn thông tin.',
+    skill: 'Tìm nguồn tài liệu và đánh giá xem từng nguồn có đáng tin cậy và liên quan đến câu hỏi nghiên cứu hay không.',
     exercise: 'Interactive Evaluation Table',
   },
   {
     slug: 'evidence-challenge',
     title: 'The Evidence Challenge',
-    skill: 'Phân biệt luận điểm và bằng chứng, dùng dữ liệu để đưa ra nhận định có cơ sở.',
+    skill: 'Phân biệt Claim (nhận định) với Evidence (bằng chứng) và dùng dữ liệu để đưa ra kết luận có cơ sở.',
     exercise: 'Claim & Evidence Workspace',
   },
   {
     slug: 'citation-clinic',
     title: 'The Citation Clinic',
-    skill: 'Trích dẫn nguồn, diễn giải thông tin và sử dụng tài liệu một cách có đạo đức.',
+    skill: 'Trích dẫn nguồn, diễn giải thông tin và tuân thủ các nguyên tắc đạo đức khi sử dụng tài liệu.',
     exercise: 'Citation Builder',
   },
   {
     slug: 'knowledge-brief',
     title: 'The Knowledge Brief',
-    skill: 'Tổng hợp thông tin từ nhiều nguồn và truyền đạt kiến thức một cách mạch lạc.',
+    skill: 'Tổng hợp thông tin từ nhiều nguồn rồi trình bày rõ ràng, mạch lạc.',
     exercise: 'Knowledge Brief Editor',
   },
 ];
@@ -43,7 +43,7 @@ export const stageTwo: Milestone[] = [
   {
     slug: 'research-poster',
     title: 'Research Poster',
-    skill: 'Chọn kết quả chính, thiết kế poster và tập trả lời câu hỏi.',
+    skill: 'Chọn các phát hiện chính, thiết kế poster và tập trả lời câu hỏi.',
     exercise: 'Poster Design Studio',
   },
 ];

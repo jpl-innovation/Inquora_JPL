@@ -10,10 +10,10 @@ export const originalRef = {
 export const lesson: LessonContent = {
   titles: {
     intro: 'Mượn ý thì phải ghi nguồn', video: 'Trích dẫn để làm gì?', concepts: 'Chín ý cần nắm', 'case-study': 'Ba cách dùng cùng một câu',
-    simulation: 'Citation Builder', 'self-assessment': 'Tự chấm cách bạn ghi nguồn', reflection: 'Nhìn lại cách bạn ghi nguồn', save: 'Giữ lại phần trích dẫn',
+    simulation: 'Citation Builder', 'self-assessment': 'Tự chấm cách bạn ghi nguồn', reflection: 'Nhìn lại cách bạn ghi nguồn', save: 'Lưu phần trích dẫn',
   },
-  lead: 'Ghi nguồn giúp người đọc kiểm tra lại điều bạn viết, và ghi nhận công sức của người đã làm ra nó.',
-  goals: ['giải thích vì sao cần trích dẫn', 'phân biệt in-text citation và reference list', 'diễn giải một đoạn bằng lời của mình', 'nhận ra đạo văn và các lỗi trích dẫn hay gặp', 'viết nguồn theo APA 7th edition'],
+  lead: 'Khi ghi nguồn, bạn vừa giúp người đọc kiểm tra thông tin, vừa ghi nhận công sức của tác giả.',
+  goals: ['giải thích vì sao cần trích dẫn', 'phân biệt in-text citation và reference list', 'diễn giải một đoạn bằng lời của mình', 'nhận ra đạo văn và các lỗi trích dẫn hay gặp', 'ghi nguồn theo APA 7th edition'],
   parts: [
     { term: 'In-text citation', vi: 'trích dẫn trong bài', text: 'Đặt ngay chỗ bạn dùng ý của người khác. Ngắn: họ tác giả và năm. Ví dụ: (Nguyễn & Trần, 2024).', tone: 'yellow' },
     { term: 'Reference list', vi: 'danh sách tài liệu', text: 'Đặt ở cuối bài. Đầy đủ: tác giả, năm, tên bài, nơi đăng, đường dẫn, để ai cũng tìm lại được.', tone: 'green' },
@@ -24,15 +24,15 @@ export const lesson: LessonContent = {
     transcript: [
       'Chào bạn. Khi viết bài, hầu như ai cũng dùng ý của người khác. Điều đó hoàn toàn bình thường, miễn là bạn nói rõ ý đó của ai.',
       'Citation là ghi nhận nguồn ngay trong bài. Referencing là ghi đầy đủ thông tin nguồn ở cuối bài. Hai phần này luôn đi cùng nhau.',
-      'Bạn có hai cách dùng ý của người khác. Quotation: chép nguyên văn, đặt trong ngoặc kép, và ghi nguồn. Paraphrasing: viết lại bằng lời của mình, và vẫn phải ghi nguồn.',
-      'Đổi vài chữ bằng từ đồng nghĩa chưa phải là paraphrasing. Hãy đọc cho hiểu, gấp nguồn lại, rồi viết theo cách bạn sẽ kể cho một người bạn.',
+      'Bạn có hai cách dùng ý của người khác. Quotation là trích nguyên văn, đặt trong ngoặc kép và ghi nguồn. Paraphrase là diễn đạt lại ý đó bằng lời của bạn. Bạn vẫn phải ghi nguồn.',
+      'Chỉ thay vài từ bằng từ đồng nghĩa thì chưa phải là Paraphrase. Hãy đọc đến khi hiểu ý, tạm đóng tài liệu lại rồi viết như thể bạn đang giải thích cho một người bạn.',
       'Dùng lời, ý hoặc công sức của người khác như của mình gọi là plagiarism, tức là đạo văn.',
       'Ở bước Simulation, bạn sẽ tạo trích dẫn theo APA 7, viết lại một đoạn văn, rồi đi tìm lỗi.',
     ],
     keyPoints: ['Dùng ý của người khác thì luôn ghi nguồn.', 'Viết lại bằng lời mình vẫn phải ghi nguồn.', 'Trong bài và cuối bài phải khớp nhau.'],
   },
   concepts: [
-    { term: 'Citation', vi: 'trích dẫn', text: 'Ghi nhận nơi bạn lấy thông tin, ý tưởng hoặc lập luận. Người đọc nhờ đó biết ý nào là của bạn, ý nào của người khác, và kiểm tra lại được.', note: 'Ghi nhận, làm chỗ dựa, và cho phép kiểm tra.' },
+    { term: 'Citation', vi: 'trích dẫn', text: 'Ghi nhận nơi bạn lấy thông tin, ý tưởng hoặc lập luận. Người đọc nhờ đó biết ý nào là của bạn, ý nào của người khác, và kiểm tra lại được.', note: 'Ghi công tác giả, củng cố lập luận và giúp người đọc kiểm tra nguồn.' },
     { term: 'Citation, Referencing', vi: 'trong bài, cuối bài', text: 'Citation nằm trong bài viết. Referencing là ghi đầy đủ thông tin của nguồn để người đọc tìm được nó.', note: 'Ngắn ở trong bài, đầy đủ ở cuối bài.' },
     { term: 'In-text citation', vi: 'trích dẫn trong bài', text: 'Nằm ngay trong câu hoặc đoạn có dùng thông tin. APA ghi họ tác giả và năm xuất bản.', example: '(Smith, 2022)', note: 'Ở ngay chỗ dùng ý.' },
     { term: 'Reference list', vi: 'danh sách tài liệu tham khảo', text: 'Nằm ở cuối bài, xếp theo thứ tự chữ cái. Mỗi nguồn được trích trong bài đều có mặt ở đây.', note: 'Người đọc tìm nguồn đầy đủ ở đây.' },
@@ -44,12 +44,12 @@ export const lesson: LessonContent = {
   ],
   words: [
     { term: 'Author', vi: 'tác giả', meaning: 'Người viết. Có khi là cả một tổ chức.' },
-    { term: 'Volume, Issue', vi: 'quyển, số', meaning: 'Tạp chí in theo quyển mỗi năm, mỗi quyển có nhiều số.' },
-    { term: 'DOI', vi: 'mã của bài báo', meaning: 'Một đường dẫn không đổi, luôn đưa tới đúng bài báo đó.' },
+    { term: 'Volume, Issue', vi: 'quyển, số', meaning: 'Nhiều tạp chí gom các số xuất bản trong một năm thành một quyển. Mỗi quyển thường có nhiều số.' },
+    { term: 'DOI', vi: 'mã của bài báo', meaning: 'Mã định danh cố định giúp bạn tìm lại bài báo ngay cả khi địa chỉ trang web thay đổi.' },
     { term: 'n.d.', vi: 'không rõ năm', meaning: 'Viết tắt của “no date”, dùng khi nguồn không ghi năm.' },
   ],
   rubric: {
-    completeness: { name: 'Source Details', meaning: 'Thông tin nguồn có đủ không', levels: { 1: 'Nguồn của mình thiếu nhiều phần, khó tìm lại.', 2: 'Nguồn thiếu một phần quan trọng, như năm hoặc nơi đăng.', 3: 'Nguồn đủ thông tin để người khác tìm lại.', 4: 'Nguồn đủ thông tin, và mình đã so lại từng phần với bản gốc.' } },
+    completeness: { name: 'Source Details', meaning: 'Thông tin nguồn có đủ không', levels: { 1: 'Mình ghi thiếu nhiều thông tin nên người khác khó tìm lại nguồn.', 2: 'Thông tin nguồn thiếu một phần quan trọng, như năm hoặc nơi đăng.', 3: 'Mình đã ghi đủ thông tin để người khác tìm lại nguồn.', 4: 'Mình đã ghi đầy đủ thông tin về nguồn và đối chiếu từng mục với bản gốc.' } },
     paraphrase: { name: 'Paraphrasing', meaning: 'Diễn giải bằng lời của mình', levels: { 1: 'Mình chép gần như nguyên văn.', 2: 'Mình đổi vài chữ, cấu trúc câu vẫn như cũ.', 3: 'Mình viết bằng từ và cấu trúc câu của mình, giữ đúng nghĩa.', 4: 'Mình viết lại đúng nghĩa, có ghi nguồn, và câu văn hợp với bài của mình.' } },
     integrity: { name: 'Academic Integrity', meaning: 'Trung thực với nguồn', levels: { 1: 'Người đọc không biết ý nào là của mình.', 2: 'Mình có ghi nguồn, nhưng bỏ sót vài chỗ.', 3: 'Mọi ý mượn đều có in-text citation.', 4: 'Mọi ý mượn đều có nguồn, và trong bài khớp với danh sách cuối bài.' } },
   },
@@ -77,7 +77,7 @@ export const mistakes: Kind[] = [
 export const samples: Item[] = [
   { id: 'a', text: 'Khi ngủ đủ giấc, học sinh tập trung tốt hơn trong lớp và ghi nhớ bài lâu hơn (Nguyễn & Trần, 2024).', answer: 'quotes', why: 'Câu giống bản gốc từng chữ. Có nguồn rồi, nhưng cần thêm ngoặc kép, hoặc viết lại.' },
   { id: 'b', text: 'Bạn nào ngủ đủ thì dễ chú ý nghe giảng và nhớ bài được lâu.', answer: 'source', why: 'Lời là của người viết, nhưng ý là của Nguyễn và Trần nên vẫn phải ghi nguồn.' },
-  { id: 'c', text: 'Khi ngủ đủ, học sinh chú ý tốt hơn trong lớp và nhớ bài lâu hơn (Nguyễn & Trần, 2024).', answer: 'few', why: 'Chỉ bỏ chữ “giấc” và đổi hai từ. Cấu trúc câu vẫn là của tác giả.' },
-  { id: 'd', text: 'Nguyễn, M. A., & Trần, T. H. Giấc ngủ của học sinh. Tạp chí Giấc ngủ Học đường.', answer: 'info', why: 'Dòng này thiếu năm xuất bản, số tạp chí và số trang.' },
+  { id: 'c', text: 'Khi ngủ đủ, học sinh chú ý tốt hơn trong lớp và nhớ bài lâu hơn (Nguyễn & Trần, 2024).', answer: 'few', why: 'Người viết chỉ bỏ chữ “giấc”, thay “tập trung” bằng “chú ý” và rút gọn “ghi nhớ” thành “nhớ”. Cấu trúc câu vẫn như bản gốc.' },
+  { id: 'd', text: 'Nguyễn, M. A., & Trần, T. H. Giấc ngủ của học sinh. Tạp chí Giấc ngủ Học đường.', answer: 'info', why: 'Mục này thiếu năm xuất bản, quyển, số tạp chí và khoảng trang của bài báo.' },
   { id: 'e', text: 'Theo Nguyễn và Trần (2024), chuyện nhớ bài và theo kịp lớp học bắt đầu từ những đêm ngủ đủ.', answer: 'fine', why: 'Câu mới hoàn toàn, nghĩa vẫn đúng, và có narrative citation.' },
 ];

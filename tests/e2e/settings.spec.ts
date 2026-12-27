@@ -11,7 +11,7 @@ test('a name and a character are kept and shown at the top of My Research', asyn
   await page.getByLabel('Tên gọi').fill('Mèo con');
   await page.locator('label').filter({ hasText: 'Tóc búi' }).click();
   await page.locator('label').filter({ hasText: 'Xanh trời' }).click();
-  await expect(page.getByText('Đã giữ lại.')).toBeVisible();
+  await expect(page.getByText('Đã lưu.')).toBeVisible();
   await page.reload();
   await expect(page.getByLabel('Tên gọi')).toHaveValue('Mèo con');
   await expect(page.getByRole('radio', { name: 'Tóc búi' })).toBeChecked();
@@ -42,8 +42,8 @@ test('light, dark, or whatever the device says', async ({ page }) => {
 test('deleting everything asks first', async ({ page }) => {
   await seed(page, { 'saved:rec-evidence-argument': record('evidence-argument'), 'draft:research-project:exercise': finished['research-project'], me: { name: 'Mèo con', hair: 'an', shirt: 'sky' } });
   await page.goto('/settings/');
-  const erase = page.getByRole('button', { name: 'Xóa mọi dữ liệu của mình' });
-  const left = () => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('inquora:') && k !== 'inquora:theme').length);
+  const erase = page.getByRole('button', { name: 'Xóa hết dữ liệu của mình' });
+  const left = () => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('inquora:') && !/:(theme|keep)$/.test(k)).length);
   page.once('dialog', (d) => { expect(d.message()).toContain('1 bài đã lưu'); void d.dismiss(); });
   await erase.click();
   expect(await left()).toBe(3);

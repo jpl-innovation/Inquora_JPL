@@ -38,7 +38,7 @@ export const sources: Record<SourceId, Source> = {
       authority: {
         text: 'Nguyễn Minh An and Trần Thu Hà, Psychology lecturers, Hoa Phượng University. Two expert reviewers read the article before it was published.',
         found: 'The authors teach in the right field. Other experts read the article before it came out.',
-        why: 'The authors have related expertise and the article passed peer review. These are strong signs.',
+        why: 'The authors have relevant expertise and the article passed peer review. These are strong signs.',
       },
       currency: {
         text: 'Published in May 2024',
@@ -47,17 +47,17 @@ export const sources: Record<SourceId, Source> = {
       },
       relevance: {
         text: 'The article looks at how social media use in the hour before bedtime is related to the sleep quality of students in Grades 10 to 12.',
-        found: 'The right factor, the right result and the right group of people for the research question.',
+        found: 'The study looks at the same habit, sleep outcome and group of students as your research question.',
         why: 'This source covers the factor, the result and the group that the question needs.',
       },
       accuracy: {
         text: '412 students at three schools in one city filled in a questionnaire. The questionnaire and 38 references are printed at the end.',
-        found: 'It has data and a method, and you can check it. But students reported on themselves, and only in one city.',
+        found: 'You can check the data and the survey method. The students answered the questions themselves, and they all came from one city.',
         why: 'Readers can see the method and the references. Surveying only one city is a weak point, but the article is still valuable.',
       },
       purpose: {
         text: 'The study was paid for by the university. The authors say they have no personal interest in the results.',
-        found: 'Written to report results. It sells nothing.',
+        found: 'The article reports the results and has nothing for sale.',
         why: 'The article is written to inform and says clearly where the money came from.',
       },
     },
@@ -82,8 +82,8 @@ export const sources: Record<SourceId, Source> = {
       },
       relevance: {
         text: 'A 60-page report on phones, the internet and games. One page asks about bedtime. The people who answered are 15 to 24 years old.',
-        found: 'It mentions sleep, but very little. The group is wider than high school students.',
-        why: 'This source only touches part of the question: one page on bedtime, and many of the people are no longer students.',
+        found: 'The report says little about sleep and covers a broader age range than high school students.',
+        why: 'This source only covers part of the question: one page on bedtime, and many of the people surveyed are no longer students.',
       },
       accuracy: {
         text: 'The appendix explains how 5,200 people in 12 provinces were chosen and prints every question.',
@@ -92,12 +92,12 @@ export const sources: Record<SourceId, Source> = {
       },
       purpose: {
         text: 'The report was sponsored by a phone company.',
-        found: 'Written to share data, but the one paying has an interest in the topic.',
+        found: 'The report shares survey data. The phone company that funded it has a stake in the topic.',
         why: 'Sponsorship does not mean it is wrong. But a phone company has an interest in this topic, so read it more carefully.',
       },
     },
     strength: 'It surveyed many people and explains the method clearly.',
-    limit: 'The group is too wide, there is only one page on sleep, and a phone company paid for it.',
+    limit: 'The survey covers too broad an age range. Only one page deals with sleep, and a phone company funded the report.',
     use: 'show the wider picture',
   }),
   website: english('website', {
@@ -126,13 +126,13 @@ export const sources: Record<SourceId, Source> = {
         why: 'A number with no source is not evidence, however sure it sounds.',
       },
       purpose: {
-        text: 'At the end: use the code SAODEM for money off a good sleep app.',
+        text: 'At the end of the post, readers can use the code SAODEM for a discount on a sleep app.',
         found: 'The post leads readers to something for sale.',
         why: 'The writer gains if you believe you are sleeping badly.',
       },
     },
     strength: 'Very new and on the right topic.',
-    limit: 'No one knows who wrote it, the number has no source, and it is selling an app.',
+    limit: 'The writer uses a nickname. The post gives no source for the figure and promotes an app.',
     use: 'suggest what to look into, not as evidence',
   }),
   book: english('book', {
@@ -143,12 +143,12 @@ export const sources: Record<SourceId, Source> = {
       authority: {
         text: 'Doctor Lê Quang Vinh, twenty years of treating sleep problems',
         found: 'The author has worked for many years in the field of sleep.',
-        why: 'The author’s expertise is very close to the topic of sleep.',
+        why: 'The author specialises in sleep.',
       },
       currency: {
         text: 'Published in 2009, no new edition',
         found: 'The book is more than fifteen years old. The way students use phones is very different now.',
-        why: 'The basic knowledge about sleep may still be useful. But for a question about social media, this book is old.',
+        why: 'The basic knowledge about sleep may still be useful. But for a question about social media, this book is outdated.',
       },
       relevance: {
         text: 'Nine chapters on sleep cycles, dreams and school start times. No chapter on social media.',
@@ -162,7 +162,7 @@ export const sources: Record<SourceId, Source> = {
       },
       purpose: {
         text: 'Preface: this book is for parents and teachers who want to understand children’s sleep.',
-        found: 'Written to explain. It sells nothing but the book.',
+        found: 'The book aims to explain sleep. The only thing for sale is the book itself.',
         why: 'The book aims to explain, and the author says clearly who it is for.',
       },
     },
@@ -178,7 +178,7 @@ export const sources: Record<SourceId, Source> = {
       authority: {
         text: 'Phạm Hải Yến, education reporter',
         found: 'You know who wrote it. The writer knows about schools, but is not a sleep specialist.',
-        why: 'The reporter is named and a newsroom is responsible, but neither is an expert on sleep.',
+        why: 'The article names the reporter, and the newspaper takes responsibility for the story. The reporter specialises in education, not sleep.',
       },
       currency: {
         text: 'Published on 12 November 2025',
@@ -187,7 +187,7 @@ export const sources: Record<SourceId, Source> = {
       },
       relevance: {
         text: 'The article tells the story of three students who often doze off. Phones are one of many reasons mentioned.',
-        found: 'The right group, but social media is only a small point.',
+        found: 'The article is about the right students, but it only mentions social media briefly.',
         why: 'The article is about sleepy students and does not look closely at social media before bedtime.',
       },
       accuracy: {
@@ -197,13 +197,13 @@ export const sources: Record<SourceId, Source> = {
       },
       purpose: {
         text: 'Written for parents, with a question as the headline to attract readers.',
-        found: 'It gives information, and it also needs many people to click.',
+        found: 'The article aims to inform readers and attract clicks.',
         why: 'The article aims to inform, but the headline shows that it also needs to attract readers.',
       },
     },
     strength: 'New, easy to understand, and shows the problem in class.',
     limit: 'Only a few stories, and the study it mentions is not named.',
-    use: 'understand the situation and find ideas to search next',
+    use: 'understand the background and decide what to look up next',
   }),
 };
 export const sourceList = Object.values(sources);

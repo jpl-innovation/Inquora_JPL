@@ -26,8 +26,8 @@ const mission: Mission = {
               name: 'Abstract',
               vi: 'Tóm tắt',
               text: [
-                'Nghiên cứu theo dõi thanh thiếu niên ở Hà Lan trong một năm để xem việc dùng mạng xã hội liên hệ thế nào với giấc ngủ, và quy định của cha mẹ có đóng vai trò gì không. 2.021 em được phân tích.',
-                'Dùng mạng xã hội thường xuyên hơn [[dự đoán|predict]] giờ đi ngủ muộn hơn, nhưng không dự đoán được chất lượng giấc ngủ. Quy định trước giờ ngủ đi cùng với giấc ngủ tốt hơn, chủ yếu ở những em ít dùng.',
+                'Nghiên cứu theo dõi thanh thiếu niên ở Hà Lan trong một năm để xem việc dùng mạng xã hội liên hệ thế nào với giấc ngủ, và quy định của cha mẹ có đóng vai trò gì không. Nhóm nghiên cứu phân tích dữ liệu của 2.021 học sinh.',
+                'Dùng mạng xã hội thường xuyên hơn [[dự đoán|predict]] giờ đi ngủ muộn hơn, nhưng không dự đoán được chất lượng giấc ngủ. Quy định của cha mẹ trước giờ ngủ có liên hệ với giấc ngủ tốt hơn, chủ yếu ở nhóm học sinh ít dùng mạng xã hội.',
               ],
               role: 'Cho người đọc biết cả bài trong một đoạn: hỏi gì, làm thế nào, thấy gì.',
               well: 'Ngắn, đủ bốn ý: mục tiêu, cách làm, kết quả chính, kết luận. Thường viết sau cùng.',
@@ -44,8 +44,8 @@ const mission: Mission = {
               name: 'Introduction',
               vi: 'Giới thiệu',
               text: [
-                'Thanh thiếu niên dùng mạng xã hội ngày càng nhiều, mà giấc ngủ rất quan trọng cho việc học và cảm xúc. Nhiều nghiên cứu trước chỉ hỏi một lần, nên không biết điều gì có trước. Đó là [[khoảng trống|gap]] mà bài này muốn lấp.',
-                'Câu hỏi nghiên cứu: [[tần suất dùng|frequency]] và việc [[dùng có vấn đề|problematic]] liên hệ thế nào với giờ đi ngủ và chất lượng giấc ngủ? Quy định của cha mẹ trước giờ ngủ có làm mối liên hệ đó thay đổi không?',
+                'Thanh thiếu niên dùng mạng xã hội ngày càng nhiều, mà giấc ngủ rất quan trọng cho việc học và cảm xúc. Nhiều nghiên cứu trước chỉ hỏi một lần, nên không biết điều gì có trước. Đó là [[Research Gap|gap]] (khoảng trống nghiên cứu) mà nhóm tác giả muốn tìm hiểu thêm.',
+                'Research Question (câu hỏi nghiên cứu): [[tần suất dùng|frequency]] mạng xã hội và tình trạng [[dùng có vấn đề|problematic]] liên quan thế nào đến giờ đi ngủ và chất lượng giấc ngủ? Quy định của cha mẹ trước giờ ngủ có làm mối liên hệ đó thay đổi không?',
               ],
               quote: 'However, longitudinal research on sleep and social media use among adolescents is limited.',
               role: 'Đưa người đọc từ bối cảnh tới chỗ còn chưa biết, rồi tới câu hỏi của nghiên cứu.',
@@ -63,7 +63,7 @@ const mission: Mission = {
               name: 'Methods',
               vi: 'Phương pháp',
               text: [
-                'Participants (người tham gia): bắt đầu với 2.708 học sinh ở sáu trường trung học. Một trường rút lui, có em không trả lời lần sau. Cuối cùng 2.021 em, 11 đến 17 tuổi, được phân tích.',
+                'Participants (người tham gia): bắt đầu với 2.708 học sinh ở sáu trường trung học. Một trường rút lui và một số học sinh không trả lời lần sau. Cuối cùng, nhóm nghiên cứu phân tích dữ liệu của 2.021 học sinh từ 11 đến 17 tuổi.',
                 'Procedure (cách tiến hành): làm phiếu hỏi trên máy tính trong giờ học, vào tháng 2 năm 2017 và tháng 2 năm 2018.',
                 'Measures (cách đo): 6 câu về tần suất dùng, 9 câu về dùng có vấn đề, 6 câu về chất lượng giấc ngủ, 1 câu về giờ đi ngủ, 2 câu về quy định của cha mẹ. Tất cả là [[tự trả lời|self-report]].',
               ],
@@ -85,11 +85,11 @@ const mission: Mission = {
               text: [
                 'Dùng mạng xã hội thường xuyên hơn dự đoán giờ đi ngủ muộn hơn một năm sau ([[β|beta]] = 0,14, [[p|p-value]] < 0,001). Nó không dự đoán được chất lượng giấc ngủ.',
                 'Khi xét riêng, dùng có vấn đề cũng dự đoán đi ngủ muộn hơn (β = 0,07, p < 0,01). Khi xét cùng lúc, chỉ còn tần suất dùng có [[ý nghĩa thống kê|significant]].',
-                '4 trong 8 phép thử về quy định của cha mẹ có hoặc gần có ý nghĩa thống kê: quy định giúp chủ yếu ở những em ít dùng.',
+                'Trong 8 phép thử về quy định của cha mẹ, 4 phép thử cho kết quả đạt hoặc gần đạt ý nghĩa thống kê. Mối liên hệ giữa quy định và giấc ngủ tốt hơn chủ yếu xuất hiện ở nhóm ít dùng mạng xã hội.',
               ],
               quote: 'The frequency of social media use did not significantly predict the perceived quality of sleep.',
               role: 'Trình bày điều nghiên cứu tìm thấy, kể cả điều không tìm thấy.',
-              well: 'Đi theo đúng câu hỏi nghiên cứu, có số liệu và bảng, chưa giải thích vì sao.',
+              well: 'Đi theo đúng Research Question, có số liệu và bảng, chưa giải thích vì sao.',
               mistake: 'Chỉ báo cáo kết quả “đẹp” và bỏ qua kết quả không có ý nghĩa thống kê.',
               question: 'Câu nào viết đúng kiểu của Results?',
               options: [
@@ -103,12 +103,12 @@ const mission: Mission = {
               name: 'Discussion',
               vi: 'Bàn luận',
               text: [
-                'Tác giả giải thích ý nghĩa của kết quả và đặt nó cạnh nghiên cứu trước. Vì sao quy định không giúp những em dùng nhiều? Họ nêu vài khả năng: các em lo bỏ lỡ khi bị cấm, sợ bạn bè trách vì trả lời chậm, hoặc quy định làm cãi nhau với cha mẹ.',
+                'Các tác giả giải thích ý nghĩa của kết quả và so sánh với những nghiên cứu trước. Vì sao ở nhóm dùng mạng xã hội nhiều, không thấy mối liên hệ giữa quy định và giấc ngủ tốt hơn? Họ nêu vài khả năng: khi bị hạn chế, học sinh lo bỏ lỡ tin mới, sợ bạn bè trách vì trả lời chậm hoặc tranh cãi với cha mẹ về quy định.',
                 'Đây là những cách giải thích có thể đúng, nghiên cứu này chưa đo chúng.',
               ],
               quote: 'In addition, the present study suggests that parental rules are only effective for adolescents who are less engaged with social media.',
               role: 'Nói kết quả có nghĩa gì, khớp hay khác nghiên cứu trước, và có thể giải thích ra sao.',
-              well: 'Quay lại câu hỏi nghiên cứu, giải thích bằng chữ dè dặt như “có thể”, không lặp lại cả bảng số.',
+              well: 'Quay lại Research Question, giải thích bằng chữ dè dặt như “có thể”, không lặp lại cả bảng số.',
               mistake: 'Chép lại Results, hoặc biến một cách giải thích thành điều chắc chắn.',
               question: 'Discussion khác Results ở điểm nào?',
               options: [
@@ -123,7 +123,7 @@ const mission: Mission = {
               vi: 'Điểm mạnh và giới hạn',
               text: [
                 'Điểm mạnh: theo dõi một năm, và đã tính tới giờ ngủ lúc đầu cùng tuổi, giới tính, bậc học.',
-                'Giới hạn: dữ liệu do học sinh tự khai. Những em bỏ giữa chừng khác những em ở lại. Vài kết quả chỉ gần đạt ý nghĩa thống kê. Chưa hỏi về sức khỏe tinh thần, caffeine và nicotine.',
+                'Hạn chế: học sinh tự cung cấp thông tin. Nhóm bỏ dở khảo sát có đặc điểm khác với nhóm tham gia đến cuối. Một số kết quả chỉ gần đạt ngưỡng ý nghĩa thống kê. Chưa hỏi về sức khỏe tinh thần, caffeine và nicotine.',
               ],
               quote: 'First, data were based on adolescents’ self-reports.',
               role: 'Cho người đọc biết nên tin kết quả tới đâu.',
@@ -132,7 +132,7 @@ const mission: Mission = {
               question: 'Vì sao tác giả tự nêu giới hạn của mình?',
               options: [
                 { id: 'sorry', text: 'Để xin lỗi vì nghiên cứu đã không dùng được.', why: 'Có giới hạn không có nghĩa là vô dụng. Nghiên cứu nào cũng có giới hạn.' },
-                { id: 'trust', text: 'Để người đọc biết kết quả đáng tin tới đâu.', right: true, why: 'Ví dụ: em bỏ giữa chừng dùng mạng xã hội nhiều hơn, nên nhóm còn lại không giống hệt nhóm ban đầu.' },
+                { id: 'trust', text: 'Để người đọc biết kết quả đáng tin tới đâu.', right: true, why: 'Ví dụ, những học sinh bỏ dở khảo sát dùng mạng xã hội nhiều hơn. Vì vậy, nhóm tham gia đến cuối có thể chưa phản ánh đầy đủ nhóm ban đầu.' },
                 { id: 'long', text: 'Để bài báo đủ dài theo yêu cầu của tạp chí.', why: 'Phần này có việc thật: giúp người đọc không hiểu quá điều nghiên cứu cho thấy.' },
               ],
             },
@@ -145,7 +145,7 @@ const mission: Mission = {
                 'Tác giả khuyên cha mẹ đặt quy định sớm. Quy định có ngăn được việc trở thành người dùng nhiều hay không thì còn phải nghiên cứu tiếp.',
               ],
               quote: 'Restricting access to the Internet and smartphones before going to sleep seems to be an effective way to optimize adolescents’ sleep time.',
-              role: 'Chốt lại câu trả lời cho câu hỏi nghiên cứu và gợi ý việc nên làm tiếp.',
+              role: 'Chốt lại câu trả lời cho Research Question và gợi ý việc nên làm tiếp.',
               well: 'Vài câu rõ ràng, không nói quá bằng chứng, không thêm số liệu mới.',
               mistake: 'Đưa vào một ý mới chưa hề bàn ở trên.',
               question: 'Conclusions nên làm gì?',
@@ -226,7 +226,7 @@ const mission: Mission = {
             { id: 'beta', short: 'β = 0,14', text: 'Dùng thường xuyên hơn dự đoán đi ngủ muộn hơn một năm sau (β = 0,14).', answer: ['results'], why: 'Một điều tìm thấy kèm con số, chưa giải thích vì sao.' },
             { id: 'fomo', short: 'Sợ bỏ lỡ', text: 'Có thể những em dùng nhiều, khi bị cấm, lại càng lo bỏ lỡ và khó ngủ.', answer: ['discussion'], why: 'Chữ “có thể” cho thấy đây là một cách giải thích, không phải điều đã đo.' },
             { id: 'quality', short: 'Không dự đoán được chất lượng', text: 'Tần suất dùng không dự đoán được chất lượng giấc ngủ.', answer: ['results'], why: 'Điều không tìm thấy cũng là kết quả.' },
-            { id: 'asked', short: 'Câu hỏi về quy định', text: 'Quy định của cha mẹ có làm mối liên hệ này thay đổi không?', answer: ['introduction'], why: 'Câu hỏi nghiên cứu được nêu ở cuối Introduction.' },
+            { id: 'asked', short: 'Câu hỏi về quy định', text: 'Quy định của cha mẹ có làm mối liên hệ này thay đổi không?', answer: ['introduction'], why: 'Research Question được nêu ở cuối Introduction.' },
             { id: 'measure', short: 'Đo giờ đi ngủ', text: 'Giờ đi ngủ được đo bằng một câu hỏi có 10 mức trả lời.', answer: ['methods'], why: 'Đây là Measures, một phần của Methods.' },
             { id: 'overlap', short: 'Hai quy định chồng nhau', text: 'Quy định về Internet có vẻ có ích hơn, có lẽ vì nó đã bao gồm luôn quy định về điện thoại trong phòng ngủ.', answer: ['discussion'], why: 'Tác giả đang so sánh và đoán lý do, tức là bàn luận.' },
           ],
@@ -237,7 +237,7 @@ const mission: Mission = {
       id: 'link',
       name: 'Liên kết',
       title: 'Các phần nối với nhau thế nào?',
-      say: { who: 'linh', text: 'Biết tên từng phần rồi. Giờ tới điều khó hơn: chúng giữ nhau lại bằng gì?' },
+      say: { who: 'linh', text: 'Bạn đã biết tên từng phần rồi. Giờ thử tìm xem các phần ấy liên kết với nhau thế nào nhé.' },
       blocks: [
         {
           type: 'ask',
@@ -245,7 +245,7 @@ const mission: Mission = {
           question: 'Introduction hỏi về giờ đi ngủ và chất lượng giấc ngủ. Vậy Results cần có gì?',
           options: [
             { id: 'good', text: 'Chỉ kết quả về giờ đi ngủ, vì đó là kết quả có ý nghĩa.', why: 'Người đọc sẽ không biết câu hỏi thứ hai ra sao. Bỏ kết quả “không đẹp” làm bài nghiêng về một phía.' },
-            { id: 'both', text: 'Câu trả lời cho cả hai, kể cả điều không tìm thấy.', right: true, why: 'Câu hỏi nào đã nêu ở Introduction thì Methods phải đo được và Results phải trả lời.', then: 'Đúng là sợi chỉ chạy suốt bài: hỏi ở đầu, đo ở giữa, trả lời sau đó.' },
+            { id: 'both', text: 'Câu trả lời cho cả hai, kể cả điều không tìm thấy.', right: true, why: 'Với mỗi câu hỏi nêu ở Introduction, Methods phải cho biết cách thu thập dữ liệu để trả lời, còn Results phải đưa ra câu trả lời.', then: 'Các phần đều xoay quanh cùng một câu hỏi. Tác giả nêu câu hỏi, trình bày cách tìm câu trả lời rồi báo cáo kết quả.' },
             { id: 'extra', text: 'Thêm kết quả về điểm số, vì người đọc cũng tò mò.', why: 'Bài này không hỏi và không đo điểm số, nên không có gì để báo cáo.' },
           ],
         },
@@ -258,13 +258,13 @@ const mission: Mission = {
           max: 600,
           rules: [
             { rule: 'unlike', re: 'introduction|giới thiệu', say: 'Bạn chưa nhắc tới Introduction, nơi câu hỏi bắt đầu.' },
-            { rule: 'unlike', re: 'method|phương pháp', say: 'Bạn chưa nhắc tới Methods, cách câu hỏi được đo.' },
+            { rule: 'unlike', re: 'method|phương pháp', say: 'Bạn chưa nhắc tới Methods, phần mô tả cách thu thập và phân tích dữ liệu.' },
             { rule: 'unlike', re: 'result|kết quả', say: 'Bạn chưa nhắc tới Results, nơi câu hỏi được trả lời.' },
             { rule: 'short', least: 20, say: 'Mới có {word} chữ. Hãy nói thêm phần này cần phần kia ở chỗ nào.' },
           ],
           good: 'Bạn đã nối được câu hỏi, cách làm và câu trả lời. Đọc lại xem chữ “vì” và “nên” có đúng chỗ không.',
           sample: {
-            text: 'Introduction nêu câu hỏi, Methods cho biết câu hỏi đó được đo thế nào, và Results trả lời đúng câu đó. Discussion giải thích câu trả lời có nghĩa gì và tin được tới đâu.',
+            text: 'Introduction nêu câu hỏi, Methods cho biết nhóm nghiên cứu đã thu thập dữ liệu ra sao để trả lời, còn Results đưa ra câu trả lời. Discussion giải thích câu trả lời có nghĩa gì và tin được tới đâu.',
             why: 'Câu này không chỉ liệt kê tên. Nó nói mỗi phần nhận gì từ phần trước.',
           },
         },

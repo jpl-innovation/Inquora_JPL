@@ -17,7 +17,7 @@ test('a new student goes from Home to a saved sheet, then edits and deletes it',
 
   await weigh(page);
   await page.getByRole('button', { name: 'Xem INQUORA đọc thế nào' }).click();
-  await expect(page.getByText('Bạn và INQUORA đọc giống nhau ở 9/10 chỗ')).toBeVisible();
+  await expect(page.getByText('Bạn và INQUORA chấm giống nhau ở 9/10 chỗ')).toBeVisible();
   await expect(page.getByText('Với câu hỏi này, INQUORA chọn Nguồn A làm bằng chứng chính.')).toBeVisible();
   await next(page);
   await expect(page.getByText('Bài hỏi 412 học sinh và in cả phiếu hỏi.', { exact: true })).toBeVisible();
@@ -45,7 +45,7 @@ test('a new student goes from Home to a saved sheet, then edits and deletes it',
   await page.goto(`${SOURCES}?step=simulation`);
   await expect(page.getByLabel('Nguồn bạn chọn còn thiếu gì?')).toHaveValue('Học sinh tự khai nên có thể nhớ sai.');
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Source Detective' })).toContainText('Bạn đã hoàn thành milestone này.');
+  await expect(page.getByRole('region', { name: 'The Source Detective' })).toContainText('Bạn đã hoàn thành Milestone này.');
 
   // delete
   await page.goto('/my-research/');
@@ -106,7 +106,7 @@ test('INQUORA’s reading waits for the student’s own, and changes when a line
   await page.getByRole('button', { name: /Soi lại dòng này\s*: Nguồn B, Accuracy/ }).click();
   await expect(line(page, 'website', 'accuracy')).toBeFocused();
   await page.locator('.rate label:has([name="website-accuracy"])').first().click();
-  await expect(page.getByText('Bạn và INQUORA đọc giống nhau ở 10/10 chỗ')).toBeVisible();
+  await expect(page.getByText('Bạn và INQUORA chấm giống nhau ở 10/10 chỗ')).toBeVisible();
   await page.getByRole('radio', { name: /Nguồn B/ }).check();
   await expect(page.getByText(/^Bạn chọn khác/)).toBeVisible();
 });

@@ -5,13 +5,15 @@ import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { CarryWork } from '@/components/research/carry-work';
 import { Face } from '@/components/ui/face';
 import { LanguageSwitch } from '@/components/ui/language-switch';
+import { decide, useAnswer } from '@/components/ui/permission';
+import { legal } from '#content/legal';
 import { t } from '#words';
 import { twoLanguages } from '@/lib/language';
 import { eraseAll, listSaved, readMe, writeMe } from '@/lib/storage';
 import { chosenLook, setLook, watchTheme, type Look } from '@/lib/theme';
-import type { Me } from '@/lib/types';
+import type { Me, WriteProblem } from '@/lib/types';
 
-function Choices<T extends string>({ name, legend, all, value, onPick, children }: { name: string; legend: string; all: Record<T, string>; value: T; onPick: (to: T, from: HTMLElement) => void; children?: (id: T) => ReactNode }) {
+function Choices<T extends string>({ name, legend, all, value, onPick, children }: { name: string; legend: string; all: Record<T, string>; value: T | null; onPick: (to: T, from: HTMLElement) => void; children?: (id: T) => ReactNode }) {
   return (
     <fieldset>
       <legend className="font-semibold">{legend}</legend>
@@ -30,6 +32,9 @@ function Choices<T extends string>({ name, legend, all, value, onPick, children 
 
 export function Settings() {
   const s = t.settings;
+  const k = t.keep;
+  const kept = useAnswer();
+  const [keepProblem, setKeepProblem] = useState<WriteProblem | null>(null);
   const [me, setMe] = useState(readMe);
   const [said, setSaid] = useState('');
   const [erased, setErased] = useState('');
@@ -108,6 +113,23 @@ export function Settings() {
         <CarryWork onLoaded={() => setMe(readMe())} />
       </div>
 
+      <section aria-labelledby="keep">
+        <h2 id="keep" className="section-title">
+          {k.title}
+        </h2>
+        <ul className="mt-3 mb-5 grid max-w-[66ch] list-disc gap-1 pl-5">
+          {k.list.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <Link href="/privacy/" className="link mb-5">
+          {legal.privacy.title}
+        </Link>
+        {kept === 'blocked' ? <p>{t.trouble.blocked}</p> : <Choices name="keep" legend={k.legend} all={k.choices} value={kept} onPick={(to) => setKeepProblem(decide(to))} />}
+        <p role="status" className="mt-3 font-semibold empty:hidden">
+          {keepProblem && t.trouble[keepProblem]}
+        </p>
+      </section>
       <section aria-labelledby="erase">
         <h2 id="erase" className="section-title">
           {s.eraseTitle}

@@ -20,6 +20,7 @@ Object.defineProperty(globalThis, 'localStorage', {
     { ownKeys: () => [...box.keys()], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) },
   ),
 });
+Object.defineProperty(globalThis, 'sessionStorage', { value: localStorage }); // one box is enough here, lib/keep.ts has its own test
 // Work as it was really kept on 2026-12-27. Never made again from today's code: it is here to notice when old work stops opening.
 const old = JSON.parse(readFileSync(new URL('../fixtures/records.json', import.meta.url), 'utf8')) as Record<string, unknown>;
 const fill = () => Object.entries(old).forEach(([k, v]) => box.set(k, JSON.stringify(v)));

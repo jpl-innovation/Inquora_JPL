@@ -1,3 +1,4 @@
+import { box } from './keep.ts';
 import type { Lang } from './types.ts';
 
 // The site is built once for each language: Vietnamese at /, English at /en/. Both read the same saved work,
@@ -31,7 +32,7 @@ export function addressIn(to: Lang, { pathname, search, hash }: Pick<Location, '
  * for #page-end (app/layout.tsx), for 800ms at most.
  */
 export const languageScript = twoLanguages
-  ? `(function(){var f=${JSON.stringify(FOLDER)},l=location,p=l.pathname,e=p.indexOf(f+'/en/')===0,m=${JSON.stringify(LANGUAGE)},c,t;try{c=localStorage.getItem('${KEY}')}catch(x){}` +
+  ? `(function(){var f=${JSON.stringify(FOLDER)},l=location,p=l.pathname,e=p.indexOf(f+'/en/')===0,m=${JSON.stringify(LANGUAGE)},c,t;try{c=sessionStorage.getItem('${KEY}')||localStorage.getItem('${KEY}')}catch(x){}` +
     `if(e&&m==='vi')t=f+'/en/404.html';else if(c==='en'&&m==='vi')t=f+'/en'+p.slice(f.length)+l.search+l.hash;else if(c==='vi'&&m==='en')t=f+p.slice(f.length+3)+l.search+l.hash;` +
     `if(t){var s=document.documentElement.style;s.visibility='hidden';setTimeout(function(){s.visibility=''},1000);l.replace(t)}})();` +
     `(function(){var d=document,v;try{v=sessionStorage.getItem('${COMING}');sessionStorage.removeItem('${COMING}')}catch(x){}` +
@@ -57,7 +58,8 @@ export function turnTo(to: Lang): () => void {
   }
   const timer = window.setTimeout(() => {
     try {
-      localStorage.setItem(KEY, to);
+      for (const place of [localStorage, sessionStorage]) place.removeItem(KEY);
+      box().setItem(KEY, to);
       sessionStorage.setItem(COMING, `${window.scrollY},${Date.now()},${document.activeElement?.matches(':focus-visible') ?? false}`);
     } catch {
       // blocked: the page still opens in the other language, from the top

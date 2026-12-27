@@ -12,7 +12,7 @@ const mission: Mission = {
       id: 'intro',
       name: 'Đọc bài',
       title: 'Các tác giả đang lo điều gì?',
-      say: { who: 'linh', text: 'Chào bạn! Nhóm mình muốn tập đặt câu hỏi nghiên cứu. Cách tốt là xem người ta đã làm thế nào: đọc phần Introduction (phần mở đầu) của một bài thật, rồi tự viết câu hỏi của mình.' },
+      say: { who: 'linh', text: 'Chào bạn. Hôm nay bạn sẽ tập đặt Research Question (câu hỏi nghiên cứu). Hãy đọc phần Introduction (phần mở đầu) của một bài nghiên cứu có thật để xem các tác giả đặt câu hỏi thế nào, rồi thử viết câu hỏi của bạn nhé.' },
       blocks: [
         {
           type: 'read',
@@ -20,9 +20,9 @@ const mission: Mission = {
           title: 'Phần Introduction, kể ngắn',
           source: 'Rút gọn từ phần Introduction của bài gốc (van den Eijnden và cộng sự, 2021)',
           text: [
-            'Mạng xã hội đã thành một trong những việc giải trí quen thuộc nhất của thanh thiếu niên. Nhiều người lo nó ảnh hưởng tới sức khỏe, trong đó có giấc ngủ. Mà giấc ngủ lại quan trọng cho việc học, trí nhớ và cảm xúc.',
-            'Các nghiên cứu trước thấy em nào dùng mạng xã hội thường xuyên hơn thì hay đi ngủ muộn hơn và ngủ kém hơn. Nhưng phần lớn là [[nghiên cứu cắt ngang|cross-sectional]], chỉ hỏi một lần, nên không biết điều gì có trước.',
-            'Theo hiểu biết của tác giả, mới có một nghiên cứu theo thời gian về tần suất dùng, và nó xem các em có buồn ngủ ban ngày không, mất bao lâu mới ngủ được. Giờ đi ngủ và chất lượng giấc ngủ tự đánh giá thì chưa ai theo dõi.',
+            'Dùng mạng xã hội đã trở thành một trong những hoạt động giải trí quen thuộc nhất của thanh thiếu niên. Nhiều người lo nó ảnh hưởng tới sức khỏe, trong đó có giấc ngủ. Mà giấc ngủ lại quan trọng cho việc học, trí nhớ và cảm xúc.',
+            'Các nghiên cứu trước cho thấy thanh thiếu niên dùng mạng xã hội thường xuyên hơn thường đi ngủ muộn hơn và ngủ kém hơn. Phần lớn là [[nghiên cứu cắt ngang|cross-sectional]], tức là chỉ khảo sát tại một thời điểm, nên chưa rõ việc dùng mạng xã hội nhiều hơn hay vấn đề về giấc ngủ xuất hiện trước.',
+            'Theo các tác giả, lúc đó chỉ có một nghiên cứu theo dõi tần suất dùng mạng xã hội qua thời gian. Nghiên cứu ấy xem thanh thiếu niên có buồn ngủ ban ngày không và mất bao lâu để ngủ thiếp đi. Các tác giả chưa tìm thấy nghiên cứu nào theo dõi giờ đi ngủ và chất lượng giấc ngủ do người tham gia tự đánh giá.',
             'Nghiên cứu về [[dùng có vấn đề|problematic]] và về quy định của cha mẹ trước giờ ngủ cũng còn ít.',
           ],
         },
@@ -39,7 +39,7 @@ const mission: Mission = {
           cards: [
             { id: 'area', short: 'Mạng xã hội và giấc ngủ', text: 'Mạng xã hội và giấc ngủ của thanh thiếu niên.', answer: ['topic'], why: 'Đây mới chỉ là vùng bạn muốn tìm hiểu. Nó chưa nói điều gì đã biết hay chưa biết.' },
             { id: 'once', short: 'Đi cùng ngủ muộn', text: 'Trong các khảo sát một lần, dùng mạng xã hội thường xuyên đi cùng với ngủ muộn hơn.', answer: ['known'], why: 'Các nghiên cứu trước đã thấy điều này. Chỉ là chúng chưa cho biết điều gì có trước.' },
-            { id: 'order', short: 'Theo dõi giờ đi ngủ', text: 'Chưa có nghiên cứu theo thời gian nào xem giờ đi ngủ và chất lượng giấc ngủ tự đánh giá.', answer: ['missing'], why: 'Đây là chỗ trống mà nghiên cứu này muốn lấp vào: [[research gap|gap]].' },
+            { id: 'order', short: 'Theo dõi giờ đi ngủ', text: 'Chưa có nghiên cứu theo thời gian nào xem giờ đi ngủ và chất lượng giấc ngủ tự đánh giá.', answer: ['missing'], why: 'Điều các nghiên cứu trước chưa trả lời được gọi là [[Research Gap|gap]] (khoảng trống nghiên cứu).' },
             { id: 'rules', short: 'Quy định của cha mẹ', text: 'Tác động của quy định cha mẹ về điện thoại trước giờ ngủ còn ít được tìm hiểu.', answer: ['missing'], why: 'Tác giả viết rằng tài liệu về việc này còn hạn chế.' },
           ],
         },
@@ -88,14 +88,14 @@ const mission: Mission = {
           question: 'Khoảng trống chính mà các tác giả nêu là gì?',
           options: [
             { id: 'none', text: 'Trước đây chưa có ai nghiên cứu việc thanh thiếu niên dùng mạng xã hội.', why: 'Đã có rất nhiều nghiên cứu, bạn vừa đọc ở trên. “Chưa có ai” hiếm khi đúng.' },
-            { id: 'long', text: 'Còn ít nghiên cứu theo thời gian về mạng xã hội với giờ đi ngủ và chất lượng giấc ngủ tự đánh giá.', right: true, why: 'Khoảng trống hẹp và rõ: thiếu dữ liệu [[theo thời gian|longitudinal]] về hai phần cụ thể của giấc ngủ.', then: 'Đúng chỗ rồi. Giờ bạn tự nói khoảng trống ấy bằng lời mình.' },
+            { id: 'long', text: 'Còn ít nghiên cứu theo thời gian về mạng xã hội với giờ đi ngủ và chất lượng giấc ngủ tự đánh giá.', right: true, why: 'Khoảng trống hẹp và rõ: thiếu dữ liệu [[theo thời gian|longitudinal]] về hai phần cụ thể của giấc ngủ.', then: 'Đúng chỗ rồi. Giờ bạn hãy diễn đạt lại khoảng trống ấy bằng lời của bạn.' },
             { id: 'phone', text: 'Chưa có bằng chứng là thanh thiếu niên có dùng điện thoại thông minh.', why: 'Bài nói ngược lại: rất nhiều em có điện thoại. Điều còn thiếu nằm ở mối liên hệ với giấc ngủ.' },
           ],
         },
         {
           type: 'write',
           id: 'gap-own',
-          label: 'Viết khoảng trống nghiên cứu bằng lời của bạn',
+          label: 'Diễn đạt Research Gap bằng lời của bạn',
           tips: ['Trước đó đã làm gì, và làm theo cách nào?', 'Phần nào chưa được theo dõi?'],
           max: 400,
           rules: [
@@ -112,7 +112,7 @@ const mission: Mission = {
       id: 'variables',
       name: 'Biến số',
       title: 'Ai, cái gì, và liên hệ nào?',
-      say: { who: 'an', text: 'Trước khi viết câu hỏi, mình lấy ba mảnh: nghiên cứu nói về ai, đo những [[biến|variable]] nào, và muốn xem chúng liên hệ ra sao.' },
+      say: { who: 'an', text: 'Trước khi viết câu hỏi, bạn hãy xác định ba điều: nghiên cứu về ai, đo những [[biến số|variable]] nào và tìm hiểu mối liên hệ nào giữa chúng.' },
       blocks: [
         {
           type: 'ask',
@@ -121,18 +121,18 @@ const mission: Mission = {
           options: [
             { id: 'all', text: 'Tất cả mọi người có dùng Internet, ở mọi độ tuổi.', why: 'Rộng quá. Bài chỉ hỏi về giấc ngủ của một lứa tuổi.' },
             { id: 'parents', text: 'Cha mẹ có đặt quy định về điện thoại cho con.', why: 'Quy định của cha mẹ được xét, nhưng người được hỏi và được nói tới là các em.' },
-            { id: 'teens', text: 'Thanh thiếu niên, ở đây là học sinh 11 đến 17 tuổi tại Hà Lan.', right: true, why: 'Đó là nhóm trả lời phiếu hỏi. Họ là [[mẫu|sample]] được hỏi, không phải mọi thanh thiếu niên trên thế giới.' },
+            { id: 'teens', text: 'Thanh thiếu niên, ở đây là học sinh 11 đến 17 tuổi tại Hà Lan.', right: true, why: 'Nghiên cứu muốn tìm hiểu về học sinh trong độ tuổi này ở Hà Lan. Những học sinh thực sự trả lời phiếu hỏi là [[mẫu|sample]] của nghiên cứu.' },
           ],
         },
         {
           type: 'sort',
           id: 'roles',
           title: 'Mỗi thứ đóng vai gì trong nghiên cứu?',
-          text: 'Biến độc lập (independent) là thứ được dùng để đoán. Biến phụ thuộc (dependent) là kết quả được đoán. Còn lại là yếu tố thêm, có thể làm mối liên hệ mạnh lên hay yếu đi.',
+          text: 'Trong nghiên cứu này, nhóm tác giả dùng biến độc lập (independent variable) để dự đoán kết quả, tức là biến phụ thuộc (dependent variable). Họ cũng xem mối liên hệ giữa hai biến số mạnh hay yếu tùy theo một yếu tố khác gọi là biến điều tiết (moderator).',
           kinds: [
             { id: 'iv', name: 'Biến độc lập', vi: 'Independent' },
             { id: 'dv', name: 'Biến phụ thuộc', vi: 'Dependent' },
-            { id: 'extra', name: 'Yếu tố thêm', vi: 'Moderator' },
+            { id: 'extra', name: 'Biến điều tiết', vi: 'Moderator' },
           ],
           cards: [
             { id: 'freq', short: 'Tần suất dùng', text: 'Tần suất dùng mạng xã hội.', answer: ['iv'], why: 'Nghiên cứu dùng nó để đoán giấc ngủ về sau.' },
@@ -208,15 +208,15 @@ const mission: Mission = {
             { rule: 'unlike', re: 'ngủ', say: 'Mục tiêu chưa nhắc tới giấc ngủ, nên chưa khớp với vấn đề ở trên.' },
             { rule: 'cause', say: 'Bạn dùng chữ “{word}”. Mục tiêu chưa nên nói trước điều này sinh ra điều kia.' },
           ],
-          good: 'Mục tiêu có việc làm và có giấc ngủ.',
+          good: 'Bạn đã nêu rõ việc cần làm và nhắc đến giấc ngủ.',
           sample: { text: 'Tìm hiểu mối liên hệ giữa tần suất dùng mạng xã hội và giờ đi ngủ một năm sau ở thanh thiếu niên. Kiểm tra xem quy định của cha mẹ trước giờ ngủ có làm mối liên hệ đó khác đi không.', why: 'Mỗi mục tiêu là một việc đo được.' },
         },
         {
           type: 'write',
           id: 'question',
-          label: 'Câu hỏi nghiên cứu (research question) của bạn',
+          label: 'Research Question của bạn',
           hint: 'Một câu, kết thúc bằng dấu chấm hỏi.',
-          tips: ['Hỏi về ai?', 'Biến nào đoán, biến nào được đoán?', 'Bạn muốn xem quan hệ gì giữa chúng?'],
+          tips: ['Hỏi về ai?', 'Bạn dùng biến số nào để dự đoán kết quả nào?', 'Bạn muốn xem quan hệ gì giữa chúng?'],
           rows: 3,
           max: 400,
           insert: [{ name: 'Lấy mục tiêu của mình', of: 'objective' }],
@@ -225,7 +225,7 @@ const mission: Mission = {
             { rule: 'unlike', re: '\\?\\s*$', say: 'Câu hỏi nên kết thúc bằng dấu chấm hỏi.' },
             { rule: 'unlike', re: 'thiếu niên|học sinh|tuổi|teen', say: 'Chưa giới hạn đối tượng: bạn hỏi về ai, bao nhiêu tuổi?' },
             { rule: 'unlike', re: 'mạng xã hội|social media', say: 'Câu hỏi chưa nói tới mạng xã hội, nên đã lệch khỏi vấn đề.' },
-            { rule: 'unlike', re: 'giờ đi ngủ|ngủ muộn|chất lượng', say: 'Chưa rõ loại ảnh hưởng: bạn xem giờ đi ngủ, chất lượng giấc ngủ, hay gì khác?' },
+            { rule: 'unlike', re: 'giờ đi ngủ|ngủ muộn|chất lượng', say: 'Bạn muốn tìm hiểu khía cạnh nào của giấc ngủ, chẳng hạn giờ đi ngủ hay chất lượng giấc ngủ?' },
             { rule: 'unlike', re: 'liên hệ|liên quan|quan hệ|dự đoán|đi cùng|khác nhau|hơn', say: 'Chưa thấy mối quan hệ cần tìm. Thử chữ “liên hệ thế nào với”.' },
             { rule: 'cause', say: 'Bạn dùng chữ “{word}”. Chữ này nói trước là có nguyên nhân, mà phiếu hỏi khó cho biết điều đó.' },
             { rule: 'short', least: 12, say: 'Mới có {word} chữ. Một câu hỏi đủ thường nói ai, biến nào và quan hệ gì.' },
@@ -239,7 +239,7 @@ const mission: Mission = {
       id: 'compare',
       name: 'So sánh',
       title: 'Đặt cạnh câu hỏi của tác giả',
-      say: { who: 'an', text: 'Đây là mục tiêu và câu hỏi của bài gốc, mình kể lại bằng tiếng Việt. Bạn so với của mình, không cần giống từng chữ.' },
+      say: { who: 'an', text: 'Dưới đây là mục tiêu và câu hỏi của bài gốc được diễn đạt lại bằng tiếng Việt. Bạn hãy so sánh với bản bạn viết, xem ý nào giống và ý nào khác.' },
       blocks: [
         {
           type: 'read',

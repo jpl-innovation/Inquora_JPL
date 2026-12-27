@@ -32,19 +32,19 @@ const mission: Mission = {
           question: 'Which approach suits this question best?',
           options: [
             { id: 'qual', text: 'Qualitative: long interviews with a few students about their evenings.', why: 'Interviews show what people think and why, which suits “what is it like” questions. A few students are not enough to see whether two numbers go together.' },
-            { id: 'quant', text: 'Quantitative: measure with numbers in many students and compare.', right: true, why: 'The question asks whether two things go together. To see that, we need numbers from many people.', then: 'Good, we will work with numbers. Khoi is asking: ask once, or more than once?' },
+            { id: 'quant', text: 'Quantitative: collect numerical data on social media use and sleep quality from many students, then compare the results.', right: true, why: 'The question asks whether two things go together. To see that, we need numbers from many people.', then: 'Good, we will work with numbers. Khoi is asking: ask once, or more than once?' },
             { id: 'mixed', text: 'Mixed Methods: a questionnaire for many students and long interviews too.', why: 'This is useful when you also want to understand reasons. Our question does not ask for reasons yet, and doing both is twice the work for a student team.' },
           ],
         },
         {
           type: 'ask',
           id: 'design',
-          question: 'Which design answers this question with what our team can do?',
+          question: 'Which study design would answer our question and be practical for our team?',
           options: [
             { id: 'longit', text: 'Longitudinal: ask the same students several times over a year.', why: 'This design shows what changes over time. Our question is only about now, and a year is too long for the team.' },
-            { id: 'experiment', text: 'Experimental: ban half of them from phones at night, then compare.', why: 'Experiments are for questions about causes. We are not asking about causes, and changing friends’ sleep habits needs very careful permission.' },
-            { id: 'cross', text: 'Cross-sectional: ask many students once, in the same period.', right: true, why: 'Asking many students once is enough to see whether the two go together now. In return, a [[cross-sectional|cross-sectional]] study cannot say which came first.', then: 'I have written that into the design. An has one more question for you.' },
-            { id: 'case', text: 'Case study: follow one student who uses their phone late, very closely.', why: 'Following one person tells you a lot about that person, but not how others are.' },
+            { id: 'experiment', text: 'Experimental: ban half of them from phones at night, then compare.', why: 'Experiments can help us investigate causes. Here we only want to know whether the two variables are linked. Before asking students to change their sleep habits, we would need to explain the study and get their consent.' },
+            { id: 'cross', text: 'Cross-sectional: ask many students once, in the same period.', right: true, why: 'Surveying many students once lets us check whether social media use and sleep quality are linked now. A [[cross-sectional|cross-sectional]] study cannot tell us which came first.', then: 'I have written that into the design. An has one more question for you.' },
+            { id: 'case', text: 'Case study: closely follow one student who uses their phone late at night.', why: 'Following one person tells you a lot about them, but not what other students are like.' },
           ],
         },
         {
@@ -73,10 +73,10 @@ const mission: Mission = {
           question: 'Which conditions should participants meet?',
           many: true,
           options: [
-            { id: 'school', text: 'They are in grade 10 to 12 at our school.', right: true, why: 'That is exactly [[the group we want to talk about|population]].' },
+            { id: 'school', text: 'They are in grades 10 to 12 at our school.', right: true, why: 'That is exactly [[the group we want to talk about|population]].' },
             { id: 'poor', text: 'They feel they are not sleeping well.', why: 'If only poor sleepers are asked, there are no good sleepers left to compare with.' },
-            { id: 'agree', text: 'They agree, and a parent agrees if they are under 18.', right: true, why: 'Nobody is counted in before they have given [[consent|consent]].' },
-            { id: 'heavy', text: 'They use social media more than 3 hours a day.', why: 'We want to see the range from little to a lot. Heavy users only removes one end.' },
+            { id: 'agree', text: 'They agree, and a parent agrees if they are under 18.', right: true, why: 'Nobody is included before they have given [[consent|consent]].' },
+            { id: 'heavy', text: 'They use social media more than 3 hours a day.', why: 'We need to compare students who use social media a little with those who use it a lot. Asking only heavy users leaves out one end of that range.' },
           ],
         },
         {
@@ -87,7 +87,7 @@ const mission: Mission = {
           options: [
             { id: 'friends', text: 'Convenience: give the form to classes our team knows.', why: 'This is [[convenience|convenience]] sampling: quick and doable, but friends tend to be alike, so they may not be like the whole school.', then: 'This works if we cannot get the lists. But we have to be honest about it, so pick the sentence below.' },
             { id: 'random', text: 'Random: draw 40 names from each grade’s list.', right: true, why: 'A [[random|random]] draw gives every student the same chance, and drawing by grade leaves no grade out. 120 students is a number a student team can handle; more would give steadier results.', then: 'We will ask for the lists and draw names. If someone says no, we record how many did.' },
-            { id: 'online', text: 'Volunteer: post a link online and let anyone answer.', why: 'People who answer a link are often the ones who are online a lot, which is what we are measuring. The sample leans from the start.' },
+            { id: 'online', text: 'Volunteer: post a link online and let anyone answer.', why: 'Students who spend a lot of time online may be more likely to see the link and respond. That could bias the sample towards heavy users.' },
           ],
         },
         {
@@ -97,8 +97,8 @@ const mission: Mission = {
           if: { of: 'sampling', is: ['friends'] },
           question: 'If we use convenience sampling, what must the plan say?',
           options: [
-            { id: 'all', text: 'The results still hold for all students, as the number is large.', why: 'A large but leaning sample still leans. Numbers do not fix the way people were chosen.' },
-            { id: 'limit', text: 'This sample may differ from the school, so we speak only for those asked.', right: true, why: 'Writing the limit tells the reader how far the results can go.' },
+            { id: 'all', text: 'The results still hold for all students, as the number is large.', why: 'Even a large sample can be biased. Asking more people cannot fix bias in how you choose them.' },
+            { id: 'limit', text: 'These students may differ from others at our school, so our conclusions apply only to those we surveyed.', right: true, why: 'Writing the limit tells the reader how far the results can go.' },
             { id: 'silent', text: 'Nothing needs saying, as long as the forms are filled in fully.', why: 'Readers need to know how people were chosen before they can judge the results.' },
           ],
         },
@@ -108,21 +108,21 @@ const mission: Mission = {
       id: 'measure-stage',
       name: 'Variables',
       title: 'What do we measure, and how?',
-      say: { who: 'an', text: 'I listed some things we could ask. Each one is a [[variable|variable]]. Help me sort them: which is the independent variable (the one we treat as coming first) and which is the dependent variable (the outcome we care about).' },
+      say: { who: 'an', text: 'I’ve listed a few things we could ask about. Each one is a [[variable|variable]]. Can you help me sort them? Which is the independent variable (what we use to group students for comparison) and which is the dependent variable (the outcome we compare)?' },
       blocks: [
         {
           type: 'sort',
           id: 'vars',
           title: 'Sort the variables',
-          text: 'A control variable is something else that could also have an effect, so we have to [[record it|control]].',
+          text: 'A control variable is another factor that could affect sleep. We [[record it|control]] so we can take it into account when comparing groups.',
           kinds: [
-            { id: 'iv', name: 'Independent variable', vi: 'comes first' },
+            { id: 'iv', name: 'Independent variable', vi: 'used to group students' },
             { id: 'dv', name: 'Dependent variable', vi: 'the outcome' },
             { id: 'cv', name: 'Control variable', vi: 'also recorded' },
             { id: 'skip', name: 'Do not measure', vi: '' },
           ],
           cards: [
-            { id: 'use', short: 'Time on social media', text: 'Minutes on social media before sleep', answer: ['iv'], why: 'The research question puts this first: we look at how sleep differs with it.' },
+            { id: 'use', short: 'Time on social media', text: 'Minutes on social media before sleep', answer: ['iv'], why: 'We compare sleep quality across students who spend different amounts of time on social media before bed.' },
             { id: 'quality', short: 'Sleep quality', text: 'Sleep quality', answer: ['dv'], why: 'This is the outcome we care about, compared between light and heavy users.' },
             { id: 'age', short: 'Age', text: 'Age', answer: ['cv'], why: 'Age can affect both screen time and sleep.' },
             { id: 'homework', short: 'Homework', text: 'Hours of homework in the evening', answer: ['cv'], why: 'A lot of homework can push bedtime later, with or without social media.' },
@@ -137,7 +137,7 @@ const mission: Mission = {
           options: [
             { id: 'one', text: 'One question: “Do you sleep OK?”, answered yes or no.', why: 'Everyone understands “OK” differently, and two choices are too rough to show differences.' },
             { id: 'teacher', text: 'Ask teachers to note who yawns a lot in class.', why: 'People yawn for many reasons, and teachers do not see anyone sleep.' },
-            { id: 'scale', text: 'Use a published sleep scale that has been tried with teenagers.', right: true, why: 'A tested scale has clear questions and others can compare with it. It is still [[self-report|self-report]], so we must say so.', then: 'I will find a scale, ask to use it and translate it with care.' },
+            { id: 'scale', text: 'Use a published sleep scale that has been tested with teenagers.', right: true, why: 'A tested scale has clear questions and others can compare with it. It is still [[self-report|self-report]], so we must say so.', then: 'I will find a scale, ask to use it and translate it with care.' },
           ],
         },
       ],
@@ -146,7 +146,7 @@ const mission: Mission = {
       id: 'tool-stage',
       name: 'Tool',
       title: 'What do we collect data with?',
-      say: { who: 'linh', text: 'We have 120 students and one homeroom period. Pick the tool, then we write the questions together.' },
+      say: { who: 'linh', text: 'We have 120 students and one homeroom period. Pick a tool, then we’ll write the questions together.' },
       blocks: [
         {
           type: 'ask',
@@ -232,13 +232,13 @@ const mission: Mission = {
             { name: 'Ethics', of: 'ethics' },
           ],
           rules: [
-            { rule: 'cause', say: 'You used “{word}”. A survey asked once cannot show that one thing brings about another.' },
+            { rule: 'cause', say: 'You used “{word}”. A one-time survey cannot show that one thing causes another.' },
             { rule: 'unlike', re: 'consent|agree', say: 'There is nothing about consent yet. Who has to agree before you hand out the form?' },
             { rule: 'short', least: 30, say: 'This has only {word} words. Someone else would need more detail to follow it.' },
           ],
-          good: 'Consent is there and no word claims a cause. Read it again to see if a part is missing.',
+          good: 'You’ve mentioned consent and avoided claiming that one thing causes another. Read your plan again. Is anything missing?',
           sample: {
-            text: 'Our team will run a quantitative, cross-sectional study. We will draw 40 students from each of grades 10, 11 and 12. After parents and students agree, they will fill in an anonymous form on minutes of social media before sleep, bedtime and a published sleep scale. Anyone may stop at any time. Limits: the data is self-reported and collected only once.',
+            text: 'Our team will run a quantitative, cross-sectional study. We will randomly select 40 students from each of grades 10, 11 and 12. Once parents and students give consent, students will complete an anonymous questionnaire. They will report how many minutes they spend on social media before bed, give their bedtime and answer questions from a published sleep scale. Anyone may stop at any time. The study has two limitations: students report their own data and we survey them only once.',
             why: 'This gives the design, participants, tool, ethics and limits, and promises nothing the design cannot do.',
           },
           self: ['A reader knows who is asked and how they are chosen', 'The two main variables and their measures are clear', 'Consent and the right to stop are there', 'There is at least one limit'],

@@ -99,15 +99,16 @@
   z-index: -1;
   border-bottom: 9px solid transparent; /* not seen: what the words left when they rose */
   border-radius: 4px;
-  background: currentColor padding-box;
+  background: linear-gradient(currentColor, currentColor) 100% 0 / 0% 100% no-repeat padding-box; /* only the colour is drawn in: the box has to be whole at once, or the pointer falls off the lower edge */
   opacity: 0.13;
-  transform: scaleX(0);
-  transform-origin: 100% 50%;
+  pointer-events: none;
 }
 .link { isolation: isolate; }
-:is(.link, .brand):focus-visible::after, .link:focus-visible::before { transform: none; transform-origin: 0 50%; }
+:is(.link, .brand):focus-visible::after { transform: none; transform-origin: 0 50%; }
+.link:not(.inline):focus-visible::before { background-size: 100% 100%; background-position: 0 0; }
 @media (hover: hover) {
-  .link:hover::after, .link:hover::before, .brand:hover::after, .line:hover::before { transform: none; transform-origin: 0 50%; }
+  .link:hover::after, .brand:hover::after, .line:hover::before { transform: none; transform-origin: 0 50%; }
+  .link:not(.inline):hover::before { background-size: 100% 100%; background-position: 0 0; pointer-events: auto; }
 }
 
 /* A round button with a picture: a disc swells behind the picture and the picture answers in its own way. */
@@ -175,7 +176,8 @@
   .glide[data-way="right"] { transition: --e 0.24s var(--ease-ink), --l 0.4s var(--ease-turn); }
   .glide[data-way="left"] { transition: --l 0.24s var(--ease-ink), --e 0.4s var(--ease-turn); }
 
-  .link::before, .link::after, .brand::after { transition: transform 0.4s var(--ease-settle); }
+  .link::before { transition: background-size 0.4s var(--ease-settle); }
+  .link::after, .brand::after { transition: transform 0.4s var(--ease-settle); }
   .link::after { transition-delay: 0.05s; }
   .line::before { transition: transform 0.45s var(--ease-ink); }
   .node > span:first-child, .source-card > :last-child, .rate label .voice-3, .choice .voice-3 { transition: transform 0.45s var(--ease-ink); }

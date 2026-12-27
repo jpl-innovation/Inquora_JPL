@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Be_Vietnam_Pro, Bricolage_Grotesque } from 'next/font/google';
 import { Ink } from '@/components/ui/ink';
+import { Look } from '@/components/ui/look';
+import { Permission } from '@/components/ui/permission';
+import { SiteFooter } from '@/components/ui/site-footer';
 import { SiteNav } from '@/components/ui/site-nav';
 import { Pages } from '@/components/ui/turn';
 import { t } from '#words';
@@ -34,15 +37,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </noscript>
           <Pages>{children}</Pages>
         </main>
-        <footer className="tone-ink no-print bg-(--tone) text-white">
-          <div className="page py-8">
-            <p lang="en" translate="no" aria-hidden="true" className="wordmark">
-              {t.site.name}
-            </p>
-            <p>{t.site.meaning}</p>
-          </div>
-        </footer>
+        <SiteFooter />
+        <Permission />
         <Ink />
+        <Look />
         {/* The blackboard duster, seen only while the language changes (styles/motion.css). Last on the page, so the head waits for it. */}
         {twoLanguages && (
           <div id="page-end" aria-hidden="true" className="duster">

@@ -1,5 +1,6 @@
 import type { LessonWork, Lang } from '../lib/types.ts';
 import { mission, missionWorks } from './vi-missions.ts';
+import { footer, keep } from './vi-keep.ts';
 import { settings } from './vi-settings.ts';
 import { tools } from './vi-tools.ts';
 
@@ -8,6 +9,8 @@ import { tools } from './vi-tools.ts';
 export const t = {
   ...tools,
   mission,
+  footer,
+  keep,
   settings,
   lang: 'vi' as Lang,
   locale: 'vi-VN',
@@ -33,7 +36,7 @@ export const t = {
     demoTitle: 'Hỏi thử cả lớp 10A1',
     demoText: 'Đây là một lớp giả định. Câu hỏi còn mơ hồ thì cả lớp hỏi lại. Câu hỏi đủ rõ thì 40 bạn cùng trả lời.',
     shelfTitle: 'Năm cuốn vở, năm kỹ năng',
-    shelfText: 'Đi từ câu hỏi đầu tiên tới một bản viết ngắn có nguồn, có bằng chứng.',
+    shelfText: 'Đi từ câu hỏi đầu tiên tới một bài viết ngắn có nguồn, có bằng chứng.',
     closeTitle: 'Bạn đang tò mò điều gì?',
     closeText: 'Cứ viết ra, chưa hay cũng được. Cuối bài bạn sẽ thấy câu hỏi của mình đã thay đổi thế nào.',
     closeAction: 'Viết câu hỏi đầu tiên',
@@ -42,7 +45,7 @@ export const t = {
       { name: 'Learn', text: 'Đọc một bài ngắn.' },
       { name: 'Practise', text: 'Thu hẹp chủ đề của bạn.' },
       { name: 'Check', text: 'Tự chấm câu hỏi.' },
-      { name: 'Save', text: 'Giữ lại trong trình duyệt này.' },
+      { name: 'Save', text: 'Lưu bài trong trình duyệt này.' },
     ],
   },
 
@@ -50,7 +53,7 @@ export const t = {
     title: 'Home',
     stage1: 'Stage 1: Basic Research Literacy',
     stage1Text: 'Năm kỹ năng nền tảng, dùng được cả khi bạn không làm nghiên cứu.',
-    stage1Done: (n: number, all: number) => `Bạn đã xong ${n}/${all} milestone.`,
+    stage1Done: (n: number, all: number) => `Bạn đã xong ${n}/${all} Milestone.`,
     nextLesson: (name: string) => `Nên học tiếp: ${name}`,
     allDone: 'Bạn đã xong cả Stage 1. Giờ hãy làm dự án của riêng bạn.',
     toStage2: 'Mở Research Report',
@@ -61,7 +64,7 @@ export const t = {
     continue: 'Tiếp tục',
     reopen: 'Mở lại bài học',
     nextUp: (step: string) => `Bước tiếp theo: ${step}`,
-    finished: 'Bạn đã hoàn thành milestone này.',
+    finished: 'Bạn đã hoàn thành Milestone này.',
     progress: (done: number, all: number) => `Đã xong ${done}/${all} bước`,
     minutes: (n: number) => (n < 1 ? 'Đã học chưa tới 1 phút' : `Đã học ${n} phút`),
     stage2: 'Stage 2: Specialised Research Application',
@@ -128,7 +131,7 @@ export const t = {
     title: 'Từ điều bạn tò mò đến một câu hỏi',
     lead: 'Sau bài này, bạn có thể:',
     topic: 'Research topic là một chủ đề rộng.',
-    question: 'Research question là một câu hỏi cụ thể, trả lời được bằng dữ liệu.',
+    question: 'Research Question (câu hỏi nghiên cứu) là câu hỏi cụ thể mà bạn có thể trả lời bằng dữ liệu.',
     exampleLabel: 'Ví dụ minh họa',
     firstLabel: 'Bạn đang tò mò điều gì?',
     firstHint: 'Viết một câu hỏi. Chưa hay cũng được: cuối bài bạn sẽ so sánh với câu hỏi mới. Có thể bỏ qua.',
@@ -192,7 +195,7 @@ export const t = {
     all: 'Cả 40 bạn đã sẵn sàng. Câu hỏi nói rõ yếu tố, kết quả, ai, ở đâu hoặc khi nào.',
     others: [
       'Vẫn câu hỏi đó, hỏi một lớp khác. Lần này không thấy quy luật rõ ràng.',
-      'Giờ các chấm lại đi lên. Chỉ câu trả lời thật mới cho biết điều nào đúng.',
+      'Lần này, các chấm có xu hướng đi lên. Chỉ câu trả lời thật mới cho biết xu hướng thực tế là gì.',
       'Quay lại lớp đầu tiên. Ba lớp, ba kết quả khác nhau: vì vậy ta mới cần nghiên cứu.',
     ],
     questionNow: 'Câu hỏi bây giờ:',
@@ -202,7 +205,7 @@ export const t = {
 
   builder: {
     levels: ['Chủ đề', 'Khía cạnh', 'Yếu tố', 'Kết quả'],
-    levelHints: ['Bạn quan tâm điều gì?', 'Nhìn từ phía nào?', 'Điều có thể khác nhau giữa mọi người', 'Điều bạn muốn biết nó liên quan ra sao'],
+    levelHints: ['Bạn quan tâm điều gì?', 'Bạn muốn tìm hiểu khía cạnh nào của chủ đề này?', 'Điều có thể khác nhau giữa mọi người', 'Bạn muốn xem yếu tố đó liên quan đến kết quả nào?'],
     own: 'Tự viết',
     ownLabel: (level: string) => `${level} của bạn`,
     ownDone: 'Xong',
@@ -213,11 +216,11 @@ export const t = {
     focusTitle: 'Research focus',
     focusText: 'Nói rõ thêm ba điều. Lớp học sẽ trả lời khi bạn ngừng gõ.',
     population: { label: 'Population', hint: 'Đối tượng: bạn sẽ hỏi những ai?', tips: ['Bạn hỏi chính xác những ai? Lớp mấy?', 'Bạn gặp được họ không?'], example: { en: 'Grade 10 students', vi: 'học sinh lớp 10' } },
-    context: { label: 'Context', hint: 'Bối cảnh: ở đâu hoặc khi nào?', tips: ['Ở trường, ở nhà hay lúc nào khác?', 'Có khoảng thời gian nào đáng chú ý không?'], example: { en: 'during exam weeks', vi: 'trong tuần thi' } },
+    context: { label: 'Context', hint: 'Bối cảnh: ở đâu hoặc khi nào?', tips: ['Bạn muốn tìm hiểu ở trường, ở nhà hay ở đâu khác?', 'Có khoảng thời gian nào đáng chú ý không?'], example: { en: 'during exam weeks', vi: 'trong tuần thi' } },
     issue: { label: 'Specific issue', hint: 'Vấn đề cụ thể: bạn xem xét đúng điều gì?', tips: ['Điều gì có thể khác nhau giữa mọi người?', 'Bạn muốn biết nó liên quan tới điều gì?'], example: 'dùng trước khi ngủ và chất lượng giấc ngủ', use: (text: string) => `Dùng: ${text}` },
     writeTitle: 'Viết câu hỏi của bạn',
-    writeText: 'Câu lớn phía trên là mẫu gợi ý. Hãy viết lại theo cách của bạn.',
-    causeNote: 'Mẫu dùng “related to” hoặc “liên quan” vì khảo sát cho thấy hai điều đi cùng nhau, chưa chứng minh điều này gây ra điều kia.',
+    writeText: 'Câu in lớn phía trên là một gợi ý. Hãy viết lại theo cách của bạn.',
+    causeNote: 'Mẫu dùng “related to” hoặc “liên quan đến” vì khảo sát có thể cho thấy mối liên hệ giữa hai điều, nhưng chỉ dựa vào đó thì chưa thể kết luận điều này gây ra điều kia.',
     questionLabel: 'Research question của bạn',
     questionTips: ['Đọc lên, một bạn khác có biết cần hỏi ai và hỏi điều gì không?', 'Câu này có trả lời được chỉ bằng “có” hoặc “không” không?', 'Có chữ nào mỗi người hiểu một kiểu không?'],
     useSuggestion: 'Bắt đầu từ câu gợi ý',
@@ -231,7 +234,7 @@ export const t = {
       'yes-no': 'Câu này trả lời được bằng “có” hoặc “không”. Thử bắt đầu bằng “How” hoặc hỏi “như thế nào”.',
       'no-mark': 'Câu hỏi nên kết thúc bằng dấu chấm hỏi.',
     },
-    noHints: 'Không thấy từ nào mơ hồ. Câu hỏi có hay không thì vẫn do bạn quyết định.',
+    noHints: 'Không thấy từ nào mơ hồ. Bạn vẫn là người quyết định xem câu hỏi đã đủ tốt chưa.',
     checksTitle: 'Kiểm tra câu hỏi',
     checksText: 'Lớp học chỉ nhận ra chỗ thiếu hoặc mơ hồ. Ba điều này cần bạn tự đánh giá.',
     checks: [
@@ -256,7 +259,7 @@ export const t = {
     credibility: 'Source credibility là độ tin cậy của nguồn: bạn có thể dựa vào thông tin trong đó đến mức nào.',
     lead: 'Sau bài này, bạn có thể:',
     craap: 'Năm manh mối cần tìm',
-    craapText: 'CRAAP Test là năm câu hỏi để soi một nguồn.',
+    craapText: 'CRAAP Test là năm câu hỏi để soi một nguồn, do Sarah Blakeslee (Meriam Library, California State University, Chico) tạo ra.',
     firstLabel: 'Cần tìm thông tin, bạn vào đâu đầu tiên?',
     firstHint: 'Viết thật. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.',
     firstPlaceholder: 'Ví dụ: gõ lên Google rồi mở kết quả đầu tiên',
@@ -314,7 +317,7 @@ export const t = {
     checkText: 'INQUORA cũng đã đọc hai nguồn này. Hãy tự làm xong rồi mới xem.',
     check: 'Xem INQUORA đọc thế nào',
     missingTitle: 'Còn vài phần trước khi so:',
-    same: (n: number, all: number) => `Bạn và INQUORA đọc giống nhau ở ${n}/${all} chỗ`,
+    same: (n: number, all: number) => `Bạn và INQUORA chấm giống nhau ở ${n}/${all} chỗ`,
     oneWay: 'Đây là một cách đọc, không phải đáp án duy nhất.',
     differ: 'Những chỗ nên xem lại',
     yours: (n: number) => `Bạn chấm ${n}`,
@@ -396,8 +399,8 @@ export const t = {
   works: {
     'inquiry-profile': {
       name: 'Inquiry Profile',
-      title: 'Giữ lại Inquiry Profile',
-      lead: 'Inquiry Profile ghi lại câu hỏi và cách bạn đi tới đó. Bạn có thể in nó làm trang đầu của nhật ký nghiên cứu.',
+      title: 'Lưu Inquiry Profile',
+      lead: 'Inquiry Profile ghi lại Research Question và các bước bạn đã làm để đặt câu hỏi đó. Bạn có thể in nó làm trang đầu của nhật ký nghiên cứu.',
       exerciseTitle: 'Giữ lại câu hỏi này',
       again: 'Làm một câu hỏi mới',
       missing: {
@@ -429,13 +432,13 @@ export const t = {
     },
     'evidence-argument': {
       name: 'Evidence-based Argument',
-      lead: 'Evidence-based Argument ghi lại claim, bằng chứng bạn chọn và cách bạn nối chúng với nhau.',
+      lead: 'Evidence-based Argument gồm Claim (nhận định), Evidence (bằng chứng bạn chọn) và Reasoning (lý do bằng chứng đó ủng hộ nhận định).',
       exerciseTitle: 'Giữ lại lập luận này',
       again: 'Viết một lập luận mới',
       missing: {
         statements: 'Phân loại đủ bốn câu',
         scale: 'Xếp đủ năm bằng chứng',
-        link: 'Viết bằng chứng nối với claim thế nào',
+        link: 'Giải thích vì sao Evidence bạn chọn ủng hộ Claim',
         verdicts: 'Đánh giá đủ ba kết luận',
         claim: 'Viết Claim',
         evidence: 'Viết Evidence',
@@ -460,7 +463,7 @@ export const t = {
     'knowledge-brief': {
       name: 'Knowledge Brief',
       lead: 'Bản brief được lưu cùng ba nguồn và ghi chú của bạn. Bạn có thể in ra để đưa cho người khác đọc.',
-      exerciseTitle: 'Giữ lại bản brief này',
+      exerciseTitle: 'Lưu Knowledge Brief này',
       again: 'Viết một bản brief mới',
       missing: {
         sources: 'Chọn đủ ba nguồn',
@@ -496,8 +499,8 @@ export const t = {
     againNote: 'Bản đã lưu vẫn nằm trong My Research.',
   },
   trouble: {
-    blocked: 'Trình duyệt đang chặn việc lưu, nên bài của bạn chưa được giữ lại. Đừng đóng trang này. Hãy tắt chế độ ẩn danh hoặc cho phép trang này lưu dữ liệu, rồi thử lại.',
-    full: 'Bộ nhớ của trình duyệt đã đầy, nên bài của bạn chưa được giữ lại. Đừng đóng trang này. Hãy xóa bớt bản lưu cũ trong My Research ở một tab khác, rồi thử lại.',
+    blocked: 'Trình duyệt đang chặn việc lưu, nên bài của bạn chưa được lưu. Đừng đóng trang này. Hãy tắt chế độ ẩn danh hoặc cho phép trang này lưu dữ liệu, rồi thử lại.',
+    full: 'Bộ nhớ của trình duyệt đã đầy, nên bài của bạn chưa được lưu. Đừng đóng trang này. Hãy xóa bớt bản lưu cũ trong My Research ở một tab khác, rồi thử lại.',
     retry: 'Thử lưu lại',
   },
 
@@ -510,7 +513,7 @@ export const t = {
       'evaluation-table': { name: 'Interactive Evaluation Table', text: 'Soi hai nguồn giả định theo CRAAP Test, rồi chọn một nguồn cho câu hỏi nghiên cứu.' },
       'evidence-workspace': { name: 'Claim & Evidence Workspace', text: 'Đặt bằng chứng lên cân, xem kết luận có đi quá xa không, rồi viết một lập luận.' },
       'citation-builder': { name: 'Citation Builder', text: 'Tạo trích dẫn APA 7, viết lại một đoạn văn bằng lời của bạn, và tìm lỗi.' },
-      'brief-editor': { name: 'Knowledge Brief Editor', text: 'Gom ba nguồn thành một bản viết ngắn, có trích dẫn.' },
+      'brief-editor': { name: 'Knowledge Brief Editor', text: 'Gom ba nguồn thành một bài viết ngắn, có trích dẫn.' },
     },
     done: 'Bạn đã làm xong bài này.',
     search: { label: 'Tìm bài thực hành', hint: 'Ví dụ: biểu đồ, trích dẫn, câu hỏi' },
@@ -557,7 +560,7 @@ export const t = {
     none: 'Bạn chưa lưu bài nào. Lưu một bài trong bài học hoặc bài thực hành rồi quay lại đây.',
   },
   carry: {
-    title: 'Giữ một bản cho mình',
+    title: 'Lưu một bản sao',
     text: 'Tải tất cả bài của bạn về một file. Khi đổi máy hoặc đổi trình duyệt, mở file đó ở đây là có lại mọi thứ. File chỉ nằm trên máy của bạn, INQUORA không nhận được.',
     download: 'Tải bài của mình về',
     load: 'Mở file đã tải',
@@ -593,7 +596,7 @@ export const t = {
     scores: 'Mình tự chấm',
     reflection: 'Điều đã thay đổi',
     usefulTo: 'Ai dùng được câu trả lời',
-    helpUsed: 'Mình đã được giúp',
+    helpUsed: 'Người hoặc công cụ đã giúp mình',
     teacher: 'Nhận xét của thầy cô',
     back: 'Về My Research',
     edit: 'Sửa',
@@ -633,7 +636,7 @@ export const t = {
     question: 'viết research question',
     sources: 'đánh giá nguồn tài liệu bằng CRAAP Test',
     work: {
-      'evidence-argument': 'viết một lập luận có claim, evidence và reasoning',
+      'evidence-argument': 'viết một lập luận có Claim, Evidence và Reasoning',
       'citation-record': 'ghi nguồn theo APA 7 và diễn giải bằng lời của mình',
       'knowledge-brief': 'tổng hợp ba nguồn thành một Knowledge Brief',
       'research-project': 'làm một dự án nghiên cứu nhỏ',

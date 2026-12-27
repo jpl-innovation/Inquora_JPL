@@ -28,7 +28,7 @@
     --tab-mint: #2a5a49;
   }
   /* things that keep their daylight */
-  html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster) {
+  html[data-theme="dark"] :is(.daylight, .cover, .spine, .slip, .poster, .web, .as-poster) {
     color-scheme: light;
     --color-paper: #f7f9f8;
     --color-sheet: #fff;
@@ -37,7 +37,7 @@
     --color-note: #fff8d2;
     --color-marker: var(--color-yellow);
   }
-  html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster, .source-card:has(:checked)) {
+  html[data-theme="dark"] :is(.daylight, .cover, .spine, .slip, .poster, .web, .as-poster, .source-card:has(:checked)) {
     --field-yellow: var(--color-yellow);
     --field-green: #1f6b52;
     --field-coral: var(--color-coral);
@@ -46,7 +46,7 @@
     --field-mint: #d9ebe1;
   }
   /* the words on them, and on everything that has turned yellow */
-  html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster),
+  html[data-theme="dark"] :is(.daylight, .cover, .spine, .slip, .poster, .web, .as-poster),
   html[data-theme="dark"] :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked), :is(label.tile, .source-card, .rate label, .choice):not(:has(:disabled)):active, button.node:active) {
     --color-ink: #14231f;
     --wake: #ffc83d;

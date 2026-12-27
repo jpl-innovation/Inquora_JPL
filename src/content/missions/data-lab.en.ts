@@ -77,7 +77,7 @@ const mission: Mission = {
             {
               id: 'half',
               text: 'Exactly half of the students scored under 23.',
-              why: 'Splitting the group in half is the median. The mean does not promise that.',
+              why: 'The median is the middle score when you put the scores in order. The mean alone cannot tell you how many students scored below 23.',
             },
           ],
         },
@@ -95,13 +95,13 @@ const mission: Mission = {
               id: 'spread',
               text: 'Scores spread around the mean, and about 2 points is a usual distance.',
               right: true,
-              why: 'A larger SD means students differ more, a smaller one that they are more alike.',
-              then: 'Table read. Now let us calculate on a small set of our own to see where such numbers come from.',
+              why: 'On the same scale, a larger SD means scores are more spread out around the mean. A smaller SD means they cluster closer to it.',
+              then: 'Now that you’ve read the table, let’s try the calculations on a small dataset of our own to see where numbers like these come from.',
             },
             {
               id: 'max',
               text: 'The latest sleeper is exactly 2.09 points above the mean.',
-              why: 'SD is not the distance of the furthest student. The scale goes to 10 and the mean is 6.49.',
+              why: 'The SD describes how spread out the scores are across the group. It cannot tell you how far the highest score is above the mean. The scale goes up to 10 and the mean is 6.49.',
             },
           ],
         },
@@ -182,10 +182,10 @@ const mission: Mission = {
               label: 'Percentage with low sleep quality in the 60 minutes or more group',
               answer: 50,
               percent: true,
-              how: 'Percentage = students with low quality in the group, divided by the students in that group, times 100.',
+              how: 'Divide the number of students with low sleep quality in the group by the total number of students in that group, then multiply by 100.',
               why: '3 out of 6 is 50%. The number underneath is the size of that group.',
               slips: [
-                [25, 'You divided by 12, both groups. A percentage for one group is divided by the size of that group.'],
+                [25, 'You divided by 12, which counts both groups. To find the percentage for one group, divide the number of students with low sleep quality by the total number in that group.'],
                 [100 / 6, 'This is the under 60 minutes group (rows 2 to 7). This cell asks about the group using 60 minutes or more.'],
                 [100 / 3, 'This is the percentage for all 12 students. This cell asks about one group.'],
                 [3, 'This is only the count. Divide by 6, then multiply by 100.'],
@@ -209,8 +209,8 @@ const mission: Mission = {
               id: 'median',
               label: 'Median minutes a day for all 12 students',
               answer: 60,
-              how: 'The median is the middle value when sorted. Use MEDIAN on B2 to B13.',
-              why: 'Half use less than 60 minutes, half use more. The mean is 77.5 minutes because a few long users pull it up.',
+              how: 'Put the values in order from smallest to largest. The median is the middle value. If there are two middle values, take their mean. Use MEDIAN on B2 to B13.',
+              why: 'Half the students spend less than 60 minutes a day on social media and half spend more. A few students spend much longer on it, which pulls the mean up to 77.5 minutes.',
               slips: [[77.5, 'This is the mean, not the median.'], [180, 'This is the largest value.'], [20, 'This is the smallest value.']],
             },
           ],
@@ -221,7 +221,7 @@ const mission: Mission = {
       id: 'compare',
       name: 'Compare',
       title: 'Compare groups and read the real results',
-      say: { who: 'linh', text: 'You have both groups worked out. Now let us see what we may say, then read the real results in Table 2.' },
+      say: { who: 'linh', text: 'You’ve done the calculations for both groups. Now let’s see what we can say about the results, then look at the study’s findings in Table 2.' },
       blocks: [
         {
           type: 'ask',
@@ -242,7 +242,7 @@ const mission: Mission = {
             {
               id: 'all',
               text: 'One in every two students who use it over 60 minutes sleeps badly.',
-              why: '6 made-up students do not stand for all students.',
+              why: '6 made-up students do not represent all students.',
             },
           ],
         },
@@ -266,7 +266,7 @@ const mission: Mission = {
               id: 'direction',
               text: 'More frequent use at T1 goes with a later bedtime score at T2.',
               right: true,
-              why: 'A positive sign means they rise together. The size, 0.14, shows a weak link, though unlikely to be chance.',
+              why: 'Here, a positive β means students who used social media more often at T1 tended to go to bed later at T2. The value of 0.14 suggests a weak link.',
             },
             {
               id: 'percent',
@@ -288,14 +288,14 @@ const mission: Mission = {
             {
               id: 'big',
               text: 'The link is very strong and very important.',
-              why: 'A small p does not mean large. With over two thousand students a weak link can give a tiny p.',
+              why: 'A small p-value does not mean the link is strong. With over two thousand students, even a weak link can give a very small p-value.',
             },
             { id: 'proof', text: 'Social media is certainly the cause.', why: 'p does not test for cause.' },
             {
               id: 'chance',
               text: 'If there were really no link, a result like this would rarely come by chance.',
               right: true,
-              why: 'That is statistical significance: unlikely to be chance, saying nothing about size.',
+              why: 'If there were no link, a result this extreme or more extreme would be very unlikely. The p-value does not tell you how strong the link is.',
             },
           ],
         },
@@ -305,12 +305,12 @@ const mission: Mission = {
       id: 'chart',
       name: 'Chart',
       title: 'Choose and build a chart',
-      say: { who: 'khoi', text: 'A good chart lets readers see a difference in seconds. Choose the form first, then we build it.' },
+      say: { who: 'khoi', text: 'A good chart lets readers see a difference in seconds. Choose the chart type first, then we’ll build it.' },
       blocks: [
         {
           type: 'ask',
           id: 'which',
-          question: 'Which form suits comparing the mean sleep quality of four groups of students?',
+          question: 'Which type of chart is best for comparing the mean sleep quality of four groups of students?',
           options: [
             { id: 'line', text: 'Line graph', why: 'A line suits things that change continuously or over time. Four separate groups do not.' },
             { id: 'pie', text: 'Pie chart', why: 'Four means do not add up to one whole.' },
@@ -321,7 +321,7 @@ const mission: Mission = {
           type: 'chart',
           id: 'chart',
           title: 'Draw a chart from your results',
-          text: 'The story to tell: how the share with low sleep quality differs between two groups. Choose each part and the drawing follows, even when a choice is poor. There is only one data series, so the chart needs no legend.',
+          text: 'Show how the percentage of students with low sleep quality differs between the two groups. The chart updates as you make each choice, even if you pick an unsuitable option. There’s only one data series, so the chart needs no legend.',
           made: 'Made-up data',
           table: {
             caption: 'Made-up data after calculating',
@@ -406,11 +406,11 @@ const mission: Mission = {
                 },
                 {
                   id: 'clear',
-                  text: 'Low sleep quality in two social media groups',
+                  text: 'Percentage of students with low sleep quality by time spent on social media',
                   right: true,
-                  why: 'It says what was measured and in whom, without concluding for the reader.',
+                  why: 'It says what was measured and in which group, without drawing conclusions for the reader.',
                 },
-                { id: 'plain', text: 'Chart 1', why: 'This title does not tell what the chart is about.' },
+                { id: 'plain', text: 'Chart 1', why: 'This title does not say what the chart is about.' },
               ],
             },
             {
@@ -426,7 +426,7 @@ const mission: Mission = {
               id: 'yname',
               label: 'Vertical axis label',
               options: [
-                { id: 'short', text: 'Percent', why: 'A percent of what? Say it.' },
+                { id: 'short', text: 'Percent', why: 'A percentage of what? Be specific.' },
                 { id: 'none', text: '(leave empty)', why: 'The reader will not know what the numbers measure.', blank: true },
                 { id: 'full', text: 'Students in the group with low sleep quality (%)', right: true, why: 'Complete: who, what, and the unit.' },
               ],
@@ -438,7 +438,7 @@ const mission: Mission = {
                 {
                   id: 'paper',
                   text: 'van den Eijnden et al., 2021',
-                  why: 'That article does not hold these numbers. Putting their names on made-up data is a false source.',
+                  why: 'That article does not contain these numbers. Putting their names on made-up data is a false source.',
                 },
                 {
                   id: 'practice',
@@ -481,7 +481,7 @@ const mission: Mission = {
           ],
           good: 'No common problem found. Read it again: would a friend who has not seen the chart follow it?',
           sample: {
-            text: 'In this made-up set of 12 students, 50% of those using social media for 60 minutes or more had low sleep quality, against 16.7% under 60 minutes. The two go together, but these data do not show a cause, and the group is too small to speak for other students.',
+            text: 'In this made-up dataset of 12 students, 50% of those who used social media for 60 minutes or more a day had low sleep quality, compared with 16.7% of those who used it for under 60 minutes a day. Low sleep quality was more common in the group that spent longer on social media, but the data cannot tell us why. The sample is too small to generalise the results to other students.',
             why: 'It gives both numbers, says the data are made up, and states the limits.',
           },
         },
@@ -499,6 +499,6 @@ const mission: Mission = {
       { label: 'What a positive β in Table 2 means', of: ['beta'] },
     ],
   },
-  close: 'Calculating right is one job; saying only what the numbers allow is another.',
+  close: 'Getting the calculations right is one job; saying only what the numbers allow is another.',
 };
 export default mission;

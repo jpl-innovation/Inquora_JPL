@@ -226,3 +226,22 @@ test('with reduced motion nothing moves, and everything still works', async ({ p
   await expect(page.locator('[data-level="1"] .node').first()).toBeVisible();
   await still('a branch');
 });
+
+test('the eyes of Curious look at the pointer and stay in the glass', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'no pointer to follow');
+  await page.goto('/');
+  await page.waitForTimeout(2800); // they open first
+  for (const glass of ['.hero-art', 'header .brand']) {
+    const lens = (await page.locator(`${glass} .glass`).boundingBox())!;
+    const [mx, my] = [lens.x + lens.width / 2, lens.y + lens.height / 2];
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1]] as const) {
+      await page.mouse.move(Math.min(1270, Math.max(4, mx + dx * 600)), Math.max(4, my + dy * 500));
+      await page.waitForTimeout(350);
+      const eyes = await page.locator(`${glass} .eyes circle`).evaluateAll((all) => all.map((e) => { const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, r: b.width / 2 }; }));
+      const middle = { x: (eyes[0]!.x + eyes[1]!.x) / 2 - mx, y: (eyes[0]!.y + eyes[1]!.y) / 2 - my };
+      if (dx) expect(Math.sign(middle.x), `${glass} ${dx} ${dy}`).toBe(dx);
+      if (dy) expect(Math.sign(middle.y), `${glass} ${dx} ${dy}`).toBe(dy);
+      for (const eye of eyes) expect(Math.hypot(eye.x - mx, eye.y - my) + eye.r, `${glass} ${dx} ${dy}`).toBeLessThan(lens.width / 2);
+    }
+  }
+});

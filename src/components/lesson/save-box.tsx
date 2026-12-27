@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { arts, Cover, toneOf, type Tone } from '@/components/art/cover';
 import { Gaps } from '@/components/ui/gaps';
+import { TabOnly } from '@/components/ui/permission';
 import { SaveProblem } from '@/components/ui/save-problem';
 import { Opens } from '@/components/ui/turn';
 import { t } from '#words';
@@ -55,6 +56,7 @@ export function SaveBox<D, R extends SavedOutput, G extends string>({ work, draf
               <span className="mark sweep">{s.saved(w.name)}</span>
             </p>
           )}
+          {saved && <TabOnly className="mt-3" />}
           {record && !saved && <p className="mb-3">{s.changed}</p>}
         </div>
         {saved ? (

@@ -19,7 +19,7 @@ const mission: Mission = {
       id: 'find',
       name: 'Tìm nguồn',
       title: 'Ý này có cần ghi nguồn không?',
-      say: { who: 'linh', text: 'Chào bạn! Nhóm mình đang viết về việc dùng mạng xã hội trước khi ngủ, và có hai bài nghiên cứu trong tay. Trước khi viết, bạn giúp mình xem câu nào phải ghi nguồn, và nguồn nào.' },
+      say: { who: 'linh', text: 'Chào bạn. Nhóm mình có hai bài nghiên cứu về việc dùng mạng xã hội trước khi ngủ. Bạn giúp nhóm xem câu nào cần ghi nguồn và nên dẫn bài nào nhé.' },
       blocks: [
         {
           type: 'read',
@@ -53,13 +53,13 @@ const mission: Mission = {
           title: 'Xếp bốn câu vào đúng chỗ',
           text: 'Câu nào không cần nguồn? Câu nào cần, và lấy từ đâu?',
           kinds: [
-            { id: 'none', name: 'Không cần', vi: 'lời của nhóm' },
+            { id: 'none', name: 'Không cần', vi: 'ý riêng của nhóm' },
             { id: 'a', name: 'Nguồn A', vi: 'Nguyễn và Trần' },
             { id: 'b', name: 'Nguồn B', vi: 'Lê và Phạm' },
           ],
           cards: [
             { id: 'aim', short: 'Câu mở bài', text: 'Bài viết này tìm hiểu mối liên hệ giữa việc dùng mạng xã hội và chất lượng giấc ngủ của học sinh.', answer: ['none'], why: 'Câu này nói bài của nhóm sẽ làm gì. Không mượn kết quả hay ý của ai.' },
-            { id: 'linked', short: 'Mối liên hệ', text: 'Các nhà nghiên cứu nhận thấy dùng mạng xã hội buổi tối đi cùng với chất lượng giấc ngủ thấp hơn.', answer: ['a'], why: 'Đây là phát hiện của nguồn A, dù đã viết bằng lời khác.' },
+            { id: 'linked', short: 'Mối liên hệ', text: 'Các nhà nghiên cứu nhận thấy học sinh dùng mạng xã hội trong nửa tiếng trước giờ ngủ thường cho biết mình ngủ kém hơn.', answer: ['a'], why: 'Đây là phát hiện của nguồn A, dù đã viết bằng lời khác.' },
             { id: 'share', short: 'Con số 62%', text: 'Một nghiên cứu thấy 62% học sinh được hỏi dùng mạng xã hội trước khi ngủ ít nhất bốn đêm mỗi tuần.', answer: ['b'], why: 'Con số là công sức của người khác. Nó nằm trong đoạn của nguồn B.' },
             { id: 'worth', short: 'Lý do chọn đề tài', text: 'Đề tài này đáng tìm hiểu vì thói quen dùng thiết bị số là một phần của đời sống hằng ngày.', answer: ['none'], why: 'Đây là lý do của chính nhóm, và là điều nhiều người đều biết.' },
           ],
@@ -70,7 +70,7 @@ const mission: Mission = {
       id: 'use',
       name: 'Dùng nguồn',
       title: 'Trích nguyên văn hay diễn giải?',
-      say: { who: 'khoi', text: 'Có hai cách đưa bằng chứng vào bài: chép đúng từng chữ, hoặc kể lại bằng lời mình. Cả hai đều phải ghi nguồn. Mình thử cả hai nhé.' },
+      say: { who: 'khoi', text: 'Bạn có thể trích nguyên văn (chép đúng từng chữ) hoặc Paraphrase (diễn giải bằng lời của bạn). Cả hai cách đều cần ghi nguồn. Bạn thử cả hai nhé.' },
       blocks: [
         {
           type: 'ask',
@@ -78,7 +78,7 @@ const mission: Mission = {
           question: 'Khi nào nên trích nguyên văn thay vì diễn giải?',
           options: [
             { id: 'hard', text: 'Khi câu gốc khó hiểu quá, mình chưa biết nói lại thế nào.', why: 'Chưa hiểu thì nên đọc lại hoặc hỏi người khác. Chép vào bài một câu mình chưa hiểu rất dễ dùng sai.' },
-            { id: 'wording', text: 'Khi chính cách dùng từ của tác giả quan trọng, như một định nghĩa.', right: true, why: 'Đổi chữ sẽ làm mất nghĩa chính xác thì trích nguyên văn. Còn lại, nên diễn giải (paraphrase): người đọc thấy bạn đã hiểu.' },
+            { id: 'wording', text: 'Khi chính cách dùng từ của tác giả quan trọng, như một định nghĩa.', right: true, why: 'Nếu đổi cách diễn đạt sẽ làm sai lệch ý của tác giả, hãy trích nguyên văn. Trong các trường hợp khác, bạn nên diễn giải (Paraphrase) để người đọc thấy bạn đã hiểu ý tác giả.' },
             { id: 'numbers', text: 'Khi câu gốc có con số, vì đổi lời sẽ làm con số bị sai.', why: 'Bạn vẫn diễn giải được và giữ nguyên con số. Con số không bắt buộc phải đi cùng cả câu gốc.' },
           ],
         },
@@ -99,7 +99,7 @@ const mission: Mission = {
           good: 'Đủ ngoặc kép, tác giả, năm và số trang.',
           sample: { text: `“${quoteA}” (Nguyễn & Trần, 2023, p. 38).`, why: 'Lời của tác giả nằm trong ngoặc kép, ngoặc nguồn đi liền sau, dấu chấm đứng cuối cùng.' },
         },
-        { type: 'read', id: 'patch-read', board: true, title: 'Nháp của An (nguồn B, giả định)', text: ['62% học sinh tham gia cho hay các em sử dụng mạng xã hội trong vòng 30 phút trước khi đi ngủ tối thiểu bốn đêm hằng tuần (Lê & Phạm, 2024).'] },
+        { type: 'read', id: 'patch-read', board: true, title: 'Bản nháp của An (nguồn B, giả định)', text: ['62% học sinh tham gia cho hay các em sử dụng mạng xã hội trong vòng 30 phút trước khi đi ngủ tối thiểu bốn đêm hằng tuần (Lê & Phạm, 2024).'] },
         {
           type: 'ask',
           id: 'patch',
@@ -125,7 +125,7 @@ const mission: Mission = {
             { rule: 'unlike', re: 'Lê\\s*&\\s*Phạm,\\s*2024|Lê và Phạm\\s*\\(2024', say: 'Diễn giải vẫn phải ghi nguồn: (Lê & Phạm, 2024) hoặc Lê và Phạm (2024).' },
           ],
           good: 'Không thấy cụm nào chép lại, và nguồn đã có. Đọc lại xem nghĩa còn đúng không.',
-          sample: { text: 'Theo Lê và Phạm (2024), trong các bạn được khảo sát, có tới 62% vẫn lướt mạng trong nửa tiếng ngay trước lúc ngủ, từ bốn tối một tuần trở lên.', why: 'Cách mở câu và thứ tự ý đều mới, con số và điều kiện giữ nguyên, tác giả được nêu tên.' },
+          sample: { text: 'Theo Lê và Phạm (2024), trong các bạn được khảo sát, 62% vẫn lướt mạng trong nửa tiếng ngay trước lúc ngủ, từ bốn tối một tuần trở lên.', why: 'Cách mở câu và thứ tự ý đều mới, con số và điều kiện giữ nguyên, tác giả được nêu tên.' },
         },
       ],
     },
@@ -158,7 +158,7 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'narr',
-          question: 'Bạn muốn đưa tên tác giả nguồn B vào câu: “... cho thấy nhiều học sinh dùng điện thoại muộn.” Chỗ trống viết thế nào?',
+          question: 'Bạn muốn đưa tên tác giả nguồn B vào câu “... cho thấy nhiều học sinh dùng mạng xã hội trước khi ngủ.” Bạn sẽ điền gì vào chỗ trống?',
           options: [
             { id: 'amp', text: 'Lê & Phạm (2024)', why: 'Dấu & chỉ dùng trong ngoặc. Khi tên nằm trong câu văn, viết “và”.' },
             { id: 'inside', text: '(Lê và Phạm, 2024)', why: 'Cả tên nằm trong ngoặc thì câu “... cho thấy” mất chủ ngữ.' },
@@ -206,7 +206,7 @@ const mission: Mission = {
           id: 'entry-b',
           question: 'Dòng nào đúng cho nguồn B?',
           options: [
-            { id: 'caps', text: 'Lê, A. Q., & Phạm, N. D. (2024). Nếp Sinh Hoạt Số Của Thanh Thiếu Niên Thành Thị: Kết Quả Khảo Sát Tại Trường Học. Tạp chí Nghiên cứu Vị thành niên Việt Nam, 5(1), 12–25.', why: 'Tên bài viết hoa mọi chữ. APA dùng sentence case: chỉ hoa chữ đầu, chữ đầu sau dấu hai chấm và tên riêng.' },
+            { id: 'caps', text: 'Lê, A. Q., & Phạm, N. D. (2024). Nếp Sinh Hoạt Số Của Thanh Thiếu Niên Thành Thị: Kết Quả Khảo Sát Tại Trường Học. Tạp chí Nghiên cứu Vị thành niên Việt Nam, 5(1), 12–25.', why: 'Tên bài viết hoa mọi chữ. APA dùng sentence case: chỉ viết hoa chữ đầu, chữ đầu sau dấu hai chấm và tên riêng.' },
             { id: 'good', text: refB, right: true, why: 'Đủ bốn phần theo thứ tự, tên viết tắt, có dấu &, tên bài viết hoa đúng kiểu.' },
             { id: 'late', text: 'Lê, A. Q., & Phạm, N. D. Nếp sinh hoạt số của thanh thiếu niên thành thị: Kết quả khảo sát tại trường học. Tạp chí Nghiên cứu Vị thành niên Việt Nam, 5(1), 12–25. (2024).', why: 'Năm phải đứng ngay sau tác giả, không phải cuối dòng.' },
           ],
@@ -239,7 +239,7 @@ const mission: Mission = {
             { id: 'cite', name: 'Thiếu nguồn', vi: '' },
             { id: 'quotes', name: 'Thiếu ngoặc kép', vi: '' },
             { id: 'patch', name: 'Diễn giải sai', vi: '' },
-            { id: 'claim', name: 'Nói quá', vi: 'nguồn không đỡ' },
+            { id: 'claim', name: 'Nói quá', vi: 'vượt quá bằng chứng' },
             { id: 'fine', name: 'Không lỗi', vi: '' },
           ],
           cards: [
@@ -262,7 +262,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'Câu mới có {word} chữ. Hãy nói rõ ai, điều gì đi cùng điều gì.' },
           ],
           good: 'Không thấy chữ nói về nguyên nhân, và nguồn vẫn còn.',
-          sample: { text: 'Học sinh cho biết có lướt mạng sát giờ ngủ cũng thường tự đánh giá mình ngủ kém hơn (Nguyễn & Trần, 2023).', why: '“Cũng thường” nói hai điều đi cùng nhau, đúng mức nguồn cho phép.' },
+          sample: { text: 'Những học sinh cho biết họ dùng mạng xã hội trong nửa tiếng trước giờ ngủ cũng thường tự đánh giá mình ngủ kém hơn (Nguyễn & Trần, 2023).', why: '“Cũng thường” nói hai điều đi cùng nhau, đúng mức nguồn cho phép.' },
         },
       ],
     },
@@ -284,8 +284,8 @@ const mission: Mission = {
           insert: [
             { name: 'Chèn câu trích', of: 'quote' },
             { name: 'Chèn câu diễn giải', of: 'say' },
-            { name: 'Chèn ngoặc nguồn A', of: 'paren' },
-            { name: 'Chèn tên nguồn B', of: 'narr' },
+            { name: 'Chèn trích dẫn nguồn A', of: 'paren' },
+            { name: 'Chèn tác giả nguồn B', of: 'narr' },
           ],
           rules: [
             { rule: 'unlike', re: '[“"][^”"]{20,}[”"]', say: 'Đoạn văn chưa có câu trích nguyên văn trong ngoặc kép.' },
@@ -298,7 +298,7 @@ const mission: Mission = {
             { rule: 'cause', say: 'Chữ “{word}” nói về nguyên nhân. Hai nguồn này không chứng minh điều đó.' },
             { rule: 'short', least: 40, say: 'Đoạn mới có {word} chữ. Thêm câu giới thiệu hoặc câu nối của bạn.' },
           ],
-          good: 'Các lỗi nhóm mình soát đều không thấy. Đây chỉ là soát vài lỗi định sẵn, không phải máy dò đạo văn.',
+          good: 'Không phát hiện lỗi nào trong số các lỗi đã kiểm tra. Bước này chỉ kiểm tra vài lỗi định sẵn, không thể phát hiện đạo văn.',
           sample: {
             text: `Cầm điện thoại trước khi ngủ là chuyện quen với nhiều học sinh. Lê và Phạm (2024) thấy 62% bạn được khảo sát lướt mạng trong nửa tiếng trước lúc ngủ, từ bốn tối một tuần trở lên. Một nghiên cứu khác ghi nhận: “${quoteA}” (Nguyễn & Trần, 2023, p. 38). Hai kết quả này chưa cho biết điều nào gây ra điều nào.`,
             why: 'Có lời mở của người viết, một ý diễn giải, một câu trích, và câu kết không đi xa hơn bằng chứng.',

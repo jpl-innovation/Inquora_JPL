@@ -13,7 +13,7 @@ test('landing: one choice makes the question more focused, and nothing is stored
   await expect(page.getByText('không thấy quy luật rõ ràng').first()).toBeVisible();
   await pick(page, 0, 'Food waste');
   await expect(question(page)).not.toHaveText(/social media/);
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['inquora:keep']);
 });
 
 test('a new student goes from the landing page to a saved profile, then edits and deletes it', async ({ page }) => {
@@ -63,7 +63,7 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await expect(page.getByRole('article')).toContainText('after 10 pm');
   await page.reload();
   await expect(page.getByRole('article')).toContainText('after 10 pm');
-  await page.getByRole('link', { name: 'My Research', exact: true }).click();
+  await page.locator('header').getByRole('link', { name: 'My Research', exact: true }).click();
   await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
 
   // delete
@@ -167,7 +167,7 @@ test('"a new question" keeps the saved one and starts empty', async ({ page }) =
   await page.goto('/my-research/');
   await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/home/');
-  await expect(page.getByText('Bạn đã hoàn thành milestone này.')).toBeVisible();
+  await expect(page.getByText('Bạn đã hoàn thành Milestone này.')).toBeVisible();
 });
 
 test('the AI guide copies the latest work and the whole rubric', async ({ page, context }) => {
@@ -194,7 +194,7 @@ test('leaving an edit halfway asks first', async ({ page }) => {
   await page.getByRole('link', { name: 'Xem Inquiry Profile' }).click();
   await page.getByRole('button', { name: 'Sửa', exact: true }).click();
   await page.getByLabel('Research question của bạn').fill('Half an edit');
-  const home = page.getByRole('link', { name: 'Home', exact: true });
+  const home = page.locator('header').getByRole('link', { name: 'Home', exact: true });
   page.once('dialog', (dialog) => dialog.dismiss());
   await home.click();
   await expect(page.getByLabel('Research question của bạn')).toHaveValue('Half an edit');

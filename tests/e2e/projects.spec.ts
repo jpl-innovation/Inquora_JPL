@@ -68,7 +68,7 @@ test('Research Report: from a sample to a saved project', async ({ page }) => {
   await page.goto('/my-research/');
   await expect(book(page, 'Research Project')).toHaveCount(1);
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'Research Report' })).toContainText('Bạn đã hoàn thành milestone này.');
+  await expect(page.getByRole('region', { name: 'Research Report' })).toContainText('Bạn đã hoàn thành Milestone này.');
 });
 
 test('Research Poster: findings, chart, blocks that move, questions, save', async ({ page }) => {

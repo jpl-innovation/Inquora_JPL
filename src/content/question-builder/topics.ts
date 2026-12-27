@@ -47,7 +47,7 @@ export const topics: StarterTopic[] = [
         ],
         outcomes: [
           o('homework-focus', 'focus during homework', 'mức tập trung khi làm bài', 'focus during homework', 'mức tập trung khi làm bài tập'),
-          o('homework-on-time', 'homework done on time', 'nộp bài đúng hạn', 'finishing homework on time', 'việc hoàn thành bài tập đúng hạn'),
+          o('homework-on-time', 'homework done on time', 'làm xong bài tập đúng hạn', 'finishing homework on time', 'việc hoàn thành bài tập đúng hạn'),
         ],
       },
       {
@@ -67,7 +67,7 @@ export const topics: StarterTopic[] = [
   },
   {
     ...o('school-transport', 'School transport', 'Đi lại đến trường', 'school transport', 'việc đi lại đến trường'),
-    opening: { en: 'Is {getting to school} {hard} for {students}?', vi: '{Đi học} có {khó} với {học sinh} không?' },
+    opening: { en: 'Is {getting to school} {hard} for {students}?', vi: '{Việc đến trường} có {khó} với {học sinh} không?' },
     asks: ['Phần nào?', 'Khó thế nào?', 'Học sinh nào?', 'Khi nào?'],
     areas: [
       {
@@ -75,7 +75,7 @@ export const topics: StarterTopic[] = [
         example: { en: 'on rainy days', vi: 'vào ngày mưa' },
         factors: [
           travelTime,
-          o('way-of-travel', 'way of travelling', 'phương tiện đi học', 'the way of travelling to school', 'phương tiện đi học'),
+          o('way-of-travel', 'way of travelling', 'phương tiện đi học', 'the way students get to school', 'phương tiện đi học'),
           o('leaving-time', 'time of leaving home', 'giờ rời khỏi nhà', 'the time of leaving home', 'giờ rời khỏi nhà'),
         ],
         outcomes: [
@@ -89,7 +89,7 @@ export const topics: StarterTopic[] = [
         factors: [
           o('helmets', 'wearing a helmet', 'đội mũ bảo hiểm', 'wearing a helmet', 'việc đội mũ bảo hiểm'),
           o('e-bikes', 'riding an e-bike', 'đi xe đạp điện', 'riding an e-bike to school', 'việc đi xe đạp điện đến trường'),
-          o('crowded-gate', 'crowded school gate', 'cổng trường đông xe', 'crowding at the school gate', 'tình trạng đông xe trước cổng trường'),
+          o('crowded-gate', 'heavy traffic outside the school gate', 'cổng trường đông xe', 'traffic congestion outside the school gate', 'tình trạng đông xe trước cổng trường'),
         ],
         outcomes: [
           o('feeling-safe', 'feeling safe on the road', 'cảm giác an toàn trên đường'),
@@ -97,7 +97,7 @@ export const topics: StarterTopic[] = [
         ],
       },
       {
-        ...o('energy', 'energy for learning', 'sức lực để học'),
+        ...o('energy', 'energy for learning', 'năng lượng để học'),
         example: { en: 'on Monday mornings', vi: 'vào sáng thứ Hai' },
         factors: [
           travelTime,
@@ -118,7 +118,7 @@ export const topics: StarterTopic[] = [
     areas: [
       {
         ...o('school-lunch', 'school lunch', 'bữa trưa ở trường'),
-        example: { en: 'at my school', vi: 'ở trường em' },
+        example: { en: 'at my school', vi: 'ở trường mình' },
         factors: [
           o('portion-size', 'portion size', 'khẩu phần', 'portion size at lunch', 'khẩu phần bữa trưa'),
           o('time-to-eat', 'time to eat', 'thời gian ăn', 'the time allowed for lunch', 'thời gian dành cho bữa trưa'),
@@ -179,7 +179,7 @@ export const topics: StarterTopic[] = [
         ...o('exam-prep', 'exam preparation', 'ôn thi', 'exam preparation', 'việc ôn thi'),
         example: { en: 'before the mid-term exam', vi: 'trước kỳ thi giữa kỳ' },
         factors: [
-          o('daily-review', 'short daily review', 'ôn ngắn mỗi ngày', 'a short daily review', 'việc ôn ngắn mỗi ngày'),
+          o('daily-review', 'short daily review', 'ôn ngắn mỗi ngày', 'a short daily review', 'việc dành một ít thời gian mỗi ngày để ôn bài'),
           o('group-study', 'group study', 'học nhóm', 'group study', 'việc học nhóm'),
           o('practice-tests', 'practice tests', 'làm đề thi thử', 'doing practice tests', 'việc làm đề thi thử'),
         ],
@@ -194,7 +194,7 @@ export const topics: StarterTopic[] = [
         factors: [
           o('classes-per-week', 'classes per week', 'số buổi mỗi tuần', 'the number of extra classes per week', 'số buổi học thêm mỗi tuần'),
           o('online-classes', 'online classes', 'học thêm trực tuyến', 'taking extra classes online', 'việc học thêm trực tuyến'),
-          o('self-chosen', 'choosing the subject', 'tự chọn môn', 'choosing the subject of extra classes', 'việc tự chọn môn học thêm'),
+          o('self-chosen', 'choosing the subject', 'tự chọn môn', 'choosing which subjects to study in extra classes', 'việc tự chọn môn học thêm'),
         ],
         outcomes: [
           o('free-time', 'free time', 'thời gian rảnh'),

@@ -1,3 +1,5 @@
+import { looking } from './glass';
+
 /* A class seen from behind. */
 type Hair = 'short' | 'bob' | 'tail' | 'bun' | 'long';
 type StudentProps = { x: number; y: number; s?: number; hair: Hair; bag?: string; hand?: boolean };
@@ -73,9 +75,11 @@ export function ClassScene({ className = '' }: { className?: string }) {
       <Student x={1660} y={536} s={1.81} hair="short" bag="var(--color-green)" />
       <circle className="glass" cx="1650" cy="205" r="140" />
       <path className="lens" pathLength="1" d="M1882 437 1753 308A146 146 0 1 1 1753.2 307.8" fill="none" stroke="var(--color-coral)" strokeWidth="70" />
-      <g className="eyes">
-        <circle cx="1618" cy="188" r="31" />
-        <circle cx="1702" cy="188" r="31" />
+      <g {...looking({ x: 1650, y: 205, dx: -10, dy: 17, far: 32 })}>
+        <g className="eyes">
+          <circle cx="1618" cy="188" r="31" />
+          <circle cx="1702" cy="188" r="31" />
+        </g>
       </g>
       <path d="M1836 442 1872 406" stroke={SKIN} strokeWidth="38" strokeLinecap="round" />
     </svg>

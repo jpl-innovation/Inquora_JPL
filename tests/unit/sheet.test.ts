@@ -15,6 +15,7 @@ Object.defineProperty(globalThis, 'localStorage', {
     { ownKeys: () => [...box.keys()], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) },
   ),
 });
+Object.defineProperty(globalThis, 'sessionStorage', { value: localStorage }); // one box is enough here, lib/keep.ts has its own test
 beforeEach(() => box.clear());
 
 const rate = (score: Score): Ratings => Object.fromEntries(CRAAP.map((c) => [c, score]));

@@ -7,7 +7,7 @@ export function caseQuestion(parts: CaseParts): ReturnType<typeof viCaseQuestion
   const { issue, population, context } = parts;
   return {
     ...viCaseQuestion(parts),
-    asks: [issue ? null : 'Which part?', issue ? null : 'In what way?', population ? null : 'Which students?', context ? null : 'When?'],
-    axes: ['use before bedtime', 'sleep quality'],
+    asks: [issue ? null : 'Which aspect of social media?', issue ? null : 'In what way?', population ? null : 'Which students?', context ? null : 'When?'],
+    axes: ['social media use before bedtime', 'sleep quality'],
   };
 }

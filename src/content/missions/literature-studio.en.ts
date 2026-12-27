@@ -17,7 +17,7 @@ const schuur: [string, string][] = [
   ['Published in', 'Health Communication 34, 552-559 (online 2018). DOI 10.1080/10410236.2017.1422101'],
   ['Asks', 'How are social media use and stress from social media related to trouble falling asleep and daytime sleepiness, at one moment and over time?'],
   ['How', '1,441 teenagers aged 11 to 15, surveyed in three rounds three to four months apart.'],
-  ['Found', 'At one moment: both went with slower falling asleep and sleepiness, but taken together, amount of use added nothing more. Over time: only stress predicted, and only among girls.'],
+  ['Found', 'In each survey, both heavier use and greater stress were linked to trouble falling asleep and daytime sleepiness. Once the researchers accounted for stress, knowing how much students used social media added no predictive value. Only stress predicted both problems at later surveys, and only among girls.'],
 ];
 const pieters: [string, string][] = [
   ['Published in', 'Behavioral Sleep Medicine 12, 427-443 (2014). DOI 10.1080/15402002.2012.694381'],
@@ -46,16 +46,16 @@ const mission: Mission = {
       id: 'shelf',
       name: 'Library',
       title: 'The first two studies',
-      say: { who: 'linh', text: 'Hi! To ask a new question, we must know what has been done. A literature review puts many studies side by side. Read the first two and watch how each was done.' },
+      say: { who: 'linh', text: 'Before you ask a new question, find out what earlier studies discovered. A literature review compares studies to see where their findings agree or differ. Read the first two and look at the methods each team used.' },
       blocks: [
         { type: 'read', id: 'cain', title: 'Cain and Gradisar (2010): Electronic media use and sleep in school-aged children and adolescents', rows: cain, source: 'Retold from the abstract' },
-        { type: 'read', id: 'woods', title: 'Woods and Scott (2016): #Sleepyteens', rows: woods, source: 'Retold from the abstract. The 2021 Dutch paper says it was asked only once.' },
+        { type: 'read', id: 'woods', title: 'Woods and Scott (2016): #Sleepyteens', rows: woods, source: 'Retold from the abstract. The 2021 Dutch paper says students were surveyed only once.' },
         {
           type: 'ask',
           id: 'kind',
-          question: 'How does Cain and Gradisar differ from Woods and Scott?',
+          question: 'How did Cain and Gradisar’s study differ from Woods and Scott’s?',
           options: [
-            { id: 'review', text: 'Cain and Gradisar gather existing papers, Woods and Scott asked students themselves.', right: true, why: 'A [[review|review]] speaks about many studies, while a survey speaks about its own group of people.' },
+            { id: 'review', text: 'Cain and Gradisar reviewed existing papers, while Woods and Scott surveyed students directly.', right: true, why: 'A [[review|review]] brings together findings from several studies. A survey collects answers from its participants.' },
             { id: 'social', text: 'Cain and Gradisar look only at social media, Woods and Scott look at all devices.', why: 'The other way round. Cain and Gradisar cover many devices, Woods and Scott look at social media.' },
             { id: 'exp', text: 'Cain and Gradisar ran an experiment, Woods and Scott only reread old books.', why: 'Neither of the two is an experiment from what is described above.' },
           ],
@@ -77,7 +77,7 @@ const mission: Mission = {
       id: 'more',
       name: 'Read more',
       title: 'Three more studies',
-      say: { who: 'an', text: 'Three more. Watch which one follows people over time, which looks at parents, and which one we have not read the abstract of.' },
+      say: { who: 'an', text: 'Three more studies. Which one follows people over time? Which one looks at parents? For which one have we yet to read the abstract?' },
       blocks: [
         { type: 'read', id: 'schuur', title: 'Van der Schuur, Baumgartner and Sumter (2018): Social Media Use, Social Media Stress, and Sleep', rows: schuur, source: 'Retold from the abstract' },
         { type: 'read', id: 'pieters', title: 'Pieters and colleagues (2014): Effects of pre-sleep media use on sleep/wake patterns and daytime functioning', rows: pieters, source: 'Retold from the abstract' },
@@ -88,7 +88,7 @@ const mission: Mission = {
           who: 'an',
           question: 'What did van der Schuur and colleagues find when following students over time?',
           options: [
-            { id: 'use', text: 'Heavy social media use predicted every kind of sleep problem in all students.', why: 'The abstract does not say that. Over time, only stress from social media predicted, among girls.' },
+            { id: 'use', text: 'Heavy social media use predicted every kind of sleep problem in all students.', why: 'The abstract does not say that. Over time, only stress from social media predicted sleep problems, and only among girls.' },
             { id: 'none', text: 'Nothing at all predicted anything for anyone, whatever was measured.', why: 'One thing did predict: stress from social media, among girls.' },
             { id: 'stress', text: 'Stress from social media predicted later trouble falling asleep and sleepiness, only in girls.', right: true, why: 'That is why the authors advise looking at how teenagers feel and cope, not just counting how often they use it.' },
           ],
@@ -99,7 +99,7 @@ const mission: Mission = {
       id: 'matrix',
       name: 'Matrix',
       title: 'Put the studies side by side',
-      say: { who: 'khoi', text: 'Now the literature matrix. First we sort by how each study was done, because that decides how far we may go.' },
+      say: { who: 'khoi', text: 'Now let’s build the literature matrix. First, we’ll group the studies by how they were done. That tells us what conclusions we can draw from each one.' },
       blocks: [
         {
           type: 'sort',
@@ -128,8 +128,8 @@ const mission: Mission = {
             head: ['Study', 'Purpose', 'Method', 'Main finding', 'Does not tell'],
             rows: [
               ['Cain and Gradisar 2010', 'Gather what is known on devices and sleep', 'Review of 36 papers', 'Later bedtime, less sleep', 'Social media alone; what comes first'],
-              ['Woods and Scott 2016', 'Social media, sleep and mood', 'Cross-sectional, 467', 'More use, mostly at night, goes with worse sleep', 'What comes first; bedtime'],
-              ['Van der Schuur et al. 2018', 'Use, stress and sleep', '3 rounds, 1,441', 'Stress predicts in girls', 'Bedtime, sleep quality'],
+              ['Woods and Scott 2016', 'Social media, sleep and mood', 'Cross-sectional, 467', 'More use, especially at night, was linked to poorer sleep', 'What comes first; bedtime'],
+              ['Van der Schuur et al. 2018', 'Use, stress and sleep', '3 rounds, 1,441', 'Stress predicted trouble falling asleep and daytime sleepiness in girls', 'Bedtime, sleep quality'],
               ['Pieters et al. 2014', 'Media before bed and parents', 'Cross-sectional, 1,926', 'Goes with later bedtime; parents may change the link', 'What comes first; social media alone'],
             ],
           },
@@ -137,17 +137,17 @@ const mission: Mission = {
         {
           type: 'write',
           id: 'cell',
-          label: 'Fill your own cell: pick one study, write what it found and what it does not tell',
+          label: 'Fill in your own cell: pick one study, write what it found and what it does not show',
           hint: 'In your own words, no copying.',
           tips: ['What was the main purpose?', 'Was it asked once or several times?', 'What is the most important finding, and what can it not answer?'],
           max: 500,
           rules: [
-            { rule: 'copied', from: retold, say: 'The run “{word}” is the same as our retelling above. Look away, remember the idea and write it again.' },
+            { rule: 'copied', from: retold, say: 'The phrase “{word}” matches our summary above. Look away and write the idea in your own words.' },
             { rule: 'cause', say: 'You used “{word}”. Most studies here only saw two things go together.' },
             { rule: 'short', least: 15, say: 'Only {word} words. This cell needs both what was found and what is still unknown.' },
           ],
           good: 'Your cell is in your own words and does not go too far.',
-          sample: { text: 'Pieters and colleagues surveyed Belgian pupils a single time and saw that screens at night tended to come with a late night. It cannot say which one happened first.', why: 'Short, both ideas, and no borrowed sentences.' },
+          sample: { text: 'Pieters and colleagues surveyed Belgian pupils once. Pupils who often used a computer or phone in the evening tended to go to bed later. The survey could not show which came first.', why: 'Short, both ideas, and no borrowed sentences.' },
         },
       ],
     },
@@ -180,7 +180,7 @@ const mission: Mission = {
           question: 'Side by side, which statements are true?',
           options: [
             { id: 'link', text: 'Several studies find that device or social media use goes with later or worse sleep.', right: true, why: 'That is the common ground: Cain and Gradisar, Woods and Scott, and Pieters all see a link at one moment.' },
-            { id: 'follow', text: 'Followed over time, the picture is weaker and depends on what was measured.', right: true, why: 'Van der Schuur found mainly stress, and only in girls, not general use.' },
+            { id: 'follow', text: 'When researchers followed the same students over time, the links were weaker and varied with what they measured.', right: true, why: 'Van der Schuur found mainly stress, and only in girls, not general use.' },
             { id: 'same', text: 'All studies measured the same thing, so their results can simply be added up.', why: 'No. Some measured TV and computers, some social media, some daytime sleepiness. Watch what was measured.' },
             { id: 'proof', text: 'Because several studies agree, social media must be the cause of poor sleep.', why: 'Many one-time surveys agreeing still does not tell which came first.' },
           ],
@@ -252,10 +252,10 @@ const mission: Mission = {
           tips: ['What do several studies agree on?', 'What is still unclear, and where exactly?', 'How does the Dutch study handle that gap?'],
           rows: 6,
           max: 1000,
-          insert: [{ name: 'Put in the cell I wrote', of: 'cell' }],
+          insert: [{ name: 'Insert my table entry', of: 'cell' }],
           rules: [
             { rule: 'like', re: '(?:^|[.!?\\n])\\s*(?:according to )?(?:cain|woods|scott|pieters|van der schuur)(?:et al\\.|[^.!?\\n])*[.!?\\n]+\\s*(?:according to )?(?:cain|woods|scott|pieters|van der schuur)', say: 'Sentences in a row begin with an author, so it reads like a list of summaries. Try opening with a shared idea.' },
-            { rule: 'copied', from: retold, say: 'The run “{word}” is the same as our retelling. Say it another way.' },
+            { rule: 'copied', from: retold, say: 'The phrase “{word}” matches our summary. Try putting it in your own words.' },
             { rule: 'cause', say: 'You used “{word}”. These studies found links, not causes.' },
             { rule: 'like', re: '(nobody|no one|no study|no research) (has )?(ever )?(studied|looked|researched)( at)? social media', say: '“{word}” is too broad and not true. Name the aspect that is missing.' },
             { rule: 'unlike', re: 'earlier|previous|past|studies|research has', say: 'What earlier work found is not there. Start with “Earlier studies…”.' },
@@ -265,7 +265,7 @@ const mission: Mission = {
           ],
           good: 'It has all three ideas and follows themes. Read it aloud once to see that it flows.',
           sample: {
-            text: 'Earlier studies often found that young people who are online a lot tend to stay up late or rest badly. Most of them, however, surveyed only once, so little is known about how this unfolds over time, especially for the hour of going to bed and family limits. The 2021 Dutch team added to this by returning to the same pupils after a year and including parental rules.',
+            text: 'Earlier studies often found that young people who are online a lot tend to stay up late or sleep badly. Most of them, however, surveyed students only once, so little is known about how this unfolds over time, especially for bedtime and family rules. The 2021 Dutch team added to this by returning to the same pupils after a year and including parental rules.',
             why: 'The first sentence is common ground, the second is the gap, the last is how it is handled.',
           },
         },
@@ -275,8 +275,8 @@ const mission: Mission = {
           title: 'Summary table to reuse',
           text: [
             'Cain and Gradisar 2010, review of 36 papers: devices are tied to later bedtime and less sleep.',
-            'Woods and Scott 2016, cross-sectional, 467: social media use, mostly at night, goes with worse sleep.',
-            'Van der Schuur and colleagues 2018, three rounds, 1,441: social media stress predicts later, only in girls.',
+            'Woods and Scott 2016, cross-sectional, 467: more frequent social media use, especially at night, was linked to poorer sleep.',
+            'Van der Schuur and colleagues 2018, three rounds, 1,441: stress from social media predicted trouble falling asleep and daytime sleepiness at later surveys only among girls.',
             'Pieters and colleagues 2014, cross-sectional, 1,926: parental control changes the link.',
             'Scott and Woods 2019: abstract not read, read it before citing it.',
             'Van den Eijnden and colleagues 2021, two rounds, 2,021: frequency of use predicted later bedtime, not sleep quality.',

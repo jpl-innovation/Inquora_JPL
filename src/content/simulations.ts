@@ -16,13 +16,13 @@ export const exercises = [
 
 /** The tools of Stage 2 work on the student's own project, so they open inside it. */
 export const projectTools: { step: StepId; path: 'research-report' | 'research-poster'; name: string; text: string; skills: Skill[] }[] = [
-  { step: 'read-report', path: 'research-report', name: 'Annotated Research Report Viewer', text: 'Xem từng phần của một báo cáo mẫu làm việc gì.', skills: ['writing', 'sources'] },
-  { step: 'ask', path: 'research-report', name: 'Research Question Builder', text: 'Đi từ chủ đề, tới vấn đề, tới một câu hỏi làm được.', skills: ['question'] },
-  { step: 'literature', path: 'research-report', name: 'Literature Matrix', text: 'Đặt các nghiên cứu cạnh nhau để tìm research gap.', skills: ['sources'] },
+  { step: 'read-report', path: 'research-report', name: 'Annotated Research Report Viewer', text: 'Xem từng phần của một báo cáo mẫu có vai trò gì.', skills: ['writing', 'sources'] },
+  { step: 'ask', path: 'research-report', name: 'Research Question Builder', text: 'Từ một chủ đề, xác định vấn đề rồi đặt một câu hỏi bạn có thể trả lời bằng dữ liệu.', skills: ['question'] },
+  { step: 'literature', path: 'research-report', name: 'Literature Matrix', text: 'Đặt các nghiên cứu cạnh nhau để tìm Research Gap.', skills: ['sources'] },
   { step: 'method', path: 'research-report', name: 'Research Design Canvas', text: 'Chọn phương pháp, người tham gia, công cụ và các bước.', skills: ['design'] },
-  { step: 'data', path: 'research-report', name: 'Interactive Spreadsheet', text: 'Nhập số liệu, xem biểu đồ và đọc xu hướng.', skills: ['evidence'] },
+  { step: 'data', path: 'research-report', name: 'Interactive Spreadsheet', text: 'Nhập số liệu rồi xem biểu đồ để nhận ra xu hướng.', skills: ['evidence'] },
   { step: 'write', path: 'research-report', name: 'Guided Report Editor', text: 'Viết báo cáo từ những gì bạn đã làm.', skills: ['writing'] },
-  { step: 'read-poster', path: 'research-poster', name: 'Annotated Poster Viewer', text: 'Xem từng khu vực của một poster mẫu làm việc gì.', skills: ['present'] },
+  { step: 'read-poster', path: 'research-poster', name: 'Annotated Poster Viewer', text: 'Tìm hiểu từng phần trên poster mẫu dùng để làm gì.', skills: ['present'] },
   { step: 'findings', path: 'research-poster', name: 'Key Findings Workspace', text: 'Chọn và xếp tối đa ba ý quan trọng nhất.', skills: ['present', 'evidence'] },
   { step: 'chart', path: 'research-poster', name: 'Chart Builder', text: 'Biến số liệu của bạn thành một biểu đồ dễ hiểu.', skills: ['present', 'evidence'] },
   { step: 'design', path: 'research-poster', name: 'Drag-and-drop Poster Editor', text: 'Kéo thả các khối thành một poster rồi in ra.', skills: ['present'] },

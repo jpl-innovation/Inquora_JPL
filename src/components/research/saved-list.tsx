@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { arts, Cover, toneOf } from '@/components/art/cover';
 import { recordUrl } from '@/components/lesson/save-box';
 import { looks } from '@/components/ui/shelf';
+import { TabOnly } from '@/components/ui/permission';
 import { StillAsking } from '@/components/ui/still-asking';
 import { Opens } from '@/components/ui/turn';
 import { t } from '#words';
@@ -59,6 +60,7 @@ export function SavedList() {
     );
   return (
     <div>
+      {records.length > 0 && <TabOnly className="mb-6 max-w-[66ch] font-semibold" />}
       {damaged > 0 && (
         <p className="mb-6 flex max-w-[66ch] gap-3">
           <StillAsking />

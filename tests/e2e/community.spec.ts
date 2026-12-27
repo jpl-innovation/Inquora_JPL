@@ -31,7 +31,7 @@ test('peer review goes out in a link, and the feedback comes home', async ({ pag
   await friend.getByRole('button', { name: 'Tạo đường dẫn góp ý' }).click();
   const back = await made(friend);
   expect(asked.filter((url) => url.includes(link.split('#r=')[1]!.slice(0, 40)))).toEqual([]); // the work never goes to a server
-  expect(await friend.evaluate(() => Object.keys(localStorage))).toEqual([]);
+  expect(await friend.evaluate(() => Object.keys(localStorage).filter((k) => k !== 'inquora:keep'))).toEqual([]);
 
   // the friend does not have the work, so there is nowhere to keep the feedback
   await friend.goto(back);
@@ -41,10 +41,10 @@ test('peer review goes out in a link, and the feedback comes home', async ({ pag
   await page.goto(at(back));
   await expect(page.getByText('Lan đã góp ý cho bài')).toBeVisible();
   await expect(page.getByText('<img src=x onerror=alert(1)> Ai trả lời khảo sát?')).toBeVisible();
-  await page.getByRole('button', { name: 'Giữ góp ý này cùng với bài' }).click();
-  await expect(page.getByText('Đã giữ góp ý.')).toBeVisible();
+  await page.getByRole('button', { name: 'Lưu góp ý này cùng với bài' }).click();
+  await expect(page.getByText('Đã lưu góp ý.')).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Giữ góp ý này cùng với bài' })).toHaveCount(0); // once is enough
+  await expect(page.getByRole('button', { name: 'Lưu góp ý này cùng với bài' })).toHaveCount(0); // once is enough
   await page.getByRole('link', { name: 'Mở bài để xem' }).click();
   const feedback = page.getByRole('region', { name: 'Góp ý đã nhận' });
   await expect(feedback.getByText('Con số rất rõ.')).toBeVisible();

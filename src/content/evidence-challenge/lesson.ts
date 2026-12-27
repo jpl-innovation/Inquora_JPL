@@ -8,14 +8,14 @@ export const claim = {
 export const lesson: LessonContent = {
   titles: {
     intro: 'Bằng chứng nói được đến đâu?', video: 'Claim, Evidence, Reasoning', concepts: 'Tám ý cần nắm', 'case-study': 'Kem có gây cháy nắng không?',
-    simulation: 'Claim & Evidence Workspace', 'self-assessment': 'Tự chấm lập luận của bạn', reflection: 'Nhìn lại lập luận của bạn', save: 'Giữ lại lập luận',
+    simulation: 'Claim & Evidence Workspace', 'self-assessment': 'Tự chấm lập luận của bạn', reflection: 'Nhìn lại lập luận của bạn', save: 'Lưu lập luận',
   },
-  lead: 'Một nhận định nghe hay chưa chắc đã đúng. Bài này giúp bạn xem bằng chứng có thật sự đỡ được nhận định đó không.',
+  lead: 'Một nhận định nghe có lý chưa chắc đã đúng. Bài này giúp bạn xem bằng chứng có thật sự ủng hộ nhận định đó không.',
   goals: [
     'phân biệt fact, opinion và claim',
     'chọn bằng chứng liên quan và biết khi nào là đủ',
-    'phân biệt correlation với causation',
-    'viết một lập luận có claim, evidence và reasoning',
+    'phân biệt tương quan với quan hệ nhân quả',
+    'viết một lập luận có Claim, Evidence và Reasoning',
   ],
   parts: [
     { term: 'Claim', vi: 'nhận định', text: 'Dùng mạng xã hội nhiều đi cùng với giấc ngủ kém hơn.', tone: 'coral' },
@@ -28,9 +28,9 @@ export const lesson: LessonContent = {
     transcript: [
       'Chào bạn. Bạn đã có câu hỏi, và đã có nguồn. Giờ là lúc hỏi: những gì mình đọc được có đủ để kết luận không?',
       'Fact là điều kiểm tra được. Opinion là ý kiến riêng. Claim là điều bạn cho là đúng và phải dùng bằng chứng để bảo vệ.',
-      'Một lập luận tốt có ba phần. Claim: bạn muốn nói gì. Evidence: điều gì đỡ cho nó. Reasoning: vì sao bằng chứng đó đỡ được claim.',
+      'Một lập luận tốt có ba phần. Claim là nhận định bạn đưa ra. Evidence là bằng chứng bạn dùng để bảo vệ nhận định đó. Reasoning là phần giải thích vì sao bằng chứng ấy ủng hộ nhận định của bạn.',
       'Bằng chứng phải liên quan: đúng nhóm người, đúng điều đang bàn. Và phải đủ: một con số hay một câu chuyện thường là chưa đủ.',
-      'Hãy cẩn thận với chỗ dễ nhầm nhất. Hai điều đi cùng nhau gọi là correlation. Điều này làm điều kia xảy ra gọi là causation. Có correlation chưa có nghĩa là có causation.',
+      'Hãy cẩn thận với chỗ dễ nhầm nhất. Khi hai yếu tố thay đổi cùng nhau, ta nói chúng có tương quan (correlation). Khi yếu tố này làm yếu tố kia thay đổi, đó là quan hệ nhân quả (causation). Chỉ dựa vào tương quan thì chưa thể kết luận có quan hệ nhân quả.',
       'Ở bước Simulation, bạn sẽ đặt bằng chứng lên cân, rồi viết lập luận của riêng mình.',
     ],
     keyPoints: ['Claim cần bằng chứng, và bằng chứng cần lời giải thích.', 'Liên quan chưa chắc đã đủ.', 'Đi cùng nhau không có nghĩa là gây ra nhau.'],
@@ -38,16 +38,16 @@ export const lesson: LessonContent = {
   concepts: [
     { term: 'Fact, Opinion, Claim', vi: 'sự thật, ý kiến, nhận định', text: 'Fact kiểm tra được bằng bằng chứng đáng tin. Opinion là niềm tin hoặc đánh giá của một người. Claim là điều người nghiên cứu đưa ra và cố gắng bảo vệ bằng bằng chứng.', example: '“Mạng xã hội có hại” là opinion. “Dùng mạng xã hội quá nhiều đi cùng với giấc ngủ kém hơn” là claim.', note: 'Kiểm tra được, ý riêng, hay điều cần bảo vệ?' },
     { term: 'Claim', vi: 'nhận định', text: 'Claim là ý chính bạn muốn người đọc xem xét. Nó cần cụ thể và liên quan đến câu hỏi nghiên cứu.', example: '“Mạng xã hội ảnh hưởng học sinh” quá mơ hồ: ảnh hưởng gì, tới ai?', note: 'Bạn đang muốn nói điều gì?' },
-    { term: 'Evidence', vi: 'bằng chứng', text: 'Evidence là thông tin dùng để đỡ cho claim: số liệu, kết quả nghiên cứu, quan sát, phỏng vấn.', example: 'Số giờ dùng điện thoại cho biết thói quen, nhưng tự nó không chứng minh điện thoại làm ngủ kém.', note: 'Thông tin nào đỡ cho claim?' },
-    { term: 'Reasoning', vi: 'lập luận', text: 'Reasoning giải thích bằng chứng đỡ cho claim như thế nào và vì sao. Thiếu nó, bằng chứng chỉ nằm cạnh claim mà không dính vào nhau.', note: 'Vì sao bằng chứng này đỡ được claim?' },
+    { term: 'Evidence', vi: 'bằng chứng', text: 'Evidence là thông tin bạn dùng để bảo vệ claim, chẳng hạn như số liệu, kết quả nghiên cứu hay thông tin thu được khi quan sát hoặc phỏng vấn.', example: 'Số giờ dùng điện thoại cho biết thói quen, nhưng tự nó không chứng minh điện thoại làm ngủ kém.', note: 'Thông tin nào ủng hộ claim này?' },
+    { term: 'Reasoning', vi: 'lập luận', text: 'Reasoning giải thích bằng chứng đỡ cho claim như thế nào và vì sao. Nếu thiếu phần này, người đọc sẽ khó thấy Evidence liên quan thế nào đến Claim.', note: 'Vì sao bằng chứng này ủng hộ claim?' },
     { term: 'Relevance', vi: 'mức độ liên quan', text: 'Bằng chứng liên quan khi nói đúng nhóm người, đúng yếu tố và đúng bối cảnh của claim.', example: 'Số liệu về người lớn chưa chắc đúng với học sinh, dù cùng chủ đề.', note: 'Nó có nói đúng điều claim nói không?' },
-    { term: 'Sufficiency', vi: 'mức độ đầy đủ', text: 'Bằng chứng đủ khi có đủ nhiều và đủ tốt để kết luận. Một con số hoặc một nghiên cứu thường chưa đủ cho một claim rộng.', note: 'Đã đủ để kết luận chưa?' },
-    { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', text: 'Correlation: hai điều thay đổi cùng nhau. Causation: điều này trực tiếp làm điều kia thay đổi.', example: 'Học sinh ngủ lâu hơn có thể cũng được điểm cao hơn. Nhưng thói quen học, căng thẳng hay môi trường học có thể ảnh hưởng tới cả hai.', note: 'Đi cùng nhau chưa phải là gây ra nhau.' },
-    { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', text: 'Ba phần phải đi cùng nhau. Có evidence mà thiếu reasoning thì khó hiểu. Có claim mà thiếu evidence thì chỉ là lời khẳng định.', note: 'Claim + Evidence + Reasoning' },
+    { term: 'Sufficiency', vi: 'mức độ đầy đủ', text: 'Để biết bằng chứng đã đủ chưa, bạn cần xem cả số lượng lẫn chất lượng bằng chứng. Một con số hoặc một nghiên cứu thường chưa đủ để bảo vệ một claim có phạm vi rộng.', note: 'Đã đủ để kết luận chưa?' },
+    { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', text: 'Correlation (tương quan) là khi hai biến số có xu hướng thay đổi cùng nhau. Causation (quan hệ nhân quả) là khi một biến số làm biến số kia thay đổi.', example: 'Học sinh ngủ lâu hơn có thể cũng được điểm cao hơn. Nhưng thói quen học, căng thẳng hay môi trường học có thể ảnh hưởng tới cả hai.', note: 'Đi cùng nhau chưa phải là gây ra nhau.' },
+    { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', text: 'Ba phần phải đi cùng nhau. Có Evidence mà thiếu Reasoning thì khó hiểu. Có Claim mà thiếu Evidence thì chỉ là lời khẳng định.', note: 'Claim + Evidence + Reasoning' },
   ],
   words: [
     { term: 'Survey', vi: 'khảo sát', meaning: 'Hỏi nhiều người cùng một bộ câu hỏi.' },
-    { term: 'Average', vi: 'số trung bình', meaning: 'Cộng tất cả lại rồi chia cho số người. Nó có thể che mất những người khác biệt.' },
+    { term: 'Average', vi: 'số trung bình', meaning: 'Cộng các giá trị lại rồi chia cho số giá trị. Nếu chỉ nhìn số trung bình, bạn có thể bỏ qua những khác biệt lớn giữa từng người.' },
     { term: 'Trend', vi: 'xu hướng', meaning: 'Hướng đi chung của các số liệu, ví dụ càng ngủ lâu điểm càng cao.' },
     { term: 'Limitation', vi: 'hạn chế', meaning: 'Điều nghiên cứu chưa làm được, hoặc chưa trả lời được.' },
   ],
@@ -89,19 +89,19 @@ export type EvidenceItem = Item & { short: string; show?: 'table' | 'chart' };
 export const evidence: EvidenceItem[] = [
   { id: 'table', short: 'Bảng điểm', show: 'table', text: 'Bảng: giờ ngủ và điểm trung bình của 120 học sinh.', answer: 'support', why: 'Đúng nhóm người, đúng hai điều mà claim nói. Nhóm ngủ lâu hơn có điểm trung bình cao hơn.' },
   { id: 'chart', short: 'Biểu đồ', show: 'chart', text: 'Biểu đồ: mỗi chấm là một học sinh.', answer: 'support', why: 'Các chấm đi lên về bên phải, nên hai điều có xu hướng đi cùng nhau. Nhưng nhiều chấm nằm lệch, nên không phải ai cũng vậy.' },
-  { id: 'factors', short: 'Yếu tố khác', text: 'Đoạn trích: “Trong khảo sát này, những bạn ngủ lâu hơn cũng ít học thêm buổi tối và ít căng thẳng hơn.”', answer: 'careful', why: 'Điểm cao hơn có thể đến từ việc ít căng thẳng, chứ không chỉ từ giấc ngủ.' },
+  { id: 'factors', short: 'Yếu tố khác', text: 'Đoạn trích: “Trong khảo sát này, những bạn ngủ lâu hơn cũng ít học thêm buổi tối và ít căng thẳng hơn.”', answer: 'careful', why: 'Những bạn ít căng thẳng hơn có thể vừa ngủ lâu hơn vừa đạt điểm cao hơn.' },
   { id: 'adults', short: 'Người đi làm', text: 'Khảo sát 900 người đi làm: ai ngủ đủ giấc thì thấy mình làm việc hiệu quả hơn.', answer: 'off', why: 'Người đi làm không phải học sinh, và hiệu quả công việc không phải kết quả học tập.' },
   { id: 'phones', short: 'Giờ dùng điện thoại', text: 'Học sinh trong khảo sát dùng điện thoại trung bình 3 giờ mỗi ngày.', answer: 'off', why: 'Con số này nói về điện thoại. Claim nói về giấc ngủ và kết quả học tập.' },
 ];
 
 export const verdicts: Kind[] = [
-  { id: 'enough', name: 'Đủ', vi: 'kết luận vừa với bằng chứng', meaning: 'Bằng chứng đỡ được đúng điều câu kết luận nói.' },
+  { id: 'enough', name: 'Đủ', vi: 'kết luận vừa với bằng chứng', meaning: 'Bằng chứng đủ để bạn đưa ra kết luận này.' },
   { id: 'short', name: 'Chưa đủ', vi: 'kết luận đi quá xa', meaning: 'Câu kết luận nói nhiều hơn bằng chứng.' },
 ];
 export const reasonings: Item[] = [
   { id: 'one', text: 'Bạn mình ngủ 9 tiếng và được 9 điểm. Vậy ngủ nhiều thì điểm cao.', answer: 'short', why: 'Chỉ có một người. Một ví dụ không nói thay được cho mọi học sinh.' },
   { id: 'link', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ở nhóm này, giờ ngủ và điểm số có liên quan với nhau.', answer: 'enough', why: 'Câu kết luận chỉ nói về nhóm đã khảo sát, và chỉ nói “có liên quan”.' },
-  { id: 'cause', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ngủ thêm một giờ sẽ làm điểm tăng.', answer: 'short', why: 'Cùng một bằng chứng, nhưng câu này nói về nguyên nhân. Correlation chưa phải là causation.' },
+  { id: 'cause', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ngủ thêm một giờ sẽ làm điểm tăng.', answer: 'short', why: 'Cùng một bằng chứng, nhưng câu này nói về nguyên nhân. Tương quan không chứng minh được quan hệ nhân quả.' },
 ];
 
 /** The case study: two things that rise together, and the third one behind them. */
@@ -124,9 +124,9 @@ export const suggested: Suggestion = {
   why: ['Claim chỉ nói về 120 bạn được hỏi, không nói về mọi học sinh.', 'Evidence so hai nhóm và nói rõ số nào của nhóm nào.', 'Reasoning nói cả điều số liệu cho thấy lẫn điều nó chưa cho thấy.'],
 };
 export const worked = [
-  { term: 'Claim', text: 'Học sinh ngủ lâu hơn thường có kết quả học tập cao hơn.' },
+  { term: 'Claim', text: 'Học sinh ngủ lâu hơn thường có kết quả học tập tốt hơn.' },
   { term: 'Evidence', text: 'Một bộ số liệu cho thấy học sinh có giờ ngủ trung bình dài hơn cũng thường có điểm cao hơn.' },
   { term: 'Reasoning', text: 'Xu hướng này gợi ý một mối liên hệ giữa giờ ngủ và kết quả học tập. Nhưng yếu tố khác có thể ảnh hưởng tới cả hai.' },
-  { term: 'Limitation', text: 'Số liệu cho thấy correlation, chưa chắc là causation.' },
-  { term: 'Conclusion', text: 'Bằng chứng đỡ được việc hai điều có liên quan. Muốn nói ngủ lâu hơn làm điểm cao hơn, cần nghiên cứu thêm.' },
+  { term: 'Limitation', text: 'Số liệu cho thấy hai yếu tố có tương quan, nhưng chưa đủ để kết luận có quan hệ nhân quả.' },
+  { term: 'Conclusion', text: 'Số liệu cho thấy thời lượng ngủ và điểm số có liên quan với nhau. Cần nghiên cứu thêm để biết liệu ngủ lâu hơn có giúp học sinh đạt điểm cao hơn không.' },
 ];

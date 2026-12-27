@@ -14,7 +14,7 @@ const mission: Mission = {
       title: 'Đọc bảng mô tả dữ liệu',
       say: {
         who: 'khoi',
-        text: 'Trước khi tính gì, mình đọc Table 1 của bài gốc. Bảng này mô tả những em đã được hỏi. Chú ý: giờ đi ngủ và chất lượng giấc ngủ ở đây là điểm số, không phải số giờ.',
+        text: 'Trước khi tính, bạn hãy xem Table 1 trong bài nghiên cứu gốc. Bảng này mô tả những người tham gia khảo sát. Lưu ý là cả giờ đi ngủ và chất lượng giấc ngủ đều được quy thành điểm, không tính bằng giờ.',
       },
       blocks: [
         {
@@ -28,7 +28,7 @@ const mission: Mission = {
             rows: [
               ['Tuổi, T1', '13,86', '1,25', '11 đến 17'],
               ['Tần suất dùng mạng xã hội, T1', '23,01', '8,10', '4 đến 42'],
-              ['Dùng có vấn đề, T1', '10,25', '1,54', '9 đến 18'],
+              ['Dùng mạng xã hội có vấn đề, T1', '10,25', '1,54', '9 đến 18'],
               ['Giờ đi ngủ (điểm), T1', '6,49', '2,09', '1 đến 10'],
               ['Giờ đi ngủ (điểm), T2', '7,17', '1,89', '1 đến 10'],
               ['Chất lượng giấc ngủ, T1', '3,32', '0,92', '1 đến 5'],
@@ -40,9 +40,9 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'age',
-          question: 'Tuổi trung bình của những em tham gia là bao nhiêu?',
+          question: 'Tuổi trung bình của những người tham gia là bao nhiêu?',
           options: [
-            { id: 'sd', text: '1,25 tuổi', why: '1,25 là độ lệch chuẩn, cho biết tuổi các em tản ra bao nhiêu. Cột M mới là trung bình.' },
+            { id: 'sd', text: '1,25 tuổi', why: '1,25 là độ lệch chuẩn, cho biết độ tuổi của người tham gia phân tán thế nào quanh tuổi trung bình. Bạn xem tuổi trung bình ở cột M.' },
             { id: 'mean', text: '13,86 tuổi', right: true, why: 'Đọc ở cột M, dòng Tuổi.' },
             { id: 'max', text: '17 tuổi', why: '17 là tuổi lớn nhất trong khoảng, không phải trung bình.' },
           ],
@@ -50,7 +50,7 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'spread',
-          question: 'Biến nào có độ lệch chuẩn (SD) lớn nhất?',
+          question: 'Biến số nào có độ lệch chuẩn (SD) lớn nhất?',
           options: [
             { id: 'age', text: 'Tuổi', why: 'Tuổi có M là 13,86 nhưng SD chỉ 1,25. Đừng nhầm cột M với cột SD.' },
             { id: 'bed', text: 'Giờ đi ngủ ở T1', why: 'SD của giờ đi ngủ là 2,09, còn có biến lớn hơn nhiều.' },
@@ -58,7 +58,7 @@ const mission: Mission = {
               id: 'freq',
               text: 'Tần suất dùng mạng xã hội',
               right: true,
-              why: 'SD là 8,10. Nhưng thang điểm của nó cũng rộng nhất (4 đến 42), nên không thể nói các em khác nhau ở điểm này nhiều hơn mọi điểm khác.',
+              why: 'SD là 8,10. Nhưng thang điểm này cũng rộng nhất (4 đến 42), nên chưa thể kết luận rằng điểm số của học sinh ở biến số này phân tán hơn ở mọi biến số khác.',
             },
           ],
         },
@@ -71,10 +71,10 @@ const mission: Mission = {
               id: 'typical',
               text: 'Một mức tiêu biểu của cả nhóm trên thang 4 đến 42.',
               right: true,
-              why: 'Trung bình là cộng điểm mọi em rồi chia cho số em. Nó là điểm trên thang đo, không phải số lần hay số giờ.',
+              why: 'Để tính điểm trung bình, bạn cộng điểm của tất cả người tham gia rồi chia cho số người. Kết quả là điểm trên thang đo, không phải số lần hay số giờ.',
             },
             { id: 'hours', text: 'Trung bình mỗi em dùng 23 giờ một tuần.', why: 'Đây là điểm cộng của phiếu hỏi, không đo bằng giờ.' },
-            { id: 'half', text: 'Đúng một nửa số em được dưới 23 điểm.', why: 'Chia đôi nhóm là trung vị (median). Trung bình không bảo đảm điều đó.' },
+            { id: 'half', text: 'Đúng một nửa số em được dưới 23 điểm.', why: 'Trung vị (median) là giá trị ở giữa khi xếp điểm theo thứ tự. Chỉ biết điểm trung bình thì chưa biết có bao nhiêu bạn dưới 23 điểm.' },
           ],
         },
         {
@@ -85,15 +85,15 @@ const mission: Mission = {
             { id: 'wrong', text: 'Phép đo bị sai khoảng 2 điểm.', why: 'SD không nói về lỗi đo. Nó nói các câu trả lời khác nhau bao nhiêu.' },
             {
               id: 'spread',
-              text: 'Điểm của các em tản ra quanh trung bình, khoảng 2 điểm là mức lệch thường gặp.',
+              text: 'Điểm của học sinh thường lệch khoảng 2 điểm so với điểm trung bình.',
               right: true,
-              why: 'SD càng lớn thì các em càng khác nhau, càng nhỏ thì càng giống nhau.',
+              why: 'Trên cùng một thang đo, SD càng lớn thì điểm số càng phân tán quanh mức trung bình. SD càng nhỏ thì điểm số càng gần mức trung bình.',
               then: 'Đọc bảng xong rồi. Giờ tự tính trên một bộ nhỏ để hiểu các con số này sinh ra thế nào.',
             },
             {
               id: 'max',
               text: 'Em đi ngủ muộn nhất hơn trung bình đúng 2,09 điểm.',
-              why: 'SD không phải khoảng cách của em xa nhất. Thang đi tới 10 mà trung bình là 6,49.',
+              why: 'SD cho biết mức độ phân tán của cả nhóm. Bạn không thể dựa vào SD để biết điểm cao nhất cách điểm trung bình bao xa. Thang điểm này có mức tối đa là 10 và điểm trung bình là 6,49.',
             },
           ],
         },
@@ -105,7 +105,7 @@ const mission: Mission = {
       title: 'Tính trên bảng tính',
       say: {
         who: 'an',
-        text: 'Mình không có dữ liệu gốc của từng em, nên làm một bộ giả định 12 bạn để tập. Số liệu này không phải của nghiên cứu. Mình đã xếp sẵn theo số phút: dòng 2 đến 7 dùng dưới 60 phút, dòng 8 đến 13 từ 60 phút trở lên.',
+        text: 'Vì không có dữ liệu gốc của từng học sinh, mình đã tạo một bộ dữ liệu giả định gồm 12 bạn để bạn luyện tập. Số liệu này không phải của nghiên cứu. Mình đã xếp sẵn theo số phút: dòng 2 đến 7 dùng dưới 60 phút, dòng 8 đến 13 từ 60 phút trở lên.',
       },
       blocks: [
         {
@@ -201,7 +201,7 @@ const mission: Mission = {
               id: 'median',
               label: 'Trung vị (median) số phút mỗi ngày của cả 12 bạn',
               answer: 60,
-              how: 'Trung vị là số đứng giữa khi xếp từ nhỏ đến lớn. Dùng MEDIAN trên B2 đến B13.',
+              how: 'Xếp các giá trị từ nhỏ đến lớn. Nếu có một số ở giữa thì đó là trung vị. Nếu có hai số ở giữa, lấy trung bình của hai số đó. Dùng MEDIAN cho vùng B2 đến B13.',
               why: 'Một nửa số bạn dùng ít hơn 60 phút, một nửa dùng nhiều hơn. Trung bình là 77,5 phút vì vài bạn dùng rất lâu kéo nó lên.',
               slips: [[77.5, 'Đây là số trung bình (mean), không phải trung vị.'], [180, 'Đây là số lớn nhất.'], [20, 'Đây là số nhỏ nhất.']],
             },
@@ -258,7 +258,7 @@ const mission: Mission = {
               id: 'direction',
               text: 'Dùng thường xuyên hơn ở T1 đi cùng điểm giờ đi ngủ muộn hơn ở T2.',
               right: true,
-              why: 'Dấu dương là cùng tăng. Độ lớn 0,14 cho thấy mối liên hệ yếu, dù khó là do may rủi.',
+              why: 'Ở đây, β dương nghĩa là những bạn dùng mạng xã hội thường xuyên hơn ở T1 có xu hướng đi ngủ muộn hơn ở T2. Giá trị 0,14 cho thấy mối liên hệ yếu.',
             },
             { id: 'percent', text: '14% số em đi ngủ muộn vì mạng xã hội.', why: 'β không phải phần trăm số người, và cũng không nói về nguyên nhân.' },
             {
@@ -276,14 +276,14 @@ const mission: Mission = {
             {
               id: 'big',
               text: 'Mối liên hệ rất mạnh và rất quan trọng.',
-              why: 'p nhỏ không có nghĩa là lớn. Mẫu hơn hai nghìn em có thể cho p rất nhỏ với một mối liên hệ yếu.',
+              why: 'Giá trị p nhỏ không có nghĩa là mối liên hệ mạnh. Với mẫu hơn hai nghìn học sinh, ngay cả một mối liên hệ yếu cũng có thể cho giá trị p rất nhỏ.',
             },
             { id: 'proof', text: 'Chắc chắn mạng xã hội là nguyên nhân.', why: 'p không kiểm tra nguyên nhân.' },
             {
               id: 'chance',
               text: 'Nếu thật ra không có liên hệ, khó mà thấy kết quả như vậy chỉ do may rủi.',
               right: true,
-              why: 'Đó là ý nghĩa thống kê: kết quả khó do may rủi, chưa nói nó lớn hay nhỏ.',
+              why: 'Nếu thật sự không có mối liên hệ, rất hiếm khi bạn thấy kết quả như vậy hoặc cực đoan hơn. Giá trị p không cho biết mối liên hệ mạnh hay yếu.',
             },
           ],
         },
@@ -309,7 +309,7 @@ const mission: Mission = {
           type: 'chart',
           id: 'chart',
           title: 'Vẽ biểu đồ từ kết quả của bạn',
-          text: 'Câu chuyện cần kể: tỷ lệ ngủ kém ở hai nhóm khác nhau thế nào. Chọn từng mục, bản vẽ đổi theo ngay, kể cả khi chọn chưa ổn. Chỉ có một loạt số liệu (data series) nên biểu đồ không cần chú giải (legend).',
+          text: 'Biểu đồ cần cho thấy tỷ lệ ngủ kém ở hai nhóm khác nhau thế nào. Mỗi lần bạn chọn một mục, biểu đồ sẽ cập nhật ngay, kể cả khi lựa chọn đó chưa phù hợp. Biểu đồ chỉ có một chuỗi dữ liệu (data series) nên không cần chú giải (legend).',
           made: 'Số liệu giả định',
           table: {
             caption: 'Số liệu giả định sau khi tính',
@@ -469,7 +469,7 @@ const mission: Mission = {
           ],
           good: 'Không thấy lỗi thường gặp. Đọc lại xem một bạn chưa xem biểu đồ có hiểu không.',
           sample: {
-            text: 'Trong bộ số liệu giả định gồm 12 học sinh, 50% bạn dùng mạng xã hội từ 60 phút trở lên ngủ kém, còn ở nhóm dưới 60 phút là 16,7%. Hai điều đi cùng nhau, nhưng số liệu này không cho biết nguyên nhân, và nhóm quá nhỏ để nói về học sinh khác.',
+            text: 'Trong bộ số liệu giả định gồm 12 học sinh, tỷ lệ ngủ kém là 50% ở nhóm dùng mạng xã hội từ 60 phút trở lên mỗi ngày và 16,7% ở nhóm dùng dưới 60 phút mỗi ngày. Nhóm dùng lâu hơn có tỷ lệ ngủ kém cao hơn, nhưng số liệu này chưa cho biết nguyên nhân. Mẫu quá nhỏ để khái quát kết quả cho các học sinh khác.',
             why: 'Có số của cả hai nhóm, nói rõ số liệu giả định, và nêu giới hạn.',
           },
         },

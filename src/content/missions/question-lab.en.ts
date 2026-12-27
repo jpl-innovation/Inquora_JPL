@@ -12,7 +12,7 @@ const mission: Mission = {
       id: 'intro',
       name: 'Read it',
       title: 'What are the authors worried about?',
-      say: { who: 'linh', text: 'Hi! Our team wants to practise writing research questions. A good way is to see how others did it: read the Introduction of a real study, then write your own question.' },
+      say: { who: 'linh', text: 'Let’s practise writing research questions. Read the Introduction of a real study to see how the authors framed their question, then try writing your own.' },
       blocks: [
         {
           type: 'read',
@@ -21,7 +21,7 @@ const mission: Mission = {
           source: 'Shortened from the Introduction of the original (van den Eijnden and colleagues, 2021)',
           text: [
             'Social media has become one of the most common ways teenagers spend free time. Many people worry about its effect on health, including sleep. And sleep matters for learning, memory and feelings.',
-            'Earlier studies found that teenagers who use social media more often tend to go to bed later and sleep worse. But most of them were [[cross-sectional|cross-sectional]] studies, asked only once, so nobody can tell what came first.',
+            'Earlier studies found that teenagers who use social media more often tend to go to bed later and sleep worse. Most were [[cross-sectional|cross-sectional]] studies. Researchers surveyed teenagers just once, so those studies could not show which came first.',
             'As far as the authors knew, only one study had followed how often teenagers use it over time, and it looked at daytime tiredness and how long it took to fall asleep. Nobody had followed bedtime or how well teenagers feel they sleep.',
             'There is also little research on [[problematic use|problematic]] and on parents’ rules before sleep.',
           ],
@@ -38,8 +38,8 @@ const mission: Mission = {
           ],
           cards: [
             { id: 'area', short: 'Social media and sleep', text: 'Social media and teenagers’ sleep.', answer: ['topic'], why: 'This is only the area you want to look into. It says nothing about what is known or unknown.' },
-            { id: 'once', short: 'Goes with later bedtime', text: 'In surveys asked once, frequent social media use goes together with a later bedtime.', answer: ['known'], why: 'Earlier studies found this. They just cannot say what came first.' },
-            { id: 'order', short: 'Following bedtime', text: 'No study over time had looked at bedtime and how well teenagers feel they sleep.', answer: ['missing'], why: 'This is the empty spot the study wants to fill: the [[research gap|gap]].' },
+            { id: 'once', short: 'Goes with later bedtime', text: 'In one-off surveys, teenagers who used social media more often tended to go to bed later.', answer: ['known'], why: 'Earlier studies found this. They just cannot say what came first.' },
+            { id: 'order', short: 'Following bedtime', text: 'No study over time had looked at bedtime and how well teenagers feel they sleep.', answer: ['missing'], why: 'This is what earlier studies left unanswered. It’s the [[research gap|gap]] this study aims to fill.' },
             { id: 'rules', short: 'Parents’ rules', text: 'There is little work on what parents’ rules about phones before sleep do.', answer: ['missing'], why: 'The authors write that the literature on this is limited.' },
           ],
         },
@@ -79,7 +79,7 @@ const mission: Mission = {
             { rule: 'cause', say: 'You used “{word}”. While still asking, do not write as if you already know that one thing brings about the other.' },
           ],
           good: 'The problem is more specific than the topic.',
-          sample: { text: 'It is unclear whether teenagers who use social media more often later go to bed later or feel they sleep worse, and whether parents’ rules change that link.', why: 'It says who, which part of sleep, and what is still unclear.' },
+          sample: { text: 'It is unclear whether teenagers who use social media more often end up going to bed later or feeling they sleep worse, and whether parents’ rules change that link.', why: 'It says who, which part of sleep, and what is still unclear.' },
         },
         {
           type: 'ask',
@@ -89,7 +89,7 @@ const mission: Mission = {
           options: [
             { id: 'none', text: 'Nobody has ever studied teenagers using social media before now.', why: 'There are many studies, you just read about them. “Nobody” is rarely true.' },
             { id: 'long', text: 'There is little research over time on social media with bedtime and perceived sleep quality.', right: true, why: 'The gap is narrow and clear: missing data [[over time|longitudinal]] about two specific parts of sleep.', then: 'Right spot. Now say that gap in your own words.' },
-            { id: 'phone', text: 'There is no evidence that teenagers use smartphones at all.', why: 'The study says the opposite: very many have one. What is missing is about the link with sleep.' },
+            { id: 'phone', text: 'There is no evidence that teenagers use smartphones at all.', why: 'The study says the opposite: many teenagers have one. What is missing is about the link with sleep.' },
           ],
         },
         {
@@ -104,7 +104,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'Only {word} words. Add which kind of study is missing, and about which part of sleep.' },
           ],
           good: 'This sentence points at a specific empty spot.',
-          sample: { text: 'Most earlier surveys asked only once. There is little data following teenagers over time to see how social media use goes with their later bedtime and sleep feelings.', why: 'It says what exists, then what is missing.' },
+          sample: { text: 'Most earlier surveys asked teenagers about their habits just once. Few studies tracked whether social media use was linked to when teenagers went to bed and how well they felt they slept later on.', why: 'It says what exists, then what is missing.' },
         },
       ],
     },
@@ -112,7 +112,7 @@ const mission: Mission = {
       id: 'variables',
       name: 'Variables',
       title: 'Who, what, and which link?',
-      say: { who: 'an', text: 'Before writing the question, we collect three pieces: who the study is about, which [[variables|variable]] it measures, and how it wants them to relate.' },
+      say: { who: 'an', text: 'Before you write your question, identify who the study is about, which [[variables|variable]] it measures and what relationship the researchers want to investigate.' },
       blocks: [
         {
           type: 'ask',
@@ -121,18 +121,18 @@ const mission: Mission = {
           options: [
             { id: 'all', text: 'Everyone who uses the Internet, at any age at all.', why: 'Too wide. The study asks about the sleep of one age group.' },
             { id: 'parents', text: 'Parents who set rules about their children’s phones.', why: 'Parents’ rules are looked at, but the people asked and talked about are the children.' },
-            { id: 'teens', text: 'Teenagers, here students aged 11 to 17 in the Netherlands.', right: true, why: 'They answered the questionnaire. They are the [[sample|sample]] asked, not every teenager in the world.' },
+            { id: 'teens', text: 'Students aged 11 to 17 in the Netherlands.', right: true, why: 'The study focuses on students in this age group in the Netherlands. Those who answered the questionnaire make up the [[sample|sample]].' },
           ],
         },
         {
           type: 'sort',
           id: 'roles',
           title: 'What role does each thing play?',
-          text: 'The independent variable is what you predict from. The dependent variable is the outcome you predict. The rest is an extra factor that may make the link stronger or weaker.',
+          text: 'In this study, researchers use an independent variable to predict an outcome called the dependent variable. They also check whether the link between the two is stronger or weaker depending on a third variable, called a moderator.',
           kinds: [
             { id: 'iv', name: 'Independent variable', vi: 'Independent' },
             { id: 'dv', name: 'Dependent variable', vi: 'Dependent' },
-            { id: 'extra', name: 'Extra factor', vi: 'Moderator' },
+            { id: 'extra', name: 'Moderator variable', vi: 'Moderator' },
           ],
           cards: [
             { id: 'freq', short: 'How often', text: 'How often social media is used.', answer: ['iv'], why: 'The study uses it to predict later sleep.' },
@@ -159,7 +159,7 @@ const mission: Mission = {
       id: 'answerable',
       name: 'Answerable',
       title: 'Which questions can be answered?',
-      say: { who: 'linh', text: 'A nice question is not enough, data must be able to answer it. We check four things: clear, specific, data can be collected, and it matches the problem.' },
+      say: { who: 'linh', text: 'Can you answer your question with data? Check that it is clear and specific, that you can collect the data you need and that it fits the research problem.' },
       blocks: [
         {
           type: 'read',
@@ -201,14 +201,14 @@ const mission: Mission = {
           id: 'objective',
           label: 'Your research objectives',
           hint: 'One or two objectives, starting with what you will do, such as “To examine…” or “To test…”.',
-          tips: ['What will you look at, and in whom?', 'Which part of sleep?', 'Do you want to look at parents’ rules?'],
+          tips: ['What will you look at, and in which group?', 'Which part of sleep?', 'Do you want to look at parents’ rules?'],
           max: 500,
           rules: [
             { rule: 'unlike', re: 'examine|test|look|describe|compare|explore|find out|investigate', say: 'An objective should start with something you can do, such as “To examine”, “To test” or “To describe”.' },
             { rule: 'unlike', re: 'sleep|bedtime', say: 'Your objective does not mention sleep yet, so it does not match the problem above.' },
             { rule: 'cause', say: 'You used “{word}”. An objective should not say in advance that one thing brings about the other.' },
           ],
-          good: 'The objective has an action and it has sleep.',
+          good: 'Your objective says what you will do and mentions sleep.',
           sample: { text: 'To examine how often teenagers use social media and how this is related to their bedtime a year later. To test whether parents’ rules before sleep change that link.', why: 'Each objective is something that can be measured.' },
         },
         {
@@ -225,12 +225,12 @@ const mission: Mission = {
             { rule: 'unlike', re: '\\?\\s*$', say: 'A question should end with a question mark.' },
             { rule: 'unlike', re: 'adolescent|teenager|student|teen|aged|young people', say: 'The group is not limited yet: who are you asking about, and how old?' },
             { rule: 'unlike', re: 'social media', say: 'Your question does not mention social media, so it has drifted from the problem.' },
-            { rule: 'unlike', re: 'bedtime|bed later|later to bed|quality|sleep well|sleep worse', say: 'The kind of effect is not clear: bedtime, sleep quality, or something else?' },
+            { rule: 'unlike', re: 'bedtime|bed later|later to bed|quality|sleep well|sleep worse', say: 'Which aspect of sleep are you studying: bedtime, sleep quality or something else?' },
             { rule: 'unlike', re: 'relat|associat|link|predict|differ|more|connect', say: 'There is no relationship to look for yet. Try “How is … related to …”.' },
             { rule: 'cause', say: 'You used “{word}”. It says in advance that there is a cause, and a questionnaire can hardly show that.' },
             { rule: 'short', least: 12, say: 'Only {word} words. A full question usually says who, which variables and what link.' },
           ],
-          good: 'No gap found by the checks. Now tick the four things below yourself.',
+          good: 'The checks found nothing missing. Now go through the four boxes below and tick each one that applies.',
           sample: { text: 'Among teenagers aged 11 to 17, how are the frequency and the problematic use of social media related to bedtime and self-rated sleep quality a year later?', why: 'It has a group, two predictors, two outcomes and a time span.' },
         },
       ],
@@ -272,7 +272,7 @@ const mission: Mission = {
           tips: ['Is yours narrower but still complete?', 'Could you collect this data at your school?'],
           rows: 3,
           max: 400,
-          insert: [{ name: 'Put in the question I wrote', of: 'question' }],
+          insert: [{ name: 'Insert my draft question', of: 'question' }],
           rules: [
             { rule: 'unlike', re: '\\?\\s*$', say: 'A question should end with a question mark.' },
             { rule: 'unlike', re: 'adolescent|teenager|student|teen|aged|young people', say: 'It is not clear who is asked.' },

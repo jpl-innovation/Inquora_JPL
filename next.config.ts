@@ -4,7 +4,7 @@ import type { NextConfig } from 'next';
 const folder = process.env.BASE_PATH ?? ''; // GitHub Pages serves the site from a folder named after the repo
 const english = process.env.SITE_LANGUAGE === 'en';
 const missions = ['question-mission', 'paper-detective', 'evidence-mission', 'citation-mission', 'brief-mission', 'report-explorer', 'question-lab', 'literature-studio', 'method-designer', 'data-lab', 'poster-explorer', 'findings-selector', 'chart-studio'];
-const lessons = [...missions.map((id) => `missions/${id}`), 'paper', 'milestones', 'simulations', 'question-builder/case-study', 'question-builder/lesson', 'question-builder/topics', 'question-builder/vague-words', 'source-detective/lesson', 'source-detective/sources', 'evidence-challenge/lesson', 'citation-clinic/lesson', 'knowledge-brief/lesson', 'stage-two/guide', 'stage-two/rubric', 'stage-two/sample'];
+const lessons = [...missions.map((id) => `missions/${id}`), 'paper', 'legal', 'milestones', 'simulations', 'question-builder/case-study', 'question-builder/lesson', 'question-builder/topics', 'question-builder/vague-words', 'source-detective/lesson', 'source-detective/sources', 'evidence-challenge/lesson', 'citation-clinic/lesson', 'knowledge-brief/lesson', 'stage-two/guide', 'stage-two/rubric', 'stage-two/sample'];
 
 const nextConfig: NextConfig = {
   output: 'export', // plain files, so any free host can serve them

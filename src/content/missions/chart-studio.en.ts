@@ -11,7 +11,7 @@ const mission: Mission = {
     {
       id: 'choose',
       name: 'Choose',
-      title: 'Each set of data, its own chart',
+      title: 'Match the chart to the data',
       say: {
         who: 'an',
         text: 'We are making a poster about sleep. I have six made-up data sets to practise on. For the first three, ask what the reader needs to see.',
@@ -30,11 +30,11 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'q1',
-          question: 'Which form compares the sleep of the three groups?',
+          question: 'Which chart is best for comparing average hours of sleep across the three groups?',
           options: [
             { id: 'bar', text: 'Bar chart', right: true, why: 'Comparing values across separate groups: bars do this most clearly.' },
             { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
-            { id: 'pie', text: 'Pie chart', why: 'Three mean hours do not add up to any whole.' },
+            { id: 'pie', text: 'Pie chart', why: 'Each average describes a separate group. The three averages aren’t parts of a single total.' },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
         },
@@ -51,11 +51,11 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'q2',
-          question: 'Which form shows what share of the whole each activity takes?',
+          question: 'Which chart best shows the percentage of students who chose each activity as their main one?',
           options: [
             { id: 'bar', text: 'Bar chart', why: 'Bars compare the four numbers but do not show them as parts of one whole.' },
             { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
-            { id: 'pie', text: 'Pie chart', right: true, why: 'The four parts add up to exactly 120 students, that is 100%.' },
+            { id: 'pie', text: 'Pie chart', right: true, why: 'The four parts add up to all 120 students, or 100%.' },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
         },
@@ -76,7 +76,7 @@ const mission: Mission = {
           options: [
             { id: 'bar', text: 'Bar chart', why: 'Bars suit comparing groups, but they are not the best choice for this goal.' },
             { id: 'line', text: 'Line graph', right: true, why: 'Days come in time order, and a line shows the rises and falls.' },
-            { id: 'pie', text: 'Pie chart', why: 'Each day’s mean minutes is not a share of a whole you want to show.' },
+            { id: 'pie', text: 'Pie chart', why: 'The average screen times for different days aren’t shares of a single total.' },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
         },
@@ -114,10 +114,10 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'q4',
-          question: 'Which form shows the relation between screen minutes and hours of sleep?',
+          question: 'Which type of chart shows the relationship between minutes of screen time and hours of sleep?',
           options: [
             { id: 'bar', text: 'Bar chart', why: 'Bars suit comparing groups, but they are not the best choice for this goal.' },
-            { id: 'line', text: 'Line graph', why: 'Joining students with a line suggests one leads to the next. Each student is a separate point.' },
+            { id: 'line', text: 'Line graph', why: 'Each dot represents a different student. Connecting the dots could make them look like a series of measurements from the same student.' },
             { id: 'pie', text: 'Pie chart', why: 'A pie chart only works when the parts add up to one whole.' },
             { id: 'scatter', text: 'Scatter plot', right: true, why: 'Both variables are numbers and each dot is one student.' },
           ],
@@ -135,15 +135,15 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'q5',
-          question: 'Readers need to look up all three measures for each group exactly. Which form?',
+          question: 'What would you use so readers can look up the exact value of each of the three measures for every group?',
           options: [
-            { id: 'bar', text: 'Bar chart', why: 'Bars need one shared axis. People, hours and percent cannot share one.' },
+            { id: 'bar', text: 'Bar chart', why: 'Bars need a common scale. You can’t use the same scale for numbers of people, hours and percentages.' },
             { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
             {
               id: 'table',
               text: 'Table',
               right: true,
-              why: 'Three measures with different units (people, hours, percent) to be read exactly: a table does it best.',
+              why: 'A table makes it easiest to read the exact values for all three measures, each with a different unit (people, hours, percentages).',
             },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
@@ -167,10 +167,10 @@ const mission: Mission = {
               id: 'bar',
               text: 'Bar chart',
               right: true,
-              why: 'The three shares belong to three different groups and do not add to 100%, so use bars.',
+              why: 'Each percentage is calculated within a different group. Use bars to compare them because they aren’t parts of a single whole adding up to 100%.',
             },
             { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
-            { id: 'pie', text: 'Pie chart', why: '20%, 35.7% and 62.5% add up to over 100%: each is worked out on its own group.' },
+            { id: 'pie', text: 'Pie chart', why: '20%, 35.7% and 62.5% add up to over 100%: each is a percentage of its own group.' },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
         },
@@ -182,14 +182,14 @@ const mission: Mission = {
       title: 'Build an honest chart',
       say: {
         who: 'linh',
-        text: 'Now the chart that goes on the poster. Every part is empty. Try the choices you doubt, too, and watch how the drawing changes.',
+        text: 'Now build the chart for your poster. All the fields are blank. Try options you’re unsure about, too, and watch how the chart changes.',
       },
       blocks: [
         {
           type: 'chart',
           id: 'chart',
           title: 'Chart Builder: a chart for the poster',
-          text: 'The task: for the Results part of the poster, how does mean sleep differ across the three screen time groups? The drawing follows your choices, even poor ones.',
+          text: 'For the Results section of your poster, make a chart comparing average hours of sleep across the three screen time groups. The chart shows whatever you select, even if a choice is misleading.',
           made: 'Made-up data',
           table: {
             caption: 'Made-up data for the three groups',
@@ -262,7 +262,7 @@ const mission: Mission = {
                 { id: 'cause', text: 'Phones rob students of sleep', why: 'The title claims a cause that the data do not show.' },
                 {
                   id: 'clear',
-                  text: 'Mean sleep by phone time before bed',
+                  text: 'Average hours of sleep by screen time before bed',
                   right: true,
                   why: 'It says what was measured and how it is split, without concluding for the reader.',
                 },
@@ -275,7 +275,7 @@ const mission: Mission = {
               options: [
                 { id: 'short', text: 'Group', why: 'Grouped by what, in which unit?' },
                 { id: 'full', text: 'Screen time before sleep (minutes)', right: true, why: 'A name and a unit.' },
-                { id: 'none', text: '(leave empty)', why: 'The marks 30 and 60 mean nothing without a unit.', blank: true },
+                { id: 'none', text: '(leave empty)', why: 'The labels 30 and 60 mean nothing without a unit.', blank: true },
               ],
             },
             {
@@ -283,7 +283,7 @@ const mission: Mission = {
               label: 'Y axis label',
               options: [
                 { id: 'none', text: '(leave empty)', why: 'The reader cannot tell if 7.4 is hours, a score or people.', blank: true },
-                { id: 'short', text: 'Hours', why: 'Which hours? Sleeping or on the screen, over what time?' },
+                { id: 'short', text: 'Hours', why: 'Hours of what? Sleep or screen time, and over what period?' },
                 { id: 'full', text: 'Mean sleep (hours a night)', right: true, why: 'Full name and unit.' },
               ],
             },
@@ -292,7 +292,7 @@ const mission: Mission = {
         {
           type: 'write',
           id: 'caption',
-          label: 'Write one sentence to put under the chart',
+          label: 'Write a one-sentence caption for the chart',
           hint: 'What should the viewer see? One or two sentences.',
           tips: ['Which group sleeps most and least, and by how many hours?', 'Will the viewer know the data are made up?', 'Does any word claim a cause?'],
           max: 300,
@@ -301,7 +301,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'Only {word} words. Say which groups differ and by how many hours.' },
           ],
           sample: {
-            text: 'In this made-up data, the group with over 60 minutes of screen time before bed slept 5.9 hours on average, 1.5 hours less than the under 30 minutes group.',
+            text: 'In this made-up data set, students with over 60 minutes of screen time before bed slept an average of 5.9 hours. That’s 1.5 hours less than students with under 30 minutes of screen time.',
             why: 'It has numbers and units, says the data are made up, and claims no cause.',
           },
         },
@@ -317,6 +317,6 @@ const mission: Mission = {
       { label: 'The forms I chose for the six data sets', of: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'] },
     ],
   },
-  close: 'Choose the chart by what the reader needs to see, and let the axis tell the truth.',
+  close: 'Choose a chart that shows what readers need to see. Set the scale so the differences between groups look accurate.',
 };
 export default mission;

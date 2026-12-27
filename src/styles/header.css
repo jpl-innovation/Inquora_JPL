@@ -26,10 +26,11 @@ html[data-theme="dark"] .knob { background: #e8f0ec; }
   .languages[data-at="en"]:is(:hover, :has(:focus-visible)) .knob i::after { translate: -1.5px 0; }
 
   /* The logo glances at the menu item under the pointer, and blinks when the look changes. */
+  .look { transition: translate 0.16s ease-out; } /* they follow the pointer: components/ui/look.tsx */
   .brand .eyes { transform-box: fill-box; transform-origin: center; transition: translate 0.25s var(--ease-ink); }
-  header:has(nav a:is(:hover, :focus-visible)) .brand .eyes { translate: 4px 1px; }
+  header:has(nav a:focus-visible) .brand .eyes { translate: 4px 1px; }
   @media (max-width: 1023px) {
-    header:has(nav a:is(:hover, :focus-visible)) .brand .eyes { translate: 3px 4px; }
+    header:has(nav a:focus-visible) .brand .eyes { translate: 3px 4px; }
   }
   html[data-changing] .brand .eyes { animation: blink 0.24s 0.22s; }
   @keyframes blink { 50% { scale: 1 0.1; } }

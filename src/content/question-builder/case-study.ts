@@ -17,7 +17,7 @@ export function caseQuestion({ issue, population, context }: CaseParts): { en: P
         (context ? ' trong tuần thi' : '') +
         (issue ? '?' : ' không?'),
     ),
-    asks: [issue ? null : 'Phần nào?', issue ? null : 'Hại thế nào?', population ? null : 'Học sinh nào?', context ? null : 'Khi nào?'],
-    axes: ['dùng trước khi ngủ', 'chất lượng giấc ngủ'],
+    asks: [issue ? null : 'Khía cạnh nào?', issue ? null : 'Hại thế nào?', population ? null : 'Học sinh nào?', context ? null : 'Khi nào?'],
+    axes: ['dùng mạng xã hội trước khi ngủ', 'chất lượng giấc ngủ'],
   };
 }

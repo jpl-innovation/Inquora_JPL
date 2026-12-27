@@ -5,14 +5,14 @@ import type { Kind, LessonContent } from '../lesson-type.ts';
 export const lesson: LessonContent = {
   titles: {
     intro: 'Nhiều nguồn, một câu chuyện', video: 'Tóm tắt khác tổng hợp thế nào?', concepts: 'Tám ý cần nắm', 'case-study': 'Ba câu rời thành một đoạn',
-    simulation: 'Knowledge Brief Editor', 'self-assessment': 'Tự chấm bản brief của bạn', reflection: 'Nhìn lại bản brief của bạn', save: 'Giữ lại Knowledge Brief',
+    simulation: 'Knowledge Brief Editor', 'self-assessment': 'Tự chấm Knowledge Brief', reflection: 'Nhìn lại Knowledge Brief', save: 'Lưu Knowledge Brief',
   },
   lead: 'Knowledge Brief là một bản viết ngắn, gom điều bạn biết từ nhiều nguồn để người khác đọc nhanh mà vẫn hiểu đúng.',
-  goals: ['phân biệt summarising và synthesising', 'lấy ra ý chính và số liệu từ mỗi nguồn', 'thấy điểm giống và khác giữa các nguồn', 'viết một bản brief mạch lạc, có trích dẫn'],
+  goals: ['phân biệt tóm tắt (summarising) và tổng hợp (synthesising)', 'rút ra ý chính và số liệu từ mỗi nguồn', 'thấy điểm giống và khác giữa các nguồn', 'viết Knowledge Brief mạch lạc, có trích dẫn'],
   parts: [
-    { term: 'Topic & Background', vi: 'chủ đề và bối cảnh', text: 'Bạn đang nói về điều gì, với ai, vì sao?', tone: 'yellow' },
+    { term: 'Topic & Background', vi: 'chủ đề và bối cảnh', text: 'Bạn đang nói về điều gì, về ai, và vì sao điều đó quan trọng?', tone: 'yellow' },
     { term: 'Key Findings', vi: 'phát hiện chính', text: 'Các nguồn cùng cho thấy điều gì?', tone: 'sky' },
-    { term: 'Supporting Evidence', vi: 'bằng chứng', text: 'Số liệu và ví dụ nào đỡ cho điều đó?', tone: 'coral' },
+    { term: 'Supporting Evidence', vi: 'bằng chứng', text: 'Những số liệu và ví dụ nào củng cố các phát hiện chính?', tone: 'coral' },
     { term: 'Key Takeaways', vi: 'điều rút ra', text: 'Người đọc nên nhớ gì, và còn điều gì chưa chắc?', tone: 'green' },
     { term: 'References', vi: 'tài liệu tham khảo', text: 'Bạn đã dùng những nguồn nào?', tone: 'mint' },
   ],
@@ -23,18 +23,18 @@ export const lesson: LessonContent = {
       'Chào bạn. Bạn đã biết chọn nguồn, xem bằng chứng và ghi trích dẫn. Giờ ta gom tất cả lại.',
       'Summarising là rút gọn một nguồn thành vài ý chính. Synthesising là nối nhiều nguồn với nhau để thấy một bức tranh rộng hơn.',
       'Nếu bạn viết “nguồn A nói thế này, nguồn B nói thế kia”, đó mới là tóm tắt. Hãy hỏi: các nguồn giống nhau ở đâu, khác nhau ở đâu, và vì sao?',
-      'Khác nhau chưa chắc là có người sai. Các nghiên cứu có thể hỏi những nhóm người khác nhau, bằng những cách khác nhau.',
+      'Hai nghiên cứu cho kết quả khác nhau chưa chắc vì có bên làm sai. Có thể mỗi nghiên cứu khảo sát một nhóm người khác nhau hoặc dùng phương pháp khác nhau.',
       'Một Knowledge Brief có năm phần: Topic & Background, Key Findings, Supporting Evidence, Key Takeaways và References.',
-      'Ở bước Simulation, bạn chọn ba nguồn, lấy ý chính, gom lại, rồi viết bản brief của mình.',
+      'Ở bước Simulation, bạn chọn ba nguồn, rút ra ý chính từ từng nguồn rồi tổng hợp lại để viết Knowledge Brief.',
     ],
-    keyPoints: ['Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.', 'Tìm cả điểm giống lẫn điểm khác.', 'Mỗi ý trong brief đều có nguồn đỡ.'],
+    keyPoints: ['Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.', 'Tìm cả điểm giống lẫn điểm khác.', 'Mỗi ý trong Knowledge Brief đều cần có nguồn làm căn cứ.'],
   },
   concepts: [
     { term: 'Summarising', vi: 'tóm tắt', text: 'Nói lại ý chính của một nguồn ngắn hơn mà vẫn giữ đúng nghĩa.', example: 'Một bài mười trang rút thành vài câu: mục đích, cách làm, kết quả chính.', note: 'Một nguồn, vài ý chính.' },
     { term: 'Synthesising', vi: 'tổng hợp', text: 'Kết hợp thông tin từ nhiều nguồn để hiểu rộng hơn: chỗ nào giống, chỗ nào khác, chỗ nào trái nhau.', example: 'Ba nghiên cứu cùng thấy một xu hướng, nhưng mức độ mạnh yếu khác nhau.', note: 'Nhiều nguồn, một bức tranh.' },
     { term: 'Summary, Synthesis', vi: 'cần cả hai', text: 'Tóm tắt giúp bạn hiểu từng nguồn. Tổng hợp giúp bạn hiểu cả chủ đề.', note: 'Hiểu từng nguồn trước, rồi mới nối.' },
     { term: 'Key information', vi: 'thông tin chính', text: 'Khi đọc, hãy tìm: mục đích, ý chính, cách làm, kết quả và hạn chế. Không phải chi tiết nào cũng cần đưa vào brief.', note: 'Mục đích, ý chính, cách làm, kết quả, hạn chế.' },
-    { term: 'Patterns', vi: 'điểm chung và điểm khác', text: 'Gom các phát hiện theo chủ đề, rồi xem chúng cùng hướng, giải thích khác nhau hay trái ngược nhau.', example: 'Kết quả khác nhau có thể vì hỏi khác nhóm người hoặc làm theo cách khác.', note: 'Giống, khác, hay trái nhau?' },
+    { term: 'Patterns', vi: 'điểm chung và điểm khác', text: 'Gom các phát hiện theo chủ đề, rồi xem chúng cùng hướng, giải thích khác nhau hay trái ngược nhau.', example: 'Kết quả có thể khác nhau vì các nghiên cứu khảo sát những nhóm người khác nhau hoặc dùng phương pháp khác nhau.', note: 'Giống, khác, hay trái nhau?' },
     { term: 'Academic coherence', vi: 'tính mạch lạc', text: 'Các ý nối với nhau một cách hợp lý. Mỗi đoạn đều phục vụ mục đích chung.', note: 'Câu này có dẫn tới câu sau không?' },
     { term: 'Brief structure', vi: 'cấu trúc', text: 'Topic & Background, Key Findings, Supporting Evidence, Key Takeaways, References.', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, nguồn.' },
     { term: 'Review', vi: 'đọc lại', text: 'Kiểm tra bốn điều: nội dung đúng chưa, ý có mạch lạc không, các nguồn đã được nối chưa, và trích dẫn có khớp không.', note: 'Nội dung, mạch lạc, tổng hợp, trích dẫn.' },
@@ -84,7 +84,7 @@ export const findings: Record<SourceId, { found: string; data: string; ref: Ref 
 };
 
 export const themes: Kind[] = [
-  { id: 'link', name: 'Mạng xã hội đi cùng ngủ kém hơn', vi: '', meaning: 'Nguồn này thấy hai điều đi cùng nhau.' },
+  { id: 'link', name: 'Dùng mạng xã hội có liên quan đến chất lượng giấc ngủ kém hơn', vi: '', meaning: 'Nguồn này cho thấy mối liên hệ giữa việc dùng mạng xã hội và chất lượng giấc ngủ kém hơn.' },
   { id: 'other', name: 'Còn yếu tố khác', vi: '', meaning: 'Nguồn này nhắc tới những lý do khác.' },
   { id: 'both', name: 'Cả hai', vi: '', meaning: 'Nguồn này nói cả hai điều.' },
 ];
@@ -93,9 +93,9 @@ export const themes: Kind[] = [
 export const three = [
   { id: 'A', text: 'Nguồn A: Học sinh lướt mạng nhiều trước khi ngủ thường ngủ kém hơn.', role: 'Điểm chung' },
   { id: 'B', text: 'Nguồn B: Thông báo và tin nhắn có thể làm gián đoạn giờ ngủ.', role: 'Điểm chung' },
-  { id: 'C', text: 'Nguồn C: Mức độ ảnh hưởng khác nhau tùy thói quen của từng người.', role: 'Điểm khác' },
+  { id: 'C', text: 'Nguồn C: Mối liên hệ này mạnh hay yếu còn tùy vào thói quen của từng người.', role: 'Điểm khác' },
 ];
 export const joined = [
-  'Các nghiên cứu gợi ý rằng việc dùng mạng xã hội, nhất là trước khi ngủ, có thể đi cùng với chất lượng giấc ngủ thấp hơn ở học sinh.',
+  'Một số nghiên cứu cho thấy việc dùng mạng xã hội, nhất là trước giờ ngủ, có thể liên quan đến chất lượng giấc ngủ kém hơn ở học sinh.',
   'Tuy vậy, mối liên hệ này không giống nhau ở mọi người, vì thói quen riêng và lối sống cũng có thể ảnh hưởng.',
 ];

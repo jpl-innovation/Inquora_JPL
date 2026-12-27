@@ -7,7 +7,7 @@ const borrowedWhen: Record<string, string[]> = {
   'homework': ['Vào buổi tối trong tuần', 'Khi làm bài ở nhà', 'Trong tuần thi'],
   'exam-prep': ['Trước kỳ thi giữa kỳ', 'Trong tuần thi', 'Vào cuối tuần'],
   'extra-classes': ['Trong năm học', 'Vào buổi tối', 'Trong kỳ nghỉ hè'],
-  'school-lunch': ['Ở trường', 'Trong giờ ăn trưa', 'Vào ngày học cả buổi'],
+  'school-lunch': ['Ở trường', 'Trong giờ ăn trưa', 'Vào những ngày học cả sáng lẫn chiều'],
   'snacks': ['Sau giờ học', 'Trong giờ ra chơi', 'Vào cuối tuần'],
   'at-home': ['Vào cuối tuần', 'Trong bữa tối', 'Vào dịp Tết'],
 };
@@ -52,7 +52,7 @@ const topics: Topic[] = [
       id: 'news',
       name: 'Mạng xã hội và việc đọc tin',
       factors: [{ id: 'news-f0', name: 'việc đọc tin qua mạng xã hội' }, { id: 'news-f1', name: 'việc chia sẻ tin cho bạn bè' }, { id: 'news-f2', name: 'việc đọc bình luận dưới bản tin' }],
-      issues: [{ id: 'news-i0', name: 'cách kiểm tra tin thật giả' }, { id: 'news-i1', name: 'mức tin vào thông tin' }, { id: 'news-i2', name: 'sự quan tâm đến chuyện xã hội' }],
+      issues: [{ id: 'news-i0', name: 'cách kiểm tra tin thật giả' }, { id: 'news-i1', name: 'mức độ tin tưởng vào thông tin' }, { id: 'news-i2', name: 'sự quan tâm đến chuyện xã hội' }],
       when: ['Trong thời gian rảnh hằng ngày', 'Khi có sự kiện lớn', 'Khi làm bài ở trường'],
     },
     {
@@ -93,7 +93,7 @@ const topics: Topic[] = [
       id: 'support',
       name: 'Tìm sự giúp đỡ',
       factors: [{ id: 'support-f0', name: 'việc nói chuyện với bạn bè khi buồn' }, { id: 'support-f1', name: 'phòng tư vấn tâm lý ở trường' }, { id: 'support-f2', name: 'việc tâm sự trên mạng' }],
-      issues: [{ id: 'support-i0', name: 'việc có dám nhờ giúp đỡ' }, { id: 'support-i1', name: 'cảm giác được lắng nghe' }, { id: 'support-i2', name: 'suy nghĩ của học sinh về việc này' }],
+      issues: [{ id: 'support-i0', name: 'việc dám nhờ người khác giúp đỡ' }, { id: 'support-i1', name: 'cảm giác được lắng nghe' }, { id: 'support-i2', name: 'suy nghĩ của học sinh về việc này' }],
       when: ['Khi gặp áp lực học tập', 'Khi có chuyện ở lớp', 'Khi có chuyện gia đình'],
     },
     ],
@@ -135,7 +135,7 @@ const topics: Topic[] = [
   {
     id: 'technology',
     name: 'Công nghệ',
-    about: 'Công nghệ được dùng và trải nghiệm thế nào.',
+    about: 'Cách mọi người dùng công nghệ và cảm nhận khi sử dụng.',
     directions: [
     {
       id: 'ai',
@@ -219,7 +219,7 @@ const mission: Mission = {
       id: 'choose',
       name: 'Chủ đề',
       title: 'Bạn đang tò mò điều gì?',
-      say: { who: 'linh', text: 'Chào bạn! Nghiên cứu nào cũng bắt đầu từ một điều làm mình tò mò. Bạn chọn một chủ đề đi, chưa cần có câu hỏi ngay đâu.' },
+      say: { who: 'linh', text: 'Chào bạn. Nghiên cứu thường bắt đầu từ một điều khiến bạn tò mò. Cứ chọn một chủ đề trước, chưa cần có câu hỏi ngay đâu.' },
       blocks: [{ ...tree, type: 'tree', id: 'topic', title: 'Chọn một chủ đề', text: 'Có thể là điều bạn từng thấy, từng trải qua hay luôn muốn hiểu rõ hơn.' }],
     },
     {
@@ -233,14 +233,14 @@ const mission: Mission = {
       id: 'narrow',
       name: 'Trọng tâm',
       title: 'Làm nghiên cứu cụ thể hơn',
-      say: { who: 'an', text: 'Có hướng rồi! Trước khi viết câu hỏi, mình cần biết rõ: tìm hiểu ai, trong hoàn cảnh nào, và điều gì.' },
+      say: { who: 'an', text: 'Bạn đã chọn được hướng nghiên cứu rồi. Trước khi viết câu hỏi, hãy xác định bạn muốn tìm hiểu điều gì, ở nhóm người nào và trong hoàn cảnh nào.' },
       blocks: [{ ...tree, type: 'tree', id: 'focus', title: 'Xác định trọng tâm' }],
     },
     {
       id: 'write',
       name: 'Câu hỏi',
-      title: 'Câu hỏi nghiên cứu của bạn là gì?',
-      say: { who: 'linh', text: 'Hãy tưởng tượng bạn kể ý tưởng cho một người khác. Một câu hỏi duy nhất bạn muốn nghiên cứu trả lời là gì? Viết bản đầu trước, sửa sau cũng được.' },
+      title: 'Research Question (câu hỏi nghiên cứu) của bạn là gì?',
+      say: { who: 'linh', text: 'Hãy tưởng tượng bạn kể ý tưởng cho một người khác. Nếu chỉ chọn một câu hỏi để tìm câu trả lời qua nghiên cứu này, bạn sẽ hỏi gì? Cứ viết bản nháp trước rồi sửa sau.' },
       blocks: [
         {
           ...tree,
@@ -249,7 +249,7 @@ const mission: Mission = {
           title: 'Viết, đọc góp ý, rồi sửa',
           sample: {
             text: 'Việc dùng mạng xã hội trước khi ngủ liên hệ thế nào với chất lượng giấc ngủ của học sinh THPT?',
-            why: 'Câu này nêu một hành vi, một điều có thể hỏi được và một nhóm người. Nó cũng để ngỏ, nên kết quả có thể ra theo nhiều cách.',
+            why: 'Câu này nêu một hành vi, một điều có thể hỏi được và một nhóm người. Câu hỏi cũng để ngỏ câu trả lời, nên kết quả có thể theo nhiều hướng.',
           },
         },
       ],
@@ -257,7 +257,7 @@ const mission: Mission = {
     {
       id: 'review',
       name: 'Rà soát',
-      title: 'Câu hỏi nghiên cứu đầu tiên của bạn',
+      title: 'Research Question đầu tiên của bạn',
       say: { who: 'khoi', text: 'Từ một điều tò mò, bạn đã đi tới một câu hỏi rõ hơn nhiều. Cùng nhìn lại cả đường đi nhé.' },
       blocks: [
         {
@@ -267,7 +267,7 @@ const mission: Mission = {
           title: 'Những gì bạn đã tạo ra',
           self: [
             'Câu hỏi của mình nói về một điều cụ thể.',
-            'Nhóm người mình tìm hiểu được nói rõ.',
+            'Câu hỏi nêu rõ nhóm người mình tìm hiểu.',
             'Câu hỏi của mình dễ hiểu.',
             'Câu hỏi không đoán trước câu trả lời.',
             'Mình thật sự có thể tìm hiểu được câu hỏi này.',
@@ -277,20 +277,20 @@ const mission: Mission = {
     },
   ],
   piece: {
-    title: 'Hồ sơ: câu hỏi nghiên cứu của mình',
+    title: 'Hồ sơ: Research Question của mình',
     name: { of: 'topic/name' },
     rows: [
       { label: 'Câu hỏi cuối cùng', of: ['question'] },
       { label: 'Câu đầu tiên', of: ['question/first'] },
-      { label: 'Các bản đã gửi xem góp ý', of: ['question/history'] },
+      { label: 'Các bản nháp đã gửi để nhận góp ý', of: ['question/history'] },
       { label: 'Chủ đề ban đầu', of: ['topic'] },
       { label: 'Hướng nghiên cứu', of: ['path/direction'] },
-      { label: 'Đường đi thu hẹp', of: ['path'] },
+      { label: 'Các bước thu hẹp chủ đề', of: ['path'] },
       { label: 'Trọng tâm nghiên cứu', of: ['focus'] },
       { label: 'Đối tượng, hoàn cảnh, vấn đề', of: ['focus/parts'] },
       { label: 'Mình đã tự rà lại', of: ['check'] },
     ],
   },
-  close: 'Câu hỏi tốt nói rõ tìm hiểu điều gì, ở ai, và chưa đoán trước câu trả lời.',
+  close: 'Một câu hỏi tốt nêu rõ bạn muốn tìm hiểu điều gì, về nhóm người nào và để ngỏ câu trả lời.',
 };
 export default mission;

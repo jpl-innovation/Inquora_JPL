@@ -1,0 +1,73 @@
+/* the end of every page: a shelf with the five notebooks, seen from the back, and who made this */
+.site-footer { overflow-anchor: none; /* a lesson is drawn above it after the page opens: the place on the page must not go down with it */ position: relative; background: var(--tone); color: #fff; }
+.site-footer .link { color: #fff; }
+.footer-in { display: grid; column-gap: 48px; padding-top: 44px; }
+.footer-say { display: grid; align-content: start; gap: 20px; padding-bottom: 44px; }
+.footer-pages { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 36px; font-size: 1.125rem; }
+.spines { display: flex; align-items: flex-end; gap: 6px; }
+.spines li { flex: 1; max-width: 88px; }
+.spine { display: grid; position: relative; place-items: center; height: 236px; padding: 18px 4px 30px; border-radius: 5px 5px 0 0; background: var(--tone); color: var(--on); font: 700 1.375rem / 1 var(--font-head); font-stretch: 78%; }
+.spine span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+.spine::before { content: ""; position: absolute; inset: 10px 0 auto; height: 4px; background: currentColor; opacity: 0.28; }
+.spines li:nth-child(1) .spine { height: 262px; }
+.spines li:nth-child(3) .spine { height: 250px; }
+.spines li:nth-child(4) .spine { height: 224px; }
+.spine:focus-visible { outline: 3px solid #fff; outline-offset: 3px; translate: 0 -14px; }
+/* the shelf board: a notebook is pulled up from behind it */
+.footer-end { position: relative; z-index: 1; background: color-mix(in srgb, var(--tone) 62%, #000); }
+.footer-end .page { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 20px; }
+.footer-made { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.footer-rules { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.footer-made img { width: 183px; height: 66px; }
+body:has(.book-button) .footer-end { padding-bottom: 72px; }
+
+@media (hover: hover) {
+  .spines:has(.spine:hover) .spine:not(:hover) { opacity: 0.55; }
+  .spine:hover { translate: 0 -22px; }
+  .spine:hover::after { content: ""; position: absolute; inset: 100% 0 -22px; background: inherit; } /* the part that stood behind the board */
+  .spine:hover:active { translate: 0 -8px; }
+}
+@media (min-width: 900px) {
+  .footer-in { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: end; }
+  .footer-in .wordmark { grid-column: 1; }
+  .footer-say { grid-column: 1; }
+  .spines-in { grid-column: 2; grid-row: 1 / span 2; }
+  body:has(.hero) .footer-in .wordmark { grid-column: 1 / -1; }
+  body:has(.hero) .spines-in { grid-row: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spine { transition: translate 0.34s var(--ease-spring), opacity 0.24s; }
+}
+
+/* may INQUORA keep your work here */
+html:has(.permission) { scroll-padding-bottom: var(--bar, 0px); }
+.permission { position: sticky; bottom: 0; z-index: 9; border-top: 3px solid var(--color-night); background: var(--color-yellow); color: var(--color-night); }
+.permission .page { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; padding-block: 16px; }
+.permission-words { flex: 1 1 26rem; max-width: 70ch; }
+.permission h2 { font: 700 1.375rem / 1.15 var(--font-head); font-stretch: 78%; }
+.permission p { margin-top: 4px; font-size: 1rem; }
+.permission .link { color: inherit; }
+.permission-answers { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.permission .btn { --ink: #fff; border-color: var(--color-night); background: var(--color-night); color: #fff; --on-ink: var(--color-night); }
+.permission .btn-quiet { background: transparent; color: var(--color-night); }
+@media (max-width: 639px) {
+  .permission .page { padding-block: 12px; }
+  .permission h2 { font-size: 1.1875rem; }
+  .permission-words { flex-basis: 100%; }
+  .permission-answers { width: 100%; flex-wrap: nowrap; }
+  .permission .btn { flex: 1; padding-inline: 8px; font-size: 1rem; white-space: nowrap; }
+  .permission p { font-size: 0.9375rem; line-height: 1.4; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .permission { animation: ask-in 0.5s var(--ease-settle) backwards; }
+  @keyframes ask-in { from { transform: translateY(100%); } }
+}
+
+/* privacy, terms, copyright: the heading on the left, what it says on the right */
+.legal { display: grid; gap: 40px; }
+.legal section, .legal section > div { display: grid; align-content: start; gap: 12px; }
+.legal h2 { font: 700 1.625rem / 1.15 var(--font-head); font-stretch: 78%; text-wrap: balance; }
+.legal section p { max-width: 66ch; overflow-wrap: break-word; }
+@media (min-width: 900px) {
+  .legal section { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 48px; }
+}

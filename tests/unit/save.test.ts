@@ -22,6 +22,7 @@ Object.defineProperty(globalThis, 'localStorage', {
     { ownKeys: () => [...box.keys()], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) },
   ),
 });
+Object.defineProperty(globalThis, 'sessionStorage', { value: localStorage }); // one box is enough here, lib/keep.ts has its own test
 beforeEach(() => { box.clear(); full = false; });
 
 const path = [0, 1, 2, 3].reduce<Path>((p, level) => choose(topics, p, level, optionsAt(topics, p, level)[0]!), []);

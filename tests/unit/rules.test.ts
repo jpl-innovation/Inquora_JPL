@@ -20,6 +20,7 @@ const fake = {
 Object.defineProperty(globalThis, 'localStorage', {
   value: new Proxy(fake, { ownKeys: () => [...box.keys()], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) }),
 });
+Object.defineProperty(globalThis, 'sessionStorage', { value: localStorage }); // one box is enough here, lib/keep.ts has its own test
 beforeEach(() => { box.clear(); fail = ''; });
 
 const walk = (...ids: string[]) => ids.reduce<Path>((path, id, level) => choose(topics, path, level, optionsAt(topics, path, level).find((x) => x.id === id)!), []);
