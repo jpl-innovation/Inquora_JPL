@@ -1,4 +1,5 @@
 import type { QuestionCriterion, Rubric, Score } from '../../lib/types.ts';
+import type { Word } from '../lesson-type.ts';
 
 export const example = {
   topic: 'Social media',
@@ -67,6 +68,15 @@ export const scoreNames: Record<Score, { en: string; vi: string }> = {
   3: { en: 'Proficient', vi: 'Vững' },
   4: { en: 'Excellent', vi: 'Xuất sắc' },
 };
+
+/** Hard words of the practice that are not ideas of the lesson themselves. */
+export const words: Word[] = [
+  { term: 'Variable', vi: 'yếu tố', meaning: 'Điều có thể khác nhau giữa mọi người, ví dụ số giờ ngủ.' },
+  { term: 'Outcome', vi: 'kết quả', meaning: 'Điều bạn muốn biết yếu tố kia có liên quan tới không.' },
+  { term: 'Survey', vi: 'khảo sát', meaning: 'Hỏi nhiều người cùng một bộ câu hỏi.' },
+  { term: 'Data', vi: 'dữ liệu', meaning: 'Những gì bạn ghi lại được: con số, câu trả lời, điều quan sát thấy.' },
+  { term: 'Related to', vi: 'có liên quan', meaning: 'Hai điều thay đổi cùng nhau. Chưa nói điều nào gây ra điều nào.' },
+];
 
 export const rubric: Rubric<QuestionCriterion> = {
   'topic-specificity': {

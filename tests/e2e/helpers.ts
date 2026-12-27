@@ -1,5 +1,5 @@
 import { expect, test as base, type Page } from '@playwright/test';
-import type { WorkKind } from '../../src/lib/types.ts';
+import type { LessonWork } from '../../src/lib/types.ts';
 import { finished, record } from '../samples.ts';
 
 /** Every test also fails on a page error, a console error or a missing file. */
@@ -127,7 +127,7 @@ export async function seed(page: Page, data: Record<string, unknown>) {
     for (const [key, value] of Object.entries(all)) localStorage.setItem(`inquora:${key}`, JSON.stringify({ v: 1, data: value }));
   }, data);
 }
-export const KINDS = Object.keys(finished) as WorkKind[];
+export const KINDS = Object.keys(finished) as LessonWork[];
 /** Every new kind of work: finished in its lesson, in its exercise, and saved. */
 export const everything: Record<string, unknown> = {
   ...Object.fromEntries(KINDS.flatMap((kind) => [[`draft:${kind}:lesson`, finished[kind]], [`draft:${kind}:exercise`, finished[kind]], [`saved:${kind}`, record(kind, kind)]])),
@@ -136,3 +136,20 @@ export const everything: Record<string, unknown> = {
   'versions:evidence-argument': [{ at: '2026-12-19T09:00:00.000Z', text: 'Claim\nNgủ nhiều thì điểm cao.' }],
 };
 export { finished, record };
+
+/** Vietnamese words on the page, in what is seen and in what is read out. Names begin with a capital, so they do not count. */
+export const vietnamese = (page: Page) =>
+  page.evaluate(() => {
+    const word = /(?<!\p{L})(?=\p{Ll})\p{L}*[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]\p{L}*/u;
+    const found = new Set<string>();
+    const look = (text: string | null | undefined, el: Element) => {
+      if (text && word.test(text.normalize('NFC').replace('“và”', '')) && el.closest('[lang]')?.getAttribute('lang') !== 'vi') found.add(text.trim().slice(0, 80));
+    };
+    look(document.title, document.documentElement);
+    for (const el of document.body.querySelectorAll('*')) {
+      if (el.matches('script, style, noscript')) continue;
+      for (const node of el.childNodes) if (node.nodeType === 3) look(node.textContent, el);
+      for (const name of ['aria-label', 'title', 'placeholder', 'alt', 'aria-description']) look(el.getAttribute(name), el);
+    }
+    return [...found];
+  });

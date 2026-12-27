@@ -1,7 +1,7 @@
 'use client';
 
 import { WorkExercise, WorkLesson } from '@/components/worksheet/work-lesson';
-import { lesson } from '@/content/evidence-challenge/lesson';
+import { lesson } from '#content/evidence-challenge/lesson';
 import { EvidenceCase } from './evidence-case';
 import { EvidenceWorkspace } from './evidence-workspace';
 

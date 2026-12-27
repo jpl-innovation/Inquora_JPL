@@ -1,0 +1,87 @@
+/* Dark mode: the room goes dark, the notebooks do not. Covers, labels, posters and the practice web pages keep their own
+   daylight, so everything drawn or written on them stays as it was. Only on a screen: paper is always printed light. */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #101a17;
+    --color-sheet: #1a2823;
+    --color-ink: #e8f0ec;
+    --color-soft: #b9c7c1;
+    --color-line: #e8f0ec3d;
+    --color-edge: #e8f0ec99;
+    --color-green: #278062;
+    --color-green-deep: #1f6b52;
+    --color-leaf: #7dd3b1;
+    --color-mint: #1d3b30;
+    --color-note: #3b3514;
+    --color-marker: #77661a;
+    --field-yellow: #5a4a08;
+    --field-green: #174f3d;
+    --field-coral: #6e2c1e;
+    --field-sky: #1f4259;
+    --field-ink: #26362f;
+    --field-mint: #1d3b30;
+    --tab-yellow: #6b5c1d;
+    --tab-coral: #813c2d;
+    --tab-sky: #30566f;
+    --tab-mint: #2a5a49;
+  }
+  /* things that keep their daylight */
+  html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster) {
+    color-scheme: light;
+    --color-paper: #f7f9f8;
+    --color-sheet: #fff;
+    --color-green: #1f6b52;
+    --color-mint: #d9ebe1;
+    --color-note: #fff8d2;
+    --color-marker: var(--color-yellow);
+  }
+  html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster, .source-card:has(:checked)) {
+    --field-yellow: var(--color-yellow);
+    --field-green: #1f6b52;
+    --field-coral: var(--color-coral);
+    --field-sky: var(--color-sky);
+    --field-ink: var(--color-night);
+    --field-mint: #d9ebe1;
+  }
+  /* the words on them, and on everything that has turned yellow */
+  html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster),
+  html[data-theme="dark"] :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked)) {
+    --color-ink: #14231f;
+    --color-soft: #46534f;
+    --color-line: #14231f4d;
+    --color-edge: #14231f99;
+    --color-leaf: #1f6b52;
+  }
+  html[data-theme="dark"] :is(.slip, .poster, .web, .as-poster, .tile:has(:checked), .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked)) {
+    color: var(--color-ink);
+  }
+  /* a green button is lost on a coloured field in the dark */
+  html[data-theme="dark"] :is(.tone-yellow, .tone-sky, .tone-mint) .btn:not(.btn-quiet, .slip *) {
+    --ink: #fff;
+    --on-ink: var(--color-night);
+    border-color: var(--color-yellow);
+    background: var(--color-yellow);
+    color: var(--color-night);
+  }
+  html[data-theme="dark"] :is(.tone-yellow, .tone-sky, .tone-mint) .btn-quiet { border-color: var(--on); color: var(--on); }
+  html[data-theme="dark"] :is(.tone-yellow, .tone-mint):is(.panel, .band, .hero, .close) .link { color: var(--on); }
+}
+
+/* the sun, and the moon it turns into */
+.sky-switch circle, .sky-switch path { transform-box: view-box; transform-origin: 12px 12px; }
+.sky-switch .shade { transform: translate(14px, -10px); }
+[data-theme="dark"] .sky-switch .shade { transform: none; }
+[data-theme="dark"] .sky-switch .disc { transform: scale(1.75); }
+[data-theme="dark"] .sky-switch .rays { transform: rotate(45deg) scale(0.3); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-switch :is(circle, path) { transition: transform 0.6s var(--ease-spring), opacity 0.25s; }
+  /* The new look spreads over the page from the switch, like the ink of a button. */
+  html[data-changing]::view-transition-old(root) { display: block; mix-blend-mode: normal; }
+  html[data-changing]::view-transition-new(root) { mix-blend-mode: normal; animation: flood 0.5s var(--ease-turn) both; }
+  @keyframes flood {
+    from { clip-path: circle(0 at var(--from-x) var(--from-y)); }
+    to { clip-path: circle(150vmax at var(--from-x) var(--from-y)); }
+  }
+}

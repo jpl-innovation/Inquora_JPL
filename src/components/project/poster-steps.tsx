@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { StillAsking } from '@/components/ui/still-asking';
+import { TextArea } from '@/components/ui/text-area';
 import { Note } from '@/components/worksheet/note';
 import { Part, WriteArea } from '@/components/worksheet/write-area';
 import { useDrag } from '@/components/worksheet/zones';
-import { judgeQuestions, methods } from '@/content/stage-two/guide';
-import { t } from '@/i18n/vi';
+import { judgeQuestions, methods } from '#content/stage-two/guide';
+import { t } from '#words';
 import { toPoints } from '@/lib/data';
 import { goToPart } from '@/lib/focus';
 import { candidates, layoutOf, move, rowsOf, setRows, type Block } from '@/lib/project';
@@ -58,10 +59,7 @@ export function Findings({ draft, update }: ToolProps) {
         <ol className="mt-5 grid gap-4 empty:hidden">
           {rows.map((row, i) => (
             <li key={i} className="judge">
-              <label htmlFor={`finding-${i}`} className="font-semibold">
-                {p.finding(i + 1)}
-              </label>
-              <textarea id={`finding-${i}`} rows={3} maxLength={400} className="field mt-2" value={row.text ?? ''} onChange={(e) => set(rows.map((r, at) => (at === i ? { ...r, text: e.target.value } : r)))} />
+              <TextArea id={`finding-${i}`} label={p.finding(i + 1)} tips={p.findingTips} max={400} value={row.text ?? ''} onChange={(text) => set(rows.map((r, at) => (at === i ? { ...r, text } : r)))} />
               {count(row.text) > 25 && <Note>{p.long(count(row.text))}</Note>}
               <div className="flex flex-wrap gap-x-7">
                 {i > 0 && (
@@ -219,7 +217,7 @@ export function Design(props: ToolProps) {
               {(['green', 'sky', 'yellow', 'coral', 'ink'] as const).map((id) => (
                 <label key={id} className="choice min-h-[48px] grid-flow-col px-3">
                   <input type="radio" name="colour" className="sr-only" checked={(draft.picks.colour || 'green') === id} onChange={() => pick('colour', id)} />
-                  <span aria-hidden="true" className={`tone-${id} size-6 rounded-sm bg-(--tone) ring-2 ring-white`} />
+                  <span aria-hidden="true" className={`daylight tone-${id} size-6 rounded-sm bg-(--tone) ring-2 ring-white`} />
                   <span className="font-semibold leading-tight">{p.colours[id]}</span>
                 </label>
               ))}
@@ -274,7 +272,7 @@ export function Present(props: ToolProps) {
               <span lang="en" className="voice-3 mt-1 block text-[clamp(1.7rem,1.3rem+1.8vw,2.9rem)] leading-[1.12]">
                 {en}
               </span>
-              <span className="mt-3 block font-body text-lg font-normal">{vi}</span>
+              {t.lang === 'vi' && <span className="mt-3 block font-body text-lg font-normal">{vi}</span>}
             </h2>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-6">
@@ -335,7 +333,7 @@ export function Present(props: ToolProps) {
                   <StillAsking done={said(q.id)} />
                 </span>
                 <button type="button" className="link" aria-current={i === at || undefined} onClick={() => open(i)}>
-                  {q.vi}
+                  {q[t.lang]}
                 </button>
               </li>
             ))}

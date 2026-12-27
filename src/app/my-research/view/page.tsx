@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { RecordView } from '@/components/research/record-view';
 import { InBrowser } from '@/components/ui/browser';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 
 export const metadata: Metadata = { title: t.myResearch.title };
 

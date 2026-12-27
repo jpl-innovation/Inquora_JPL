@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { topics } from '@/content/question-builder/topics';
-import { t } from '@/i18n/vi';
+import { topics } from '#content/question-builder/topics';
+import { t } from '#words';
 import { classAsks, nextHint } from '@/lib/class';
 import { choose } from '@/lib/path';
 import { ask, plain } from '@/lib/question';
@@ -28,9 +28,9 @@ export function LandingDemo() {
         <AskTheClass
           pieces={ask(now, 'en', topics)}
           lang="en"
-          under={plain(ask(focus('vi'), 'vi', topics))}
+          under={t.lang === 'vi' ? plain(ask(focus('vi'), 'vi', topics)) : undefined}
           asks={asks}
-          axes={[now.path[2]?.name.vi ?? '', now.path[3]?.name.vi ?? '']}
+          axes={[now.path[2]?.name[t.lang] ?? '', now.path[3]?.name[t.lang] ?? '']}
           hint={nextHint(now, asks)}
         />
         <TopicTree path={path} levels={3} names={t.builder.levels} onPick={(level, choice) => setPath(choose(topics, path, level, choice))} />

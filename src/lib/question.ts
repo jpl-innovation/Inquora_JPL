@@ -1,4 +1,4 @@
-import { causeWords, vagueAnswers, vagueInQuestion } from '../content/question-builder/vague-words.ts';
+import { causeWords, vagueAnswers, vagueInQuestion } from '#content/question-builder/vague-words';
 import type { Lang, Path, StarterTopic } from './types.ts';
 
 export type Piece = { text: string; vague?: boolean };

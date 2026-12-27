@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { WorkExercise, WorkLesson } from '@/components/worksheet/work-lesson';
-import { joined, lesson, three } from '@/content/knowledge-brief/lesson';
-import { t } from '@/i18n/vi';
+import { joined, lesson, three } from '#content/knowledge-brief/lesson';
+import { t } from '#words';
 import { BriefEditor } from './brief-editor';
 
-const roles = ['Điểm chung', 'Điểm khác'];
+const roles = [t.brief.alike, t.brief.unlike];
 
 /** Three summaries side by side, then the same three joined into one paragraph. */
 function BriefCase() {

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { MissionId } from '@/lib/missions/ids';
 import type { SavedOutput } from '@/lib/types';
 import { CoverArt, type ArtName } from './cover-art';
 
@@ -9,7 +10,13 @@ export type Tone = (typeof tones)[number];
 export const toneOf = (id: string): Tone => tones[[...id].reduce((sum, c) => sum + c.charCodeAt(0), 0) % tones.length]!;
 
 /** The picture on the cover of each kind of saved work. */
+const missionArt: Record<MissionId, ArtName> = {
+  'question-mission': 'tree', 'paper-detective': 'source', 'evidence-mission': 'evidence', 'citation-mission': 'citation', 'brief-mission': 'brief',
+  'report-explorer': 'report', 'question-lab': 'ask', 'literature-studio': 'table', 'method-designer': 'report', 'data-lab': 'report',
+  'poster-explorer': 'poster', 'findings-selector': 'poster', 'chart-studio': 'poster',
+};
 export const arts: Record<SavedOutput['kind'], ArtName> = {
+  ...missionArt,
   'inquiry-profile': 'ask', 'source-sheet': 'source', 'evidence-argument': 'evidence', 'citation-record': 'citation', 'knowledge-brief': 'brief', 'research-project': 'report',
 };
 

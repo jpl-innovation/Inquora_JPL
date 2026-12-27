@@ -1,7 +1,7 @@
 import type { DraftOf } from '@/components/lesson/use-draft';
 import { TextArea } from '@/components/ui/text-area';
-import { sources } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import type { SourceDraft } from '@/lib/types';
 
 /** Where the student used to look, beside what they chose today, then what changes next time. */

@@ -4,7 +4,7 @@ import { TextArea } from '@/components/ui/text-area';
 import type { WorkDraft } from '@/lib/types';
 import { write } from './reading';
 
-type Props = DraftOf<WorkDraft> & { id: string; ask: { label: string; hint?: string }; rows?: number; max?: number; className?: string; children?: ReactNode };
+type Props = DraftOf<WorkDraft> & { id: string; ask: { label: string; hint?: string; tips?: readonly string[] }; rows?: number; max?: number; className?: string; children?: ReactNode };
 
 /** One written answer of a worksheet. Its id is also the name it is kept under. */
 export function WriteArea({ id, ask, rows, max, className, children, ...props }: Props) {

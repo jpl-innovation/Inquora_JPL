@@ -1,7 +1,10 @@
-import type { LessonContent } from '@/content/lesson-type';
+import { spoken, type LessonContent } from '@/content/lesson-type';
 import type { DraftOf } from '@/components/lesson/use-draft';
+import { Readable } from '@/components/ui/readable';
 import { TextArea } from '@/components/ui/text-area';
-import { t } from '@/i18n/vi';
+import type { Theory } from '@/components/ui/theory-book';
+import { useTips } from '@/components/ui/tips';
+import { t } from '#words';
 import type { WorkDraft } from '@/lib/types';
 
 /** Changes one written answer, or one choice. */
@@ -11,6 +14,7 @@ export const choose = ({ draft, update }: DraftOf<WorkDraft>, prefix: string) =>
 /** The whole idea of the lesson on one screen, and a first guess to come back to. */
 export function WorkIntro({ lesson, ...props }: DraftOf<WorkDraft> & { lesson: LessonContent }) {
   const { lead, goals, parts, first } = lesson;
+  const help = useTips('first', first.tips, true);
   return (
     <>
       <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
@@ -30,7 +34,8 @@ export function WorkIntro({ lesson, ...props }: DraftOf<WorkDraft> & { lesson: L
           <p id="first-hint" className="mt-2 text-base">
             {first.hint}
           </p>
-          <textarea id="first" aria-describedby="first-hint" className="field mt-3" rows={3} maxLength={300} placeholder={first.placeholder} value={props.draft.texts.first ?? ''} onChange={(e) => write(props, 'first')(e.target.value)} />
+          <textarea id="first" {...help.box} className="field mt-3" rows={3} maxLength={300} placeholder={first.placeholder} value={props.draft.texts.first ?? ''} onChange={(e) => write(props, 'first')(e.target.value)} />
+          {help.tips}
         </div>
       </div>
       <ul className={`mt-14 grid gap-3 ${parts.length === 2 ? 'md:grid-cols-2' : parts.length === 5 ? 'md:grid-cols-2 lg:grid-cols-6 lg:[&>:nth-child(-n+3)]:col-span-2 lg:[&>:nth-child(n+4)]:col-span-3' : 'md:grid-cols-3'}`}>
@@ -55,7 +60,7 @@ export function WorkConcepts({ concepts }: Pick<LessonContent, 'concepts'>) {
     <>
       <p className="max-w-[66ch]">{c.lead}</p>
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
-        {concepts.map(({ term, vi, text, example, note }) => (
+        {concepts.map(({ term, vi, example, note }) => (
           <li key={term} className="tile flex-col gap-0 p-5 sm:p-7">
             <h2 lang="en" className="voice-3 text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] leading-none">
               {term}
@@ -64,14 +69,18 @@ export function WorkConcepts({ concepts }: Pick<LessonContent, 'concepts'>) {
             <p className="mt-4 text-lg leading-snug font-semibold">
               <span className="mark">{note}</span>
             </p>
-            <p className="mt-3 leading-relaxed">{text}</p>
+            <p className="mt-3 leading-relaxed">
+              <Readable at={`${term}:text`} />
+            </p>
             {example && (
               <details className="mt-auto pt-2">
                 <summary className="link">
                   {c.example}
                   <span className="sr-only">: {term}</span>
                 </summary>
-                <p>{example}</p>
+                <p>
+                  <Readable at={`${term}:example`} />
+                </p>
               </details>
             )}
           </li>
@@ -80,6 +89,12 @@ export function WorkConcepts({ concepts }: Pick<LessonContent, 'concepts'>) {
     </>
   );
 }
+
+export const theoryOf = ({ video, concepts, words }: LessonContent): Theory => ({
+  texts: { ...spoken(video), ...Object.fromEntries(concepts.flatMap(({ term, text, example = '' }) => [[`${term}:text`, text], [`${term}:example`, example]])) },
+  words,
+  body: <WorkConcepts concepts={concepts} />,
+});
 
 /** What the student thought before, beside what they made, then what changes next time. */
 export function WorkReflection({ ask, now, ...props }: DraftOf<WorkDraft> & { ask: LessonContent['reflection']; now: string }) {

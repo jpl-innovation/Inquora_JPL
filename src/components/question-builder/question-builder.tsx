@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import { topics } from '@/content/question-builder/topics';
-import { t } from '@/i18n/vi';
+import { topics } from '#content/question-builder/topics';
+import { t } from '#words';
 import { classAsks, nextHint } from '@/lib/class';
 import { choose, isFull, issueFrom, LEVELS } from '@/lib/path';
 import { ask, hints, plain } from '@/lib/question';
 import type { Lang, QuestionDraft } from '@/lib/types';
 import { StillAsking } from '@/components/ui/still-asking';
+import { useTips } from '@/components/ui/tips';
 import { AskTheClass } from './ask-the-class';
 import { TopicTree } from './topic-tree';
 
@@ -32,6 +33,7 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
   const written = draft.question.trim() !== '';
   const notes = hints(useSettled(draft.question));
   const issue = issueFrom(draft.path);
+  const help = useTips('question', b.questionTips);
 
   return (
     <div className="frame">
@@ -50,7 +52,7 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
           pieces={pieces}
           lang={draft.lang}
           asks={asks}
-          axes={[draft.path[2]?.name.vi ?? '', draft.path[3]?.name.vi ?? '']}
+          axes={[draft.path[2]?.name[t.lang] ?? '', draft.path[3]?.name[t.lang] ?? '']}
           hint={nextHint(focus, asks)}
         />
         <TopicTree
@@ -69,30 +71,7 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
         <p className="mt-1">{b.focusText}</p>
         <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-3">
           {(['population', 'context', 'issue'] as const).map((key) => (
-            <div key={key}>
-              <label htmlFor={key} lang="en" className="block font-semibold">
-                {b[key].label}
-              </label>
-              <p id={`${key}-hint`} className="text-base text-soft">
-                {b[key].hint}
-              </p>
-              <textarea
-                id={key}
-                rows={1}
-                className="field mt-2 min-h-0 resize-none"
-                aria-describedby={`${key}-hint`}
-                value={draft[key]}
-                onChange={(e) => update({ [key]: e.target.value.replace(/\n+/g, ' ') })}
-                placeholder={`${key === 'issue' ? b.issue.example : b[key].example[draft.lang]}…`}
-                maxLength={120}
-                autoComplete="off"
-              />
-              {key === 'issue' && issue && !draft.issue && (
-                <button type="button" className="link text-base wrap-anywhere" onClick={() => { update({ issue }); document.getElementById('issue')?.focus(); }}>
-                  {b.issue.use(issue)}
-                </button>
-              )}
-            </div>
+            <Focus key={key} {...{ draft, update, issue }} id={key} />
           ))}
         </div>
       </section>
@@ -122,6 +101,7 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
             </label>
             <textarea
               id="question"
+              {...help.box}
               lang={draft.lang}
               className="field voice-2 mt-2 font-head text-2xl leading-snug"
               value={draft.question}
@@ -129,6 +109,7 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
               maxLength={300}
               rows={3}
             />
+            {help.tips}
             {!written &&
               (isFull(draft.path) ? (
                 <button type="button" className="link" onClick={() => { update({ question: plain(pieces) }); document.getElementById('question')?.focus(); }}>
@@ -175,6 +156,42 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
           })}
         </div>
       </fieldset>
+    </div>
+  );
+}
+
+type FocusProps = DraftProps & { id: 'population' | 'context' | 'issue'; issue: string };
+
+/** One of the three ways to narrow a topic. */
+function Focus({ draft, update, id, issue }: FocusProps) {
+  const b = t.builder;
+  const { label, hint, tips } = b[id];
+  const help = useTips(id, tips, true);
+  return (
+    <div>
+      <label htmlFor={id} lang="en" className="block font-semibold">
+        {label}
+      </label>
+      <p id={`${id}-hint`} className="text-base text-soft">
+        {hint}
+      </p>
+      <textarea
+        id={id}
+        {...help.box}
+        rows={1}
+        className="field mt-2 min-h-0 resize-none"
+        value={draft[id]}
+        onChange={(e) => update({ [id]: e.target.value.replace(/\n+/g, ' ') })}
+        placeholder={`${id === 'issue' ? b.issue.example : b[id].example[draft.lang]}…`}
+        maxLength={120}
+        autoComplete="off"
+      />
+      {help.tips}
+      {id === 'issue' && issue && !draft.issue && (
+        <button type="button" className="link text-base wrap-anywhere" onClick={() => { update({ issue }); document.getElementById('issue')?.focus(); }}>
+          {b.issue.use(issue)}
+        </button>
+      )}
     </div>
   );
 }

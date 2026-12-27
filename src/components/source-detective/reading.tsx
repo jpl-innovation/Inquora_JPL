@@ -2,10 +2,14 @@
 
 import { useState } from 'react';
 import type { DraftOf } from '@/components/lesson/use-draft';
+import { Readable } from '@/components/ui/readable';
 import { StillAsking } from '@/components/ui/still-asking';
-import { credibility, goals, sourceTypes, type Credibility } from '@/content/source-detective/lesson';
-import { CRAAP, craap } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import type { Theory } from '@/components/ui/theory-book';
+import { useTips } from '@/components/ui/tips';
+import { spoken } from '@/content/lesson-type';
+import { credibility, goals, sourceTypes, video, words, type Credibility } from '#content/source-detective/lesson';
+import { CRAAP, craap } from '#content/source-detective/sources';
+import { t } from '#words';
 import type { SourceDraft } from '@/lib/types';
 
 /** The five letters, large, each with the question it asks. */
@@ -22,7 +26,11 @@ function Letters({ asks }: { asks?: boolean }) {
               {craap[c].name}
             </h3>
             <p className="mt-1 text-base">{craap[c].vi}</p>
-            {asks && <p className="mt-2 font-semibold">{craap[c].ask}</p>}
+            {asks && (
+              <p className="mt-2 font-semibold">
+                <Readable at={`craap:${c}`} />
+              </p>
+            )}
           </div>
         </li>
       ))}
@@ -32,6 +40,7 @@ function Letters({ asks }: { asks?: boolean }) {
 
 export function SourceIntro({ draft, update }: DraftOf<SourceDraft>) {
   const i = t.sourceIntro;
+  const help = useTips('first-stop', i.firstTips, true);
   return (
     <>
       <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
@@ -51,7 +60,8 @@ export function SourceIntro({ draft, update }: DraftOf<SourceDraft>) {
           <p id="first-stop-hint" className="mt-2 text-base">
             {i.firstHint}
           </p>
-          <textarea id="first-stop" aria-describedby="first-stop-hint" className="field mt-3" rows={3} maxLength={300} placeholder={i.firstPlaceholder} value={draft.firstStop} onChange={(e) => update({ firstStop: e.target.value })} />
+          <textarea id="first-stop" {...help.box} className="field mt-3" rows={3} maxLength={300} placeholder={i.firstPlaceholder} value={draft.firstStop} onChange={(e) => update({ firstStop: e.target.value })} />
+          {help.tips}
         </div>
       </div>
       <h2 className="section-title mt-14">{i.craap}</h2>
@@ -66,9 +76,11 @@ export function SourceConcepts() {
   return (
     <>
       <h2 className="section-title">{c.types}</h2>
-      <p className="mt-3 max-w-[66ch]">{c.typesNote}</p>
+      <p className="mt-3 max-w-[66ch]">
+        <Readable at="types" />
+      </p>
       <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {sourceTypes.map(({ term, vi, items, use, tone }) => (
+        {sourceTypes.map(({ term, vi, items, tone }) => (
           <li key={term} className={`panel cut tone-${tone}`}>
             <h3 lang="en" className="voice-3 text-3xl leading-none">
               {term}
@@ -81,7 +93,7 @@ export function SourceConcepts() {
             </ul>
             <p className="mt-4">
               <span className="block font-semibold">{c.use}</span>
-              {use}
+              <Readable at={`type:${term}`} />
             </p>
           </li>
         ))}
@@ -89,15 +101,29 @@ export function SourceConcepts() {
       <h2 lang="en" className="section-title mt-14">
         {c.craap}
       </h2>
-      <p className="mt-3 mb-6 max-w-[66ch]">{c.craapNote}</p>
+      <p className="mt-3 mb-6 max-w-[66ch]">
+        <Readable at="craap" />
+      </p>
       <Letters asks />
       <details className="mt-4">
         <summary className="link">{c.old}</summary>
-        <p className="max-w-[66ch]">{c.oldText}</p>
+        <p className="max-w-[66ch]">
+          <Readable at="old" />
+        </p>
       </details>
     </>
   );
 }
+
+const c = t.sourceConcepts;
+export const theory: Theory = {
+  texts: {
+    ...spoken(video), types: c.typesNote, craap: c.craapNote, old: c.oldText,
+    ...Object.fromEntries([...sourceTypes.map(({ term, use }) => [`type:${term}`, use]), ...CRAAP.map((id) => [`craap:${id}`, craap[id].ask])]),
+  },
+  words,
+  body: <SourceConcepts />,
+};
 
 /** A handsome page and a plain one. Each check opens the same line on both. */
 export function SourceCase() {

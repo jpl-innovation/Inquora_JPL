@@ -5,19 +5,31 @@
 @import "../styles/sources.css" layer(components);
 @import "../styles/worksheet.css" layer(components);
 @import "../styles/project.css" layer(components);
+@import "../styles/mission.css" layer(components);
+@import "../styles/mission-tree.css" layer(components);
+@import "../styles/mission-explore.css" layer(components);
+@import "../styles/mission-sheet.css" layer(components);
+@import "../styles/mission-chart.css" layer(components);
 @import "../styles/motion.css" layer(components);
+@import "../styles/theory.css" layer(components);
+@import "../styles/header.css" layer(components);
+@import "../styles/dark.css" layer(components);
 
 /* One job per colour. Green: can be pressed. Yellow: where you are, or finished. Coral: still unclear.
-   Yellow and coral are never used for words: they are too light to read on paper. */
+   Yellow and coral are never used for words: they are too light to read on paper.
+   Dark mode (styles/dark.css) changes paper, sheet, ink, soft, line, edge, leaf, mint, note, marker and the fields. The rest never changes. */
 @theme static {
   --color-*: initial;
   --color-white: #fff;
   --color-paper: #f7f9f8;
-  --color-ink: #14231f;
+  --color-sheet: #fff; /* what lies on the paper: a card, a box to write in */
+  --color-ink: #14231f; /* words on paper */
+  --color-night: #14231f; /* words on yellow, coral or sky, by day and by night */
   --color-soft: #46534f;
   --color-line: #14231f4d;
   --color-edge: #14231f99;
-  --color-green: #1f6b52;
+  --color-green: #1f6b52; /* a button */
+  --color-leaf: #1f6b52; /* green words and edges on paper */
   --color-green-deep: #174f3d;
   --color-yellow: #ffe45c;
   --color-coral: #f0644b;
@@ -25,12 +37,30 @@
   --color-mint: #d9ebe1;
   --color-board: #123f31;
   --color-skin: #e9b893;
+  --color-note: #fff8d2;
+  --color-marker: #ffe45c; /* a highlighter under words */
   --font-head: var(--font-bricolage), "Arial Narrow", sans-serif;
   --font-body: var(--font-viet), system-ui, sans-serif;
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-turn: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+/* The coloured fields: the top of a page, a panel, a tab. */
+@layer base {
+  :root {
+    --field-yellow: var(--color-yellow);
+    --field-green: var(--color-green);
+    --field-coral: var(--color-coral);
+    --field-sky: var(--color-sky);
+    --field-ink: var(--color-night);
+    --field-mint: var(--color-mint);
+    --tab-yellow: #fff3ad;
+    --tab-coral: #fbc9bd;
+    --tab-sky: #dcedf8;
+    --tab-mint: var(--color-mint);
+  }
 }
 
 @layer base {
@@ -93,7 +123,7 @@
     flex: none;
     width: 1.5rem;
     height: 1.5rem;
-    accent-color: var(--color-green);
+    accent-color: var(--color-leaf);
   }
 }
 
@@ -126,7 +156,7 @@
     container: frame / inline-size;
   }
   .mark {
-    background: linear-gradient(var(--color-yellow), var(--color-yellow)) 0 78% / 100% 62% no-repeat;
+    background: linear-gradient(var(--color-marker), var(--color-marker)) 0 78% / 100% 62% no-repeat;
     color: var(--color-ink);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
@@ -148,15 +178,16 @@
     text-align: center;
   }
   .btn-quiet {
+    border-color: var(--color-leaf);
     background: transparent;
-    color: var(--color-green);
+    color: var(--color-leaf);
   }
   .link {
     display: inline-flex;
     align-items: center;
     max-width: 100%;
     min-height: 44px;
-    color: var(--color-green);
+    color: var(--color-leaf);
     font-weight: 600;
     text-align: start;
     text-decoration: underline 1.5px;
@@ -164,15 +195,15 @@
   }
   :is(.tone-green, .tone-ink) .btn {
     --ink: #fff;
-    --on-ink: var(--color-ink);
+    --on-ink: var(--color-night);
     border-color: var(--color-yellow);
     background: var(--color-yellow);
-    color: var(--color-ink);
+    color: var(--color-night);
   }
   .tone-coral .btn {
     border-color: var(--color-ink);
     background: var(--color-ink);
-    color: #fff;
+    color: var(--color-paper);
   }
   .field {
     display: block;
@@ -181,7 +212,7 @@
     padding: 11px 14px;
     border: 1.5px solid var(--color-edge);
     border-radius: 6px;
-    background: #fff;
+    background: var(--color-sheet);
     text-overflow: ellipsis;
   }
   .field::placeholder {

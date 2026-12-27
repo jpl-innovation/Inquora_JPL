@@ -1,5 +1,5 @@
 import type { Item, Kind } from '@/content/lesson-type';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 
 type Props = { id: string; label: string; items: Item[]; kinds: Kind[]; picked: (id: string) => string | undefined; onPick: (id: string, kind: string) => void; lang?: 'en'; one?: boolean };
 

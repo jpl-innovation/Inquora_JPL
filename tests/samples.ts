@@ -2,16 +2,16 @@ import { samples as citations } from '../src/content/citation-clinic/lesson.ts';
 import { evidence, reasonings, statements } from '../src/content/evidence-challenge/lesson.ts';
 import { findings, themes } from '../src/content/knowledge-brief/lesson.ts';
 import { poster, report, sampleData, sampleNames } from '../src/content/stage-two/sample.ts';
-import type { Fields, SourceId, WorkDraft, WorkKind } from '../src/lib/types.ts';
+import type { Fields, SourceId, WorkDraft, LessonWork } from '../src/lib/types.ts';
 import { rubricOf } from '../src/lib/worksheet.ts';
 
 const picks = (prefix: string, items: { id: string; answer?: string }[]) => Object.fromEntries(items.map(({ id, answer }) => [`${prefix}:${id}`, answer ?? 'yes']));
-const all = (kind: WorkKind) => Object.fromEntries(Object.keys(rubricOf(kind)).map((c) => [c, 3])) as WorkDraft['scores'];
+const all = (kind: LessonWork) => Object.fromEntries(Object.keys(rubricOf(kind)).map((c) => [c, 3])) as WorkDraft['scores'];
 const on: SourceId[] = ['journal', 'report', 'book'];
 const rows = (row: string, items: Fields[]) => items.map((item) => ({ ...item, row }));
 
 /** Finished work of each kind, as a student might leave it. */
-export const finished: Record<WorkKind, WorkDraft> = {
+export const finished: Record<LessonWork, WorkDraft> = {
   'evidence-argument': {
     texts: {
       first: 'Mình nghĩ là đúng, vì ngủ đủ thì tỉnh táo hơn.',
@@ -69,4 +69,4 @@ export const finished: Record<WorkKind, WorkDraft> = {
 };
 
 const at = '2026-12-20T09:00:00.000Z';
-export const record = (kind: WorkKind, id = `rec-${kind}`) => ({ ...finished[kind], kind, id, createdAt: at, updatedAt: at, madeIn: 'lesson' as const });
+export const record = (kind: LessonWork, id = `rec-${kind}`) => ({ ...finished[kind], kind, id, createdAt: at, updatedAt: at, madeIn: 'lesson' as const });

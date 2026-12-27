@@ -1,4 +1,11 @@
+import type { MissionId } from './missions/ids.ts';
+
 export type Lang = 'en' | 'vi';
+
+/** How the student wants to be called and drawn. */
+export type Hair = 'short' | 'linh' | 'khoi' | 'an';
+export type Shirt = 'coral' | 'sky' | 'yellow' | 'green' | 'mint';
+export type Me = { name: string; hair: Hair; shirt: Shirt };
 export type Words = Record<Lang, string>;
 
 // Lessons
@@ -51,6 +58,9 @@ export type StarterTopic = Option & {
   areas: Several<Area>;
 };
 export type Path = [topic?: Choice, area?: Choice, factor?: Choice, outcome?: Choice];
+
+// Reading
+export type Highlight = { block: string; lang: Lang; quote: string; nth: number };
 
 // Drafts
 export type QuestionCriterion = 'topic-specificity' | 'researchability' | 'question-clarity';
@@ -112,8 +122,9 @@ export type SourceDraft = {
   helpUsed: string;
 };
 
-// Worksheets: lessons 3 to 5 and the Stage 2 project all keep their work in this one shape.
-export type WorkKind = 'evidence-argument' | 'citation-record' | 'knowledge-brief' | 'research-project';
+// Worksheets: lessons 3 to 5, the Stage 2 project and the missions all keep their work in this one shape.
+export type LessonWork = 'evidence-argument' | 'citation-record' | 'knowledge-brief' | 'research-project';
+export type WorkKind = LessonWork | MissionId;
 export type Fields = Record<string, string>;
 export type WorkDraft = {
   texts: Fields; // what the student wrote
@@ -132,7 +143,7 @@ export type LessonProgress = {
   savedId: string | null;
   completedAt: string | null;
 };
-export type ExerciseId = 'topic-tree' | 'evaluation-table' | 'evidence-workspace' | 'citation-builder' | 'brief-editor' | 'research-project';
+export type ExerciseId = 'topic-tree' | 'evaluation-table' | 'evidence-workspace' | 'citation-builder' | 'brief-editor' | 'research-project' | MissionId;
 export type ExerciseProgress = { savedId: string | null; finishedAt: string | null };
 
 // Saved work, told apart by `kind`.

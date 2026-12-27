@@ -1,0 +1,45 @@
+/* The logo and the language switch. */
+.logo { flex: none; overflow: visible; }
+/* The eyes are gold everywhere: on light colours they look out of a white glass, on dark ones out of the dark. */
+.logo .glass { fill: #fff; }
+.logo .eyes { fill: #e0a100; }
+html[data-theme="dark"] .logo .glass, body:has(:is([data-band="green"], [data-band="ink"])) > header .logo .glass { fill: none; }
+html[data-theme="dark"] .logo .eyes, body:has(:is([data-band="green"], [data-band="ink"])) > header .logo .eyes { fill: var(--color-yellow); }
+
+/* VI | EN. The knob lies under the chosen one and the logo's two eyes look over it. */
+.languages { display: flex; position: relative; }
+.languages button { position: relative; z-index: 1; width: 46px; min-height: 44px; padding-top: 8px; font-weight: 600; cursor: pointer; }
+.languages [aria-pressed="true"] { color: var(--color-night); }
+.short { display: inline-block; }
+.knob { position: absolute; top: 11px; bottom: 3px; left: 0; width: 46px; border: 2px solid var(--color-night); border-radius: 99px; background: #fff; pointer-events: none; }
+html[data-theme="dark"] .knob { background: #e8f0ec; }
+.languages[data-at="en"] .knob { transform: translateX(46px); }
+.knob i { position: absolute; top: -9px; left: 7px; width: 14px; height: 14px; border: 2px solid var(--color-night); border-radius: 50%; background: #fff; }
+.knob i + i { left: 23px; }
+.knob i::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: #e0a100; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .knob { transition: transform 0.45s linear(0, 0.12, 0.42, 0.73, 0.96, 1.08, 1.11, 1.08, 1.03, 1, 0.985, 0.99, 1); }
+  .knob i::after { transition: translate 0.2s var(--ease-ink); }
+  /* pointed at, only the pupils move: toward the other language */
+  .languages:is(:hover, :has(:focus-visible)) .knob i::after { translate: 1.5px 0; }
+  .languages[data-at="en"]:is(:hover, :has(:focus-visible)) .knob i::after { translate: -1.5px 0; }
+
+  /* The logo glances at the menu item under the pointer, and blinks when the look changes. */
+  .brand .eyes { transform-box: fill-box; transform-origin: center; transition: translate 0.25s var(--ease-ink); }
+  header:has(nav a:is(:hover, :focus-visible)) .brand .eyes { translate: 4px 1px; }
+  @media (max-width: 1023px) {
+    header:has(nav a:is(:hover, :focus-visible)) .brand .eyes { translate: 3px 4px; }
+  }
+  html[data-changing] .brand .eyes { animation: blink 0.24s 0.22s; }
+  @keyframes blink { 50% { scale: 1 0.1; } }
+}
+
+/* On a narrow phone the logo, the name, the switch and the sun still share one line. Forced: it overrides a utility. */
+@media (max-width: 420px) {
+  body > header > .page { column-gap: 1rem !important; }
+}
+@media (max-width: 359px) {
+  body > header > .page { column-gap: 0.25rem !important; }
+  .brand { font-size: 1.5rem !important; }
+}

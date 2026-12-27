@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { Glide } from './glide';
+import { LanguageSwitch } from './language-switch';
+import { Logo } from './logo';
+import { ThemeSwitch } from './theme-switch';
 
 const pages = [
   { href: '/home/', name: t.nav.home, also: '/milestones/' },
@@ -17,12 +20,13 @@ export function SiteNav() {
   const place = pages.findIndex(({ href, also }) => path.startsWith(href) || (also !== undefined && path.startsWith(also)));
   return (
     <header className="no-print">
-      <div className="page flex flex-wrap items-center justify-between gap-x-10 pt-2">
-        <Link href="/" lang="en" translate="no" transitionTypes={['back']} className="brand flex min-h-11 items-center font-head text-[1.9rem] font-extrabold [font-stretch:75%]">
+      <div className="page flex flex-wrap items-center gap-x-10 pt-2 sm:gap-x-6 lg:gap-x-10">
+        <Link href="/" lang="en" translate="no" transitionTypes={['back']} className="brand flex mr-auto min-h-11 items-center font-head text-[1.9rem] font-extrabold [font-stretch:75%]">
+          <Logo className="mr-2 size-8" />
           {t.site.name}
         </Link>
-        <nav aria-label={t.nav.label} className="glides max-sm:w-full">
-          <ul className="flex justify-between gap-x-2 sm:gap-x-8" lang="en">
+        <nav aria-label={t.nav.label} className="glides max-lg:order-last max-lg:w-full">
+          <ul className="flex gap-x-2 max-sm:justify-between sm:gap-x-8" lang="en">
             {pages.map(({ href, name }, i) => (
               <li key={href}>
                 <Link
@@ -38,6 +42,8 @@ export function SiteNav() {
           </ul>
           <Glide at=".here" now={place} line={3} follow="span" />
         </nav>
+        <LanguageSwitch />
+        <ThemeSwitch />
       </div>
     </header>
   );

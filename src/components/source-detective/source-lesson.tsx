@@ -6,16 +6,17 @@ import { SaveBox } from '@/components/lesson/save-box';
 import { SelfCheck } from '@/components/lesson/self-check';
 import { useDraft } from '@/components/lesson/use-draft';
 import { Video } from '@/components/lesson/video';
+import { MissionLink } from '@/components/mission/mission-link';
 import { SaveProblem } from '@/components/ui/save-problem';
-import { rubric, video } from '@/content/source-detective/lesson';
-import { sources } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { rubric, video } from '#content/source-detective/lesson';
+import { sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import { aiSourcePrompt } from '@/lib/ai-prompt';
 import { doneSourceSteps, stepOf } from '@/lib/lesson';
 import { sheets } from '@/lib/save';
 import { emptySources } from '@/lib/storage';
 import { EvaluationTable } from './evaluation-table';
-import { SourceCase, SourceConcepts, SourceIntro } from './reading';
+import { SourceCase, SourceConcepts, SourceIntro, theory } from './reading';
 import { SourceReflection } from './source-reflection';
 
 export function SourceLesson() {
@@ -28,7 +29,7 @@ export function SourceLesson() {
 
   return (
     <>
-      <LessonShell lesson={lesson} tone="green" done={doneSourceSteps(progress, draft)}>
+      <LessonShell lesson={lesson} tone="green" done={doneSourceSteps(progress, draft)} theory={theory}>
         {step === 'intro' && <SourceIntro {...props} />}
         {step === 'video' && <Video video={video} />}
         {step === 'concepts' && <SourceConcepts />}
@@ -74,6 +75,7 @@ export function SourceLesson() {
                 go('intro');
               }}
             />
+            <MissionLink id="paper-detective" />
           </>
         )}
       </LessonShell>

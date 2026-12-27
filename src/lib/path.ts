@@ -1,3 +1,4 @@
+import { t } from '#words';
 import type { Choice, Option, Path, StarterTopic } from './types.ts';
 
 export const LEVELS = 4;
@@ -33,5 +34,5 @@ export const isFull = (path: Path): path is Required<Path> => path.length === LE
 
 /** "use before bedtime and sleep quality", offered as the specific issue. */
 export function issueFrom([, , factor, outcome]: Path): string {
-  return factor && outcome ? `${factor.name.vi} và ${outcome.name.vi}` : '';
+  return factor && outcome ? `${factor.name[t.lang]} ${t.and} ${outcome.name[t.lang]}` : '';
 }

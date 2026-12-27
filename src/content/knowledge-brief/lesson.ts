@@ -16,7 +16,7 @@ export const lesson: LessonContent = {
     { term: 'Key Takeaways', vi: 'điều rút ra', text: 'Người đọc nên nhớ gì, và còn điều gì chưa chắc?', tone: 'green' },
     { term: 'References', vi: 'tài liệu tham khảo', text: 'Bạn đã dùng những nguồn nào?', tone: 'mint' },
   ],
-  first: { label: 'Phải đọc ba bài để viết một đoạn, bạn làm thế nào?', hint: 'Viết cách bạn vẫn làm. Cuối bài bạn sẽ so lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Mình tóm tắt từng bài rồi ghép lại.' },
+  first: { label: 'Phải đọc ba bài để viết một đoạn, bạn làm thế nào?', hint: 'Viết cách bạn vẫn làm. Cuối bài bạn sẽ so lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Mình tóm tắt từng bài rồi ghép lại.', tips: ['Bạn đọc bài nào trước, và ghi lại những gì?'] },
   video: {
     recorded: null,
     transcript: [
@@ -38,6 +38,12 @@ export const lesson: LessonContent = {
     { term: 'Academic coherence', vi: 'tính mạch lạc', text: 'Các ý nối với nhau một cách hợp lý. Mỗi đoạn đều phục vụ mục đích chung.', note: 'Câu này có dẫn tới câu sau không?' },
     { term: 'Brief structure', vi: 'cấu trúc', text: 'Topic & Background, Key Findings, Supporting Evidence, Key Takeaways, References.', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, nguồn.' },
     { term: 'Review', vi: 'đọc lại', text: 'Kiểm tra bốn điều: nội dung đúng chưa, ý có mạch lạc không, các nguồn đã được nối chưa, và trích dẫn có khớp không.', note: 'Nội dung, mạch lạc, tổng hợp, trích dẫn.' },
+  ],
+  words: [
+    { term: 'Theme', vi: 'nhóm ý', meaning: 'Một ý chung mà nhiều nguồn cùng nói tới.' },
+    { term: 'Finding', vi: 'phát hiện', meaning: 'Điều một nghiên cứu thấy được.' },
+    { term: 'Background', vi: 'bối cảnh', meaning: 'Điều người đọc cần biết trước khi nghe kết quả.' },
+    { term: 'Takeaway', vi: 'điều rút ra', meaning: 'Điều người đọc nên nhớ sau khi đọc xong.' },
   ],
   rubric: {
     content: { name: 'Content Accuracy', meaning: 'Nội dung có đúng với nguồn không', levels: { 1: 'Có ý mình viết mà không nguồn nào nói.', 2: 'Phần lớn đúng, nhưng có chỗ nói quá so với nguồn.', 3: 'Mọi ý đều đúng với điều nguồn nói.', 4: 'Mọi ý đều đúng, và mình nói rõ điều các nguồn chưa trả lời được.' } },

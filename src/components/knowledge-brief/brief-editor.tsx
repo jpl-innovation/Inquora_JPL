@@ -10,9 +10,9 @@ import { choose } from '@/components/worksheet/reading';
 import { RefLine } from '@/components/worksheet/ref-line';
 import { Part, WriteArea } from '@/components/worksheet/write-area';
 import { Place, useDrag, Zones } from '@/components/worksheet/zones';
-import { findings, themes } from '@/content/knowledge-brief/lesson';
-import { question, sources } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { findings, themes } from '#content/knowledge-brief/lesson';
+import { question, sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import { authorsOf, cites, inText, sortRefs } from '@/lib/citation';
 import { causeWord, copiedRuns, sourceBySource } from '@/lib/hints';
 import { listSaved } from '@/lib/storage';
@@ -40,7 +40,7 @@ export function BriefEditor(props: DraftOf<WorkDraft>) {
 
   return (
     <>
-      <Board label={b.board} note={question.vi}>
+      <Board label={b.board} note={t.lang === 'vi' ? question.vi : undefined}>
         {question.en}
       </Board>
 

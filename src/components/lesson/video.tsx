@@ -1,4 +1,5 @@
-import { t } from '@/i18n/vi';
+import { Readable } from '@/components/ui/readable';
+import { t } from '#words';
 
 type Lesson = { recorded: string | null; transcript: string[]; keyPoints: string[] };
 
@@ -16,9 +17,9 @@ export function Video({ video }: { video: Lesson }) {
           </p>
         )}
         <h2 className="mt-8 text-2xl">{v.transcript}</h2>
-        {video.transcript.map((line) => (
+        {video.transcript.map((line, i) => (
           <p key={line} className="mt-3">
-            {line}
+            <Readable at={`video:${i}`} />
           </p>
         ))}
       </div>

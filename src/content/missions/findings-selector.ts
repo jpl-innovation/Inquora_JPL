@@ -1,0 +1,152 @@
+import type { Mission } from '../../lib/missions/type.ts';
+
+const mission: Mission = {
+  lesson: 'research-poster',
+  tone: 'yellow',
+  art: 'poster',
+  minutes: '10-15',
+  real: false,
+  note: 'Báo cáo và mọi số liệu trong bài này là giả định, tạo ra để luyện tập. Không có nhóm học sinh nào được khảo sát thật. Linh, Khôi và An là nhân vật giả định.',
+  stages: [
+    {
+      id: 'report-stage',
+      name: 'Báo cáo',
+      title: 'Đọc báo cáo trước khi làm poster',
+      say: { who: 'linh', text: 'Nhóm mình có một báo cáo và một tờ poster còn trống. Poster không phải bản chép lại báo cáo, chỉ giữ ý chính. Bạn đọc báo cáo trước nhé.' },
+      blocks: [
+        {
+          type: 'read',
+          id: 'report',
+          title: 'Báo cáo ngắn (số liệu giả định)',
+          rows: [
+            ['Bối cảnh', 'Điện thoại là một phần quen thuộc trong buổi tối của học sinh. Câu hỏi: thời gian dùng điện thoại trước khi ngủ liên hệ thế nào với thời lượng và chất lượng giấc ngủ của học sinh THPT?'],
+            ['Methods (Phương pháp)', 'Khảo sát ẩn danh 120 học sinh khối 10 đến 12, [[chọn ngẫu nhiên|random]] 40 em mỗi khối. Phiếu gồm 8 câu, phát vào giờ sinh hoạt lớp. Học sinh tự ghi thời gian dùng máy, số giờ ngủ và đánh giá chất lượng giấc ngủ. Ba nhóm: dưới 30 phút (30 em), 30 đến 60 phút (42 em), trên 60 phút (48 em).'],
+            ['Results (Kết quả)', '[[Trung bình|mean]] ba nhóm ngủ 7,4; 6,8 và 5,9 giờ. Tỷ lệ ngủ kém: 20% (6/30), 35,7% (15/42), 62,5% (30/48). Việc làm chính trước khi ngủ: mạng xã hội 45%, xem video 30%, nhắn tin 15%, học 10%. Một số em nói thích chế độ nền tối.'],
+            ['Discussion (Thảo luận)', 'Dùng máy lâu hơn đi cùng với ngủ ít hơn. Nhưng dữ liệu do học sinh [[tự trả lời|self-report]] và [[chỉ hỏi một lần|cross-sectional]] nên không chứng minh được điện thoại gây ra ngủ kém. Áp lực bài vở cũng có thể ảnh hưởng.'],
+          ],
+          source: 'Số liệu giả định, tạo ra để luyện tập',
+        },
+        {
+          type: 'ask',
+          id: 'reader',
+          question: 'Người đứng cách poster hai mét, chỉ có một phút, cần gì nhất?',
+          options: [
+            { id: 'full', text: 'Toàn bộ báo cáo in thu nhỏ, để không thiếu chi tiết nào.', why: 'Chữ nhỏ và dày thì đứng xa không đọc được, và một phút không đủ để tìm ra ý chính.' },
+            { id: 'main', text: 'Câu hỏi, cách làm ngắn gọn, kết quả chính và giới hạn.', right: true, why: 'Bốn thứ đó cho người đọc biết bạn hỏi gì, tin được tới đâu và thấy gì.', then: 'Đúng, mình để năm chỗ trên poster: câu hỏi, cách làm, kết quả, kết luận và giới hạn. Vào chọn thẻ thôi.' },
+            { id: 'pretty', text: 'Thật nhiều hình và màu, còn số liệu thì ghi ở tờ phát riêng.', why: 'Hình đẹp kéo người lại, nhưng không có kết quả thì họ đi mà không biết bạn tìm ra gì.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pick-stage',
+      name: 'Chọn thẻ',
+      title: 'Cái gì đáng lên poster?',
+      say: { who: 'khoi', text: 'Mình cắt báo cáo thành 15 thẻ. Poster chỉ có 8 chỗ. Bạn chọn 8 thẻ và đặt vào đúng ô, mấy thẻ còn lại để ngoài.' },
+      blocks: [
+        {
+          type: 'read',
+          id: 'numbers',
+          table: {
+            caption: 'Kết quả theo nhóm (số liệu giả định)',
+            head: ['Dùng máy trước khi ngủ', 'Số em', 'Giờ ngủ trung bình', 'Ngủ kém'],
+            rows: [
+              ['Dưới 30 phút', '30', '7,4', '6 em, 20%'],
+              ['30 đến 60 phút', '42', '6,8', '15 em, 35,7%'],
+              ['Trên 60 phút', '48', '5,9', '30 em, 62,5%'],
+            ],
+          },
+        },
+        {
+          type: 'sort',
+          id: 'poster',
+          title: 'Xếp thẻ lên poster',
+          text: 'Mỗi ô chỉ nhận đúng số thẻ ghi bên cạnh. Thẻ không chọn thì để ở “Không dùng”.',
+          kinds: [
+            { id: 'question', name: 'Research question', vi: 'câu hỏi', room: 1 },
+            { id: 'methods', name: 'Methods', vi: 'phương pháp', room: 2 },
+            { id: 'findings', name: 'Key findings', vi: 'kết quả chính', room: 3 },
+            { id: 'conclusion', name: 'Conclusion', vi: 'kết luận', room: 1 },
+            { id: 'limit', name: 'Limitation', vi: 'giới hạn', room: 1 },
+          ],
+          cards: [
+            { id: 'cause', short: 'Điện thoại gây mất ngủ', text: 'Điện thoại là nguyên nhân gây mất ngủ.', answer: [''], why: 'Người đọc lướt sẽ nhớ đúng câu này, mà khảo sát hỏi một lần không chứng minh được [[nguyên nhân|causation]].' },
+            { id: 'self', short: 'Giới hạn', text: 'Dữ liệu do học sinh tự trả lời, chưa chứng minh được nhân quả.', answer: ['limit'], why: 'Một dòng này giữ cho người xem không tin quá mức vào kết quả.' },
+            { id: 'dark', short: 'Nền tối', text: 'Một số em thích dùng chế độ nền tối.', answer: [''], why: 'Nó không trả lời câu hỏi nghiên cứu, người xem đọc xong vẫn không biết gì thêm về giấc ngủ.' },
+            { id: 'poor', short: 'Tỷ lệ ngủ kém', text: 'Tỷ lệ ngủ kém của ba nhóm: 20%, 35,7%, 62,5%.', answer: ['findings'], why: 'Ba con số tăng dần trả lời thẳng phần chất lượng giấc ngủ, nhìn từ xa đã thấy.' },
+            { id: 'social', short: 'Mạng xã hội 45%', text: 'Mạng xã hội là việc làm chính trước khi ngủ của 45% học sinh.', answer: [''], why: 'Con số đúng, nhưng câu hỏi là về thời gian dùng máy và giấc ngủ. Nó kéo mắt người xem sang chuyện khác.' },
+            { id: 'conclude', short: 'Kết luận', text: 'Thời gian dùng máy dài hơn có liên hệ với giấc ngủ kém hơn.', answer: ['conclusion'], why: 'Đây là câu người xem mang về, và nó chỉ nói “liên hệ”, đúng mức của bằng chứng.' },
+            { id: 'gap', short: 'Chênh 1,5 giờ', text: 'Nhóm trên 60 phút ngủ ít hơn nhóm dưới 30 phút 1,5 giờ.', answer: ['findings'], why: 'Một con số chênh lệch rõ là thứ người đứng xa nhớ được.' },
+            { id: 'eight', short: 'Phiếu 8 câu', text: 'Phiếu khảo sát gồm 8 câu.', answer: [''], why: 'Số câu hỏi không làm người xem hiểu kết quả hơn, mà chiếm mất chỗ của cỡ mẫu hay cách đo.' },
+            { id: 'hours', short: 'Giờ ngủ trung bình', text: 'Ngủ trung bình 7,4; 6,8; 5,9 giờ khi thời gian dùng máy tăng dần.', answer: ['findings'], why: 'Đây là câu trả lời trực tiếp cho phần thời lượng giấc ngủ.' },
+            { id: 'sample', short: 'Mẫu', text: '120 học sinh khối 10 đến 12, chọn ngẫu nhiên 40 em mỗi khối.', answer: ['methods'], why: 'Người xem cần biết hỏi bao nhiêu người, là ai, chọn ra sao, để tin được tới đâu.' },
+            { id: 'period', short: 'Giờ phát phiếu', text: 'Phiếu được phát vào giờ sinh hoạt lớp.', answer: [''], why: 'Người xem poster không cần giờ phát phiếu để hiểu kết quả. Chi tiết này ở lại trong báo cáo.' },
+            { id: 'how', short: 'Cách đo', text: 'Khảo sát ẩn danh, học sinh tự trả lời, chia ba nhóm theo thời gian dùng máy.', answer: ['methods'], why: 'Người xem cần biết con số từ đâu ra và ba nhóm là gì.' },
+            { id: 'familiar', short: 'Điện thoại quen thuộc', text: 'Điện thoại là một phần quen thuộc trong buổi tối.', answer: [''], why: 'Đây là bối cảnh ai cũng biết. Người đứng xem không học thêm được gì từ nó.' },
+            { id: 'ask', short: 'Câu hỏi nghiên cứu', text: 'Thời gian dùng điện thoại liên hệ thế nào với giấc ngủ của học sinh THPT?', answer: ['question'], why: 'Người xem cần thấy câu hỏi trước thì mới hiểu các con số trả lời điều gì.' },
+            { id: 'everyone', short: '62,5% ngủ kém', text: '62,5% học sinh được hỏi ngủ kém.', answer: [''], why: 'Câu này sai: 62,5% chỉ là của nhóm trên 60 phút. Người đứng xa không có báo cáo để kiểm tra lại.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'words-stage',
+      name: 'Lời chính',
+      title: 'Người đi ngang sẽ nhớ câu nào?',
+      say: { who: 'an', text: 'Poster cần một tiêu đề kết quả thật ngắn ở giữa, và một câu rút ra ở cuối. Bạn viết bằng lời của mình nhé.' },
+      blocks: [
+        {
+          type: 'write',
+          id: 'headline',
+          label: 'Tiêu đề kết quả (chữ to nhất)',
+          hint: 'Ngắn, đứng cách hai mét vẫn đọc kịp. Tối đa 18 chữ.',
+          tips: ['Hai điều nào đi cùng nhau?', 'Có chữ nào bỏ được mà ý không đổi?'],
+          rows: 2,
+          max: 160,
+          rules: [
+            { rule: 'cause', say: 'Bạn dùng chữ “{word}”. Khảo sát này chỉ thấy hai điều đi cùng nhau.' },
+            { rule: 'like', re: '^\\s*(?:\\S+\\s+){18}\\S', say: 'Tiêu đề dài hơn 18 chữ. Người đi ngang chỉ kịp đọc một dòng ngắn.' },
+          ],
+          good: 'Ngắn và không nói về nguyên nhân. Đứng xa đọc thử xem có hiểu ngay không.',
+          sample: { text: 'Dùng điện thoại lâu hơn trước khi ngủ đi cùng với ngủ ít hơn', why: 'Câu này nói hai điều nào đi cùng nhau và theo chiều nào, không nói điều này gây ra điều kia.' },
+        },
+        {
+          type: 'write',
+          id: 'takehome',
+          label: 'Câu kết luận người xem mang về',
+          hint: 'Một hoặc hai câu, tối đa 40 chữ.',
+          tips: ['Câu này có trả lời câu hỏi nghiên cứu không?', 'Kết quả nói về nhóm nào?', 'Có chữ nào nói về nguyên nhân không?'],
+          max: 300,
+          rules: [
+            { rule: 'cause', say: 'Bạn dùng chữ “{word}”. Chữ này nói về nguyên nhân, mà khảo sát hỏi một lần không cho thấy được.' },
+            { rule: 'like', re: 'chứng minh (?!được)|proves?\\b', say: '“{word}” là chữ quá mạnh cho một khảo sát.' },
+            { rule: 'like', re: 'tất cả|mọi (học sinh|người)|ai cũng', say: '“{word}” rộng hơn 120 học sinh được hỏi.' },
+            { rule: 'like', re: '^\\s*(?:\\S+\\s+){40}\\S', say: 'Câu này dài hơn 40 chữ. Bỏ bớt chi tiết đã có ở các ô khác.' },
+            { rule: 'short', least: 8, say: 'Mới có {word} chữ. Người xem cần biết: nói về ai, và hai điều gì đi cùng nhau.' },
+          ],
+          good: 'Gọn và đúng mức. Đọc to một lần xem bạn bè hiểu ngay không.',
+          sample: {
+            text: 'Trong 120 học sinh được hỏi, những bạn dùng điện thoại lâu hơn trước khi ngủ có xu hướng ngủ ít hơn và hay ngủ kém hơn.',
+            why: 'Câu này trả lời câu hỏi, nói rõ nhóm nào, và dừng ở “có xu hướng”.',
+          },
+          self: ['Trả lời đúng câu hỏi nghiên cứu', 'Không khẳng định nguyên nhân', 'Ngắn gọn'],
+        },
+      ],
+    },
+  ],
+  piece: {
+    title: 'Nội dung poster của mình',
+    name: { of: 'headline' },
+    rows: [
+      { label: 'Tiêu đề kết quả', of: ['headline'] },
+      { label: 'Câu kết luận của mình', of: ['takehome'] },
+      { label: 'Research question', of: ['poster/question'] },
+      { label: 'Methods', of: ['poster/methods'] },
+      { label: 'Key findings', of: ['poster/findings'] },
+      { label: 'Conclusion', of: ['poster/conclusion'] },
+      { label: 'Limitation', of: ['poster/limit'] },
+    ],
+  },
+  close: 'Poster không chép lại báo cáo. Chỉ giữ điều người xem cần để hiểu đúng.',
+};
+export default mission;

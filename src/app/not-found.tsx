@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Trio } from '@/components/art/students';
 import { Band } from '@/components/ui/band';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 
 export default function NotFound() {
   const n = t.notFound;

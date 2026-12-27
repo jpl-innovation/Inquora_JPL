@@ -1,6 +1,7 @@
 'use client';
 
-import { scoreNames } from '@/content/question-builder/lesson';
+import { t } from '#words';
+import { scoreNames } from '#content/question-builder/lesson';
 import type { Rubric, Score } from '@/lib/types';
 
 type Scores<C extends string> = Partial<Record<C, Score>>;
@@ -21,7 +22,7 @@ export function SelfCheck<C extends string>({ rubric, scores, onChange }: Props<
                 <span>
                   <span className="block font-semibold">
                     {n}. <span lang="en">{scoreNames[n].en}</span>{' '}
-                    <span className="block text-base font-normal text-soft">{scoreNames[n].vi}</span>
+                    {t.lang === 'vi' && <span className="block text-base font-normal text-soft">{scoreNames[n].vi}</span>}
                   </span>
                   <span className="mt-1 block text-base">{rubric[c].levels[n]}</span>
                 </span>

@@ -1,5 +1,5 @@
 import { Chart } from '@/components/worksheet/chart';
-import { sampleData, sampleNames } from '@/content/stage-two/sample';
+import { sampleData, sampleNames } from '#content/stage-two/sample';
 import { groups, type Point } from '@/lib/data';
 
 const bars = groups(sampleData.map(([x, y]) => ({ x: String(x), y: String(y) })));

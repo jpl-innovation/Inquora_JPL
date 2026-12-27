@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { FeedbackCard } from '@/components/community/feedback-card';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { showDate } from '@/lib/profile';
 import { readFeedback, readVersions, writeFeedback } from '@/lib/storage';
 import type { SavedOutput } from '@/lib/types';
@@ -49,7 +49,7 @@ export function History({ record }: { record: SavedOutput }) {
             {versions.map(({ at, text }) => (
               <li key={at}>
                 <details>
-                  <summary className="link">{p.version(new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(at)))}</summary>
+                  <summary className="link">{p.version(new Intl.DateTimeFormat(t.locale, { dateStyle: 'long', timeStyle: 'short' }).format(new Date(at)))}</summary>
                   <p className="page-sheet mt-1 mb-4 whitespace-pre-line wrap-anywhere">{text}</p>
                 </details>
               </li>

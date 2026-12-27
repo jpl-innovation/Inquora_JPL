@@ -1,5 +1,5 @@
 import { CopyButton } from '@/components/ui/copy-button';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 
 /** A link that was just made, ready to send. */
 export function LinkBox({ link, label }: { link: string; label: string }) {

@@ -8,10 +8,11 @@ import { Chart } from '@/components/worksheet/chart';
 import { Judge } from '@/components/worksheet/judge';
 import { Note } from '@/components/worksheet/note';
 import { choose, write } from '@/components/worksheet/reading';
+import { SuggestedAnswer } from '@/components/worksheet/suggested-answer';
 import { Part, WriteArea } from '@/components/worksheet/write-area';
 import { Place, useDrag, Zones } from '@/components/worksheet/zones';
-import { claim, dots, evidence, reasonings, statementKinds, statements, survey, trays, verdicts, worked, type EvidenceItem } from '@/content/evidence-challenge/lesson';
-import { t } from '@/i18n/vi';
+import { claim, dots, evidence, lesson, reasonings, statementKinds, statements, suggested, survey, trays, verdicts, type EvidenceItem } from '#content/evidence-challenge/lesson';
+import { t } from '#words';
 import { causeWord } from '@/lib/hints';
 import type { Point } from '@/lib/data';
 import type { WorkDraft } from '@/lib/types';
@@ -72,7 +73,7 @@ export function EvidenceWorkspace(props: DraftOf<WorkDraft>) {
   return (
     <>
       <Board label={e.board} note={e.madeUp}>
-        {claim.vi}
+        {claim[t.lang]}
       </Board>
 
       <Part id="statements-part" title={e.statementsTitle} text={e.statementsText} first>
@@ -135,7 +136,7 @@ export function EvidenceWorkspace(props: DraftOf<WorkDraft>) {
           <div className="grid grid-cols-1 gap-7">
             <WriteArea {...props} id="claim" ask={e.claim} rows={2}>
               {!claimed && (
-                <button type="button" className="link" onClick={() => write(props, 'claim')(claim.vi)}>
+                <button type="button" className="link" onClick={() => write(props, 'claim')(claim[t.lang])}>
                   {e.start}
                 </button>
               )}
@@ -156,19 +157,7 @@ export function EvidenceWorkspace(props: DraftOf<WorkDraft>) {
             )}
           </div>
         </div>
-        <details className="mt-6">
-          <summary className="link">{e.worked}</summary>
-          <dl className="mt-2 grid max-w-[76ch] gap-3">
-            {worked.map(({ term, text }) => (
-              <div key={term}>
-                <dt lang="en" className="font-semibold">
-                  {term}
-                </dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
+        <SuggestedAnswer answer={suggested} criteria={lesson.rubric} tried={(['claim', 'evidence', 'reasoning'] as const).every((id) => draft.texts[id]?.trim())} />
       </Part>
     </>
   );

@@ -71,7 +71,7 @@
   display: block;
   width: max-content;
   padding-right: 0.08em;
-  background: linear-gradient(var(--color-yellow), var(--color-yellow)) 0 72% / 0% 58% no-repeat;
+  background: linear-gradient(var(--color-marker), var(--color-marker)) 0 72% / 0% 58% no-repeat;
   white-space: nowrap;
 }
 .q.done .ln {

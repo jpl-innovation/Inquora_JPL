@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { columnNames, hasPoster, layoutOf, posterText, rowsOf, type Block } from '@/lib/project';
 import type { WorkDraft } from '@/lib/types';
 import { chartOf, ProjectChart } from './project-chart';

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type ReactNode } from 'react';
 import type { Tone } from '@/components/art/cover';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { Band } from './band';
 
 const never = () => () => {};

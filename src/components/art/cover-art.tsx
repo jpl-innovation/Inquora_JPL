@@ -1,6 +1,6 @@
 import { HOOK } from './students';
 
-const INK = 'var(--color-ink)';
+const INK = 'var(--color-night)'; // on paper and on colours, which stay light in the dark
 const CORAL = 'var(--color-coral)';
 const YELLOW = 'var(--art-yellow, var(--color-yellow))';
 const SKY = 'var(--art-sky, var(--color-sky))';
@@ -127,7 +127,7 @@ export function Agora({ className = '' }: { className?: string }) {
       {people.map(({ x, y, i }) => (
         <g key={i}>
           {i % 3 === 0 && <path transform={`translate(${x + 18} ${y - 62})`} d="M0 0h56v34H24L10 48V34H0z" fill={says[(i / 3) % 3]} />}
-          <circle cx={x} cy={y} r="27" fill={INK} />
+          <circle cx={x} cy={y} r="27" fill={LINE} />
         </g>
       ))}
     </svg>

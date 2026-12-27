@@ -1,3 +1,4 @@
+import { t } from '#words';
 import type { Fields } from './types.ts';
 
 /** Reads a number the way Vietnamese and English students write it: 6,5 or 6.5. Anything else is not a number. */
@@ -5,7 +6,7 @@ export function toNumber(text = ''): number | null {
   const clean = text.trim().replace(',', '.');
   return /^-?\d+(\.\d+)?$/.test(clean) ? Number(clean) : null;
 }
-export const show = (n: number, digits = 1) => n.toLocaleString('vi-VN', { maximumFractionDigits: digits });
+export const show = (n: number, digits = 1) => n.toLocaleString(t.locale, { maximumFractionDigits: digits });
 
 /** Pasted cells, from a spreadsheet or typed: two columns split by a tab, a semicolon or two spaces. */
 export function toRows(pasted: string): { x: string; y: string }[] {

@@ -1,5 +1,5 @@
-import { rubric } from '../content/question-builder/lesson.ts';
-import { t } from '../i18n/vi.ts';
+import { rubric } from '#content/question-builder/lesson';
+import { t } from '#words';
 import { isFull } from './path.ts';
 import type { InquiryProfile, QuestionCriterion, QuestionDraft, SavedOutput, Slot } from './types.ts';
 
@@ -19,7 +19,7 @@ export function missing(draft: QuestionDraft, madeIn: Slot): Missing[] {
 }
 
 // Phones on plain http (testing over Wi-Fi) have no randomUUID.
-const newId = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+export const newId = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 /** The part every saved record has. Saving again keeps the number, the first date and where it was made. */
 export function stamp(madeIn: Slot, before: SavedOutput | null) {
   const now = new Date().toISOString();
@@ -44,8 +44,8 @@ export function isSaved(draft: QuestionDraft, record: InquiryProfile): boolean {
   return pick(draft) === pick(record);
 }
 
-export const showDate = (iso: string) => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long' }).format(new Date(iso));
-export const showPath = (path: InquiryProfile['path']) => path.map((c) => (c.name.en === c.name.vi ? c.name.en : `${c.name.en} (${c.name.vi})`));
+export const showDate = (iso: string) => new Intl.DateTimeFormat(t.locale, { dateStyle: 'long' }).format(new Date(iso));
+export const showPath = (path: InquiryProfile['path']) => path.map((c) => (t.lang === 'en' || c.name.en === c.name.vi ? c.name.en : `${c.name.en} (${c.name.vi})`));
 
 /** The rows of a profile, shared by the page, the printout and the copied text. */
 export function profileRows(p: InquiryProfile): Row[] {
@@ -56,14 +56,15 @@ export function profileRows(p: InquiryProfile): Row[] {
     { label: l.population, text: p.population },
     { label: l.context, text: p.context },
     { label: l.issue, text: p.issue },
-    { label: l.scores, text: scores.join('\n') },
-    { label: l.reflection, text: p.reflection },
+    { label: l.scores, text: scores.join('\n'), own: true },
+    { label: l.reflection, text: p.reflection, own: true },
     { label: l.usefulTo, text: p.usefulTo },
-    { label: l.helpUsed, text: p.helpUsed },
+    { label: l.helpUsed, text: p.helpUsed, own: true },
   ].filter((row) => row.text.trim());
 }
 
-export type Row = { label: string; text: string };
+/** `own` is what a friend never gets to read: scores, reflection, who helped. */
+export type Row = { label: string; text: string; own?: boolean };
 export function profileText(p: InquiryProfile): string {
   const l = t.profile;
   return [

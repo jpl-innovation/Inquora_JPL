@@ -1,4 +1,4 @@
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { hasReport, rowsOf, sections } from '@/lib/project';
 import type { WorkDraft } from '@/lib/types';
 import { chartOf, ProjectChart } from './project-chart';

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import { useInBrowser } from '@/components/ui/browser';
 import { StillAsking } from '@/components/ui/still-asking';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { keptSteps } from '@/lib/lesson';
 import { emptyLesson, readLesson, stepsOf } from '@/lib/storage';
 import type { MilestoneSlug } from '@/lib/types';

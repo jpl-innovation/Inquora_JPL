@@ -33,6 +33,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PUBLISH: 'yes' # leaves English out until every page is ticked in src/i18n/english-checked.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

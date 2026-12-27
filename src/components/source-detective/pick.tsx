@@ -2,8 +2,8 @@
 
 import { useDeferredValue, useState, ViewTransition } from 'react';
 import type { DraftOf } from '@/components/lesson/use-draft';
-import { groups, sourceList } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { groups, sourceList } from '#content/source-detective/sources';
+import { t } from '#words';
 import { take } from '@/lib/sheet';
 import type { SourceDraft, SourceGroup } from '@/lib/types';
 import { toneOfSource } from './look';

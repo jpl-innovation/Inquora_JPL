@@ -18,7 +18,7 @@ export const lesson: LessonContent = {
     { term: 'In-text citation', vi: 'trích dẫn trong bài', text: 'Đặt ngay chỗ bạn dùng ý của người khác. Ngắn: họ tác giả và năm. Ví dụ: (Nguyễn & Trần, 2024).', tone: 'yellow' },
     { term: 'Reference list', vi: 'danh sách tài liệu', text: 'Đặt ở cuối bài. Đầy đủ: tác giả, năm, tên bài, nơi đăng, đường dẫn, để ai cũng tìm lại được.', tone: 'green' },
   ],
-  first: { label: 'Lần gần nhất làm bài, bạn ghi nguồn thế nào?', hint: 'Cứ viết thật. Cuối bài bạn sẽ so lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Mình dán đường link ở cuối bài.' },
+  first: { label: 'Lần gần nhất làm bài, bạn ghi nguồn thế nào?', hint: 'Cứ viết thật. Cuối bài bạn sẽ so lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Mình dán đường link ở cuối bài.', tips: ['Bạn ghi gì: đường dẫn, tên bài, hay không ghi?'] },
   video: {
     recorded: null,
     transcript: [
@@ -41,6 +41,12 @@ export const lesson: LessonContent = {
     { term: 'Plagiarism', vi: 'đạo văn', text: 'Dùng lời, ý hoặc sản phẩm của người khác như của mình. Chép không ngoặc kép và diễn giải không ghi nguồn đều là đạo văn.', note: 'Dùng mà không ghi nhận.' },
     { term: 'APA 7th edition', vi: 'chuẩn trích dẫn', text: 'Chuẩn hay dùng trong khoa học xã hội. Có hai dạng trong bài: parenthetical đặt tất cả trong ngoặc, narrative đưa tên tác giả vào câu.', example: '(Smith, 2022) hoặc Smith (2022) cho rằng…', note: 'Bài này dùng APA 7.' },
     { term: 'Source information', vi: 'thông tin nguồn', text: 'Hãy ghi lại ngay khi đọc: tác giả, năm, tên bài, nơi xuất bản, DOI hoặc đường dẫn. Thiếu một phần là người đọc khó tìm lại.', note: 'Tác giả, năm, tên bài, nơi đăng, đường dẫn.' },
+  ],
+  words: [
+    { term: 'Author', vi: 'tác giả', meaning: 'Người viết. Có khi là cả một tổ chức.' },
+    { term: 'Volume, Issue', vi: 'quyển, số', meaning: 'Tạp chí in theo quyển mỗi năm, mỗi quyển có nhiều số.' },
+    { term: 'DOI', vi: 'mã của bài báo', meaning: 'Một đường dẫn không đổi, luôn đưa tới đúng bài báo đó.' },
+    { term: 'n.d.', vi: 'không rõ năm', meaning: 'Viết tắt của “no date”, dùng khi nguồn không ghi năm.' },
   ],
   rubric: {
     completeness: { name: 'Source Details', meaning: 'Thông tin nguồn có đủ không', levels: { 1: 'Nguồn của mình thiếu nhiều phần, khó tìm lại.', 2: 'Nguồn thiếu một phần quan trọng, như năm hoặc nơi đăng.', 3: 'Nguồn đủ thông tin để người khác tìm lại.', 4: 'Nguồn đủ thông tin, và mình đã so lại từng phần với bản gốc.' } },

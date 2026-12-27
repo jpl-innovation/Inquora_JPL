@@ -189,3 +189,30 @@ test('a printed poster is the poster and nothing else', async ({ page }) => {
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true }).catch(() => null);
   if (pdf) expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
 });
+
+test('a question made in The Question Builder mission fills the first step of a project', async ({ page }) => {
+  const question = 'Việc dùng mạng xã hội trước khi ngủ liên hệ thế nào với chất lượng giấc ngủ của học sinh THPT?';
+  await seed(page, {
+    'saved:mine': {
+      ...finished['evidence-argument'],
+      id: 'mine',
+      kind: 'question-mission',
+      createdAt: '2026-12-20T09:00:00.000Z',
+      updatedAt: '2026-12-20T09:00:00.000Z',
+      madeIn: 'lesson',
+      list: [],
+      texts: { question },
+      picks: { topic: 'social-media', 'path:1': 'sleep', 'path:2': 'sleep-f0', 'path:3': 'sleep-i0', 'focus:who': 'high', 'focus:when': 'w0' },
+    },
+  });
+  await page.goto(REPORT);
+  for (const { name } of report.parts) await page.locator('.piece').getByRole('button', { name }).click();
+  await next(page);
+  await page.getByText('Lấy câu hỏi đã lưu trong My Research').click();
+  await page.getByRole('button', { name: 'Dùng câu này' }).or(page.locator('details .judge button')).first().click();
+  await expect(page.locator('#question')).toHaveValue(question);
+  await expect(page.locator('#topic')).toHaveValue('Mạng xã hội');
+  await expect(page.locator('#problem')).toHaveValue('chất lượng giấc ngủ');
+  await expect(page.locator('#population')).toHaveValue('học sinh THPT');
+  await expect(page.locator('#context')).toHaveValue('Trước khi ngủ');
+});

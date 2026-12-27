@@ -10,7 +10,7 @@ import { ReportPath } from '@/components/project/report-path';
 import { SourceLesson } from '@/components/source-detective/source-lesson';
 import { InBrowser } from '@/components/ui/browser';
 import { looks } from '@/components/ui/shelf';
-import { milestones, stageTwo } from '@/content/milestones';
+import { milestones, stageTwo } from '#content/milestones';
 import type { MilestoneSlug } from '@/lib/types';
 
 const all = [...milestones, ...stageTwo];

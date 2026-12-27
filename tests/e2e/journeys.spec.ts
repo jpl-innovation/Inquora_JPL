@@ -162,7 +162,8 @@ test('"a new question" keeps the saved one and starts empty', async ({ page }) =
   await page.getByRole('button', { name: 'Làm một câu hỏi mới' }).click();
   await expect(page).toHaveURL(/step=intro/);
   await page.goto(`${LESSON}?step=simulation`);
-  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0);
+  await page.locator('.tree').waitFor();
+  await expect(page.locator('main [aria-pressed="true"]')).toHaveCount(0);
   await page.goto('/my-research/');
   await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/home/');

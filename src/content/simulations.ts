@@ -1,5 +1,6 @@
 import type { Tone } from '../components/art/cover.tsx';
 import type { ArtName } from '../components/art/cover-art.tsx';
+import type { MissionId } from '../lib/missions/ids.ts';
 import type { StepId } from '../lib/types.ts';
 
 export type Skill = 'question' | 'sources' | 'design' | 'evidence' | 'writing' | 'present';
@@ -27,3 +28,10 @@ export const projectTools: { step: StepId; path: 'research-report' | 'research-p
   { step: 'design', path: 'research-poster', name: 'Drag-and-drop Poster Editor', text: 'Kéo thả các khối thành một poster rồi in ra.', skills: ['present'] },
   { step: 'present', path: 'research-poster', name: 'Q&A Simulator', text: 'Tập trả lời những câu người nghe hay hỏi.', skills: ['present'] },
 ];
+
+/** What each mission practises, for the search. */
+export const missionSkills: Record<MissionId, Skill[]> = {
+  'question-mission': ['question'], 'paper-detective': ['sources', 'evidence'], 'evidence-mission': ['evidence', 'writing'], 'citation-mission': ['writing', 'sources'], 'brief-mission': ['writing', 'sources'],
+  'report-explorer': ['sources', 'writing'], 'question-lab': ['question'], 'literature-studio': ['sources', 'writing'], 'method-designer': ['design'], 'data-lab': ['evidence', 'present'],
+  'poster-explorer': ['present'], 'findings-selector': ['present', 'evidence'], 'chart-studio': ['present', 'evidence'],
+};

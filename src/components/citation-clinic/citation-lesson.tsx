@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Judge } from '@/components/worksheet/judge';
 import { WorkExercise, WorkLesson } from '@/components/worksheet/work-lesson';
-import { cases, caseSource, judgements, lesson } from '@/content/citation-clinic/lesson';
-import { t } from '@/i18n/vi';
+import { cases, caseSource, judgements, lesson } from '#content/citation-clinic/lesson';
+import { t } from '#words';
 import { CitationBuilder } from './citation-builder';
 
 /** One sentence of a source, used in three ways. */

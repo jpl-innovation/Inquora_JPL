@@ -1,4 +1,4 @@
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { showDate } from '@/lib/profile';
 import { rubricFor } from '@/lib/record';
 import type { Feedback, SavedOutput } from '@/lib/types';

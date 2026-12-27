@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { authorsOf, cites, inText, plain, reference, refGaps, sortRefs } from '../../src/lib/citation.ts';
-import { causeWord, copiedRuns, sourceBySource } from '../../src/lib/hints.ts';
+import { causeWord, copiedRuns, inOtherLanguage, sourceBySource } from '../../src/lib/hints.ts';
 
 const line = (ref: Record<string, string>) => plain(reference(ref));
 const article = { type: 'article', authors: 'Nguyễn, Minh An\nTrần, Thu Hà', year: '2024', title: 'Giấc ngủ của học sinh', place: 'Tạp chí Giấc ngủ', volume: '12', issue: '3', pages: '45 - 60', link: '10.1234/abc.5' };
@@ -48,7 +48,21 @@ test('copied words are found whatever the case and the commas, and own words are
 test('hints: a word that claims a cause, and a list of summaries', () => {
   assert.equal(causeWord('Ngủ nhiều khiến điểm cao hơn'), 'khiến');
   assert.equal(causeWord('Ngủ lâu hơn đi cùng với điểm cao hơn'), null);
+  // saying that a cause is not shown is what we teach, so it is never pointed at
+  for (const careful of ['It does not tell us whether social media is the cause', 'This doesn’t mean that one causes the other.', 'Nghiên cứu chưa cho biết mạng xã hội có gây ra ngủ muộn không', 'Điều này không có nghĩa là nó khiến các em ngủ muộn', 'Nó không gây ra điều đó']) assert.equal(causeWord(careful), null, careful);
+  assert.equal(causeWord('Không phải ai cũng ngủ muộn, nhưng mạng xã hội gây ra ngủ muộn'), 'gây ra');
+  assert.equal(causeWord('We do not know why, but it causes stress'), 'causes');
+  assert.equal(causeWord('Không ngủ đủ khiến các em mệt'), 'khiến');
   assert.ok(sourceBySource('Nguồn A nói mạng làm ngủ kém. Nguồn B nói thông báo gây thức. Nguồn C nói tùy người.', []));
   assert.ok(sourceBySource('Lê (2009) nói một điều. Phạm (2025) nói điều khác.', ['Lê', 'Phạm']));
   assert.ok(!sourceBySource('Cả ba nguồn đều thấy mạng xã hội đi cùng giấc ngủ kém. Tuy vậy, mức độ khác nhau.', ['Lê']));
+});
+
+test('hints notice words in the other language', () => {
+  const vi = 'Em nào dùng mạng xã hội nhiều hơn thì đi ngủ muộn hơn.';
+  const en = 'Teenagers who used it more went to bed later one year after.';
+  assert.ok(inOtherLanguage(vi, 'en') && inOtherLanguage(en, 'vi'));
+  assert.ok(!inOtherLanguage(vi, 'vi') && !inOtherLanguage(en, 'en'));
+  assert.ok(!inOtherLanguage('According to Lê and Phạm (2024), many of the students asked used it late.', 'en')); // names do not count
+  assert.equal(inOtherLanguage('Ngủ muộn', 'en'), false); // too short to tell
 });

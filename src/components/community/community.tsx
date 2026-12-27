@@ -10,11 +10,11 @@ import { Band } from '@/components/ui/band';
 import { SaveProblem } from '@/components/ui/save-problem';
 import { StillAsking } from '@/components/ui/still-asking';
 import { TextArea } from '@/components/ui/text-area';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import { rubricFor, titleOf } from '@/lib/record';
 import { inLink, pack, readBack, readWork, toShare, unpack, type SharedFeedback, type SharedWork } from '@/lib/share';
-import { listSaved, readFeedback, readSaved, writeFeedback } from '@/lib/storage';
+import { listSaved, readFeedback, readMe, readSaved, writeFeedback } from '@/lib/storage';
 import type { Score, WriteProblem } from '@/lib/types';
 import { FeedbackCard } from './feedback-card';
 import { LinkBox } from './link-box';
@@ -78,7 +78,7 @@ function Review({ work }: { work: SharedWork }) {
   const [scores, setScores] = useState<Partial<Record<string, Score>>>({});
   const [good, setGood] = useState('');
   const [ask, setAsk] = useState('');
-  const [from, setFrom] = useState('');
+  const [from, setFrom] = useState(() => readMe().name);
   const [made, setMade] = useState('');
   const [said, setSaid] = useState('');
   const change = (set: (text: string) => void) => (text: string) => {

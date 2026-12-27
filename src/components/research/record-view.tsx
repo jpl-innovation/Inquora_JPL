@@ -9,15 +9,16 @@ import { ReportPaper } from '@/components/project/report-paper';
 import { Balance } from '@/components/source-detective/balance';
 import { Band } from '@/components/ui/band';
 import { CopyButton } from '@/components/ui/copy-button';
-import { question, sources } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { question, sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import { profileRows, showDate, type Row } from '@/lib/profile';
 import { textOf, titleOf } from '@/lib/record';
-import { openProject, profiles, sheets, works } from '@/lib/save';
+import { openAgain, profiles, sheets, works } from '@/lib/save';
 import { sheetRows } from '@/lib/sheet';
 import { deleteSaved, readSaved } from '@/lib/storage';
 import type { InquiryProfile, SavedOutput, SourceSheet, Worksheet } from '@/lib/types';
-import { workRows, workTitle } from '@/lib/worksheet';
+import { isMission } from '@/lib/missions/ids';
+import { madeUpIn, workRows, workTitle } from '@/lib/worksheet';
 import { ProfileForm, SheetForm, WorkForm } from './edit-forms';
 import { History } from './history';
 import { RecordEdit } from './record-edit';
@@ -115,7 +116,7 @@ function Work({ record }: { record: Worksheet }) {
       <p className={title.length > 160 ? 'mt-1 max-w-[60ch] text-xl whitespace-pre-line wrap-anywhere' : large}>
         <span className="mark">{title}</span>
       </p>
-      {t.workView.madeUp[record.kind] && <p className="mt-3">{t.workView.madeUp[record.kind]}</p>}
+      {madeUpIn(record.kind) && <p className="mt-3 max-w-[76ch]">{madeUpIn(record.kind)}</p>}
       {project ? (
         <>
           <ReportPaper draft={record} className="mt-10" />
@@ -131,6 +132,11 @@ function Work({ record }: { record: Worksheet }) {
     </>
   );
 }
+
+const nameOf = (record: SavedOutput) => (record.kind === 'source-sheet' ? t.sheet.heading : record.kind === 'inquiry-profile' ? t.profile.heading : t.works[record.kind].name);
+/** A saved piece of work, whatever kind it is. */
+export const RecordBody = ({ record }: { record: SavedOutput }) =>
+  record.kind === 'source-sheet' ? <Sheet record={record} /> : record.kind === 'inquiry-profile' ? <Profile record={record} /> : <Work record={record} />;
 
 function SavedRecord({ id }: { id: string }) {
   const p = t.profile;
@@ -158,7 +164,7 @@ function SavedRecord({ id }: { id: string }) {
     if (record.kind === 'source-sheet') return <RecordEdit work={sheets} record={record} {...after}>{(props) => <SheetForm {...props} />}</RecordEdit>;
     if (record.kind === 'inquiry-profile') return <RecordEdit work={profiles} record={record} {...after}>{(props) => <ProfileForm {...props} />}</RecordEdit>;
     const { kind } = record;
-    if (kind !== 'research-project') return <RecordEdit work={works[kind]} record={record} {...after}>{(props) => <WorkForm {...props} kind={kind} />}</RecordEdit>;
+    if (kind !== 'research-project' && !isMission(kind)) return <RecordEdit work={works[kind]} record={record} {...after}>{(props) => <WorkForm {...props} kind={kind} />}</RecordEdit>;
   }
 
   return (
@@ -168,7 +174,7 @@ function SavedRecord({ id }: { id: string }) {
           {p.back}
         </Link>
         <h1 ref={title} tabIndex={-1}>
-          {record.kind === 'source-sheet' ? t.sheet.heading : record.kind === 'inquiry-profile' ? p.heading : t.works[record.kind].name}
+          {nameOf(record)}
         </h1>
         <p className="mt-3">{showDate(record.updatedAt)}</p>
       </Band>
@@ -176,9 +182,9 @@ function SavedRecord({ id }: { id: string }) {
         <p role="status" className="mt-4 empty:hidden">
           {mode === 'edited' ? t.edit.done : ''}
         </p>
-        {record.kind === 'source-sheet' ? <Sheet record={record} /> : record.kind === 'inquiry-profile' ? <Profile record={record} /> : <Work record={record} />}
+        <RecordBody record={record} />
         <div className="no-print mt-9 flex flex-wrap items-start gap-4">
-          {record.kind === 'research-project' ? (
+          {record.kind !== 'source-sheet' && record.kind !== 'inquiry-profile' && (record.kind === 'research-project' || isMission(record.kind)) ? (
             <KeepGoing record={record} />
           ) : (
             <button type="button" className="btn" onClick={() => setMode('edit')}>
@@ -197,18 +203,19 @@ function SavedRecord({ id }: { id: string }) {
   );
 }
 
-/** A project is worked on in its pathway, so it goes back on the desk first. */
+/** A project is worked on in its pathway and a mission in its stages, so each goes back on the desk first. */
 function KeepGoing({ record }: { record: Worksheet }) {
   const router = useRouter();
+  const mission = isMission(record.kind);
   return (
     <button
       type="button"
       className="btn"
       onClick={() => {
-        if (openProject(record) || (window.confirm(t.project.swap) && openProject(record, true))) router.push('/milestones/research-report/');
+        if (openAgain(record) || (window.confirm(mission ? t.mission.swap : t.project.swap) && openAgain(record, true))) router.push(mission ? `/simulation/${record.kind}/` : '/milestones/research-report/');
       }}
     >
-      {t.project.keepGoing}
+      {mission ? t.mission.keepGoing : t.project.keepGoing}
     </button>
   );
 }
@@ -223,7 +230,7 @@ function DeleteButton({ record, onDeleted }: { record: SavedOutput; onDeleted: (
       <button type="button" className="link min-h-[52px] sm:ml-auto" onClick={() => dialog.current?.showModal()}>
         {t.profile.delete}
       </button>
-      <dialog ref={dialog} aria-labelledby="delete-title" className="m-auto w-[min(30rem,calc(100vw-32px))] overscroll-contain rounded-lg bg-white p-6 text-ink backdrop:bg-ink/50">
+      <dialog ref={dialog} aria-labelledby="delete-title" className="m-auto w-[min(30rem,calc(100vw-32px))] overscroll-contain rounded-lg bg-sheet p-6 text-ink backdrop:bg-night/50">
         <h2 id="delete-title" className="text-2xl">
           {d.title(t.works[record.kind].name)}
         </h2>

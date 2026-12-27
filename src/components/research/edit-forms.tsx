@@ -9,13 +9,13 @@ import { WriteArea } from '@/components/worksheet/write-area';
 import { BriefEditor } from '@/components/knowledge-brief/brief-editor';
 import { CitationBuilder } from '@/components/citation-clinic/citation-builder';
 import { EvidenceWorkspace } from '@/components/evidence-challenge/evidence-workspace';
-import { lesson as citation } from '@/content/citation-clinic/lesson';
-import { lesson as argument } from '@/content/evidence-challenge/lesson';
-import { lesson as brief } from '@/content/knowledge-brief/lesson';
-import { rubric } from '@/content/question-builder/lesson';
-import { rubric as sourceRubric } from '@/content/source-detective/lesson';
-import { t } from '@/i18n/vi';
-import type { QuestionDraft, SourceDraft, WorkDraft, WorkKind } from '@/lib/types';
+import { lesson as citation } from '#content/citation-clinic/lesson';
+import { lesson as argument } from '#content/evidence-challenge/lesson';
+import { lesson as brief } from '#content/knowledge-brief/lesson';
+import { rubric } from '#content/question-builder/lesson';
+import { rubric as sourceRubric } from '#content/source-detective/lesson';
+import { t } from '#words';
+import type { QuestionDraft, SourceDraft, LessonWork, WorkDraft } from '@/lib/types';
 
 const title = 'section-title mt-16 mb-6';
 
@@ -51,7 +51,7 @@ const lessons = {
   'knowledge-brief': { content: brief, Tool: BriefEditor },
 };
 /** Lessons 3 to 5. A project is edited in its own pathway. */
-export function WorkForm({ kind, ...props }: DraftOf<WorkDraft> & { kind: Exclude<WorkKind, 'research-project'> }) {
+export function WorkForm({ kind, ...props }: DraftOf<WorkDraft> & { kind: Exclude<LessonWork, 'research-project'> }) {
   const { draft, update } = props;
   const { content, Tool } = lessons[kind];
   return (

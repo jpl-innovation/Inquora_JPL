@@ -2,9 +2,19 @@
   "name": "inquora",
   "version": "0.1.0",
   "private": true,
+  "imports": {
+    "#words": {
+      "english": "./src/i18n/en.ts",
+      "default": "./src/i18n/vi.ts"
+    },
+    "#content/*": {
+      "english": "./src/content/*.en.ts",
+      "default": "./src/content/*.ts"
+    }
+  },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/name-preloads.mjs",
+    "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "lint": "eslint",
     "types": "next typegen && tsc --noEmit",

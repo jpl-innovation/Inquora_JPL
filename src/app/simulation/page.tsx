@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SimulationLibrary } from '@/components/lesson/simulation-library';
 import { Band } from '@/components/ui/band';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 
 export const metadata: Metadata = { title: t.simulationList.title };
 

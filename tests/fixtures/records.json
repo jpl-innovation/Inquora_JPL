@@ -1,0 +1,1154 @@
+{
+ "inquora:draft:question:lesson": {
+  "v": 1,
+  "data": {
+   "lang": "en",
+   "firstQuestion": "Mạng xã hội có hại không?",
+   "path": [
+    {
+     "id": "social-media",
+     "name": {
+      "en": "Social media",
+      "vi": "Mạng xã hội"
+     },
+     "phrase": {
+      "en": "social media",
+      "vi": "mạng xã hội"
+     }
+    },
+    {
+     "id": "sleep",
+     "name": {
+      "en": "sleep",
+      "vi": "giấc ngủ"
+     },
+     "phrase": {
+      "en": "sleep",
+      "vi": "giấc ngủ"
+     }
+    },
+    {
+     "id": "before-bed",
+     "name": {
+      "en": "use before bedtime",
+      "vi": "dùng trước khi ngủ"
+     },
+     "phrase": {
+      "en": "social media use before bedtime",
+      "vi": "việc dùng mạng xã hội trước khi ngủ"
+     }
+    },
+    {
+     "id": "sleep-quality",
+     "name": {
+      "en": "sleep quality",
+      "vi": "chất lượng giấc ngủ"
+     },
+     "phrase": {
+      "en": "sleep quality",
+      "vi": "chất lượng giấc ngủ"
+     }
+    }
+   ],
+   "population": "Học sinh lớp 10",
+   "context": "ở trường mình",
+   "issue": "giấc ngủ",
+   "question": "Dùng mạng xã hội trước giờ ngủ liên hệ thế nào với giấc ngủ của học sinh lớp 10?",
+   "reviewAgain": false,
+   "checks": {
+    "specific": true,
+    "clear": true,
+    "researchable": true
+   },
+   "scores": {
+    "topic-specificity": 3,
+    "researchability": 3,
+    "question-clarity": 4
+   },
+   "reflection": "Mình hỏi về một thói quen cụ thể.",
+   "usefulTo": "Thầy cô chủ nhiệm",
+   "helpUsed": "Bạn Minh"
+  }
+ },
+ "inquora:draft:question:exercise": {
+  "v": 1,
+  "data": {
+   "lang": "en",
+   "firstQuestion": "Mạng xã hội có hại không?",
+   "path": [
+    {
+     "id": "social-media",
+     "name": {
+      "en": "Social media",
+      "vi": "Mạng xã hội"
+     },
+     "phrase": {
+      "en": "social media",
+      "vi": "mạng xã hội"
+     }
+    },
+    {
+     "id": "sleep",
+     "name": {
+      "en": "sleep",
+      "vi": "giấc ngủ"
+     },
+     "phrase": {
+      "en": "sleep",
+      "vi": "giấc ngủ"
+     }
+    },
+    {
+     "id": "before-bed",
+     "name": {
+      "en": "use before bedtime",
+      "vi": "dùng trước khi ngủ"
+     },
+     "phrase": {
+      "en": "social media use before bedtime",
+      "vi": "việc dùng mạng xã hội trước khi ngủ"
+     }
+    },
+    {
+     "id": "sleep-quality",
+     "name": {
+      "en": "sleep quality",
+      "vi": "chất lượng giấc ngủ"
+     },
+     "phrase": {
+      "en": "sleep quality",
+      "vi": "chất lượng giấc ngủ"
+     }
+    }
+   ],
+   "population": "Học sinh lớp 10",
+   "context": "ở trường mình",
+   "issue": "giấc ngủ",
+   "question": "Dùng mạng xã hội trước giờ ngủ liên hệ thế nào với giấc ngủ của học sinh lớp 10?",
+   "reviewAgain": false,
+   "checks": {
+    "specific": true,
+    "clear": true,
+    "researchable": true
+   },
+   "scores": {
+    "topic-specificity": 3,
+    "researchability": 3,
+    "question-clarity": 4
+   },
+   "reflection": "Mình hỏi về một thói quen cụ thể.",
+   "usefulTo": "Thầy cô chủ nhiệm",
+   "helpUsed": "Bạn Minh"
+  }
+ },
+ "inquora:saved:old-profile": {
+  "v": 1,
+  "data": {
+   "id": "old-profile",
+   "createdAt": "2026-12-20T09:00:00.000Z",
+   "updatedAt": "2026-12-20T09:00:00.000Z",
+   "madeIn": "lesson",
+   "kind": "inquiry-profile",
+   "lang": "en",
+   "firstQuestion": "Mạng xã hội có hại không?",
+   "path": [
+    {
+     "id": "social-media",
+     "name": {
+      "en": "Social media",
+      "vi": "Mạng xã hội"
+     },
+     "phrase": {
+      "en": "social media",
+      "vi": "mạng xã hội"
+     }
+    },
+    {
+     "id": "sleep",
+     "name": {
+      "en": "sleep",
+      "vi": "giấc ngủ"
+     },
+     "phrase": {
+      "en": "sleep",
+      "vi": "giấc ngủ"
+     }
+    },
+    {
+     "id": "before-bed",
+     "name": {
+      "en": "use before bedtime",
+      "vi": "dùng trước khi ngủ"
+     },
+     "phrase": {
+      "en": "social media use before bedtime",
+      "vi": "việc dùng mạng xã hội trước khi ngủ"
+     }
+    },
+    {
+     "id": "sleep-quality",
+     "name": {
+      "en": "sleep quality",
+      "vi": "chất lượng giấc ngủ"
+     },
+     "phrase": {
+      "en": "sleep quality",
+      "vi": "chất lượng giấc ngủ"
+     }
+    }
+   ],
+   "population": "Học sinh lớp 10",
+   "context": "ở trường mình",
+   "issue": "giấc ngủ",
+   "question": "Dùng mạng xã hội trước giờ ngủ liên hệ thế nào với giấc ngủ của học sinh lớp 10?",
+   "checks": {
+    "specific": true,
+    "clear": true,
+    "researchable": true
+   },
+   "scores": {
+    "topic-specificity": 3,
+    "researchability": 3,
+    "question-clarity": 4
+   },
+   "reflection": "Mình hỏi về một thói quen cụ thể.",
+   "usefulTo": "Thầy cô chủ nhiệm",
+   "helpUsed": "Bạn Minh"
+  }
+ },
+ "inquora:progress:lesson:question-builder": {
+  "v": 1,
+  "data": {
+   "step": "save",
+   "read": [
+    "intro",
+    "video",
+    "concepts",
+    "case-study"
+   ],
+   "seconds": 900,
+   "savedId": "old-profile",
+   "completedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:progress:exercise:topic-tree": {
+  "v": 1,
+  "data": {
+   "savedId": null,
+   "finishedAt": null
+  }
+ },
+ "inquora:draft:sources:lesson": {
+  "v": 1,
+  "data": {
+   "firstStop": "Google",
+   "picked": [
+    "journal",
+    "website"
+   ],
+   "ratings": {
+    "journal": {
+     "currency": 4,
+     "relevance": 4,
+     "authority": 4,
+     "accuracy": 3,
+     "purpose": 4
+    },
+    "website": {
+     "currency": 4,
+     "relevance": 4,
+     "authority": 1,
+     "accuracy": 3,
+     "purpose": 4
+    }
+   },
+   "chosen": "journal",
+   "why": "Bài hỏi 412 học sinh.",
+   "doubt": "Con số không ghi nguồn.",
+   "tradeOff": "Chỉ hỏi một thành phố.",
+   "compared": true,
+   "scores": {
+    "inspection": 3,
+    "use-of-evidence": 3,
+    "justified-choice": 3
+   },
+   "reflection": "Xem ai viết trước.",
+   "helpUsed": ""
+  }
+ },
+ "inquora:draft:sources:exercise": {
+  "v": 1,
+  "data": {
+   "firstStop": "Google",
+   "picked": [
+    "journal",
+    "website"
+   ],
+   "ratings": {
+    "journal": {
+     "currency": 4,
+     "relevance": 4,
+     "authority": 4,
+     "accuracy": 3,
+     "purpose": 4
+    },
+    "website": {
+     "currency": 4,
+     "relevance": 4,
+     "authority": 1,
+     "accuracy": 3,
+     "purpose": 4
+    }
+   },
+   "chosen": "journal",
+   "why": "Bài hỏi 412 học sinh.",
+   "doubt": "Con số không ghi nguồn.",
+   "tradeOff": "Chỉ hỏi một thành phố.",
+   "compared": true,
+   "scores": {
+    "inspection": 3,
+    "use-of-evidence": 3,
+    "justified-choice": 3
+   },
+   "reflection": "Xem ai viết trước.",
+   "helpUsed": ""
+  }
+ },
+ "inquora:saved:old-sheet": {
+  "v": 1,
+  "data": {
+   "firstStop": "Google",
+   "picked": [
+    "journal",
+    "website"
+   ],
+   "ratings": {
+    "journal": {
+     "currency": 4,
+     "relevance": 4,
+     "authority": 4,
+     "accuracy": 3,
+     "purpose": 4
+    },
+    "website": {
+     "currency": 4,
+     "relevance": 4,
+     "authority": 1,
+     "accuracy": 3,
+     "purpose": 4
+    }
+   },
+   "chosen": "journal",
+   "why": "Bài hỏi 412 học sinh.",
+   "doubt": "Con số không ghi nguồn.",
+   "tradeOff": "Chỉ hỏi một thành phố.",
+   "compared": true,
+   "scores": {
+    "inspection": 3,
+    "use-of-evidence": 3,
+    "justified-choice": 3
+   },
+   "reflection": "Xem ai viết trước.",
+   "helpUsed": "",
+   "id": "old-sheet",
+   "createdAt": "2026-12-20T09:00:00.000Z",
+   "updatedAt": "2026-12-20T09:00:00.000Z",
+   "madeIn": "lesson",
+   "kind": "source-sheet",
+   "exercise": "evaluation-table"
+  }
+ },
+ "inquora:progress:lesson:source-detective": {
+  "v": 1,
+  "data": {
+   "step": "save",
+   "read": [
+    "intro",
+    "video",
+    "concepts",
+    "case-study"
+   ],
+   "seconds": 900,
+   "savedId": "old-sheet",
+   "completedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:progress:exercise:evaluation-table": {
+  "v": 1,
+  "data": {
+   "savedId": null,
+   "finishedAt": null
+  }
+ },
+ "inquora:feedback:old-evidence-argument": {
+  "v": 1,
+  "data": [
+   {
+    "from": "Minh",
+    "at": "2026-12-20T09:00:00.000Z",
+    "scores": {
+     "claim": 3
+    },
+    "good": "Bạn nói rõ con số.",
+    "ask": "Khảo sát hỏi bao nhiêu người?"
+   }
+  ]
+ },
+ "inquora:versions:old-evidence-argument": {
+  "v": 1,
+  "data": [
+   {
+    "at": "2026-12-20T09:00:00.000Z",
+    "text": "Claim\nNgủ nhiều thì điểm cao."
+   }
+  ]
+ },
+ "inquora:progress:exercise:research-project": {
+  "v": 1,
+  "data": {
+   "savedId": "old-research-project",
+   "finishedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:progress:lesson:research-report": {
+  "v": 1,
+  "data": {
+   "step": "finish",
+   "read": [
+    "read-report"
+   ],
+   "seconds": 900,
+   "savedId": "old-research-project",
+   "completedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:progress:lesson:research-poster": {
+  "v": 1,
+  "data": {
+   "step": "finish",
+   "read": [
+    "read-poster"
+   ],
+   "seconds": 900,
+   "savedId": "old-research-project",
+   "completedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:saved:old-evidence-argument": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "first": "Mình nghĩ là đúng, vì ngủ đủ thì tỉnh táo hơn.",
+    "link": "Bảng so sánh đúng hai điều trong claim: giờ ngủ và điểm trung bình.",
+    "claim": "Trong 120 học sinh được hỏi, nhóm ngủ lâu hơn thường có điểm trung bình cao hơn.",
+    "evidence": "Nhóm ngủ trên 8 giờ có điểm trung bình 7,7. Nhóm ngủ dưới 6 giờ có điểm 6,4.",
+    "reasoning": "Điểm tăng dần qua cả bốn nhóm, nhưng một khảo sát chỉ cho thấy hai điều đi cùng nhau."
+   },
+   "picks": {
+    "s:count": "fact",
+    "s:best": "opinion",
+    "s:main": "claim",
+    "s:phone": "claim",
+    "e:table": "support",
+    "e:chart": "support",
+    "e:factors": "careful",
+    "e:adults": "off",
+    "e:phones": "off",
+    "v:one": "short",
+    "v:link": "enough",
+    "v:cause": "short"
+   },
+   "list": [],
+   "scores": {
+    "evidence-relevance": 3,
+    "sufficiency": 3,
+    "logical-reasoning": 3
+   },
+   "reflection": "Mình sẽ hỏi khảo sát có bao nhiêu người.",
+   "helpUsed": "",
+   "kind": "evidence-argument",
+   "id": "old-evidence-argument",
+   "createdAt": "2026-12-20T09:00:00.000Z",
+   "updatedAt": "2026-12-20T09:00:00.000Z",
+   "madeIn": "lesson"
+  }
+ },
+ "inquora:draft:evidence-argument:lesson": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "first": "Mình nghĩ là đúng, vì ngủ đủ thì tỉnh táo hơn.",
+    "link": "Bảng so sánh đúng hai điều trong claim: giờ ngủ và điểm trung bình.",
+    "claim": "Trong 120 học sinh được hỏi, nhóm ngủ lâu hơn thường có điểm trung bình cao hơn.",
+    "evidence": "Nhóm ngủ trên 8 giờ có điểm trung bình 7,7. Nhóm ngủ dưới 6 giờ có điểm 6,4.",
+    "reasoning": "Điểm tăng dần qua cả bốn nhóm, nhưng một khảo sát chỉ cho thấy hai điều đi cùng nhau."
+   },
+   "picks": {
+    "s:count": "fact",
+    "s:best": "opinion",
+    "s:main": "claim",
+    "s:phone": "claim",
+    "e:table": "support",
+    "e:chart": "support",
+    "e:factors": "careful",
+    "e:adults": "off",
+    "e:phones": "off",
+    "v:one": "short",
+    "v:link": "enough",
+    "v:cause": "short"
+   },
+   "list": [],
+   "scores": {
+    "evidence-relevance": 3,
+    "sufficiency": 3,
+    "logical-reasoning": 3
+   },
+   "reflection": "Mình sẽ hỏi khảo sát có bao nhiêu người.",
+   "helpUsed": ""
+  }
+ },
+ "inquora:progress:lesson:evidence-challenge": {
+  "v": 1,
+  "data": {
+   "step": "save",
+   "read": [
+    "intro",
+    "video",
+    "concepts",
+    "case-study"
+   ],
+   "seconds": 900,
+   "savedId": "old-evidence-argument",
+   "completedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:saved:old-citation-record": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "first": "Để người khác tìm lại được nguồn.",
+    "paraphrase": "Nhiều bạn trẻ khó ngủ hơn khi cầm điện thoại ngay trước giờ đi ngủ (Nguyễn, 2023)."
+   },
+   "picks": {
+    "m:a": "quotes",
+    "m:b": "source",
+    "m:c": "few",
+    "m:d": "info",
+    "m:e": "fine"
+   },
+   "list": [
+    {
+     "type": "article",
+     "authors": "Nguyễn, Minh An\nTrần, Thu Hà",
+     "year": "2024",
+     "title": "Dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ của học sinh THPT",
+     "place": "Tạp chí Giấc ngủ Học đường"
+    },
+    {
+     "type": "book",
+     "authors": "Lê, Quang Vinh",
+     "year": "2009",
+     "title": "Giấc ngủ tuổi thiếu niên",
+     "place": "Nhà xuất bản Trăng Khuyết"
+    }
+   ],
+   "scores": {
+    "completeness": 3,
+    "paraphrase": 3,
+    "integrity": 3
+   },
+   "reflection": "Mình sẽ ghi nguồn ngay khi đọc.",
+   "helpUsed": "",
+   "kind": "citation-record",
+   "id": "old-citation-record",
+   "createdAt": "2026-12-20T09:00:00.000Z",
+   "updatedAt": "2026-12-20T09:00:00.000Z",
+   "madeIn": "lesson"
+  }
+ },
+ "inquora:draft:citation-record:lesson": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "first": "Để người khác tìm lại được nguồn.",
+    "paraphrase": "Nhiều bạn trẻ khó ngủ hơn khi cầm điện thoại ngay trước giờ đi ngủ (Nguyễn, 2023)."
+   },
+   "picks": {
+    "m:a": "quotes",
+    "m:b": "source",
+    "m:c": "few",
+    "m:d": "info",
+    "m:e": "fine"
+   },
+   "list": [
+    {
+     "type": "article",
+     "authors": "Nguyễn, Minh An\nTrần, Thu Hà",
+     "year": "2024",
+     "title": "Dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ của học sinh THPT",
+     "place": "Tạp chí Giấc ngủ Học đường"
+    },
+    {
+     "type": "book",
+     "authors": "Lê, Quang Vinh",
+     "year": "2009",
+     "title": "Giấc ngủ tuổi thiếu niên",
+     "place": "Nhà xuất bản Trăng Khuyết"
+    }
+   ],
+   "scores": {
+    "completeness": 3,
+    "paraphrase": 3,
+    "integrity": 3
+   },
+   "reflection": "Mình sẽ ghi nguồn ngay khi đọc.",
+   "helpUsed": ""
+  }
+ },
+ "inquora:progress:lesson:citation-clinic": {
+  "v": 1,
+  "data": {
+   "step": "save",
+   "read": [
+    "intro",
+    "video",
+    "concepts",
+    "case-study"
+   ],
+   "seconds": 900,
+   "savedId": "old-citation-record",
+   "completedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:saved:old-knowledge-brief": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "first": "Dùng nhiều thì ngủ ít.",
+    "point:journal": "Học sinh dùng mạng xã hội nhiều hơn trong một giờ trước khi ngủ thường chấm chất lượng giấc ngủ của mình thấp hơn. Mối liên hệ này yếu hơn ở những bạn đi ngủ đúng giờ.",
+    "data:journal": "412 học sinh ở ba trường tự điền phiếu hỏi.",
+    "point:report": "46% người trả lời nói rằng tin nhắn và thông báo từng làm họ ngủ muộn hơn dự định.",
+    "data:report": "5.200 người từ 15 đến 24 tuổi ở 12 tỉnh.",
+    "point:book": "Giấc ngủ tuổi thiếu niên chịu ảnh hưởng của nhiều thứ cùng lúc: nhịp sinh học, giờ vào học và áp lực học tập. Sách không nói về mạng xã hội.",
+    "data:book": "Mỗi chương có danh sách nghiên cứu để tra lại.",
+    "same": "Cả ba nguồn đều nói thời điểm dùng điện thoại quan trọng.",
+    "differ": "Mỗi nguồn hỏi một nhóm người khác nhau.",
+    "topic": "Mạng xã hội trước giờ ngủ và giấc ngủ của học sinh",
+    "findings": "Dùng sát giờ ngủ đi cùng với ngủ muộn hơn.",
+    "support": "Một khảo sát 412 học sinh và một báo cáo quốc gia cùng cho thấy điều này.",
+    "takeaways": "Nên hỏi về thời điểm dùng, không chỉ số giờ dùng."
+   },
+   "picks": {
+    "on:journal": "yes",
+    "on:report": "yes",
+    "on:book": "yes",
+    "theme:journal": "link",
+    "theme:report": "other",
+    "theme:book": "both"
+   },
+   "list": [],
+   "scores": {
+    "content": 3,
+    "logic": 3,
+    "synthesis": 3,
+    "citation": 3
+   },
+   "reflection": "Khó nhất là tìm chỗ các nguồn khác nhau.",
+   "helpUsed": "",
+   "kind": "knowledge-brief",
+   "id": "old-knowledge-brief",
+   "createdAt": "2026-12-20T09:00:00.000Z",
+   "updatedAt": "2026-12-20T09:00:00.000Z",
+   "madeIn": "lesson"
+  }
+ },
+ "inquora:draft:knowledge-brief:lesson": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "first": "Dùng nhiều thì ngủ ít.",
+    "point:journal": "Học sinh dùng mạng xã hội nhiều hơn trong một giờ trước khi ngủ thường chấm chất lượng giấc ngủ của mình thấp hơn. Mối liên hệ này yếu hơn ở những bạn đi ngủ đúng giờ.",
+    "data:journal": "412 học sinh ở ba trường tự điền phiếu hỏi.",
+    "point:report": "46% người trả lời nói rằng tin nhắn và thông báo từng làm họ ngủ muộn hơn dự định.",
+    "data:report": "5.200 người từ 15 đến 24 tuổi ở 12 tỉnh.",
+    "point:book": "Giấc ngủ tuổi thiếu niên chịu ảnh hưởng của nhiều thứ cùng lúc: nhịp sinh học, giờ vào học và áp lực học tập. Sách không nói về mạng xã hội.",
+    "data:book": "Mỗi chương có danh sách nghiên cứu để tra lại.",
+    "same": "Cả ba nguồn đều nói thời điểm dùng điện thoại quan trọng.",
+    "differ": "Mỗi nguồn hỏi một nhóm người khác nhau.",
+    "topic": "Mạng xã hội trước giờ ngủ và giấc ngủ của học sinh",
+    "findings": "Dùng sát giờ ngủ đi cùng với ngủ muộn hơn.",
+    "support": "Một khảo sát 412 học sinh và một báo cáo quốc gia cùng cho thấy điều này.",
+    "takeaways": "Nên hỏi về thời điểm dùng, không chỉ số giờ dùng."
+   },
+   "picks": {
+    "on:journal": "yes",
+    "on:report": "yes",
+    "on:book": "yes",
+    "theme:journal": "link",
+    "theme:report": "other",
+    "theme:book": "both"
+   },
+   "list": [],
+   "scores": {
+    "content": 3,
+    "logic": 3,
+    "synthesis": 3,
+    "citation": 3
+   },
+   "reflection": "Khó nhất là tìm chỗ các nguồn khác nhau.",
+   "helpUsed": ""
+  }
+ },
+ "inquora:progress:lesson:knowledge-brief": {
+  "v": 1,
+  "data": {
+   "step": "save",
+   "read": [
+    "intro",
+    "video",
+    "concepts",
+    "case-study"
+   ],
+   "seconds": 900,
+   "savedId": "old-knowledge-brief",
+   "completedAt": "2026-12-20T09:00:00.000Z"
+  }
+ },
+ "inquora:saved:old-research-project": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "topic": "Mạng xã hội và giấc ngủ",
+    "problem": "Nhiều bạn trong lớp kể rằng lướt mạng tới khuya và buồn ngủ ở tiết đầu",
+    "population": "Học sinh lớp 10",
+    "context": "Trường mình, trong một tuần học",
+    "question": "Thời gian dùng mạng xã hội trước giờ ngủ liên hệ thế nào với chất lượng giấc ngủ của học sinh lớp 10 ở trường mình?",
+    "same": "Các nguồn đều thấy dùng điện thoại sát giờ ngủ đi cùng với ngủ ít.",
+    "differ": "Có nguồn hỏi tổng số giờ dùng, có nguồn hỏi thời điểm dùng.",
+    "gap": "Chưa nguồn nào hỏi học sinh ở trường mình.",
+    "who": "24 học sinh của hai lớp 10, chọn theo số thứ tự",
+    "measure": "Số phút dùng mạng xã hội trong hai giờ trước khi ngủ, và điểm chất lượng giấc ngủ từ 1 đến 10",
+    "tool": "Phiếu hỏi 6 câu trên giấy",
+    "steps": "Xin phép thầy cô. Phát phiếu vào giờ sinh hoạt. Thu phiếu sau một tuần.",
+    "ethics": "Không ghi tên, ai không muốn thì không trả lời.",
+    "xName": "Số phút dùng mạng trước khi ngủ",
+    "yName": "Chất lượng giấc ngủ (1 đến 10)",
+    "reading": "Các bạn dùng lâu hơn thường chấm điểm giấc ngủ thấp hơn. Đây chỉ là mối liên hệ trong 24 bạn.",
+    "r:title": "Mạng xã hội trước giờ ngủ và giấc ngủ của học sinh lớp 10",
+    "r:introduction": "Nhiều bạn trong lớp kể rằng lướt mạng tới khuya và buồn ngủ ở tiết đầu.",
+    "r:literature": "Các nguồn đều thấy dùng điện thoại sát giờ ngủ đi cùng với ngủ ít.",
+    "r:methodology": "Nhóm phát phiếu hỏi cho 24 học sinh của hai lớp 10.",
+    "r:results": "Nhóm dùng dưới 40 phút chấm giấc ngủ trung bình 7,7 điểm. Nhóm dùng trên 80 phút chấm 4,8 điểm.",
+    "r:discussion": "Có thể các bạn ngủ không ngon vì nhiều bài tập, nên cũng dùng điện thoại khuya hơn.",
+    "r:conclusion": "Trong 24 bạn, dùng mạng xã hội lâu hơn trước giờ ngủ đi cùng với giấc ngủ kém hơn.",
+    "r:references": "Nguồn thứ nhất (2023).\nNguồn thứ hai (2022).",
+    "chart:title": "Dùng càng lâu trước giờ ngủ, giấc ngủ càng kém",
+    "chart:note": "24 học sinh lớp 10, tự báo cáo trong một tuần",
+    "p:by": "Nhóm 2, lớp 10A3, Trường THPT Mẫu",
+    "say:why": "Vì nhiều bạn buồn ngủ ở tiết đầu.",
+    "say:who": "Tụi mình chọn theo số thứ tự để không chỉ hỏi bạn thân."
+   },
+   "picks": {
+    "seen:introduction": "yes",
+    "seen:literature": "yes",
+    "seen:methodology": "yes",
+    "seen:results": "yes",
+    "seen:discussion": "yes",
+    "seen:conclusion": "yes",
+    "saw:title": "yes",
+    "saw:aim": "yes",
+    "saw:method": "yes",
+    "saw:results": "yes",
+    "saw:conclusion": "yes",
+    "saw:references": "yes",
+    "can:time": "yes",
+    "can:people": "yes",
+    "method": "survey",
+    "view": "scatter",
+    "chart": "scatter",
+    "columns": "3",
+    "colour": "green"
+   },
+   "list": [
+    {
+     "source": "Nguồn 2024",
+     "aim": "Đo thói quen dùng điện thoại",
+     "method": "412 học sinh ở ba trường tự điền phiếu hỏi.",
+     "result": "Học sinh dùng mạng xã hội nhiều hơn trong một giờ trước khi ngủ thường chấm chất lượng giấc ngủ của mình thấp hơn. Mối liên hệ này yếu hơn ở những bạn đi ngủ đúng giờ.",
+     "limit": "Chỉ hỏi một nơi",
+     "row": "study"
+    },
+    {
+     "source": "Nguồn 2023",
+     "aim": "Đo thói quen dùng điện thoại",
+     "method": "5.200 người từ 15 đến 24 tuổi ở 12 tỉnh.",
+     "result": "46% người trả lời nói rằng tin nhắn và thông báo từng làm họ ngủ muộn hơn dự định.",
+     "limit": "Chỉ hỏi một nơi",
+     "row": "study"
+    },
+    {
+     "x": "0",
+     "y": "9",
+     "row": "data"
+    },
+    {
+     "x": "5",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "10",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "10",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "15",
+     "y": "9",
+     "row": "data"
+    },
+    {
+     "x": "20",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "20",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "25",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "30",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "35",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "40",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "45",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "50",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "55",
+     "y": "5",
+     "row": "data"
+    },
+    {
+     "x": "60",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "65",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "70",
+     "y": "5",
+     "row": "data"
+    },
+    {
+     "x": "75",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "80",
+     "y": "4",
+     "row": "data"
+    },
+    {
+     "x": "85",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "90",
+     "y": "5",
+     "row": "data"
+    },
+    {
+     "x": "100",
+     "y": "4",
+     "row": "data"
+    },
+    {
+     "x": "110",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "120",
+     "y": "3",
+     "row": "data"
+    },
+    {
+     "text": "Dùng trên 80 phút trước giờ ngủ: giấc ngủ trung bình chỉ 4,8 điểm.",
+     "row": "finding"
+    },
+    {
+     "text": "Dùng dưới 40 phút: giấc ngủ trung bình 7,7 điểm.",
+     "row": "finding"
+    }
+   ],
+   "scores": {
+    "question": 3,
+    "literature": 3,
+    "method": 3,
+    "data": 3,
+    "report": 3,
+    "findings": 3,
+    "chart": 3,
+    "design": 3,
+    "present": 3
+   },
+   "reflection": "Lần sau mình sẽ hỏi nhiều bạn hơn.",
+   "helpUsed": "",
+   "kind": "research-project",
+   "id": "old-research-project",
+   "createdAt": "2026-12-20T09:00:00.000Z",
+   "updatedAt": "2026-12-20T09:00:00.000Z",
+   "madeIn": "lesson"
+  }
+ },
+ "inquora:draft:research-project:exercise": {
+  "v": 1,
+  "data": {
+   "texts": {
+    "topic": "Mạng xã hội và giấc ngủ",
+    "problem": "Nhiều bạn trong lớp kể rằng lướt mạng tới khuya và buồn ngủ ở tiết đầu",
+    "population": "Học sinh lớp 10",
+    "context": "Trường mình, trong một tuần học",
+    "question": "Thời gian dùng mạng xã hội trước giờ ngủ liên hệ thế nào với chất lượng giấc ngủ của học sinh lớp 10 ở trường mình?",
+    "same": "Các nguồn đều thấy dùng điện thoại sát giờ ngủ đi cùng với ngủ ít.",
+    "differ": "Có nguồn hỏi tổng số giờ dùng, có nguồn hỏi thời điểm dùng.",
+    "gap": "Chưa nguồn nào hỏi học sinh ở trường mình.",
+    "who": "24 học sinh của hai lớp 10, chọn theo số thứ tự",
+    "measure": "Số phút dùng mạng xã hội trong hai giờ trước khi ngủ, và điểm chất lượng giấc ngủ từ 1 đến 10",
+    "tool": "Phiếu hỏi 6 câu trên giấy",
+    "steps": "Xin phép thầy cô. Phát phiếu vào giờ sinh hoạt. Thu phiếu sau một tuần.",
+    "ethics": "Không ghi tên, ai không muốn thì không trả lời.",
+    "xName": "Số phút dùng mạng trước khi ngủ",
+    "yName": "Chất lượng giấc ngủ (1 đến 10)",
+    "reading": "Các bạn dùng lâu hơn thường chấm điểm giấc ngủ thấp hơn. Đây chỉ là mối liên hệ trong 24 bạn.",
+    "r:title": "Mạng xã hội trước giờ ngủ và giấc ngủ của học sinh lớp 10",
+    "r:introduction": "Nhiều bạn trong lớp kể rằng lướt mạng tới khuya và buồn ngủ ở tiết đầu.",
+    "r:literature": "Các nguồn đều thấy dùng điện thoại sát giờ ngủ đi cùng với ngủ ít.",
+    "r:methodology": "Nhóm phát phiếu hỏi cho 24 học sinh của hai lớp 10.",
+    "r:results": "Nhóm dùng dưới 40 phút chấm giấc ngủ trung bình 7,7 điểm. Nhóm dùng trên 80 phút chấm 4,8 điểm.",
+    "r:discussion": "Có thể các bạn ngủ không ngon vì nhiều bài tập, nên cũng dùng điện thoại khuya hơn.",
+    "r:conclusion": "Trong 24 bạn, dùng mạng xã hội lâu hơn trước giờ ngủ đi cùng với giấc ngủ kém hơn.",
+    "r:references": "Nguồn thứ nhất (2023).\nNguồn thứ hai (2022).",
+    "chart:title": "Dùng càng lâu trước giờ ngủ, giấc ngủ càng kém",
+    "chart:note": "24 học sinh lớp 10, tự báo cáo trong một tuần",
+    "p:by": "Nhóm 2, lớp 10A3, Trường THPT Mẫu",
+    "say:why": "Vì nhiều bạn buồn ngủ ở tiết đầu.",
+    "say:who": "Tụi mình chọn theo số thứ tự để không chỉ hỏi bạn thân."
+   },
+   "picks": {
+    "seen:introduction": "yes",
+    "seen:literature": "yes",
+    "seen:methodology": "yes",
+    "seen:results": "yes",
+    "seen:discussion": "yes",
+    "seen:conclusion": "yes",
+    "saw:title": "yes",
+    "saw:aim": "yes",
+    "saw:method": "yes",
+    "saw:results": "yes",
+    "saw:conclusion": "yes",
+    "saw:references": "yes",
+    "can:time": "yes",
+    "can:people": "yes",
+    "method": "survey",
+    "view": "scatter",
+    "chart": "scatter",
+    "columns": "3",
+    "colour": "green"
+   },
+   "list": [
+    {
+     "source": "Nguồn 2024",
+     "aim": "Đo thói quen dùng điện thoại",
+     "method": "412 học sinh ở ba trường tự điền phiếu hỏi.",
+     "result": "Học sinh dùng mạng xã hội nhiều hơn trong một giờ trước khi ngủ thường chấm chất lượng giấc ngủ của mình thấp hơn. Mối liên hệ này yếu hơn ở những bạn đi ngủ đúng giờ.",
+     "limit": "Chỉ hỏi một nơi",
+     "row": "study"
+    },
+    {
+     "source": "Nguồn 2023",
+     "aim": "Đo thói quen dùng điện thoại",
+     "method": "5.200 người từ 15 đến 24 tuổi ở 12 tỉnh.",
+     "result": "46% người trả lời nói rằng tin nhắn và thông báo từng làm họ ngủ muộn hơn dự định.",
+     "limit": "Chỉ hỏi một nơi",
+     "row": "study"
+    },
+    {
+     "x": "0",
+     "y": "9",
+     "row": "data"
+    },
+    {
+     "x": "5",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "10",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "10",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "15",
+     "y": "9",
+     "row": "data"
+    },
+    {
+     "x": "20",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "20",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "25",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "30",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "35",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "40",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "45",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "50",
+     "y": "8",
+     "row": "data"
+    },
+    {
+     "x": "55",
+     "y": "5",
+     "row": "data"
+    },
+    {
+     "x": "60",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "65",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "70",
+     "y": "5",
+     "row": "data"
+    },
+    {
+     "x": "75",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "80",
+     "y": "4",
+     "row": "data"
+    },
+    {
+     "x": "85",
+     "y": "7",
+     "row": "data"
+    },
+    {
+     "x": "90",
+     "y": "5",
+     "row": "data"
+    },
+    {
+     "x": "100",
+     "y": "4",
+     "row": "data"
+    },
+    {
+     "x": "110",
+     "y": "6",
+     "row": "data"
+    },
+    {
+     "x": "120",
+     "y": "3",
+     "row": "data"
+    },
+    {
+     "text": "Dùng trên 80 phút trước giờ ngủ: giấc ngủ trung bình chỉ 4,8 điểm.",
+     "row": "finding"
+    },
+    {
+     "text": "Dùng dưới 40 phút: giấc ngủ trung bình 7,7 điểm.",
+     "row": "finding"
+    }
+   ],
+   "scores": {
+    "question": 3,
+    "literature": 3,
+    "method": 3,
+    "data": 3,
+    "report": 3,
+    "findings": 3,
+    "chart": 3,
+    "design": 3,
+    "present": 3
+   },
+   "reflection": "Lần sau mình sẽ hỏi nhiều bạn hơn.",
+   "helpUsed": ""
+  }
+ }
+}

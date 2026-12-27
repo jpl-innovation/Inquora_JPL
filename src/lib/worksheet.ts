@@ -1,13 +1,17 @@
-import { mistakes, original, samples, lesson as citation } from '../content/citation-clinic/lesson.ts';
-import { evidence, lesson as argument, reasonings, statements, trays } from '../content/evidence-challenge/lesson.ts';
-import { findings, lesson as brief, themes } from '../content/knowledge-brief/lesson.ts';
-import { sources } from '../content/source-detective/sources.ts';
-import { pathRubric } from '../content/stage-two/rubric.ts';
-import { t } from '../i18n/vi.ts';
+import { mistakes, original, samples, lesson as citation } from '#content/citation-clinic/lesson';
+import { evidence, lesson as argument, reasonings, statements, trays } from '#content/evidence-challenge/lesson';
+import { findings, lesson as brief, themes } from '#content/knowledge-brief/lesson';
+import { sources } from '#content/source-detective/sources';
+import { pathRubric } from '#content/stage-two/rubric';
+import { t } from '#words';
 import { inText, plain, reference, sortRefs } from './citation.ts';
 import { showDate, stamp, type Row } from './profile.ts';
 import { projectRows, projectTitle } from './project.ts';
-import type { Rubric, Slot, SourceId, WorkDraft, WorkKind, Worksheet } from './types.ts';
+import { rubric as questionRubric } from '#content/question-builder/lesson';
+import { rubric as sourceRubric } from '#content/source-detective/lesson';
+import { missionGaps, missionRows, missions, missionTitle } from './missions/index.ts';
+import { isMission, MISSIONS } from './missions/ids.ts';
+import type { LessonWork, MilestoneSlug, Rubric, Slot, SourceId, WorkDraft, WorkKind, Worksheet } from './types.ts';
 
 type Spec = {
   rubric: Rubric<string>;
@@ -24,7 +28,7 @@ const unpicked = (draft: WorkDraft, prefix: string, items: { id: string }[]) => 
 export const briefSources = (draft: WorkDraft) => (Object.keys(findings) as SourceId[]).filter((id) => draft.picks[`on:${id}`]);
 export const nameOf = (kinds: { id: string; name: string }[], id?: string) => kinds.find((kind) => kind.id === id)?.name ?? '';
 
-const specs: Record<WorkKind, Spec> = {
+const lessonSpecs: Record<LessonWork, Spec> = {
   'evidence-argument': {
     rubric: argument.rubric,
     title: (d) => get(d, 'claim'),
@@ -95,6 +99,17 @@ const specs: Record<WorkKind, Spec> = {
   },
 };
 
+// A friend who reads a mission uses the rubric of its lesson. The student is not asked to score it.
+const rubrics: Record<MilestoneSlug, Rubric<string>> = {
+  'question-builder': questionRubric, 'source-detective': sourceRubric, 'evidence-challenge': argument.rubric, 'citation-clinic': citation.rubric, 'knowledge-brief': brief.rubric, 'research-report': pathRubric, 'research-poster': pathRubric,
+};
+const specs = {
+  ...lessonSpecs,
+  ...Object.fromEntries(MISSIONS.map((id) => [id, { rubric: rubrics[missions[id].lesson], gaps: missionGaps(id), title: (d: WorkDraft) => missionTitle(id, d), rows: (d: WorkDraft) => missionRows(id, d) }])),
+} as Record<WorkKind, Spec>;
+/** What is made up in a piece of work, or where it comes from. */
+export const madeUpIn = (kind: WorkKind) => (isMission(kind) ? missions[kind].note : t.workView.madeUp[kind]);
+
 export const rubricOf = (kind: WorkKind) => specs[kind].rubric;
 export const workTitle = (kind: WorkKind, draft: WorkDraft) => specs[kind].title(draft);
 export const mainRows = (kind: WorkKind, draft: WorkDraft): Row[] => specs[kind].rows(draft).filter((row) => row.text.trim());
@@ -110,9 +125,10 @@ export const workGaps = (kind: WorkKind) => (draft: WorkDraft, madeIn: Slot): st
 export const toWorksheet = (kind: WorkKind) => (draft: WorkDraft, madeIn: Slot, before: Worksheet | null): Worksheet => ({ ...toWorkAgain(draft), ...stamp(madeIn, before), kind });
 export const toWorkAgain = ({ texts, picks, list, scores, reflection, helpUsed }: WorkDraft): WorkDraft => ({ texts, picks, list, scores, reflection, helpUsed });
 
-/** True when everything in the draft is already in the saved record. A reference that is still being typed is not work yet. */
+/** True when everything in the draft is already in the saved record. A reference that is still being typed is not work yet, and neither is
+    the stage of a mission that is open. */
 export function isWorkSaved(draft: WorkDraft, record: WorkDraft): boolean {
-  const flat = (fields: Record<string, unknown>) => Object.entries(fields).filter(([key, value]) => value !== '' && !key.startsWith('ref:')).sort(([a], [b]) => (a < b ? -1 : 1));
+  const flat = (fields: Record<string, unknown>) => Object.entries(fields).filter(([key, value]) => value !== '' && !key.startsWith('ref:') && !key.startsWith('@')).sort(([a], [b]) => (a < b ? -1 : 1));
   const pick = (x: WorkDraft) => JSON.stringify([flat(x.texts), flat(x.picks), x.list.map(flat), flat(x.scores), x.reflection, x.helpUsed]);
   return pick(draft) === pick(record);
 }
@@ -129,4 +145,4 @@ export function workRows(kind: WorkKind, draft: WorkDraft): Row[] {
   ].filter((row) => row.text.trim());
 }
 export const workText = (w: Worksheet) =>
-  [`${t.works[w.kind].name} (INQUORA), ${showDate(w.updatedAt)}`, t.workView.madeUp[w.kind], ...workRows(w.kind, w).map((row) => `${row.label}\n${row.text}`)].filter(Boolean).join('\n\n');
+  [`${t.works[w.kind].name} (INQUORA), ${showDate(w.updatedAt)}`, madeUpIn(w.kind), ...workRows(w.kind, w).map((row) => `${row.label}\n${row.text}`)].filter(Boolean).join('\n\n');

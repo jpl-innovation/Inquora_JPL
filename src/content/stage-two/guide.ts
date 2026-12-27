@@ -1,5 +1,5 @@
-import type { PosterStep, ReportStep } from '../../lib/types.ts';
-import type { Kind } from '../lesson-type.ts';
+import type { PathSlug, PosterStep, ReportStep } from '../../lib/types.ts';
+import type { Kind, Word } from '../lesson-type.ts';
 
 /** What each step teaches, before the student does it with their own project. */
 export const guide: Record<ReportStep | PosterStep, { milestone: string; title: string; lead: string; learn: string[]; criterion?: string }> = {
@@ -14,6 +14,28 @@ export const guide: Record<ReportStep | PosterStep, { milestone: string; title: 
   chart: { milestone: 'The Data Visualisation Studio', title: 'Một biểu đồ, một ý', lead: 'Chọn loại biểu đồ hợp với dữ liệu, rồi đặt tiêu đề nói thẳng điều người xem cần thấy.', learn: ['Hai cột số: biểu đồ chấm. So sánh các nhóm: biểu đồ cột.', 'Cột luôn bắt đầu từ 0, nếu không sẽ làm khác biệt trông lớn hơn thật.', 'Tiêu đề nên là điều thấy được, không chỉ là tên hai trục.'], criterion: 'chart' },
   design: { milestone: 'The Poster Design Studio', title: 'Thiết kế poster', lead: 'Kéo các khối tới chỗ bạn muốn. Bạn cũng có thể dùng các nút trên mỗi khối.', learn: ['Mắt đi từ trái sang phải, từ trên xuống dưới. Hãy xếp theo thứ tự đó.', 'Chỗ trống giúp mắt nghỉ, đừng lấp đầy.', 'Lùi lại ba mét. Còn đọc được tiêu đề không?'], criterion: 'design' },
   present: { milestone: 'The Research Presentation Arena', title: 'Trình bày và trả lời câu hỏi', lead: 'Đây là những câu người nghe hay hỏi. Hãy trả lời thành tiếng trước, rồi ghi lại ý chính.', learn: ['Nghe hết câu hỏi rồi mới trả lời.', 'Trả lời bằng chi tiết trong nghiên cứu của bạn.', 'Không biết thì nói không biết, và nói bạn sẽ tìm hiểu thế nào.'], criterion: 'present' },
+};
+
+/** Hard words of each pathway. */
+export const words: Record<PathSlug, Word[]> = {
+  'research-report': [
+    { term: 'Introduction', vi: 'mở đầu', meaning: 'Nói vấn đề là gì và vì sao đáng tìm hiểu.' },
+    { term: 'Literature Review', vi: 'tổng quan tài liệu', meaning: 'Điều người khác đã tìm thấy, và điều còn thiếu.' },
+    { term: 'Research gap', vi: 'khoảng trống', meaning: 'Điều chưa ai trả lời, hoặc chưa ai hỏi nhóm người của bạn.' },
+    { term: 'Methodology', vi: 'phương pháp', meaning: 'Bạn đã làm gì, với ai, theo thứ tự nào.' },
+    { term: 'Results', vi: 'kết quả', meaning: 'Điều dữ liệu cho thấy, chưa giải thích.' },
+    { term: 'Discussion', vi: 'bàn luận', meaning: 'Kết quả đó có nghĩa gì, và nó đi được bao xa.' },
+    { term: 'Consent', vi: 'sự đồng ý', meaning: 'Người tham gia biết mục đích, đồng ý, và được dừng lại bất cứ lúc nào.' },
+    { term: 'Limitation', vi: 'hạn chế', meaning: 'Điều nghiên cứu chưa làm được, hoặc chưa trả lời được.' },
+  ],
+  'research-poster': [
+    { term: 'Key finding', vi: 'ý chính', meaning: 'Điều quan trọng nhất bạn tìm thấy, nói trong một câu.' },
+    { term: 'Scatter plot', vi: 'biểu đồ chấm', meaning: 'Mỗi chấm là một người. Dùng khi có hai cột số.' },
+    { term: 'Bar chart', vi: 'biểu đồ cột', meaning: 'Mỗi cột là một nhóm. Dùng khi so sánh các nhóm.' },
+    { term: 'Axis', vi: 'trục', meaning: 'Đường ngang và đường dọc của biểu đồ, luôn cần có tên.' },
+    { term: 'Layout', vi: 'bố cục', meaning: 'Cách xếp các phần trên poster.' },
+    { term: 'Q&A', vi: 'hỏi đáp', meaning: 'Phần người nghe đặt câu hỏi cho bạn.' },
+  ],
 };
 
 export const methods: (Kind & { fits: string })[] = [

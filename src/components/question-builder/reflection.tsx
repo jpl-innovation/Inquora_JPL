@@ -1,7 +1,7 @@
 'use client';
 
 import { TextArea } from '@/components/ui/text-area';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import type { DraftProps } from './question-builder';
 
 /** The first question beside the final one, then what changed. */

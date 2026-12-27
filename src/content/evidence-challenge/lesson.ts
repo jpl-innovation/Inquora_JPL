@@ -1,4 +1,4 @@
-import type { Item, Kind, LessonContent } from '../lesson-type.ts';
+import type { Item, Kind, LessonContent, Suggestion } from '../lesson-type.ts';
 
 export const claim = {
   en: 'Students who sleep longer perform better academically.',
@@ -22,7 +22,7 @@ export const lesson: LessonContent = {
     { term: 'Evidence', vi: 'bằng chứng', text: 'Trong một khảo sát, học sinh lướt mạng trước khi ngủ thường chấm giấc ngủ của mình thấp hơn.', tone: 'sky' },
     { term: 'Reasoning', vi: 'lập luận nối hai phần', text: 'Khảo sát hỏi đúng nhóm người và đúng hai điều mà claim nói tới, nên nó cho thấy một mối liên hệ.', tone: 'yellow' },
   ],
-  first: { label: 'Ngủ lâu hơn có làm bạn học tốt hơn không?', hint: 'Viết điều bạn đang nghĩ và lý do. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Có, vì ngủ đủ thì tỉnh táo hơn.' },
+  first: { label: 'Ngủ lâu hơn có làm bạn học tốt hơn không?', hint: 'Viết điều bạn đang nghĩ và lý do. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Có, vì ngủ đủ thì tỉnh táo hơn.', tips: ['Bạn nghĩ vậy vì đã thấy điều gì?'] },
   video: {
     recorded: null,
     transcript: [
@@ -44,6 +44,12 @@ export const lesson: LessonContent = {
     { term: 'Sufficiency', vi: 'mức độ đầy đủ', text: 'Bằng chứng đủ khi có đủ nhiều và đủ tốt để kết luận. Một con số hoặc một nghiên cứu thường chưa đủ cho một claim rộng.', note: 'Đã đủ để kết luận chưa?' },
     { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', text: 'Correlation: hai điều thay đổi cùng nhau. Causation: điều này trực tiếp làm điều kia thay đổi.', example: 'Học sinh ngủ lâu hơn có thể cũng được điểm cao hơn. Nhưng thói quen học, căng thẳng hay môi trường học có thể ảnh hưởng tới cả hai.', note: 'Đi cùng nhau chưa phải là gây ra nhau.' },
     { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', text: 'Ba phần phải đi cùng nhau. Có evidence mà thiếu reasoning thì khó hiểu. Có claim mà thiếu evidence thì chỉ là lời khẳng định.', note: 'Claim + Evidence + Reasoning' },
+  ],
+  words: [
+    { term: 'Survey', vi: 'khảo sát', meaning: 'Hỏi nhiều người cùng một bộ câu hỏi.' },
+    { term: 'Average', vi: 'số trung bình', meaning: 'Cộng tất cả lại rồi chia cho số người. Nó có thể che mất những người khác biệt.' },
+    { term: 'Trend', vi: 'xu hướng', meaning: 'Hướng đi chung của các số liệu, ví dụ càng ngủ lâu điểm càng cao.' },
+    { term: 'Limitation', vi: 'hạn chế', meaning: 'Điều nghiên cứu chưa làm được, hoặc chưa trả lời được.' },
   ],
   rubric: {
     'evidence-relevance': { name: 'Evidence Relevance', meaning: 'Bằng chứng có liên quan không', levels: { 1: 'Mình chưa nói bằng chứng liên quan tới claim ở chỗ nào.', 2: 'Bằng chứng cùng chủ đề, nhưng chưa đúng nhóm người hoặc đúng điều claim nói.', 3: 'Bằng chứng nói đúng nhóm người và đúng điều claim nói.', 4: 'Bằng chứng nói đúng, và mình giải thích được vì sao đã bỏ những bằng chứng khác.' } },
@@ -108,6 +114,15 @@ export const guesses: Kind[] = [
   { id: 'burn', name: 'Cháy nắng làm người ta ăn kem', vi: '', meaning: 'Có thể có vài người như vậy. Nhưng vì sao người không cháy nắng cũng ăn kem?' },
   { id: 'third', name: 'Có điều thứ ba đứng phía sau', vi: '', meaning: 'Đúng rồi. Tháng nắng nóng, người ta vừa ăn kem nhiều hơn, vừa dễ cháy nắng hơn.' },
 ];
+/** For the three boxes of the workspace, with the numbers of its own table. shortcut: written by INQUORA, the team replaces it with its own. */
+export const suggested: Suggestion = {
+  parts: [
+    { term: 'Claim', text: 'Trong 120 học sinh được hỏi, nhóm ngủ lâu hơn thường có điểm trung bình cao hơn.' },
+    { term: 'Evidence', text: 'Nhóm ngủ trên 8 giờ có điểm trung bình 7,7. Nhóm ngủ dưới 6 giờ có điểm trung bình 6,4.' },
+    { term: 'Reasoning', text: 'Điểm tăng dần qua cả bốn nhóm giờ ngủ, nên hai điều này đi cùng nhau. Nhưng một khảo sát chưa cho biết ngủ lâu có làm điểm cao hơn hay không: bạn nào ít căng thẳng có thể vừa ngủ lâu, vừa học tốt.' },
+  ],
+  why: ['Claim chỉ nói về 120 bạn được hỏi, không nói về mọi học sinh.', 'Evidence so hai nhóm và nói rõ số nào của nhóm nào.', 'Reasoning nói cả điều số liệu cho thấy lẫn điều nó chưa cho thấy.'],
+};
 export const worked = [
   { term: 'Claim', text: 'Học sinh ngủ lâu hơn thường có kết quả học tập cao hơn.' },
   { term: 'Evidence', text: 'Một bộ số liệu cho thấy học sinh có giờ ngủ trung bình dài hơn cũng thường có điểm cao hơn.' },

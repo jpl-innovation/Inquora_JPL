@@ -4,8 +4,8 @@ import { StageProgress } from '@/components/lesson/stage-progress';
 import { Band } from '@/components/ui/band';
 import { OpenBook } from '@/components/ui/open-book';
 import { looks } from '@/components/ui/shelf';
-import { milestones, stageTwo } from '@/content/milestones';
-import { t } from '@/i18n/vi';
+import { milestones, stageTwo } from '#content/milestones';
+import { t } from '#words';
 import type { Milestone } from '@/lib/types';
 
 export const metadata: Metadata = { title: t.home.title };
@@ -37,7 +37,7 @@ export default function Home() {
         </div>
       </div>
 
-      <section aria-labelledby="stage-2" className="tone-green on-green bg-green text-white">
+      <section aria-labelledby="stage-2" className="tone-green on-green bg-(--tone) text-white">
         <div className="page pt-14 lg:pt-20">
           <h2 id="stage-2" tabIndex={-1} lang="en" className="section-title">
             {h.stage2}

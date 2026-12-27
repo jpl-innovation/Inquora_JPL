@@ -1,6 +1,6 @@
-import { rubric } from '../content/source-detective/lesson.ts';
-import { CRAAP, craap, question, sources } from '../content/source-detective/sources.ts';
-import { t } from '../i18n/vi.ts';
+import { rubric } from '#content/source-detective/lesson';
+import { CRAAP, craap, question, sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import { showDate, stamp, type Row } from './profile.ts';
 import type { Craap, Score, Slot, SourceCriterion, SourceDraft, SourceId, SourceSheet } from './types.ts';
 
@@ -73,10 +73,10 @@ export function sheetRows(s: SourceSheet): Row[] {
     { label: l.why, text: s.why },
     { label: l.doubt, text: s.doubt },
     { label: l.tradeOff, text: s.tradeOff },
-    { label: t.profile.scores, text: scores.join('\n') },
-    { label: l.firstStop, text: s.firstStop },
-    { label: l.reflection, text: s.reflection },
-    { label: t.profile.helpUsed, text: s.helpUsed },
+    { label: t.profile.scores, text: scores.join('\n'), own: true },
+    { label: l.firstStop, text: s.firstStop, own: true },
+    { label: l.reflection, text: s.reflection, own: true },
+    { label: t.profile.helpUsed, text: s.helpUsed, own: true },
   ].filter((row) => row.text.trim());
 }
 

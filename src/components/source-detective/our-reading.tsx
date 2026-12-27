@@ -1,7 +1,7 @@
 'use client';
 
-import { CRAAP, craap, sources } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { CRAAP, craap, sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import { better, readings, type Reading } from '@/lib/sheet';
 import type { SourceDraft } from '@/lib/types';
 import { toneOfSource } from './look';

@@ -5,9 +5,11 @@ import { useSearchParams } from 'next/navigation';
 import { addTransitionType, startTransition, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import type { Tone } from '@/components/art/cover';
 import { Glide } from '@/components/ui/glide';
+import { Reading } from '@/components/ui/readable';
 import { StillAsking } from '@/components/ui/still-asking';
+import { TheoryBook, type Theory } from '@/components/ui/theory-book';
 import { Opens, Turn } from '@/components/ui/turn';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import { readLesson, stepsOf, writeLesson } from '@/lib/storage';
 import type { LessonProgress, MilestoneSlug, StepId } from '@/lib/types';
@@ -65,10 +67,13 @@ export function useLesson(slug: MilestoneSlug, name: string, titles: Partial<Rec
   return { slug, title: titles[step]!, step, go, progress, note };
 }
 
-type Props = { lesson: ReturnType<typeof useLesson>; tone: Tone; done: StepId[]; children: ReactNode };
+type Props = { lesson: ReturnType<typeof useLesson>; tone: Tone; done: StepId[]; theory: Theory; children: ReactNode };
+
+const READ: StepId[] = ['video', 'concepts', 'read-report', 'read-poster'];
+const NO_BOOK: StepId[] = ['intro', 'video', 'concepts', 'case-study', 'self-assessment', 'reflection', 'save', 'finish']; // every other step is practice
 
 /** The frame of every lesson: the step tabs, the title, Back and Next. */
-export function LessonShell({ lesson: { slug, title, step, go, progress, note }, tone, done, children }: Props) {
+export function LessonShell({ lesson: { slug, title, step, go, progress, note }, tone, done, theory, children }: Props) {
   const s = t.shell;
   const steps = stepsOf(slug);
   const index = steps.indexOf(step);
@@ -112,7 +117,11 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
       </Opens>
 
       <div className="page pt-9 pb-14">
-        <Turn id={step}>{children}</Turn>
+        <Turn id={step}>
+          <Reading page={slug} texts={theory.texts} tool={READ.includes(step)}>
+            {children}
+          </Reading>
+        </Turn>
         <div className="mt-12 flex items-center justify-between gap-4">
           {index > 0 ? (
             <button type="button" className="btn btn-quiet" onClick={() => go(steps[index - 1]!)}>
@@ -139,6 +148,7 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
           )}
         </div>
       </div>
+      {!NO_BOOK.includes(step) && <TheoryBook page={slug} theory={theory} />}
     </>
   );
 }

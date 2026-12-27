@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Glide } from '@/components/ui/glide';
 import { StillAsking } from '@/components/ui/still-asking';
-import { CRAAP, craap, sources } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { CRAAP, craap, sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import type { Craap, Ratings, Score, SourceId } from '@/lib/types';
 import { toneOfSource } from './look';
 

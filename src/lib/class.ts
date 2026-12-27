@@ -1,4 +1,4 @@
-import { t } from '../i18n/vi.ts';
+import { t } from '#words';
 import { isVague, type Focus } from './question.ts';
 import type { Asks, StarterTopic } from './types.ts';
 

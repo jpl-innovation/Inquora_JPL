@@ -9,19 +9,21 @@ import { SaveBox } from '@/components/lesson/save-box';
 import { SelfCheck } from '@/components/lesson/self-check';
 import { useDraft, type DraftOf } from '@/components/lesson/use-draft';
 import { Video } from '@/components/lesson/video';
+import { MissionLink } from '@/components/mission/mission-link';
 import { SaveProblem } from '@/components/ui/save-problem';
 import type { LessonContent } from '@/content/lesson-type';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { aiWorkPrompt } from '@/lib/ai-prompt';
 import { doneWorkSteps, stepOf } from '@/lib/lesson';
+import { missionsOf } from '@/lib/missions';
 import { works } from '@/lib/save';
 import { emptyWork } from '@/lib/storage';
-import type { MilestoneSlug, WorkDraft, WorkKind } from '@/lib/types';
+import type { MilestoneSlug, LessonWork, WorkDraft } from '@/lib/types';
 import { workTitle } from '@/lib/worksheet';
-import { WorkConcepts, WorkIntro, WorkReflection } from './reading';
+import { theoryOf, WorkConcepts, WorkIntro, WorkReflection } from './reading';
 
 type Tool = (props: DraftOf<WorkDraft>) => ReactNode;
-type Props = { slug: MilestoneSlug; kind: WorkKind; name: string; tone: Tone; content: LessonContent; Case: () => ReactNode; Tool: Tool };
+type Props = { slug: MilestoneSlug; kind: LessonWork; name: string; tone: Tone; content: LessonContent; Case: () => ReactNode; Tool: Tool };
 
 /** Lessons 3 to 5: the same eight steps, with a case study and a practice tool of their own. */
 export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Props) {
@@ -35,7 +37,7 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Prop
 
   return (
     <>
-      <LessonShell lesson={lesson} tone={tone} done={doneWorkSteps(kind, progress, draft)}>
+      <LessonShell lesson={lesson} tone={tone} done={doneWorkSteps(kind, progress, draft)} theory={theoryOf(content)}>
         {step === 'intro' && <WorkIntro {...props} lesson={content} />}
         {step === 'video' && <Video video={content.video} />}
         {step === 'concepts' && <WorkConcepts concepts={content.concepts} />}
@@ -78,6 +80,7 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Prop
                 go('intro');
               }}
             />
+            <MissionLink id={missionsOf(slug)[0]!} />
           </>
         )}
       </LessonShell>
@@ -89,7 +92,7 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Prop
 /** The tool of a lesson on its own, with a self-check that can be skipped. */
 export function WorkExercise({ kind, tone, start, content, Tool }: Pick<Props, 'kind' | 'tone' | 'content' | 'Tool'> & { start: string }) {
   return (
-    <ExercisePage work={works[kind]} title={content.titles.simulation} tone={tone} label={(draft) => workTitle(kind, draft)} fresh={emptyWork} start={start}>
+    <ExercisePage work={works[kind]} title={content.titles.simulation} tone={tone} theory={theoryOf(content)} label={(draft) => workTitle(kind, draft)} fresh={emptyWork} start={start}>
       {(props) => (
         <>
           <Tool {...props} />

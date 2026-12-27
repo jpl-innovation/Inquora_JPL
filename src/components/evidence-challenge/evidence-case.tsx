@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { Chart } from '@/components/worksheet/chart';
-import { guesses, months, worked } from '@/content/evidence-challenge/lesson';
-import { t } from '@/i18n/vi';
+import { guesses, months, worked } from '#content/evidence-challenge/lesson';
+import { t } from '#words';
 
 const bars = (key: 'ice' | 'burn' | 'sun') => months.map((month) => ({ name: month.name, value: month[key], n: 1 }));
 

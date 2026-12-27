@@ -5,7 +5,7 @@ import type { DraftOf } from '@/components/lesson/use-draft';
 import { Band } from '@/components/ui/band';
 import { Gaps } from '@/components/ui/gaps';
 import { SaveProblem } from '@/components/ui/save-problem';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import { save as keep, type Work } from '@/lib/save';
 import type { SavedOutput, WriteProblem } from '@/lib/types';

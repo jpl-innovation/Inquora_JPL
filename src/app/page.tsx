@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { ClassScene, Trio } from '@/components/art/students';
 import { LandingDemo } from '@/components/question-builder/landing-demo';
 import { Shelf } from '@/components/ui/shelf';
-import { milestones } from '@/content/milestones';
-import { example, rubric } from '@/content/question-builder/lesson';
-import { t } from '@/i18n/vi';
+import { milestones } from '#content/milestones';
+import { example, rubric } from '#content/question-builder/lesson';
+import { t } from '#words';
 
 const LESSON = '/milestones/question-builder/';
 

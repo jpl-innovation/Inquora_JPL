@@ -1,10 +1,10 @@
 /* The notebook look: flat colour, a cover, and the white name label with cut-in corners. */
-.tone-yellow { --tone: var(--color-yellow); --on: var(--color-ink); --ring: var(--color-ink); }
-.tone-green { --tone: var(--color-green); --on: #fff; --hook: var(--color-yellow); }
-.tone-coral { --tone: var(--color-coral); --on: var(--color-ink); --hook: #fff; }
-.tone-sky { --tone: var(--color-sky); --on: var(--color-ink); }
-.tone-ink { --tone: var(--color-ink); --on: #fff; --head: var(--color-yellow); }
-.tone-mint { --tone: var(--color-mint); --on: var(--color-ink); }
+.tone-yellow { --tone: var(--field-yellow); --on: var(--color-ink); --ring: var(--color-ink); }
+.tone-green { --tone: var(--field-green); --on: #fff; --hook: var(--color-yellow); }
+.tone-coral { --tone: var(--field-coral); --on: var(--color-ink); --hook: #fff; }
+.tone-sky { --tone: var(--field-sky); --on: var(--color-ink); }
+.tone-ink { --tone: var(--field-ink); --on: #fff; --head: var(--color-yellow); }
+.tone-mint { --tone: var(--field-mint); --on: var(--color-ink); }
 
 /* the name label's cut-in corners, used for every panel */
 .cut {
@@ -39,22 +39,22 @@
   min-height: 44px;
   padding: 16px;
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-sheet);
   box-shadow: inset 0 0 0 1.5px var(--color-line);
   color: var(--color-ink);
   line-height: 1.4;
 }
 @media (hover: hover) {
-  label.tile:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-green); }
+  label.tile:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf); }
 }
 
 /* the menu takes the colour of the band under it */
-body:has([data-band="yellow"]) > header { background: var(--color-yellow); }
-body:has([data-band="coral"]) > header { background: var(--color-coral); }
-body:has([data-band="sky"]) > header { background: var(--color-sky); }
-body:has([data-band="mint"]) > header { background: var(--color-mint); }
-body:has([data-band="ink"]) > header { --on: #fff; background: var(--color-ink); color: #fff; }
-body:has([data-band="green"]) > header { --on: #fff; background: var(--color-green); color: #fff; }
+body:has([data-band="yellow"]) > header { background: var(--field-yellow); }
+body:has([data-band="coral"]) > header { background: var(--field-coral); }
+body:has([data-band="sky"]) > header { background: var(--field-sky); }
+body:has([data-band="mint"]) > header { background: var(--field-mint); }
+body:has([data-band="ink"]) > header { --on: #fff; background: var(--field-ink); color: #fff; }
+body:has([data-band="green"]) > header { --on: #fff; background: var(--field-green); color: #fff; }
 
 .band {
   background: var(--tone);
@@ -149,7 +149,6 @@ body:has([data-band="green"]) > header { --on: #fff; background: var(--color-gre
   padding-top: 5px;
   font-size: clamp(0.8125rem, 5.6cqi, 1rem);
   line-height: 1.3;
-  white-space: nowrap;
 }
 
 /* a row of notebooks */
@@ -302,7 +301,7 @@ body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
   gap: 8px;
   min-height: 54px;
   padding: 8px 6px;
-  --tab: #fff3ad;
+  --tab: var(--tab-yellow);
 }
 .tab::before {
   content: "";
@@ -322,7 +321,7 @@ body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
   .tab { justify-content: flex-start; padding-inline: 12px; }
 }
 @media (hover: hover) {
-  .tab:not([aria-current]):hover { --tab: #fff; }
+  .tab:not([aria-current]):hover { --tab: var(--color-sheet); }
 }
 
 /* saved work: one notebook for every question */

@@ -3,6 +3,8 @@ import { textOf } from './record.ts';
 import { isSheetSaved, sheetGaps, toSheet, toSourcesAgain, type SheetGap } from './sheet.ts';
 import * as storage from './storage.ts';
 import type { ExerciseId, InquiryProfile, MilestoneSlug, QuestionDraft, SavedOutput, Slot, SourceDraft, SourceSheet, WorkDraft, WorkKind, Worksheet, WriteProblem, WriteResult } from './types.ts';
+import { missions } from './missions/index.ts';
+import { MISSIONS, type MissionId } from './missions/ids.ts';
 import { isWorkSaved, toWorkAgain, toWorksheet, workGaps } from './worksheet.ts';
 
 /** What one lesson makes: how its draft is kept, what it still needs, and how it becomes a saved record. */
@@ -37,6 +39,7 @@ export const works = {
   'citation-record': worksheet('citation-record', 'citation-clinic', 'citation-builder'),
   'knowledge-brief': worksheet('knowledge-brief', 'knowledge-brief', 'brief-editor'),
   'research-project': worksheet('research-project', 'research-report', 'research-project'), // always in the `exercise` slot: both pathways share it
+  ...(Object.fromEntries(MISSIONS.map((id) => [id, worksheet(id, missions[id].lesson, id)])) as Record<MissionId, Work<WorkDraft, Worksheet, string>>),
 };
 
 type Outcome<R> = { ok: true; record: R } | { ok: false; why: WriteProblem };
@@ -76,9 +79,9 @@ function follow<D, R extends SavedOutput, G extends string>(work: Work<D, R, G>,
   return true;
 }
 
-/** Puts a saved project back on the desk. False when that would lose newer work that is not saved yet. */
-export function openProject(record: Worksheet, anyway = false): boolean {
-  const work = works['research-project'];
+/** Puts a saved project or mission back on the desk. False when that would lose newer work that is not saved yet. */
+export function openAgain(record: Worksheet, anyway = false): boolean {
+  const work = works[record.kind];
   const { savedId } = storage.readExercise(work.exercise);
   const draft = work.read('exercise').value;
   const now = findSaved(work, savedId);

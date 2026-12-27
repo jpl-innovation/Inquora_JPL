@@ -1,0 +1,152 @@
+import type { Mission } from '../../lib/missions/type.ts';
+
+const mission: Mission = {
+  lesson: 'research-poster',
+  tone: 'yellow',
+  art: 'poster',
+  minutes: '10-15',
+  real: false,
+  note: 'The report and all the numbers here are made up for practice. No students were really surveyed. Linh, Khoi and An are made-up characters.',
+  stages: [
+    {
+      id: 'report-stage',
+      name: 'Report',
+      title: 'Read the report before making the poster',
+      say: { who: 'linh', text: 'We have a report and an empty poster. A poster is not a copy of the report, it keeps only the main ideas. Read the report first.' },
+      blocks: [
+        {
+          type: 'read',
+          id: 'report',
+          title: 'Short report (made-up data)',
+          rows: [
+            ['Background', 'Phones are a normal part of students’ evenings. Question: how is time on the phone before sleep related to how long and how well high school students sleep?'],
+            ['Methods', 'An anonymous survey of 120 students in grades 10 to 12, 40 [[drawn at random|random]] from each grade. The form had 8 questions and was handed out in homeroom. Students reported their phone time and hours of sleep and rated their sleep quality. Three groups: under 30 minutes (30 students), 30 to 60 minutes (42), over 60 minutes (48).'],
+            ['Results', 'The three groups slept 7.4, 6.8 and 5.9 hours on [[average|mean]]. Poor sleep: 20% (6/30), 35.7% (15/42), 62.5% (30/48). Main activity before sleep: social media 45%, videos 30%, messaging 15%, study 10%. Some students said they like dark mode.'],
+            ['Discussion', 'Longer phone use goes with less sleep. But the data is [[self-reported|self-report]] and was [[collected once|cross-sectional]], so it cannot prove that phones cause poor sleep. School pressure may also play a part.'],
+          ],
+          source: 'Made-up data, written for practice',
+        },
+        {
+          type: 'ask',
+          id: 'reader',
+          question: 'Someone stands two metres from the poster with one minute. What do they need most?',
+          options: [
+            { id: 'full', text: 'The whole report printed small, so no detail is missing.', why: 'Small, dense text cannot be read from that far, and a minute is not enough to find the main point.' },
+            { id: 'main', text: 'The question, the method in brief, the main results and the limits.', right: true, why: 'Those four tell the reader what you asked, how far to trust it and what you saw.', then: 'Yes, so the poster gets five places: question, method, results, conclusion and limitation. On to the cards.' },
+            { id: 'pretty', text: 'Lots of pictures and colour, with the numbers on a separate handout.', why: 'Nice pictures draw people in, but without results they leave not knowing what you found.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pick-stage',
+      name: 'Cards',
+      title: 'What earns a place on the poster?',
+      say: { who: 'khoi', text: 'I cut the report into 15 cards. The poster has only 8 places. Choose 8 cards, put each in the right box and leave the rest out.' },
+      blocks: [
+        {
+          type: 'read',
+          id: 'numbers',
+          table: {
+            caption: 'Results by group (made-up data)',
+            head: ['Phone time before sleep', 'Students', 'Average hours of sleep', 'Poor sleep'],
+            rows: [
+              ['Under 30 minutes', '30', '7.4', '6 students, 20%'],
+              ['30 to 60 minutes', '42', '6.8', '15 students, 35.7%'],
+              ['Over 60 minutes', '48', '5.9', '30 students, 62.5%'],
+            ],
+          },
+        },
+        {
+          type: 'sort',
+          id: 'poster',
+          title: 'Put the cards on the poster',
+          text: 'Each box takes only the number of cards shown. Cards you do not choose go to “Leave out”.',
+          kinds: [
+            { id: 'question', name: 'Research question', vi: 'what was asked', room: 1 },
+            { id: 'methods', name: 'Methods', vi: 'how it was done', room: 2 },
+            { id: 'findings', name: 'Key findings', vi: 'what was seen', room: 3 },
+            { id: 'conclusion', name: 'Conclusion', vi: 'the take-home', room: 1 },
+            { id: 'limit', name: 'Limitation', vi: 'what to be careful about', room: 1 },
+          ],
+          cards: [
+            { id: 'cause', short: 'Phones cause lost sleep', text: 'Phones are the cause of lost sleep.', answer: [''], why: 'A quick reader will remember exactly this line, and a one-time survey cannot prove a [[cause|causation]].' },
+            { id: 'self', short: 'Limitation', text: 'Self-reported data, cause and effect not proven.', answer: ['limit'], why: 'This one line stops viewers trusting the result more than they should.' },
+            { id: 'dark', short: 'Dark mode', text: 'Some students like dark mode.', answer: [''], why: 'It does not answer the research question, and a viewer learns nothing about sleep from it.' },
+            { id: 'poor', short: 'Share with poor sleep', text: 'Poor sleep in the three groups: 20%, 35.7%, 62.5%.', answer: ['findings'], why: 'Three rising numbers answer the sleep quality part directly and can be seen from a distance.' },
+            { id: 'social', short: 'Social media 45%', text: 'Social media is the main activity before sleep for 45% of students.', answer: [''], why: 'The number is right, but the question is about phone time and sleep. It pulls the eye somewhere else.' },
+            { id: 'conclude', short: 'Conclusion', text: 'Longer phone time is linked with worse sleep.', answer: ['conclusion'], why: 'This is what the viewer takes home, and it says only “linked”, as far as the evidence goes.' },
+            { id: 'gap', short: '1.5 hours apart', text: 'The over-60 group slept 1.5 hours less than the under-30 group.', answer: ['findings'], why: 'One clear gap is something a person standing back will remember.' },
+            { id: 'eight', short: '8-question form', text: 'The survey had 8 questions.', answer: [''], why: 'The number of questions does not help anyone understand the result, and it takes space from the sample or the measure.' },
+            { id: 'hours', short: 'Average sleep', text: 'Average sleep was 7.4, 6.8 and 5.9 hours as phone time rose.', answer: ['findings'], why: 'This answers the sleep length part of the question directly.' },
+            { id: 'sample', short: 'Sample', text: '120 students in grades 10 to 12, 40 drawn at random from each grade.', answer: ['methods'], why: 'A viewer needs to know how many were asked, who and how they were chosen, to decide how far to trust it.' },
+            { id: 'period', short: 'When it was handed out', text: 'The form was handed out in homeroom.', answer: [''], why: 'A viewer does not need the hand-out time to understand the results. It stays in the report.' },
+            { id: 'how', short: 'How it was measured', text: 'Anonymous survey, self-reported, three groups by phone time.', answer: ['methods'], why: 'A viewer needs to know where the numbers come from and what the three groups are.' },
+            { id: 'familiar', short: 'Phones are normal', text: 'Phones are a normal part of the evening.', answer: [''], why: 'This is background everyone knows. A viewer learns nothing from it.' },
+            { id: 'ask', short: 'Research question', text: 'How is time on the phone related to high school students’ sleep?', answer: ['question'], why: 'A viewer needs the question first to know what the numbers answer.' },
+            { id: 'everyone', short: '62.5% sleep poorly', text: '62.5% of the students asked sleep poorly.', answer: [''], why: 'This is false: 62.5% belongs only to the over-60 group. Someone at a distance has no report to check it against.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'words-stage',
+      name: 'Main words',
+      title: 'What line will a passer-by remember?',
+      say: { who: 'an', text: 'The poster needs a very short results headline in the middle and one take-home sentence at the end. Write them in your own words.' },
+      blocks: [
+        {
+          type: 'write',
+          id: 'headline',
+          label: 'Results headline (the biggest words)',
+          hint: 'Short enough to read from two metres. At most 12 words.',
+          tips: ['Which two things go together?', 'Is there a word you can drop without losing the meaning?'],
+          rows: 2,
+          max: 160,
+          rules: [
+            { rule: 'cause', say: 'You used “{word}”. This survey only saw two things going together.' },
+            { rule: 'like', re: '^\\s*(?:\\S+\\s+){12}\\S', say: 'The headline is longer than 12 words. A passer-by only has time for one short line.' },
+          ],
+          good: 'Short, with no claim about a cause. Read it from across the room to see if it is clear.',
+          sample: { text: 'Longer phone use before sleep goes with less sleep', why: 'It says which two things go together and in which direction, not that one brings about the other.' },
+        },
+        {
+          type: 'write',
+          id: 'takehome',
+          label: 'The take-home sentence',
+          hint: 'One or two sentences, at most 40 words.',
+          tips: ['Does it answer the research question?', 'Which group are the results about?', 'Does any word claim a cause?'],
+          max: 300,
+          rules: [
+            { rule: 'cause', say: 'You used “{word}”. That word claims a cause, which a one-time survey cannot show.' },
+            { rule: 'like', re: 'proves?\\b|proven', say: '“{word}” is too strong for a survey.' },
+            { rule: 'like', re: 'all students|everyone|everybody', say: '“{word}” is wider than the 120 students asked.' },
+            { rule: 'like', re: '^\\s*(?:\\S+\\s+){40}\\S', say: 'This is longer than 40 words. Drop details that are already in other boxes.' },
+            { rule: 'short', least: 8, say: 'Only {word} words. A viewer needs to know who this is about and which two things go together.' },
+          ],
+          good: 'Tight and no stronger than the evidence. Read it aloud to see if a friend gets it at once.',
+          sample: {
+            text: 'Among the 120 students asked, those who used their phones longer before sleep tended to sleep less and more often slept poorly.',
+            why: 'It answers the question, names the group and stops at “tended to”.',
+          },
+          self: ['It answers the research question', 'It claims no cause', 'It is short'],
+        },
+      ],
+    },
+  ],
+  piece: {
+    title: 'My poster content',
+    name: { of: 'headline' },
+    rows: [
+      { label: 'Results headline', of: ['headline'] },
+      { label: 'My take-home sentence', of: ['takehome'] },
+      { label: 'Research question', of: ['poster/question'] },
+      { label: 'Methods', of: ['poster/methods'] },
+      { label: 'Key findings', of: ['poster/findings'] },
+      { label: 'Conclusion', of: ['poster/conclusion'] },
+      { label: 'Limitation', of: ['poster/limit'] },
+    ],
+  },
+  close: 'A poster does not copy the report. It keeps what a viewer needs to understand it correctly.',
+};
+export default mission;

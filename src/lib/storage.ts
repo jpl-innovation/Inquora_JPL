@@ -1,6 +1,7 @@
-// The only file that touches localStorage. Swap this one for a database later.
+// The only file that touches the student's work in localStorage (the look is in theme.ts). Swap this one for a database later.
+import { MISSIONS } from './missions/ids.ts';
 import type {
-  Choice, ExerciseId, ExerciseProgress, Feedback, Fields, InquiryProfile, LessonProgress, LessonStep, MilestoneSlug, Path, PathSlug, QuestionDraft, Ratings, ReadResult, SavedOutput, Score,
+  Choice, ExerciseId, ExerciseProgress, Feedback, Fields, Hair, Highlight, InquiryProfile, LessonProgress, LessonStep, Me, MilestoneSlug, Path, PathSlug, QuestionDraft, Ratings, ReadResult, SavedOutput, Score, Shirt,
   Slot, SourceDraft, SourceId, SourceSheet, StepId, Version, WorkDraft, WorkKind, Worksheet, WriteResult,
 } from './types.ts';
 
@@ -13,6 +14,8 @@ const PATHS: Record<PathSlug, StepId[]> = {
   'research-report': ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'],
   'research-poster': ['read-poster', 'findings', 'chart', 'design', 'present', 'finish'],
 };
+export const SLUGS: MilestoneSlug[] = ['question-builder', 'source-detective', 'evidence-challenge', 'citation-clinic', 'knowledge-brief', 'research-report', 'research-poster'];
+const EXERCISES: ExerciseId[] = ['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor', 'research-project', ...MISSIONS];
 export const stepsOf = (slug: MilestoneSlug): StepId[] => (slug in PATHS ? PATHS[slug as PathSlug] : STEPS);
 
 export const emptyDraft = (): QuestionDraft => ({
@@ -143,7 +146,7 @@ function toWork(data: unknown): WorkDraft | null {
     scores: only(data.scores, isScore), reflection: isText(data.reflection) ? data.reflection : '', helpUsed: isText(data.helpUsed) ? data.helpUsed : '',
   };
 }
-const WORKS: WorkKind[] = ['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'];
+const WORKS: WorkKind[] = ['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project', ...MISSIONS];
 export const isWorkKind = (x: unknown): x is WorkKind => WORKS.includes(x as WorkKind);
 function toWorksheet(data: Raw): Worksheet | null {
   const work = toWork(data);
@@ -156,6 +159,8 @@ export function toFeedback(x: unknown): Feedback | null {
   return { from: isText(x.from) ? x.from : '', at: isText(x.at) && !Number.isNaN(Date.parse(x.at)) ? x.at : new Date().toISOString(), scores: only(x.scores, isScore), good: x.good, ask: x.ask };
 }
 const toVersion = (x: unknown): Version | null => (isObject(x) && isText(x.at) && isText(x.text) ? { at: x.at, text: x.text } : null);
+const toHighlight = (x: unknown): Highlight | null =>
+  isObject(x) && isText(x.block) && isText(x.quote) && x.quote !== '' && typeof x.nth === 'number' ? { block: x.block, lang: x.lang === 'en' ? 'en' : 'vi', quote: x.quote, nth: x.nth } : null;
 const listOf = <T>(parse: (x: unknown) => T | null) => (data: unknown) => (Array.isArray(data) ? data.map(parse).filter((x) => x !== null) : null);
 
 function toSaved(data: unknown): SavedOutput | null {
@@ -199,6 +204,12 @@ function toLesson(data: unknown, steps: StepId[]): LessonProgress | null {
   };
 }
 
+export const HAIRS: Hair[] = ['short', 'linh', 'khoi', 'an'];
+export const SHIRTS: Shirt[] = ['coral', 'sky', 'yellow', 'green', 'mint'];
+export const nobody = (): Me => ({ name: '', hair: 'short', shirt: 'coral' });
+const toMe = (data: unknown): Me | null =>
+  isObject(data) ? { name: isText(data.name) ? data.name.slice(0, 40) : '', hair: HAIRS.find((x) => x === data.hair) ?? 'short', shirt: SHIRTS.find((x) => x === data.shirt) ?? 'coral' } : null;
+
 const toExercise = (data: unknown): ExerciseProgress | null =>
   isObject(data) ? { savedId: isText(data.savedId) ? data.savedId : null, finishedAt: isText(data.finishedAt) ? data.finishedAt : null } : null;
 
@@ -219,11 +230,41 @@ export const readVersions = (id: string) => readOr(`versions:${id}`, listOf(toVe
 /** Newest first. shortcut: ten versions are kept, raise it if students ask for older ones. */
 export const keepVersion = (id: string, version: Version) => write(`versions:${id}`, [version, ...readVersions(id)].slice(0, 10));
 
+export const readHighlights = (page: MilestoneSlug) => readOr(`highlights:${page}`, listOf(toHighlight), () => []).value;
+export const writeHighlights = (page: MilestoneSlug, all: Highlight[]) => write(`highlights:${page}`, all);
+/** As it is kept, so that a page can tell whether it changed. */
+export function rawHighlights(page: MilestoneSlug): string {
+  try {
+    return localStorage.getItem(`${PREFIX}highlights:${page}`) ?? '';
+  } catch {
+    return '';
+  }
+}
+export function toHighlights(raw: string): Highlight[] {
+  try {
+    return listOf(toHighlight)(JSON.parse(raw).data) ?? [];
+  } catch {
+    return []; // nothing yet, or damaged: readHighlights puts that aside before anything is written over it
+  }
+}
+
 export const readLesson = (slug: MilestoneSlug) => readOr(`progress:lesson:${slug}`, (data) => toLesson(data, stepsOf(slug)), () => emptyLesson(stepsOf(slug))).value;
 export const writeLesson = (slug: MilestoneSlug, progress: LessonProgress) => write(`progress:lesson:${slug}`, progress);
 
 export const readExercise = (id: ExerciseId) => readOr(`progress:exercise:${id}`, toExercise, emptyExercise).value;
 export const writeExercise = (id: ExerciseId, progress: ExerciseProgress) => write(`progress:exercise:${id}`, progress);
+
+export const readMe = () => readOr('me', toMe, nobody).value;
+export const writeMe = (me: Me) => write('me', me);
+/** Takes everything of the student out of this browser. The look of the site stays. */
+export function eraseAll(): WriteResult {
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith(PREFIX) && key !== `${PREFIX}theme`) localStorage.removeItem(key);
+    return { ok: true };
+  } catch {
+    return { ok: false, why: 'blocked' };
+  }
+}
 
 export const readSaved = (id: string) => read(SAVED + id, toSaved);
 export const writeSaved = (record: SavedOutput) => write(SAVED + record.id, record);
@@ -247,4 +288,69 @@ export function listSaved(): { records: SavedOutput[]; damaged: number; blocked:
   } catch {
     return { records: [], damaged: 0, blocked: true };
   }
+}
+
+// ---- carrying work to another browser (backup.ts decides what goes in) ----
+
+/** Which reader understands an item, by its name. Null for anything that is not a student's work. */
+function readerOf(key: string): ((data: unknown) => unknown) | null {
+  if (key === 'me') return toMe;
+  const [kind = '', a = '', b = '', ...rest] = key.split(':');
+  if (rest.length || !/^[\w-]{1,80}$/.test(b || a)) return null;
+  const isSlot = b === 'lesson' || b === 'exercise';
+  if (kind === 'draft' && isSlot) return a === 'question' ? toDraft : a === 'sources' ? toSources : isWorkKind(a) ? toWork : null;
+  if (kind === 'progress' && a === 'lesson') return SLUGS.includes(b as MilestoneSlug) ? (data) => toLesson(data, stepsOf(b as MilestoneSlug)) : null;
+  if (kind === 'progress' && a === 'exercise') return EXERCISES.includes(b as ExerciseId) ? toExercise : null;
+  if (b) return null;
+  if (kind === 'saved') return (data) => (isObject(data) && data.id === a ? toSaved(data) : null);
+  if (kind === 'highlights') return SLUGS.includes(a as MilestoneSlug) ? listOf(toHighlight) : null;
+  return kind === 'feedback' ? listOf(toFeedback) : kind === 'versions' ? listOf(toVersion) : null;
+}
+
+/** One item of a file, checked the same way as an item of this browser. */
+export function readItem(key: string, raw: unknown): unknown {
+  const reader = readerOf(key);
+  return reader && isObject(raw) && raw.v === VERSION ? reader(raw.data) : null;
+}
+
+/** Everything the student has here, as it is kept. Copies of damaged work and settings stay behind. */
+export function allItems(): Record<string, unknown> | null {
+  try {
+    const all: Record<string, unknown> = {};
+    for (const name of Object.keys(localStorage)) {
+      const key = name.startsWith(PREFIX) ? name.slice(PREFIX.length) : '';
+      if (!readerOf(key)) continue;
+      try {
+        all[key] = JSON.parse(localStorage.getItem(name)!);
+      } catch {
+        // damaged: another browser could not read it either
+      }
+    }
+    return all;
+  } catch {
+    return null;
+  }
+}
+
+/** Writes all of it, or none of it: when there is no room left, everything goes back to how it was. */
+export function writeAll(items: Map<string, unknown>): WriteResult {
+  const before = new Map<string, string | null>();
+  for (const [key, data] of items) {
+    let result: WriteResult;
+    try {
+      before.set(key, localStorage.getItem(PREFIX + key));
+      result = write(key, data);
+    } catch {
+      result = { ok: false, why: 'blocked' };
+    }
+    if (result.ok) continue;
+    try {
+      for (const name of before.keys()) localStorage.removeItem(PREFIX + name); // first make room again
+      for (const [name, raw] of before) if (raw !== null) localStorage.setItem(PREFIX + name, raw);
+    } catch {
+      // blocked: nothing was written either
+    }
+    return result;
+  }
+  return { ok: true };
 }

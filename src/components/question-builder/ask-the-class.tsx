@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { classes, readyCount } from '@/lib/class';
 import { drawQuestion, levelOf, type Level } from '@/lib/draw-question';
 import { plain, type Piece } from '@/lib/question';

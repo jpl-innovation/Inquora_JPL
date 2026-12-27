@@ -3,8 +3,9 @@
 import { useState, type ReactNode } from 'react';
 import type { Tone } from '@/components/art/cover';
 import { Band } from '@/components/ui/band';
+import { TheoryBook, type Theory } from '@/components/ui/theory-book';
 import { SaveProblem } from '@/components/ui/save-problem';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import type { Work } from '@/lib/save';
 import { readExercise, writeExercise } from '@/lib/storage';
@@ -16,6 +17,7 @@ type Props<D, R extends SavedOutput, G extends string> = {
   work: Work<D, R, G>;
   title: string;
   tone: Tone;
+  theory: Theory;
   label: (draft: D) => string;
   fresh: (draft: D) => D;
   start: string; // the part a new round begins at
@@ -23,7 +25,7 @@ type Props<D, R extends SavedOutput, G extends string> = {
 };
 
 /** A lesson's exercise on its own, with its own draft and progress. */
-export function ExercisePage<D, R extends SavedOutput, G extends string>({ work, title, tone, label, fresh, start, children }: Props<D, R, G>) {
+export function ExercisePage<D, R extends SavedOutput, G extends string>({ work, title, tone, theory, label, fresh, start, children }: Props<D, R, G>) {
   const { draft, update, replace, problem, retry } = useDraft(work, 'exercise');
   const [progress, setProgress] = useState(() => readExercise(work.exercise));
   function note(next: ExerciseProgress) {
@@ -60,6 +62,7 @@ export function ExercisePage<D, R extends SavedOutput, G extends string>({ work,
           />
         </section>
       </div>
+      <TheoryBook page={work.lesson} theory={theory} />
       <SaveProblem why={problem} onRetry={retry} />
     </>
   );

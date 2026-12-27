@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { show, ticks, type Bar, type Point } from '@/lib/data';
 
 type Common = { x: string; y: string; plain?: boolean };
@@ -62,7 +62,7 @@ export function Chart({ x, y, points, bars, plain }: Props) {
           </text>
         ))}
         {points?.map(([a, b], i) => (
-          <g key={i} className="mark-hit" onPointerEnter={() => setTip(`${show(a, 2)} và ${show(b, 2)}`)}>
+          <g key={i} className="mark-hit" onPointerEnter={() => setTip(`${show(a, 2)} ${t.and} ${show(b, 2)}`)}>
             <circle cx={px(a)} cy={py(b)} r="14" fill="transparent" />
             <circle cx={px(a)} cy={py(b)} r="6.5" className="dot" />
           </g>
@@ -94,7 +94,7 @@ export function Chart({ x, y, points, bars, plain }: Props) {
       {!plain && (
         <details className="no-print">
           <summary className="link">{c.table}</summary>
-          <div className="max-h-72 overflow-auto" tabIndex={0} role="region" aria-label={c.table}>
+          <div className="max-h-72 overflow-auto" tabIndex={0} role="region" aria-label={`${c.table}: ${y}`}>
             <table className="numbers">
               <thead>
                 <tr>

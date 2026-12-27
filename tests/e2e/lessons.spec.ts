@@ -9,6 +9,8 @@ const save = (page: Page) => page.getByRole('button', { name: 'Lưu vào My Rese
 /** Scores the work, writes one line about it, saves, and finds it in My Research. */
 async function wrapUp(page: Page, kind: string, shown: string) {
   await next(page);
+  await expect(page).toHaveURL(/step=self-assessment/);
+  await expect(page.locator('main h1')).toBeFocused(); // the step before it is gone
   for (const group of await page.getByRole('group').filter({ has: page.getByRole('radio') }).all()) await group.getByRole('radio').nth(2).check();
   await next(page);
   await page.locator('#reflection').fill('Lần tới mình sẽ kiểm tra kỹ hơn.');
@@ -139,8 +141,9 @@ for (const [slug, kind] of [['evidence-challenge', 'Evidence-based Argument'], [
 }
 
 test('the practice library filters by skill, and finds words without accents', async ({ page }) => {
+  test.setTimeout(120_000); // it opens all 29 pages
   await page.goto('/simulation/');
-  await expect(page.getByText('16 bài thực hành')).toBeVisible();
+  await expect(page.getByText('29 bài thực hành')).toBeVisible();
   await choose(page, 'skill', 'Viết và trích dẫn');
   await expect(page.getByRole('link', { name: /Citation Builder/ }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Topic Narrowing Tree/ })).toHaveCount(0);
@@ -150,9 +153,9 @@ test('the practice library filters by skill, and finds words without accents', a
   await page.getByLabel('Tìm bài thực hành').fill('zzz');
   await expect(page.getByText('Không có bài nào khớp.')).toBeVisible();
   await page.getByRole('button', { name: 'Xem lại tất cả' }).click();
-  await expect(page.getByText('16 bài thực hành')).toBeVisible();
+  await expect(page.getByText('29 bài thực hành')).toBeVisible();
   const links = await page.locator('main a').evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).search))]);
-  expect(links).toHaveLength(16);
+  expect(links).toHaveLength(29);
   for (const url of links) {
     await page.goto(url);
     await expect(page.locator('h1')).toBeVisible();

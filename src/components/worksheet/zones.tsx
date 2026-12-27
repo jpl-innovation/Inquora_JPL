@@ -2,7 +2,7 @@
 
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import type { Kind } from '@/content/lesson-type';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 
 /** Drags a card with a mouse or a pen onto an element marked `data-zone`. Fingers scroll the page, and use the choices on the card instead. */
 export function useDrag(onDrop: (id: string, zone: string, before: string | null) => void) {

@@ -5,18 +5,20 @@ import { StillAsking } from '@/components/ui/still-asking';
 import { Note } from '@/components/worksheet/note';
 import { write } from '@/components/worksheet/reading';
 import { Part, WriteArea } from '@/components/worksheet/write-area';
-import { findings } from '@/content/knowledge-brief/lesson';
-import { sources } from '@/content/source-detective/sources';
-import { feasible, methods } from '@/content/stage-two/guide';
-import { sampleData, sampleNames } from '@/content/stage-two/sample';
-import { t } from '@/i18n/vi';
+import { findings } from '#content/knowledge-brief/lesson';
+import { sources } from '#content/source-detective/sources';
+import { feasible, methods } from '#content/stage-two/guide';
+import { sampleData, sampleNames } from '#content/stage-two/sample';
+import { t } from '#words';
 import { plain, reference, sortRefs } from '@/lib/citation';
 import { correlation, pattern, show, summary, toNumber, toPoints, toRows } from '@/lib/data';
 import { goToPart } from '@/lib/focus';
-import { causeWord } from '@/lib/hints';
+import { missions } from '@/lib/missions';
+import { focusName, topicName } from '@/lib/missions/tree';
+import { reportRemarks } from '@/lib/report-check';
 import { columnNames, firstVersion, rowsOf, sections, setRows, studyFields, type Section } from '@/lib/project';
 import { listSaved } from '@/lib/storage';
-import type { Fields, SourceId } from '@/lib/types';
+import type { Fields, Lang, SourceId } from '@/lib/types';
 import type { ToolProps } from './path-frame';
 import { ProjectChart } from './project-chart';
 import { ReportPaper } from './report-paper';
@@ -26,28 +28,37 @@ const p = t.project;
 /** From a topic to a question the student can really answer. */
 export function Ask(props: ToolProps) {
   const { draft, update } = props;
-  const [saved] = useState(() => listSaved().records.flatMap((r) => (r.kind === 'inquiry-profile' ? [r] : [])));
+  // From the lesson, and from The Question Builder mission.
+  const [saved] = useState(() =>
+    listSaved().records.flatMap<{ id: string; lang?: Lang } & Record<'topic' | 'problem' | 'population' | 'context' | 'question', string>>((r) => {
+      if (r.kind === 'inquiry-profile') return [{ id: r.id, lang: r.lang, topic: r.path[0].name[t.lang], problem: r.issue, population: r.population, context: r.context, question: r.question }];
+      if (r.kind !== 'question-mission') return [];
+      const tree = missions['question-mission'].stages[0]!.blocks[0]!;
+      if (tree.type !== 'tree' || !r.texts.question?.trim()) return [];
+      return [{ id: r.id, topic: topicName(r, tree), problem: focusName(r, tree, 'what'), population: focusName(r, tree, 'who'), context: focusName(r, tree, 'when'), question: r.texts.question }];
+    }),
+  );
   return (
     <>
       {saved.length > 0 && (
         <details className="mb-8">
           <summary className="link">{p.useSaved}</summary>
           <ul className="mt-2 grid gap-3 md:grid-cols-2">
-            {saved.map((r) => (
-              <li key={r.id} className="judge">
-                <p lang={r.lang} className="font-semibold wrap-anywhere">
-                  {r.question}
+            {saved.map(({ id, lang, ...said }) => (
+              <li key={id} className="judge">
+                <p lang={lang} className="font-semibold wrap-anywhere">
+                  {said.question}
                 </p>
                 <button
                   type="button"
                   className="link"
                   onClick={() => {
-                    update({ texts: { ...draft.texts, topic: r.path[0].name.vi, problem: r.issue, population: r.population, context: r.context, question: r.question } });
+                    update({ texts: { ...draft.texts, ...said } });
                     goToPart('question');
                   }}
                 >
                   {p.useThis}
-                  <span className="sr-only">: {r.question}</span>
+                  <span className="sr-only">: {said.question}</span>
                 </button>
               </li>
             ))}
@@ -364,16 +375,17 @@ export function Write(props: ToolProps) {
   });
   const text = (id: Section) => draft.texts[`r:${id}`]?.trim() ?? '';
   const ready = Object.fromEntries(sections.flatMap((id) => (text(id) ? [] : [[`r:${id}`, firstVersion(draft, id)]])).filter(([, x]) => x));
-  const cause = causeWord(text('results'));
+  const remarks = reportRemarks(draft);
+  const toRead = remarks.filter((r) => r.kind !== 'empty');
   const unused = refs.filter((ref) => !text('references').includes(ref));
   return (
-    <div className="grid grid-cols-1 items-start gap-x-14 gap-y-10 lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="report-editor grid grid-cols-1 items-start gap-x-14 gap-y-10 lg:grid-cols-[17rem_minmax(0,1fr)]">
       <nav aria-label={p.preview} className="lg:sticky lg:top-6">
         <ul className="grid max-lg:grid-cols-2">
           {sections.map((id) => (
             <li key={id} className="flex min-h-[44px] items-center gap-3">
               <StillAsking done={Boolean(text(id))} />
-              <button type="button" lang="en" className="link" onClick={() => goToPart(`r:${id}`)}>
+              <button type="button" lang="en" className="link text-start" onClick={() => goToPart(`r:${id}`)}>
                 {p.sections[id].name}
               </button>
             </li>
@@ -398,10 +410,10 @@ export function Write(props: ToolProps) {
       <div>
         <div className="grid grid-cols-1 gap-10">
           {sections.map((id) => {
-            const { name, vi, hint } = p.sections[id];
+            const { name, vi, hint, tips } = p.sections[id];
             const first = ready[`r:${id}`];
             return (
-              <WriteArea key={id} {...props} id={`r:${id}`} ask={{ label: `${name} (${vi})`, hint }} rows={id === 'title' ? 2 : 6} max={id === 'title' ? 300 : 12_000}>
+              <WriteArea key={id} {...props} id={`r:${id}`} ask={{ label: `${name} (${vi})`, hint, tips }} rows={id === 'title' ? 2 : 6} max={id === 'title' ? 300 : 12_000}>
                 <div className="flex flex-wrap items-center justify-between gap-x-6">
                   {first ? (
                     <button type="button" className="link" onClick={() => write(props, `r:${id}`)(first)}>
@@ -413,7 +425,9 @@ export function Write(props: ToolProps) {
                   )}
                   <span className="text-base text-soft">{p.words(count(draft.texts[`r:${id}`]))}</span>
                 </div>
-                {id === 'results' && cause && <Note>{p.causeInResults(cause)}</Note>}
+                {toRead.filter((r) => r.section === id).map((r) => (
+                  <Note key={r.kind}>{p.remarks[r.kind](r.word)}</Note>
+                ))}
                 {id === 'references' && unused.length > 0 && (
                   <button type="button" className="link" onClick={() => write(props, 'r:references')([text('references'), ...unused].filter(Boolean).join('\n'))}>
                     {p.useRefs}
@@ -424,7 +438,43 @@ export function Write(props: ToolProps) {
           })}
         </div>
         <h2 className="section-title mt-16">{p.preview}</h2>
-        <ReportPaper draft={draft} className="mt-6" />
+        <ReportPaper draft={draft} className="report-print mt-6" />
+        <section aria-labelledby="last-look" className="mt-16">
+          <h2 id="last-look" className="section-title">
+            {p.lookTitle}
+          </h2>
+          <p className="mt-3 max-w-[66ch]">{p.lookText}</p>
+          <div className="answers">
+            {(Object.keys(p.looks) as (keyof typeof p.looks)[]).map((id) => (
+              <label key={id} className="choice answer">
+                <input type="checkbox" className="sr-only" checked={draft.picks[`final:${id}`] === 'yes'} onChange={(e) => update({ picks: { ...draft.picks, [`final:${id}`]: e.target.checked ? 'yes' : '' } })} />
+                <span className="answer-box" aria-hidden="true" />
+                <span>{p.looks[id]}</span>
+              </label>
+            ))}
+          </div>
+          <h3 className="voice-3 mt-10 text-2xl">{p.remarkTitle}</h3>
+          {remarks.length === 0 ? (
+            <p className="mt-2">{p.remarkNone}</p>
+          ) : (
+            <ul className="mt-2 grid gap-2">
+              {remarks.map((r) => (
+                <li key={r.section + r.kind}>
+                  <button type="button" lang="en" className="link" onClick={() => goToPart(`r:${r.section}`)}>
+                    {p.sections[r.section].name}
+                  </button>
+                  <p className="text-base">{p.remarks[r.kind](r.word)}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-4 text-base text-soft">{p.remarkNote}</p>
+          {sections.some((id) => text(id)) && (
+            <button type="button" className="btn btn-quiet mt-6 max-sm:w-full" onClick={() => window.print()}>
+              {p.printReport}
+            </button>
+          )}
+        </section>
       </div>
     </div>
   );

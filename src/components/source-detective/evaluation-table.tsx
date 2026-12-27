@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { DraftOf } from '@/components/lesson/use-draft';
 import { Gaps } from '@/components/ui/gaps';
 import { TextArea } from '@/components/ui/text-area';
-import { question, sources } from '@/content/source-detective/sources';
-import { t } from '@/i18n/vi';
+import { question, sources } from '#content/source-detective/sources';
+import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import { sheetGaps, type Reading } from '@/lib/sheet';
 import type { Craap, Score, SourceDraft, SourceId } from '@/lib/types';
@@ -46,7 +46,7 @@ export function EvaluationTable({ draft, update }: DraftOf<SourceDraft>) {
         <p lang="en" className="voice-3 mt-1 font-head text-[clamp(1.6rem,1.2rem+1.8vw,2.7rem)] leading-[1.14] text-balance">
           {question.en}
         </p>
-        <p className="mt-2 max-w-[70ch]">{question.vi}</p>
+        {t.lang === 'vi' && <p className="mt-2 max-w-[70ch]">{question.vi}</p>}
       </div>
       <Pick draft={draft} update={update} />
       {picked.length === 2 && (

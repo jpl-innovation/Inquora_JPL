@@ -1,4 +1,5 @@
 import type { Rubric, SourceCriterion } from '../../lib/types.ts';
+import type { Word } from '../lesson-type.ts';
 
 // From the team's lesson "Finding and evaluating research sources", in shorter sentences.
 
@@ -40,6 +41,14 @@ export const credibility = [
   { id: 'bias', name: 'Bias', vi: 'thiên kiến', ask: 'Người viết có lợi ích gì không?', shiny: 'Cuối bài có nút “Mua ngay”.', plain: 'Ghi rõ điểm yếu: chỉ hỏi học sinh một trường.' },
 ] as const;
 export type Credibility = (typeof credibility)[number]['id'];
+
+/** Hard words of the practice that are not ideas of the lesson themselves. */
+export const words: Word[] = [
+  { term: 'Peer review', vi: 'bình duyệt', meaning: 'Người cùng ngành đọc và kiểm tra bài trước khi bài được đăng.' },
+  { term: 'Sample', vi: 'mẫu', meaning: 'Nhóm người thật sự được hỏi, trong tất cả những người bạn muốn nói tới.' },
+  { term: 'Statistics', vi: 'số liệu thống kê', meaning: 'Con số được thu thập và tính toán từ nhiều người.' },
+  { term: 'Bias', vi: 'thiên kiến', meaning: 'Nghiêng về một phía, vì lợi ích hoặc vì đã tin sẵn.' },
+];
 
 export const rubric: Rubric<SourceCriterion> = {
   inspection: {

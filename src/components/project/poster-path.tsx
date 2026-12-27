@@ -1,7 +1,7 @@
 'use client';
 
-import { poster } from '@/content/stage-two/sample';
-import { t } from '@/i18n/vi';
+import { poster } from '#content/stage-two/sample';
+import { t } from '#words';
 import { Explorer } from './explorer';
 import { PathFrame, type ToolProps } from './path-frame';
 import { ChartBuilder, Design, Findings, Present } from './poster-steps';

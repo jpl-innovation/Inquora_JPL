@@ -3,9 +3,9 @@
 import { QuestionBuilder } from '@/components/question-builder/question-builder';
 import { Reflection } from '@/components/question-builder/reflection';
 import { SaveProblem } from '@/components/ui/save-problem';
-import { rubric, video } from '@/content/question-builder/lesson';
-import { topics } from '@/content/question-builder/topics';
-import { t } from '@/i18n/vi';
+import { rubric, video } from '#content/question-builder/lesson';
+import { topics } from '#content/question-builder/topics';
+import { t } from '#words';
 import { aiPrompt } from '@/lib/ai-prompt';
 import { classAsks } from '@/lib/class';
 import { doneSteps, stepOf } from '@/lib/lesson';
@@ -14,7 +14,8 @@ import { emptyDraft } from '@/lib/storage';
 import type { LessonStep } from '@/lib/types';
 import { AiGuide } from './ai-guide';
 import { LessonShell, useLesson } from './lesson-shell';
-import { CaseStudy, Concepts, Intro } from './reading';
+import { CaseStudy, Concepts, Intro, theory } from './reading';
+import { MissionLink } from '@/components/mission/mission-link';
 import { SaveBox } from './save-box';
 import { SelfCheck } from './self-check';
 import { useDraft } from './use-draft';
@@ -40,7 +41,7 @@ export function QuestionLesson() {
 
   return (
     <>
-      <LessonShell lesson={lesson} tone="yellow" done={doneSteps(progress, draft)}>
+      <LessonShell lesson={lesson} tone="yellow" done={doneSteps(progress, draft)} theory={theory}>
         {step === 'intro' && <Intro {...props} />}
         {step === 'video' && <Video video={video} />}
         {step === 'concepts' && <Concepts />}
@@ -88,6 +89,7 @@ export function QuestionLesson() {
                 go('intro');
               }}
             />
+            <MissionLink id="question-mission" />
           </>
         )}
       </LessonShell>

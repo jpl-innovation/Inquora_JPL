@@ -1,6 +1,6 @@
-import { sampleNames, poster, report } from '../content/stage-two/sample.ts';
-import { judgeQuestions, methods } from '../content/stage-two/guide.ts';
-import { t } from '../i18n/vi.ts';
+import { sampleNames, poster, report } from '#content/stage-two/sample';
+import { judgeQuestions, methods } from '#content/stage-two/guide';
+import { t } from '#words';
 import { groups, show, summary, toNumber } from './data.ts';
 import type { Row } from './profile.ts';
 import type { Fields, LessonProgress, PathSlug, StepId, WorkDraft } from './types.ts';
@@ -15,8 +15,10 @@ const get = (draft: WorkDraft, key: string) => draft.texts[key]?.trim() ?? '';
 const filled = (rows: Fields[], ...keys: string[]) => rows.filter((row) => keys.every((key) => row[key]?.trim()));
 
 export const studyFields = ['source', 'aim', 'method', 'result', 'limit'] as const;
-export const sections = ['title', 'introduction', 'literature', 'methodology', 'results', 'discussion', 'conclusion', 'references'] as const;
+export const sections = ['title', 'abstract', 'introduction', 'literature', 'objectives', 'methodology', 'results', 'discussion', 'limitations', 'conclusion', 'references'] as const;
 export type Section = (typeof sections)[number];
+/** What a report cannot do without. The other three came later, so a report finished before them stays finished. */
+const REQUIRED: Section[] = ['title', 'introduction', 'literature', 'methodology', 'results', 'discussion', 'conclusion', 'references'];
 
 export const projectTitle = (draft: WorkDraft) => get(draft, 'question');
 export const columnNames = (draft: WorkDraft) => ({ x: get(draft, 'xName') || sampleNames.x, y: get(draft, 'yName') || sampleNames.y });
@@ -29,6 +31,9 @@ const say = (label: string, text: string) => (text ? `${label}: ${sentence(text)
 export function firstVersion(draft: WorkDraft, section: Section): string {
   const p = t.project;
   if (section === 'introduction') return paragraphs(get(draft, 'problem') && sentence(get(draft, 'problem')), get(draft, 'question') && p.compose.asks(get(draft, 'question')));
+  if (section === 'abstract')
+    return [get(draft, 'problem'), get(draft, 'question') && p.compose.asks(get(draft, 'question')), get(draft, 'who') && `${p.who.label}: ${get(draft, 'who')}`, get(draft, 'reading'), get(draft, 'r:conclusion')].filter(Boolean).map(sentence).join(' ');
+  if (section === 'objectives') return get(draft, 'question') && `Research question: ${get(draft, 'question')}`;
   if (section === 'literature')
     return paragraphs(
       filled(rowsOf(draft, 'study'), 'source', 'result').map((s) => `${s.source!.trim()}: ${sentence(s.result!.trim())}`).join(' '),
@@ -99,7 +104,7 @@ export function donePath(slug: PathSlug, progress: LessonProgress, draft: WorkDr
           literature: filled(rowsOf(draft, 'study'), 'source', 'result').length >= 2 && has('gap'),
           method: Boolean(draft.picks.method) && has('who', 'tool', 'steps'),
           data: rowsOf(draft, 'data').filter((row) => toNumber(row.y) !== null).length >= 5 && has('reading'),
-          write: has(...sections.map((id) => `r:${id}`)),
+          write: has(...REQUIRED.map((id) => `r:${id}`)),
           finish: saved,
         }
       : {
@@ -131,6 +136,6 @@ export function projectRows(draft: WorkDraft): Row[] {
     { label: p.reading.label, text: get(draft, 'reading') },
     ...sections.map((id) => ({ label: `Report: ${p.sections[id].name}`, text: get(draft, `r:${id}`) })),
     { label: 'Poster: Key findings', text: filled(rowsOf(draft, 'finding'), 'text').map((row) => row.text).join('\n') },
-    ...answered(draft).map((q) => ({ label: `Q&A: ${q.vi}`, text: get(draft, `say:${q.id}`) })),
+    ...answered(draft).map((q) => ({ label: `Q&A: ${q[t.lang]}`, text: get(draft, `say:${q.id}`) })),
   ];
 }

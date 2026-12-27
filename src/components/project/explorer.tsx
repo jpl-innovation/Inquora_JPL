@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import { Readable } from '@/components/ui/readable';
 import { StillAsking } from '@/components/ui/still-asking';
-import type { Part } from '@/content/stage-two/sample';
-import { t } from '@/i18n/vi';
+import type { Part } from '#content/stage-two/sample';
+import { t } from '#words';
 import type { ToolProps } from './path-frame';
 
 type Props = ToolProps & { parts: Part[]; prefix: string; note: string; layout: 'as-report' | 'as-poster'; head?: ReactNode; extra?: Record<string, ReactNode> };
@@ -60,8 +61,10 @@ export function Explorer({ draft, update, parts, prefix, note, layout, head, ext
                   <StillAsking done={seen(part.id)} />
                 </button>
               </h3>
-              {part.text.map((text) => (
-                <p key={text}>{text}</p>
+              {part.text.map((text, i) => (
+                <p key={text}>
+                  <Readable at={`part:${part.id}:${i}`} />
+                </p>
               ))}
               {extra?.[part.id]}
               {open === part.id && (

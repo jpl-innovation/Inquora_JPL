@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sampleData } from '../../src/content/stage-two/sample.ts';
 import { correlation, groups, median, pattern, ticks, toNumber, toPoints, toRows } from '../../src/lib/data.ts';
-import { blocks, candidates, donePath, firstVersion, layoutOf, move, posterText, rowsOf, setRows } from '../../src/lib/project.ts';
+import { blocks, candidates, donePath, firstVersion, layoutOf, move, posterText, rowsOf, sections, setRows } from '../../src/lib/project.ts';
+import { reportRemarks } from '../../src/lib/report-check.ts';
 import { inLink, pack, readBack, readWork, toShare, unpack } from '../../src/lib/share.ts';
 import { emptyWork } from '../../src/lib/storage.ts';
-import type { WorkDraft, WorkKind } from '../../src/lib/types.ts';
+import type { WorkDraft, LessonWork } from '../../src/lib/types.ts';
 import { isWorkSaved, mainRows, rubricOf, workGaps, workTitle } from '../../src/lib/worksheet.ts';
 import { finished, record } from '../samples.ts';
 
@@ -77,6 +78,26 @@ test('a report section starts from the earlier steps, and only from them', () =>
   assert.equal(firstVersion(project, 'references').split('\n').length, 2);
 });
 
+test('the report has the eleven sections of the team, and one finished before them stays finished', () => {
+  assert.equal(sections.length, 11);
+  assert.match(firstVersion(project, 'objectives'), /^Research question: Thời gian.*\?$/);
+  assert.ok(firstVersion(project, 'abstract').includes('24 học sinh'));
+  assert.equal(firstVersion(emptyWork(), 'abstract') + firstVersion(emptyWork(), 'objectives'), '');
+  assert.ok(!project.texts['r:abstract']);
+});
+
+test('the checks of a report point at real things', () => {
+  const said = (texts: Record<string, string>) => reportRemarks(with_(emptyWork(), { texts })).filter((r) => r.kind !== 'empty').map((r) => r.section + ' ' + r.kind);
+  assert.equal(reportRemarks(emptyWork()).length, 11);
+  assert.deepEqual(said({ 'r:results': 'Điện thoại khiến các bạn ngủ muộn' }), ['results noNumber', 'results cause']);
+  assert.deepEqual(said({ 'r:literature': 'Các nghiên cứu đều thấy vậy (Nguyễn, 2021).' }), ['references noList']);
+  assert.deepEqual(said({ 'r:literature': '2.021 học sinh đã trả lời' }), ['literature noCitation']);
+  assert.deepEqual(said({ 'r:conclusion': 'Nghiên cứu này chưa chứng minh được điều gì là nguyên nhân.' }), []);
+  assert.deepEqual(said({ 'r:conclusion': 'This does not prove it.' }), []);
+  assert.deepEqual(said({ 'r:conclusion': 'Kết quả chứng minh điều đó.', 'r:objectives': 'Mô tả giấc ngủ', 'r:discussion': 'Kết quả thú vị' }), ['objectives noQuestion', 'discussion noStudies', 'conclusion strong']);
+  assert.deepEqual(said({ 'r:discussion': 'Giống các nghiên cứu trước, nhóm dùng nhiều ngủ muộn hơn.', 'r:limitations': 'Ít người' }), ['limitations short']);
+});
+
 test('the poster takes its words from the report until the student writes shorter ones', () => {
   assert.equal(posterText(project, 'title'), project.texts['r:title']);
   assert.equal(posterText(with_(project, { texts: { 'p:title': ' Ngắn ' } }), 'title'), 'Ngắn');
@@ -100,7 +121,7 @@ test('a pathway step counts only when it holds work', () => {
 });
 
 test('each kind of work knows what is missing', () => {
-  for (const kind of Object.keys(finished) as WorkKind[]) {
+  for (const kind of Object.keys(finished) as LessonWork[]) {
     const madeIn = kind === 'research-project' ? 'exercise' : 'lesson';
     assert.deepEqual(workGaps(kind)(finished[kind], madeIn), [], kind);
     assert.ok(workGaps(kind)(emptyWork(), madeIn).length > 0, kind);
@@ -118,7 +139,7 @@ test('work that is still being typed, or put back to empty, does not count as a 
 });
 
 test('work goes through a link and comes back whole', async () => {
-  for (const kind of Object.keys(finished) as WorkKind[]) {
+  for (const kind of Object.keys(finished) as LessonWork[]) {
     const work = toShare(record(kind));
     const code = await pack(work);
     assert.match(code, /^[\w-]+$/);

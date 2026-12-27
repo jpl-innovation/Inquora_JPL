@@ -1,8 +1,8 @@
 'use client';
 
 import { useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { topics } from '@/content/question-builder/topics';
-import { t } from '@/i18n/vi';
+import { topics } from '#content/question-builder/topics';
+import { t } from '#words';
 import { optionsAt, typed } from '@/lib/path';
 import type { Choice, Path } from '@/lib/types';
 
@@ -16,7 +16,7 @@ function Name({ choice, level }: { choice: Choice; level: number }) {
       <b className={`voice-${level}`} lang={typedByStudent ? undefined : 'en'}>
         {en}
       </b>
-      {en !== vi && <small>{vi}</small>}
+      {t.lang === 'vi' && en !== vi && <small>{vi}</small>}
     </span>
   );
 }
@@ -147,7 +147,7 @@ export function TopicTree({ path, levels, names, own = false, onPick }: Props) {
                 <span className="node">
                   <span>
                     {t.concepts.example(example?.en ?? t.builder.ownPlaceholder[level]!)}
-                    {example && <small>{example.vi}</small>}
+                    {example && <small>{example[t.lang]}</small>}
                   </span>
                 </span>
               </li>

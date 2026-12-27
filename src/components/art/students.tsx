@@ -2,7 +2,7 @@
 type Hair = 'short' | 'bob' | 'tail' | 'bun' | 'long';
 type StudentProps = { x: number; y: number; s?: number; hair: Hair; bag?: string; hand?: boolean };
 
-const INK = 'var(--color-ink)';
+const INK = 'var(--color-night)';
 const SKIN = 'var(--color-skin)';
 
 /** (x, y) is the middle of the head. The outline is the colour behind, so people who overlap stay apart. */

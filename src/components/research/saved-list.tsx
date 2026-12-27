@@ -6,12 +6,14 @@ import { arts, Cover, toneOf } from '@/components/art/cover';
 import { recordUrl } from '@/components/lesson/save-box';
 import { StillAsking } from '@/components/ui/still-asking';
 import { Opens } from '@/components/ui/turn';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import { showDate } from '@/lib/profile';
 import { titleOf } from '@/lib/record';
 import { profiles, sheets, works } from '@/lib/save';
 import { listSaved } from '@/lib/storage';
+import { isMission } from '@/lib/missions/ids';
 import type { SavedOutput } from '@/lib/types';
+import { CarryWork } from './carry-work';
 
 const outputs = [profiles, sheets, works['evidence-argument'], works['citation-record'], works['knowledge-brief']];
 
@@ -42,9 +44,10 @@ function Books({ records }: { records: SavedOutput[] }) {
 /** The five outputs of Stage 1, then the projects of Stage 2. */
 export function SavedList() {
   const m = t.myResearch;
-  const [{ records, damaged, blocked }] = useState(listSaved);
+  const [{ records, damaged, blocked }, setSaved] = useState(listSaved);
   const projects = records.filter((r) => r.kind === 'research-project');
-  const learned = records.filter((r) => r.kind !== 'research-project');
+  const learned = records.filter((r) => r.kind !== 'research-project' && !isMission(r.kind));
+  const done = records.filter((r) => isMission(r.kind));
   const have = new Set(learned.map((r) => r.kind));
   if (blocked)
     return (
@@ -84,6 +87,15 @@ export function SavedList() {
         </ul>
         {learned.length > 0 && <Books records={learned} />}
       </section>
+      {done.length > 0 && (
+        <section aria-labelledby="missions" className="mt-16">
+          <h2 id="missions" className="section-title">
+            {m.missions}
+          </h2>
+          <p className="mt-3 max-w-[66ch]">{m.missionsText}</p>
+          <Books records={done} />
+        </section>
+      )}
       <section aria-labelledby="projects" className="mt-16">
         <h2 id="projects" lang="en" className="section-title">
           {m.projects}
@@ -100,6 +112,18 @@ export function SavedList() {
           </>
         )}
       </section>
+      {records.length > 0 && (
+        <section aria-labelledby="all-in-one" className="mt-16">
+          <h2 id="all-in-one" className="section-title">
+            {t.printAll.section}
+          </h2>
+          <p className="mt-3 max-w-[66ch]">{t.printAll.text}</p>
+          <Link href="/my-research/print/" className="btn mt-5 max-sm:w-full">
+            {t.printAll.open}
+          </Link>
+        </section>
+      )}
+      <CarryWork onLoaded={() => setSaved(listSaved())} />
     </div>
   );
 }

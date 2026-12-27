@@ -1,0 +1,33 @@
+import type { Same } from './same-shape.ts';
+import type { settings as vi } from './vi-settings.ts';
+
+export const settings: Same<typeof vi> = {
+  title: 'Settings',
+  lead: 'Your name, your character, the look of the site and your work.',
+  open: 'Settings',
+  back: 'Back to My Research',
+  card: 'Your profile',
+  noName: 'A researcher with no name yet',
+  counts: { lessons: 'Milestones finished', missions: 'Missions saved', saved: 'All saved work', feedback: 'Feedback received' },
+  meTitle: 'Who are you?',
+  meText: 'Choose a name and a character. You will see them in My Research and when you give feedback to a friend.',
+  name: 'Your name here',
+  nameHint: 'A nickname is enough. Leave out your full name, school and phone number.',
+  hair: 'Hair',
+  hairs: { short: 'Short hair', linh: 'A ponytail', khoi: 'Spiky hair', an: 'A bun' },
+  shirt: 'Shirt',
+  shirts: { coral: 'Coral', sky: 'Sky blue', yellow: 'Yellow', green: 'Green', mint: 'Mint' },
+  kept: 'Saved.',
+  failed: 'Your browser did not let this change be saved. Leave private mode, then try again.',
+  lookTitle: 'How it looks',
+  look: 'Light or dark',
+  looks: { light: 'Light', dark: 'Dark', device: 'Same as my device' },
+  language: 'Language',
+  accountTitle: 'Account',
+  accountText: 'You do not need an account for now. All your work is in this browser, on this device. To move to another computer, download your work and open the file there.',
+  eraseTitle: 'Delete everything',
+  eraseText: 'Delete all saved work, unfinished work, feedback, your name and your character from this browser.',
+  erase: 'Delete all my data',
+  eraseSure: (n) => `Delete everything of yours from this browser, including ${n} saved ${n === 1 ? 'piece' : 'pieces'} of work? You cannot get it back. If you still need it, press Cancel and download your work first.`,
+  erased: 'Everything is deleted. You can start again from the beginning.',
+};

@@ -1,0 +1,19 @@
+/* The `chart` part of a mission: choices on one side, the picture that follows them on the other. */
+.chart-desk { display: grid; gap: 24px; margin-top: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) {
+  .chart-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .chart-preview { order: 2; position: sticky; top: 16px; }
+}
+.chart-box, .chart-none { border-radius: 2px; padding: 14px; background: var(--color-sheet); box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.chart-none { min-height: 8rem; }
+.chart-sample { max-width: 34rem; }
+.chart .trace { fill: none; stroke: var(--color-leaf); stroke-width: 3; }
+.chart .slice { stroke: var(--color-ink); stroke-width: 1.5; }
+.chart .badge { fill: var(--color-sheet); }
+.chart-key { display: grid; gap: 4px; margin-top: 8px; }
+.chart-key li { display: flex; align-items: center; gap: 8px; }
+.chart-chip { flex: none; width: 16px; height: 16px; box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.chart-why { margin-top: 6px; border-radius: 6px; padding: 8px 12px; background: var(--color-mint); box-shadow: inset 0 0 0 2px var(--color-coral); }
+.chart-why[data-right="true"] { box-shadow: inset 0 0 0 2px var(--color-leaf); }
+/* a number that the line runs through stays readable */
+.chart-box svg text { paint-order: stroke; stroke: var(--color-sheet); stroke-width: 4; }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Cover, type Tone } from '@/components/art/cover';
 import type { ArtName } from '@/components/art/cover-art';
-import { t } from '@/i18n/vi';
+import { t } from '#words';
 import type { Milestone } from '@/lib/types';
 import { Opens } from './turn';
 
