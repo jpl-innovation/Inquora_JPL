@@ -96,17 +96,19 @@
   .book:hover:active .cover { transform: rotateY(-22deg); }
 }
 
-/* The question mark of something still open. Answered, the hook goes in and its dot grows into a head. */
-.still path { stroke-dasharray: 1 2; }
-.still circle { transform-origin: 11px 28.6px; }
-.still.done path { stroke-dashoffset: -1.05; }
-.still.done circle { transform: translateY(-11.6px) scale(2.5); }
+/* Something still open is an empty ring. Done, the ring fills from the middle and two eyes open. */
+.still .ring { fill: none; stroke: var(--color-ink); stroke-width: 3; }
+.still .head { fill: var(--color-ink); }
+.still .wake { fill: var(--wake, #ffc83d); }
+.still :is(.head, .wake) { transform-origin: 12px 11px; transform: scale(0); }
+.still .wake { transform: scaleY(0); }
+.still.done :is(.head, .wake) { transform: none; }
 
 @media (hover: hover) {
   .node:hover > span:first-child, .source-card:not(:has(:disabled)):hover > :last-child { transform: translateX(5px); }
   .rate label:hover .voice-3, .choice:hover .voice-3 { transform: translateY(-3px); }
   .tab:not([aria-current]):hover::before { transform: scaleY(1.11); }
-  :is(.tab, .line):hover .still { transform: rotate(-11deg); }
+  :is(.tab, .line):hover .still { transform: scale(1.14); }
   .field:hover { border-color: var(--color-ink); }
 }
 
@@ -148,8 +150,8 @@
   .node > span:first-child, .source-card > :last-child, .rate label .voice-3, .choice .voice-3 { transition: transform 0.45s var(--ease-ink); }
   .tab::before { transition: transform 0.35s var(--ease-spring); }
   .still { transition: transform 0.42s var(--ease-spring); }
-  .still path { transition: stroke-dashoffset 0.34s ease-in; }
-  .still circle { transition: transform 0.42s var(--ease-spring) 0.24s; }
+  .still .head { transition: transform 0.42s var(--ease-spring); }
+  .still .wake { transition: transform 0.3s var(--ease-spring) 0.3s; }
 
   /* Things that come into being where the student pressed. */
   .tree[data-live] .rows > li {

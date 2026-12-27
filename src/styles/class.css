@@ -1,5 +1,5 @@
 /* The question and the made-up class. Four parts of a question, four groups of ten.
-   A coral question mark is someone still asking. When nobody asks, the dots fly into a chart. */
+   A coral speech bubble is someone still asking. When nobody asks, the dots fly into a chart. */
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 456px;
@@ -174,15 +174,12 @@
   transform-origin: 11px 33px;
 }
 .seat path {
-  fill: none;
-  stroke: var(--color-coral);
-  stroke-width: 4.4;
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.38s ease-in calc(var(--d) * 38ms);
+  fill: var(--color-coral);
+  transform-origin: 11px 30px; /* back into the head that asked */
+  transition: transform 0.38s ease-in calc(var(--d) * 38ms);
 }
 .seat.ok path {
-  stroke-dashoffset: -1.05;
+  transform: scale(0);
 }
 .desk {
   width: calc(62px * var(--k));
@@ -202,7 +199,7 @@
 }
 .room.chart .seat {
   transform: translate(calc(56px + var(--cx) * (100cqw - 68px)), calc(var(--pt) + var(--cy) * var(--ph)));
-  transition-delay: calc(0.75s + var(--d) * 16ms); /* the last question marks fade first */
+  transition-delay: calc(0.75s + var(--d) * 16ms); /* the last bubbles go first */
 }
 .room.chart.again .seat {
   transition-delay: calc(var(--d) * 16ms);

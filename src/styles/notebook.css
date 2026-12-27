@@ -182,7 +182,7 @@ body:has([data-band="green"]) > header { --on: #fff; background: var(--field-gre
   z-index: 1;
   padding-top: clamp(20px, 5vh, 64px);
 }
-/* The picture is placed by its question mark: 940 of its 2600 units are to the right of the middle of it. */
+/* The picture is placed by the student who holds the glass: 940 of its 2600 units are to the right of that head. */
 .hero-art { --h: 330px; position: relative; height: calc(var(--h) - 4px); }
 .hero-art svg {
   position: absolute;
@@ -190,8 +190,13 @@ body:has([data-band="green"]) > header { --on: #fff; background: var(--field-gre
   right: calc(var(--right) - 940 / 700 * var(--h));
   height: var(--h);
   max-width: none;
-  --right: 30%;
+  --right: 34%;
 }
+/* the logo's colours: on dark ones the eyes look out of the dark */
+.hero .glass { fill: #fff; }
+.hero .eyes { fill: #e0a100; transform-box: fill-box; transform-origin: center; }
+html[data-theme="dark"] .hero .glass { fill: var(--color-night); }
+html[data-theme="dark"] .hero .eyes { fill: var(--color-yellow); }
 @media (min-width: 900px) {
   .hero { min-height: min(100svh - 60px, 860px); }
   .hero .band-lead { max-width: min(30em, 52vw); }
@@ -199,9 +204,18 @@ body:has([data-band="green"]) > header { --on: #fff; background: var(--field-gre
   .hero-art svg { --right: calc(max(3.4vw, min(50vw - 560px, 15vw - 96px)) + 0.27 * var(--h)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero .hook {
+  .hero .lens {
     stroke-dasharray: 1 2;
     animation: draw 0.9s var(--ease-settle) 0.15s both;
+  }
+  .hero .glass { animation: appear 0.3s 0.75s both; }
+  .hero .eyes { animation: wake 1.5s 1s both; } /* they open, glance at the words and look back, once */
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes wake {
+    0% { transform: scaleY(0); }
+    16%, 34% { transform: none; }
+    46%, 72% { transform: translateX(-26px); }
+    88%, 100% { transform: none; }
   }
   @keyframes draw {
     from { stroke-dashoffset: 1.05; }
@@ -274,7 +288,7 @@ body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
   .now-book { margin-top: -32px; rotate: -2.5deg; }
 }
 /* the same, on a dark field */
-.on-green .still circle { fill: #fff; }
+.on-green .still { --color-ink: #fff; --wake: var(--color-night); }
 .on-green .open-work { --color-soft: #fff; }
 
 /* a page with little on it fills the screen with colour instead of leaving it white */

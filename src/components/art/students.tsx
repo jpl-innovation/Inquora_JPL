@@ -1,4 +1,4 @@
-/* A class seen from behind. A head is the dot of INQUORA's question mark. */
+/* A class seen from behind. */
 type Hair = 'short' | 'bob' | 'tail' | 'bun' | 'long';
 type StudentProps = { x: number; y: number; s?: number; hair: Hair; bag?: string; hand?: boolean };
 
@@ -61,17 +61,23 @@ const crowd: StudentProps[] = [
   { x: 2522, y: 586, hair: 'tail' },
 ];
 
-export const HOOK = 'M3.4 9.2C3.4 5 6.7 2.2 11 2.2s7.6 2.7 7.6 6.7C18.6 14.6 11 14.2 11 21.6';
-
-/** The whole class, and one student wondering: the head is the dot of the question mark. */
+/** The whole class, and one student holding up Curious, the glass with eyes from the logo. The line starts in the hand. */
 export function ClassScene({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 2600 700" className={className} aria-hidden="true">
       {crowd.map((p) => (
         <Student key={p.x} {...p} />
       ))}
+      <path d="M1840 490 1856 432" stroke={SKIN} strokeWidth="34" />
+      <path d="M1768 690 1843 484" stroke="#fff" strokeWidth="54" strokeLinecap="round" />
       <Student x={1660} y={536} s={1.81} hair="short" bag="var(--color-green)" />
-      <path className="hook" pathLength="1" d={HOOK} transform="translate(1462 6) scale(18)" fill="none" stroke="var(--color-coral)" strokeWidth="4.6" />
+      <circle className="glass" cx="1650" cy="205" r="140" />
+      <path className="lens" pathLength="1" d="M1882 437 1753 308A146 146 0 1 1 1753.2 307.8" fill="none" stroke="var(--color-coral)" strokeWidth="70" />
+      <g className="eyes">
+        <circle cx="1618" cy="188" r="31" />
+        <circle cx="1702" cy="188" r="31" />
+      </g>
+      <path d="M1836 442 1872 406" stroke={SKIN} strokeWidth="38" strokeLinecap="round" />
     </svg>
   );
 }

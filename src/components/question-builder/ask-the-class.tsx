@@ -79,7 +79,7 @@ function Room({ asks, axes, turn, live, onAnother }: { asks: Asks; axes: [string
             })}
           >
             <svg viewBox="0 0 22 26">
-              <path pathLength="1" d="M3.4 9.2C3.4 5 6.7 2.2 11 2.2s7.6 2.7 7.6 6.7C18.6 14.6 11 14.2 11 21.6" />
+              <path d="M4 4H18A3 3 0 0 1 21 7V15A3 3 0 0 1 18 18H14.5L11 23.5 7.5 18H4A3 3 0 0 1 1 15V7A3 3 0 0 1 4 4Z" />
             </svg>
           </i>
         );

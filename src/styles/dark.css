@@ -6,6 +6,7 @@
     --color-paper: #101a17;
     --color-sheet: #1a2823;
     --color-ink: #e8f0ec;
+    --wake: var(--color-night);
     --color-soft: #b9c7c1;
     --color-line: #e8f0ec3d;
     --color-edge: #e8f0ec99;
@@ -48,6 +49,7 @@
   html[data-theme="dark"] :is(.daylight, .cover, .slip, .poster, .web, .as-poster),
   html[data-theme="dark"] :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked)) {
     --color-ink: #14231f;
+    --wake: #ffc83d;
     --color-soft: #46534f;
     --color-line: #14231f4d;
     --color-edge: #14231f99;

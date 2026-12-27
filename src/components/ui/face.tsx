@@ -1,6 +1,6 @@
 import type { Hair, Shirt } from '@/lib/types';
 
-/** A person of INQUORA: the head of its question mark, with the logo's curious eyes. The teammates and the student are drawn the same way. */
+/** A person of INQUORA: a round head with the logo's curious eyes. The teammates and the student are drawn the same way. */
 export function Face({ hair, shirt, className = '' }: { hair: Hair; shirt: Shirt; className?: string }) {
   return (
     <svg viewBox="0 0 96 96" width="72" height="72" aria-hidden="true" className={`mate-face flex-none ${className}`}>

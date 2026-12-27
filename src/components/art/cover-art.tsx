@@ -1,5 +1,3 @@
-import { HOOK } from './students';
-
 const INK = 'var(--color-night)'; // on paper and on colours, which stay light in the dark
 const CORAL = 'var(--color-coral)';
 const YELLOW = 'var(--art-yellow, var(--color-yellow))';
@@ -11,10 +9,13 @@ const LINE = 'var(--art-ink, var(--color-ink))'; // drawn straight on the cover,
 const art = {
   ask: (
     <>
-      <path d={HOOK} transform="translate(64 -22) scale(8)" fill="none" stroke="var(--hook, var(--color-coral))" strokeWidth="4.8" />
-      <circle cx="152" cy="205" r="29" fill="var(--head, var(--color-ink))" />
-      <circle cx="122" cy="208" r="7" fill="var(--color-skin)" />
-      <circle cx="182" cy="208" r="7" fill="var(--color-skin)" />
+      <path d="M52 30H252V140H180L152 172 124 140H52Z" fill="#fff" stroke="var(--hook, var(--color-coral))" strokeWidth="20" strokeLinejoin="round" />
+      <path d="M80 56h144M104 84h96M128 112h48" stroke={INK} strokeWidth="13" />
+      <path d="M92 400V300c0-26 20-40 60-40s60 14 60 40v100z" fill={SKY} />
+      <path d="M142 236h20v28l-10 9-10-9z" fill="var(--color-skin)" />
+      <circle cx="152" cy="217" r="29" fill="var(--head, var(--color-ink))" />
+      <circle cx="122" cy="220" r="7" fill="var(--color-skin)" />
+      <circle cx="182" cy="220" r="7" fill="var(--color-skin)" />
     </>
   ),
   source: (
@@ -96,8 +97,9 @@ const art = {
     <>
       <path d="M92 230 60 400M208 230l32 170" stroke="#fff" strokeWidth="9" />
       <rect x="42" y="26" width="216" height="222" fill={CORAL} />
-      <path d={HOOK} transform="translate(44 36) scale(5.2)" fill="none" stroke="#fff" strokeWidth="4.4" />
-      <circle cx="102" cy="197" r="18" fill={INK} />
+      <path d="M58 52H148V126H118L103 148 88 126H58Z" fill="#fff" />
+      <path d="M72 74h62M82 100h42" stroke={INK} strokeWidth="11" />
+      <circle cx="103" cy="190" r="22" fill={INK} />
       <path d="M170 210V150M200 210V110M230 210V72" stroke={INK} strokeWidth="19" />
     </>
   ),
@@ -122,8 +124,10 @@ export function Agora({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 520 440" className={className} aria-hidden="true">
       <ellipse cx="260" cy="228" rx="112" ry="92" fill={YELLOW} />
-      <path d={HOOK} transform="translate(216 158) scale(4)" fill="none" stroke={INK} strokeWidth="4.6" />
-      <circle cx="260" cy="272" r="13" fill={INK} />
+      <path d="M306 272 278 244" stroke={INK} strokeWidth="19" />
+      <circle cx="252" cy="218" r="37" fill="#fff" stroke={INK} strokeWidth="19" />
+      <circle cx="243" cy="213" r="7.5" fill="#e0a100" />
+      <circle cx="265" cy="213" r="7.5" fill="#e0a100" />
       {people.map(({ x, y, i }) => (
         <g key={i}>
           {i % 3 === 0 && <path transform={`translate(${x + 18} ${y - 62})`} d="M0 0h56v34H24L10 48V34H0z" fill={says[(i / 3) % 3]} />}
