@@ -12,13 +12,26 @@ export const toneOf = (id: string): Tone => tones[[...id].reduce((sum, c) => sum
 /** The picture on the cover of each kind of saved work. */
 const missionArt: Record<MissionId, ArtName> = {
   'question-mission': 'tree', 'paper-detective': 'source', 'evidence-mission': 'evidence', 'citation-mission': 'citation', 'brief-mission': 'brief',
-  'report-explorer': 'report', 'question-lab': 'ask', 'literature-studio': 'table', 'method-designer': 'report', 'data-lab': 'report',
-  'poster-explorer': 'poster', 'findings-selector': 'poster', 'chart-studio': 'poster',
+  'report-explorer': 'report', 'question-lab': 'ask', 'literature-studio': 'table', 'method-designer': 'tree', 'data-lab': 'sheet',
+  'poster-explorer': 'poster', 'findings-selector': 'brief', 'chart-studio': 'chart',
 };
 export const arts: Record<SavedOutput['kind'], ArtName> = {
   ...missionArt,
   'inquiry-profile': 'ask', 'source-sheet': 'source', 'evidence-argument': 'evidence', 'citation-record': 'citation', 'knowledge-brief': 'brief', 'research-project': 'report',
 };
+
+/** Three notebooks held like a hand of cards. They spread when they are pointed at. */
+export function Fan({ covers }: { covers: [Tone, ArtName][] }) {
+  return (
+    <div className="fan" aria-hidden="true">
+      {covers.map(([tone, art]) => (
+        <div key={art} className={`cover tone-${tone}`}>
+          <CoverArt name={art} />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** A school notebook: a coloured cover, a picture, and the name label (nhãn vở) with the writing on it. */
 export function Cover({ tone, art, children }: { tone: Tone; art?: ArtName; children: ReactNode }) {

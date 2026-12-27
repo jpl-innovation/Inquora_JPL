@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
-import { Agora } from '@/components/art/cover-art';
+import { Agora, CoverArt } from '@/components/art/cover-art';
 import { recordUrl } from '@/components/lesson/save-box';
 import { SelfCheck } from '@/components/lesson/self-check';
 import { Band } from '@/components/ui/band';
@@ -195,9 +195,12 @@ function Desk() {
             {p.how}
           </h2>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
-            {p.howText.map((text) => (
-              <li key={text} className="judge text-lg">
-                {text}
+            {p.howText.map((text, i) => (
+              <li key={text} className="tool-look text-lg">
+                <div className={`tool-top daylight tone-${(['sky', 'yellow', 'green'] as const)[i]}`}>
+                  <CoverArt name={(['report', 'ask', 'source'] as const)[i]!} />
+                </div>
+                <p className="tool-in">{text}</p>
               </li>
             ))}
           </ol>

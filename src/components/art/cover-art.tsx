@@ -108,10 +108,26 @@ const art = {
       ))}
     </>
   ),
+  chart: (
+    <>
+      <path d="M44 30V262H262" stroke={LINE} strokeWidth="13" fill="none" />
+      {([[92, 176, SKY], [148, 118, YELLOW], [204, 62, '#fff']] as const).map(([x, top, fill], i) => (
+        <path key={x} className="a-grow" style={nth(i)} d={`M${x} 255V${top}`} stroke={fill} strokeWidth="38" />
+      ))}
+    </>
+  ),
+  sheet: (
+    <>
+      <rect x="38" y="34" width="224" height="214" fill="#fff" />
+      {[0, 1, 2, 3].flatMap((row) => [0, 1, 2].map((col) => (
+        <rect key={`${row}-${col}`} className="a-pop" style={nth(row + col)} x={50 + col * 70} y={46 + row * 50} width="60" height="40" fill={row === 0 ? INK : (row + col) % 3 === 0 ? CORAL : 'var(--color-mint)'} />
+      )))}
+    </>
+  ),
   poster: (
     <>
       <path d="M92 230 60 400M208 230l32 170" stroke="#fff" strokeWidth="9" />
-      <rect x="42" y="26" width="216" height="222" fill={CORAL} />
+      <rect x="42" y="26" width="216" height="222" fill="var(--board, var(--color-coral))" />
       <path d="M58 52H148V126H118L103 148 88 126H58Z" fill="#fff" />
       <path d="M72 74h62M82 100h42" stroke={INK} strokeWidth="11" />
       <circle cx="103" cy="190" r="22" fill={INK} />
@@ -147,8 +163,12 @@ export function Agora({ className = '' }: { className?: string }) {
       <circle cx="265" cy="213" r="7.5" fill="#e0a100" />
       {people.map(({ x, y, i }) => (
         <g key={i}>
-          {i % 3 === 0 && <path transform={`translate(${x + 18} ${y - 62})`} d="M0 0h56v34H24L10 48V34H0z" fill={says[(i / 3) % 3]} />}
-          <circle cx={x} cy={y} r="27" fill={LINE} />
+          {i % 3 === 0 && (
+            <g className="a-pop" style={nth(i)}>
+              <path transform={`translate(${x + 18} ${y - 62})`} d="M0 0h56v34H24L10 48V34H0z" fill={says[(i / 3) % 3]} />
+            </g>
+          )}
+          <circle className="a-hop" style={nth(i / 2.5)} cx={x} cy={y} r="27" fill={LINE} />
         </g>
       ))}
     </svg>

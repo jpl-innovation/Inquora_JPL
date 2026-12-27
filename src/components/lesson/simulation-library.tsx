@@ -4,11 +4,28 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ExerciseDone } from '@/components/lesson/exercise-done';
 import { OpenBook } from '@/components/ui/open-book';
+import { ToolCard } from '@/components/ui/tool-card';
 import { exercises, missionSkills, projectTools, type Skill } from '#content/simulations';
 import { t } from '#words';
 import { missions } from '@/lib/missions';
 import { MISSIONS } from '@/lib/missions/ids';
-import { arts } from '@/components/art/cover';
+import { arts, type Tone } from '@/components/art/cover';
+import type { ArtName } from '@/components/art/cover-art';
+import type { StepId } from '@/lib/types';
+
+const toolLooks: Partial<Record<StepId, { tone: Tone; art: ArtName }>> = {
+  'read-report': { tone: 'coral', art: 'report' },
+  ask: { tone: 'yellow', art: 'ask' },
+  literature: { tone: 'sky', art: 'table' },
+  method: { tone: 'green', art: 'tree' },
+  data: { tone: 'ink', art: 'sheet' },
+  write: { tone: 'yellow', art: 'source' },
+  'read-poster': { tone: 'sky', art: 'poster' },
+  findings: { tone: 'green', art: 'brief' },
+  chart: { tone: 'coral', art: 'chart' },
+  design: { tone: 'ink', art: 'poster' },
+  present: { tone: 'yellow', art: 'citation' },
+};
 
 /** Lower case, without accents, so that "bieu do" also finds "biểu đồ". */
 const flat = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replaceAll('Đ', 'D').toLowerCase();
@@ -82,17 +99,9 @@ export function SimulationLibrary() {
               <h3 className="voice-3 mt-4 text-3xl">{t.mission.stageTwo}</h3>
               <ul className="mt-5 mb-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {second.map((id) => (
-                  <li key={id} className="judge flex flex-col">
-                    <h4 lang="en" className="voice-3 font-head text-3xl leading-[1.05]">
-                      {t.works[id].name}
-                    </h4>
-                    <p className="mt-3 mb-2">{t.works[id].lead}</p>
+                  <ToolCard key={id} as="h4" href={`/simulation/${id}/`} tone={missions[id].tone} art={arts[id]} name={t.works[id].name} text={t.works[id].lead} go={t.mission.start}>
                     <ExerciseDone id={id} />
-                    <Link href={`/simulation/${id}/`} className="link mt-auto self-start">
-                      {t.mission.start}
-                      <span className="sr-only">: {t.works[id].name}</span>
-                    </Link>
-                  </li>
+                  </ToolCard>
                 ))}
               </ul>
             </>
@@ -126,16 +135,7 @@ export function SimulationLibrary() {
           <p className="mt-3 max-w-[66ch]">{s.projectText}</p>
           <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tools.map(({ step, path, name, text }) => (
-              <li key={step} className="judge flex flex-col">
-                <h3 lang="en" className="voice-3 text-3xl leading-[1.05]">
-                  {name}
-                </h3>
-                <p className="mt-3 mb-2">{text}</p>
-                <Link href={`/milestones/${path}/?step=${step}`} className="link mt-auto self-start">
-                  {t.myResearch.open}
-                  <span className="sr-only">: {name}</span>
-                </Link>
-              </li>
+              <ToolCard key={step} as="h3" href={`/milestones/${path}/?step=${step}`} {...toolLooks[step]!} name={name} text={text} go={t.myResearch.open} />
             ))}
           </ul>
         </section>

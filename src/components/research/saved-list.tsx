@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { arts, Cover, toneOf } from '@/components/art/cover';
 import { recordUrl } from '@/components/lesson/save-box';
+import { looks } from '@/components/ui/shelf';
 import { StillAsking } from '@/components/ui/still-asking';
 import { Opens } from '@/components/ui/turn';
 import { t } from '#words';
@@ -69,21 +70,31 @@ export function SavedList() {
           {m.portfolio}
         </h2>
         <p className="mt-3">{records.length ? m.portfolioText(have.size) : m.emptyText}</p>
-        <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
-          {outputs.map(({ kind, lesson }) => (
-            <li key={kind} className="flex min-h-[48px] items-center gap-3">
-              <StillAsking done={have.has(kind)} />
-              {have.has(kind) ? (
-                <span lang="en" className="font-semibold">
-                  {t.works[kind].name}
-                </span>
-              ) : (
-                <Link href={`/milestones/${lesson}/`} className="link">
-                  {m.make(t.works[kind].name)}
+        <ul className="kit">
+          {outputs.map(({ kind, lesson }, i) => {
+            const made = learned.find((r) => r.kind === kind);
+            return (
+              <li key={kind}>
+                <Link href={made ? recordUrl(made.id) : `/milestones/${lesson}/`} tabIndex={-1} aria-hidden="true" className={`book ${made ? '' : 'pale'}`}>
+                  <Cover {...looks[lesson]!}>
+                    <span className="plate-line">{t.milestone(i + 1)}</span>
+                  </Cover>
                 </Link>
-              )}
-            </li>
-          ))}
+                <div className="mt-3 flex gap-2.5">
+                  <StillAsking done={made !== undefined} />
+                  {made ? (
+                    <span lang="en" className="font-semibold">
+                      {t.works[kind].name}
+                    </span>
+                  ) : (
+                    <Link href={`/milestones/${lesson}/`} className="link -mt-2.5">
+                      {m.make(t.works[kind].name)}
+                    </Link>
+                  )}
+                </div>
+              </li>
+            );
+          })}
         </ul>
         {learned.length > 0 && <Books records={learned} />}
       </section>

@@ -1,6 +1,6 @@
 /* How everything feels when it is pointed at, pressed, opened or left. Nothing here changes how a page looks at rest.
-   Pointing at something never changes the size or place of what is pointed at, only a layer inside it: a control that
-   moves away from the pointer starts to flicker. */
+   A button or box that is pointed at rises a little and shows a solid edge below; pressed, it goes down on it. Where it
+   stood still counts as part of it (::after), or it would flicker with the pointer on its lower edge. */
 
 /* Yellow is drawn over a control like a highlighter, both ways from the pointer. --ink-x is set by components/ui/ink.tsx.
    Only a transform moves, so the graphics card does it alone and it stays smooth while the page is busy with the press. */
@@ -25,6 +25,16 @@
 @media (hover: hover) {
   .btn:hover:not(:disabled, [aria-disabled="true"]) { color: var(--on-ink); }
   .btn:hover:not(:disabled, [aria-disabled="true"])::before { transform: none; }
+}
+/* rising: --rise is how far */
+:root { --rise: 5px; }
+:is(.mtree-branch, button.mtree-node, .step-button) { position: relative; }
+@media (hover: hover) {
+  .btn:hover:not(:active, :disabled, [aria-disabled="true"]) { translate: 0 calc(-1 * var(--rise)); box-shadow: 0 calc(var(--rise) + 2px) 0 2px var(--color-night); }
+  html[data-theme="dark"] .btn:hover:not(:active, :disabled, [aria-disabled="true"]) { box-shadow: 0 calc(var(--rise) + 2px) 0 2px #000; }
+  :is(button.node:not([aria-pressed="true"]), :is(label.tile, .choice, .rate label, .source-card):not(:has(:checked, :disabled)), .mtree-branch:not([aria-pressed="true"]), button.mtree-node, .step-button:not(:disabled)):hover:not(:active) { translate: 0 calc(-1 * var(--rise)); }
+  .link:not(.inline):hover:not(:active) { translate: 0 -3px; }
+  :is(.btn:not(:disabled, [aria-disabled="true"]), button.node:not([aria-pressed="true"]), :is(label.tile, .choice, .rate label, .source-card):not(:has(:checked, :disabled)), .mtree-branch:not([aria-pressed="true"]), button.mtree-node, .step-button:not(:disabled)):hover:not(:active)::after { content: ""; position: absolute; inset: 0 0 calc(-3px - var(--rise)); z-index: -1; }
 }
 /* the two eyes of the logo look over the edge of a main button */
 .peek { position: absolute; bottom: calc(100% + 2px); left: 20px; width: 46px; height: 17px; overflow: clip; pointer-events: none; }
@@ -85,10 +95,11 @@
 .link:not(.inline)::before {
   content: "";
   position: absolute;
-  inset: 5px -8px;
+  inset: 5px -8px -4px;
   z-index: -1;
+  border-bottom: 9px solid transparent; /* not seen: what the words left when they rose */
   border-radius: 4px;
-  background: currentColor;
+  background: currentColor padding-box;
   opacity: 0.13;
   transform: scaleX(0);
   transform-origin: 100% 50%;
@@ -139,11 +150,11 @@
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice) { --press: 0.97; }
   :is(label.tile, .source-card, .line) { --press: 0.985; }
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line) {
-    transition: scale 0.42s var(--ease-spring), color 0.2s 0.04s, background-color 0.18s, box-shadow 0.22s;
+    transition: scale 0.42s var(--ease-spring), translate 0.24s var(--ease-spring), color 0.2s 0.04s, background-color 0.18s, box-shadow 0.24s var(--ease-spring);
   }
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line):active {
     scale: var(--press);
-    transition: scale 0.12s ease-out, color 0.1s, box-shadow 0.1s;
+    transition: scale 0.12s ease-out, translate 0.1s ease-out, color 0.1s, box-shadow 0.1s;
   }
   :is(.btn, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line):active::after,
   .link:active::before { content: ""; position: absolute; inset: -8px; z-index: -1; }
@@ -159,7 +170,7 @@
   .btn:is(:hover, :focus-visible) .peek svg { transition: transform 0.42s var(--ease-spring) 0.16s; }
   .book-button svg { transition: transform 0.42s var(--ease-spring); }
   .icon-button::before { transition: transform 0.32s var(--ease-settle); }
-  :is(.mtree-branch, .mtree-node, .ex-list button, .step-button, .poster-tools button, .piece, .hard-word) { transition: background-color 0.18s, box-shadow 0.18s; }
+  :is(.mtree-branch, .mtree-node, .ex-list button, .step-button, .poster-tools button, .piece, .hard-word) { transition: background-color 0.18s, box-shadow 0.24s var(--ease-spring), translate 0.24s var(--ease-spring); }
 
   .glide[data-way="right"] { transition: --e 0.24s var(--ease-ink), --l 0.4s var(--ease-turn); }
   .glide[data-way="left"] { transition: --l 0.24s var(--ease-ink), --e 0.4s var(--ease-turn); }

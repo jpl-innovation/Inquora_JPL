@@ -56,7 +56,7 @@
 .tab-shut { opacity: 0.6; cursor: default; }
 
 @media (hover: hover) {
-  .step-button:not(:disabled):hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf); }
+  .step-button:not(:disabled):hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf), 0 var(--rise) 0 var(--color-leaf); }
   .tab-shut:hover::before { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {

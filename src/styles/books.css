@@ -1,4 +1,4 @@
-/* A notebook that is pointed at is pulled off the shelf: it rises and opens, its first page slides out, a ribbon pops up,
+/* A notebook that is pointed at is pulled off the shelf: first it goes straight up, then it opens, a ribbon pops up,
    and the picture on the cover does its own job once. The others step back. The link itself stays where it is. */
 .book { position: relative; perspective: 1100px; perspective-origin: 50% 100%; }
 .book::before {
@@ -25,19 +25,72 @@
 }
 .book { isolation: isolate; }
 .book .cover { transform-origin: 0 50%; }
-.book:active .cover { transform: translateY(-6px) rotateY(-16deg); }
+.book:active .cover { transform: rotateY(-12deg); }
 
-.book:focus-visible .cover, .open-book:has(.btn:focus-visible) .now-book .cover { transform: translateY(-14px) rotateY(-27deg); }
-.book:focus-visible::before, .open-book:has(.btn:focus-visible) .now-book::before { transform: translate(9px, -14px) rotate(2.5deg); }
-.book:focus-visible::after, .open-book:has(.btn:focus-visible) .now-book::after { transform: translate(9px, -14px); }
-.shelf:has(.book:focus-visible) .book:not(:focus-visible) { opacity: 0.55; }
+.book:focus-visible .cover, .open-book:has(.btn:focus-visible) .now-book .cover, .kit li:has(.link:focus-visible) .book .cover { transform: rotateY(-20deg); }
+.book:focus-visible::before, .open-book:has(.btn:focus-visible) .now-book::before, .kit li:has(.link:focus-visible) .book::before { transform: translateX(7px) rotate(2deg); }
+.book:focus-visible::after, .open-book:has(.btn:focus-visible) .now-book::after, .kit li:has(.link:focus-visible) .book::after { transform: translateX(4px); }
+.book { --up: 0px; }
+.book::before, .book .cover, .book::after { translate: 0 calc(-1 * var(--up)); }
+.book:focus-visible, .open-book:has(.btn:focus-visible) .now-book, .kit li:has(.link:focus-visible) .book { --up: var(--most, 34px); }
+.now-book { --most: 16px; } /* on Home there are words right above it */
+:is(.shelf, .kit):has(.book:focus-visible) .book:not(:focus-visible) { opacity: 0.55; }
 @media (hover: hover) {
-  .book:hover .cover, .open-book:has(.btn:hover) .now-book .cover { transform: translateY(-14px) rotateY(-27deg); }
-  .book:hover::before, .open-book:has(.btn:hover) .now-book::before { transform: translate(9px, -14px) rotate(2.5deg); }
-  .book:hover::after, .open-book:has(.btn:hover) .now-book::after { transform: translate(9px, -14px); }
-  .book:hover:active .cover { transform: translateY(-8px) rotateY(-18deg); }
-  .shelf:has(.book:hover) .book:not(:hover) { opacity: 0.55; }
+  .book:hover, .open-book:has(.btn:hover) .now-book, .kit li:has(.link:hover) .book { --up: var(--most, 34px); }
+  .book:hover:active { --up: calc(var(--most, 34px) * 0.6); }
+  .book:hover .cover, .open-book:has(.btn:hover) .now-book .cover, .kit li:has(.link:hover) .book .cover { transform: rotateY(-20deg); }
+  .book:hover::before, .open-book:has(.btn:hover) .now-book::before, .kit li:has(.link:hover) .book::before { transform: translateX(7px) rotate(2deg); }
+  .book:hover::after, .open-book:has(.btn:hover) .now-book::after, .kit li:has(.link:hover) .book::after { transform: translateX(4px); }
+  .book:hover:active .cover { transform: rotateY(-12deg); }
+  :is(.shelf, .kit):has(.book:hover) .book:not(:hover) { opacity: 0.55; }
 }
+
+/* the five outputs in My Research: not made yet is pale, and lights up */
+.kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 128px), 1fr)); gap: 36px 20px; margin-top: 44px; }
+@media (min-width: 720px) and (max-width: 1023px), (min-width: 1100px) { .kit { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.kit .book { --most: 20px; }
+.kit .plate { min-height: 0; padding-inline: 5cqi; }
+.kit .plate-line { border: 0; padding: 0; text-align: center; white-space: nowrap; }
+.kit .link { font-size: 0.9375rem; }
+.kit .pale .cover { opacity: 0.45; }
+.kit .pale::before { background: var(--color-sheet); }
+.kit li:has(:focus-visible) .pale .cover { opacity: 1; }
+
+/* a card in the library, and the same look for a step that cannot be opened */
+.tool, .tool-look { display: flex; position: relative; isolation: isolate; flex-direction: column; border-radius: 6px 14px 14px 6px; background: var(--color-sheet); box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.tool-top { display: flex; position: relative; overflow: hidden; align-items: flex-start; min-height: 136px; border-radius: 6px 14px 0 0; padding: 18px 134px 14px 20px; background: var(--tone); color: var(--on); }
+.tool-top > svg { position: absolute; top: 10px; right: 8px; width: 122px; height: 163px; }
+.tool-look .tool-top > svg { right: auto; left: 16px; }
+.tool-in { display: flex; flex: 1; flex-direction: column; padding: 16px 20px 14px; }
+/* the link reaches over the whole card, so nothing of it may be a frame for what lies over the card */
+.tool .link { position: static; isolation: auto; --press: 1; scale: none !important; translate: none !important; outline: none; }
+.tool .link::before { display: none; }
+.tool-all { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.tool:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+
+/* notebooks held like a hand of cards */
+.fan { display: grid; justify-items: center; }
+.fan .cover { grid-area: 1 / 1; width: 47%; translate: calc(var(--at) * 42%) calc(var(--low, 0) * 1px); rotate: calc(var(--at) * 9deg); transform-origin: 50% 100%; }
+.fan .cover:nth-child(1) { --at: -1; --low: 10; }
+.fan .cover:nth-child(2) { --at: 1; --low: 10; }
+.fan .cover:nth-child(3) { --at: 0; }
+.faces { display: flex; justify-content: center; }
+.faces .mate-face { width: 34%; height: auto; transform-origin: 50% 100%; }
+.faces .mate-face:nth-child(2) { --n: 1; }
+.faces .mate-face:nth-child(3) { --n: 2; }
+
+@media (hover: hover) {
+  .kit li:has(:hover) .pale .cover { opacity: 1; }
+  .tool:hover { translate: 0 -8px; box-shadow: inset 0 0 0 2.5px var(--color-night), 0 8px 0 var(--color-night); }
+  html[data-theme="dark"] .tool:hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf), 0 8px 0 var(--color-leaf); }
+  .tool:hover::after { content: ""; position: absolute; inset: 0 0 -10px; z-index: -1; }
+  .tool:hover:active { translate: 0 -2px; box-shadow: inset 0 0 0 2.5px var(--color-night), 0 2px 0 var(--color-night); }
+  .tool:hover .link::after { transform: none; transform-origin: 0 50%; }
+  .band-art:hover .fan .cover { translate: calc(var(--at) * 50%) calc(var(--low, 0) * 1px - 12px); rotate: calc(var(--at) * 13deg); }
+  .band-art:hover .pile > g { translate: var(--x, 0) -16px; }
+}
+.pile > g:nth-child(1) { --x: -26px; }
+.pile > g:nth-child(2) { --x: 26px; }
 
 .a-write, .a-pop, .a-grow, .a-swell { transform-box: fill-box; transform-origin: 50% 50%; }
 .a-write { transform-origin: 0 50%; }
@@ -46,12 +99,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .book { transition: opacity 0.24s 0.04s; }
-  .book .cover, .book::before { transition: transform 0.42s var(--ease-settle); }
-  .book::before { transition-duration: 0.5s; }
-  .book::after { transition: transform 0.2s ease-out; }
-  .book:is(:hover, :focus-visible)::after, .open-book:has(.btn:is(:hover, :focus-visible)) .now-book::after { transition: transform 0.4s var(--ease-spring) 0.14s; }
+  .tool { transition: translate 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring); }
+  .fan .cover, .pile > g { transition: translate 0.45s var(--ease-spring), rotate 0.45s var(--ease-spring); }
+  .band-art > * { animation: come-up 0.7s var(--ease-spring) 0.1s backwards; }
+  @keyframes come-up { from { opacity: 0; transform: translateY(46px) rotate(-3deg); } }
+  .book .cover, .book::before { transition: translate 0.34s var(--ease-spring), transform 0.4s var(--ease-settle), opacity 0.24s; }
+  .book::after { transition: translate 0.34s var(--ease-spring), transform 0.2s ease-out; }
+  .book:is(:hover, :focus-visible) .cover, .book:is(:hover, :focus-visible)::before { transition-delay: 0s, 0.12s; }
+  .book:is(:hover, :focus-visible)::after, .open-book:has(.btn:is(:hover, :focus-visible)) .now-book::after { transition: translate 0.34s var(--ease-spring), transform 0.4s var(--ease-spring) 0.2s; }
 
-  :is(.book:is(:hover, :focus-visible), .open-book:has(.btn:is(:hover, :focus-visible)) .now-book) {
+  :is(.book:is(:hover, :focus-visible), .open-book:has(.btn:is(:hover, :focus-visible)) .now-book, .kit li:has(.link:is(:hover, :focus-visible)) .book,
+    :is(.tool, .tool-look, .band-art):hover, .tool:focus-within) {
     .a-write, .a-grow, .a-pop, .a-hop, .a-drop, .a-swell, .a-search, .a-beam, .a-pan {
       animation: var(--does) var(--for, 0.45s) var(--ease-settle) calc(0.12s + var(--n, 0) * var(--apart, 0.09s)) backwards;
     }
@@ -65,6 +123,7 @@
     .a-beam { --does: a-beam; --for: 1s; animation-timing-function: ease-in-out; }
     .a-pan { --does: a-pan; --for: 1s; animation-timing-function: ease-in-out; }
   }
+  .band-art:hover .mate-face, .my-card:hover .mate-face { animation: a-hop 0.55s var(--ease-settle) calc(var(--n, 0) * 0.12s); }
   @keyframes a-write { from { transform: scaleX(0); } }
   @keyframes a-grow { from { transform: scaleY(0); } }
   @keyframes a-pop { from { transform: scale(0); } }

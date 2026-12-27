@@ -13,7 +13,7 @@
 .source-card:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
 .source-card:has(:disabled) { background: transparent; }
 @media (hover: hover) {
-  .source-card:not(:has(:disabled), :has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf); }
+  .source-card:not(:has(:disabled), :has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf), 0 var(--rise) 0 var(--color-leaf); }
 }
 .source-top {
   display: block;
@@ -92,7 +92,7 @@
 }
 .rate label:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 2px; }
 @media (hover: hover) {
-  .rate label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf); }
+  .rate label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf), 0 var(--rise) 0 var(--color-leaf); }
 }
 
 /* the two sides of the scales */

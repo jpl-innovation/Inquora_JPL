@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, finish, LESSON, next, SOURCES, test, weigh } from './helpers.ts';
 
-const KINDS = '.btn, .link, .brand, nav a, .languages [aria-pressed="false"], .icon-button, .tab, .book, label.tile, button.node, .choice, .step-button, .mtree-branch, .mtree-node, .ex-list button, .piece h3 button, .hard-word, .source-card, .rate label, .line, .letter, .field, summary';
-const PLACES = ['/', '/home/', '/simulation/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/simulation/question-mission/', '/simulation/report-explorer/', '/settings/'];
+const KINDS = '.btn, .link:not(.tool .link), .brand, nav a, .languages [aria-pressed="false"], .icon-button, .tab, .book, .tool, .pale, label.tile, button.node, .choice, .step-button, .mtree-branch, .mtree-node, .ex-list button, .piece h3 button, .hard-word, .source-card, .rate label, .line, .letter, .field, summary';
+const PLACES = ['/', '/home/', '/community/', '/simulation/', '/my-research/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/simulation/question-mission/', '/simulation/report-explorer/', '/settings/'];
 /** How many things move by themselves. What is tied to the scroll stands still when the page does. */
 const moving = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline).length);
 const sliding = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition-new')))).toBe(true);
@@ -40,7 +40,7 @@ for (const url of PLACES) {
     return oneOfEach(page);
   };
 
-  test(`pointing at a control never moves it or changes its size: ${url}`, async ({ page }, info) => {
+  test(`a control rises straight up at most, and never slips away from the pointer: ${url}`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone', 'there is no pointer to rest on a phone');
     for (const { i, name } of await open(page)) {
       const control = page.locator(`[data-try="${i}"]`);
@@ -49,11 +49,30 @@ for (const url of PLACES) {
       await settled(page);
       const box = () => control.evaluate((e) => { const { x, y, width, height } = e.getBoundingClientRect(); return [x, y, width, height].map(Math.round); });
       const before = await box();
-      await control.hover();
-      for (const wait of [60, 160, 500]) {
-        await page.waitForTimeout(wait);
-        expect.soft(await box(), name).toEqual(before);
-      }
+      const [x, y, width, height] = before as [number, number, number, number];
+      await page.mouse.move(x + width / 2, y + height / 2);
+      await page.waitForTimeout(500);
+      const after = await box();
+      expect.soft([after[0], after[2], after[3]], name).toEqual([x, width, height]);
+      expect.soft(y - after[1]!, name).toBeGreaterThanOrEqual(0);
+      expect.soft(y - after[1]!, name).toBeLessThanOrEqual(8);
+      if (!(await control.evaluate((e) => e.matches('.btn, .link:not(.inline, .tool .link), .tool, .node, .tile, .choice, .rate label, .source-card, .mtree-branch, .mtree-node, .step-button')))) continue;
+      // The lowest edge is where it would flicker: up, off the pointer, down again.
+      await page.mouse.move(0, 0);
+      await settled(page);
+      await page.mouse.move(x + width / 2, y + height - 1.5);
+      const lost = await control.evaluate((e) => new Promise<number>((done) => {
+        let off = 0, seen = false;
+        const start = performance.now();
+        const look = (now: number) => {
+          if (e.matches(':hover')) seen = true;
+          else if (seen) off++;
+          if (now - start < 500) requestAnimationFrame(look);
+          else done(seen ? off : -1);
+        };
+        requestAnimationFrame(look);
+      }));
+      expect.soft(lost, `${name} under a pointer on its lower edge`).toBe(0);
     }
   });
 
@@ -169,6 +188,15 @@ test('the marks sit on the current item at every width', async ({ page }, info) 
   await page.locator('.tab').nth(5).click();
   await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=self-assessment');
   await expect.poll(async () => Math.max(...(await off()))).toBeLessThanOrEqual(1);
+});
+
+test('the whole card in the library opens its exercise', async ({ page }) => {
+  await page.goto('/simulation/');
+  const card = page.locator('.tool').first();
+  await card.scrollIntoViewIfNeeded();
+  const { x, y, width } = (await card.boundingBox())!;
+  await page.mouse.click(x + width - 24, y + 24, { delay: 80 }); // the picture, far from the link
+  await expect(page).toHaveURL(/\/simulation\/report-explorer\//);
 });
 
 test('the whole cover of saved work opens it', async ({ page }) => {
