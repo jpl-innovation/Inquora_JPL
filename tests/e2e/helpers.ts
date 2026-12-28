@@ -10,6 +10,9 @@ export function inFolder(page: Page, site: string) {
   return page;
 }
 
+/** Chrome gave up the slide of one page change, about once in a thousand; the page is there all the same. React keeps quiet about nine other wordings of this, not yet about this one. motion.spec.ts sees that the slides do run. */
+const NO_SLIDE = 'Transition was aborted because of invalid state. Prepaint layout check failed';
+
 /** Every test also fails on a page error, a console error or a missing file. The notebook cover is away unless a test asks for it (start.spec.ts). */
 export const test = base.extend<{ clean: void; cover: boolean }>({
   cover: [false, { option: true }],
@@ -21,7 +24,7 @@ export const test = base.extend<{ clean: void; cover: boolean }>({
   clean: [
     async ({ page }, use) => {
       const problems: string[] = [];
-      page.on('pageerror', (e) => problems.push(e.message));
+      page.on('pageerror', (e) => e.message !== NO_SLIDE && problems.push(e.message));
       page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
       page.on('response', (r) => r.status() >= 400 && !/\/no-such-page|\.googleapis\.com\//.test(r.url()) && /* the tests play Google themselves */ problems.push(`${r.status()} ${r.url()}`));
       await use();
