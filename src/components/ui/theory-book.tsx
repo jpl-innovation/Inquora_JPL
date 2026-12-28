@@ -24,8 +24,8 @@ function Coloured({ page, texts }: { page: MilestoneSlug; texts: Texts }) {
       {all.length === 0 && <p className="mt-2">{b.none}</p>}
       <ul className="mt-3 grid gap-4 empty:hidden">
         {all.map((h) => (
-          <li key={`${h.block}:${h.nth}:${h.quote}`} className="border-l-4 border-yellow pl-4">
-            <p lang={h.lang}>{h.quote}</p>
+          <li key={`${h.block}:${h.nth}:${h.quote}`}>
+            <p lang={h.lang}><span className="mark">{h.quote}</span></p>
             {h.lang === t.lang && !isThere(texts, h) && <p className="text-base text-soft">{b.changed}</p>}
             <button type="button" className="link text-base" onClick={() => toggle(h)}>
               {b.remove}

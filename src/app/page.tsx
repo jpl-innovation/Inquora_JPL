@@ -17,7 +17,7 @@ const slips = [
   </p>,
   <ol key="practise" lang="en" className="font-head text-2xl leading-tight">
     {['social media', 'sleep', 'use before bedtime', 'sleep quality'].map((step, i) => (
-      <li key={step} className={`voice-${i} border-l-[5px] border-ink py-1.5 pl-3`}>
+      <li key={step} className={`voice-${i} py-1.5`}>
         {step}
       </li>
     ))}
