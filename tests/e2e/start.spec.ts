@@ -125,6 +125,14 @@ test('skipping is one press or Escape, and the questions do not come back by the
   await expect(later.locator('main')).toBeVisible();
 });
 
+test('who has an account already goes from the first question straight to the login', async ({ page }) => {
+  await page.goto('/');
+  await cover(page).getByRole('link', { name: t.account.enter }).click({ timeout: 8000 });
+  await expect(page).toHaveURL(/\/settings\/#account$/);
+  await expect(page.locator('dialog.opening')).toBeHidden();
+  await expect(page.getByRole('button', { name: t.account.logIn })).toBeInViewport();
+});
+
 test('the whole first visit works with the keyboard alone', async ({ page }) => {
   await page.goto('/home/');
   await page.keyboard.press('Tab'); // any key asks at once

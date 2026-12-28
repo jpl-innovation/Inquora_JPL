@@ -1,7 +1,7 @@
 /** The words of the profile card and the settings page. Part of `t` in vi.ts. */
 export const settings = {
   title: 'Cài đặt',
-  lead: 'Tên, nhân vật, giao diện và bài làm của bạn.',
+  lead: 'Tài khoản, tên, nhân vật, giao diện và bài làm của bạn.',
   open: 'Cài đặt',
   back: 'Về My Research',
   card: 'Hồ sơ của bạn',
@@ -22,7 +22,6 @@ export const settings = {
   looks: { light: 'Sáng', dark: 'Tối', device: 'Theo thiết bị' },
   language: 'Ngôn ngữ',
   accountTitle: 'Tài khoản',
-  accountText: 'Bây giờ bạn chưa cần tài khoản. Mọi bài làm nằm trong trình duyệt này, trên thiết bị này. Để chuyển bài sang máy khác, hãy tải bài về rồi mở file đó trên máy mới.',
   eraseTitle: 'Xóa hết',
   eraseText: 'Xóa mọi bài đã lưu, bài đang làm, góp ý, biệt danh, nhân vật và ba câu trả lời khi bạn mới vào khỏi trình duyệt này.',
   erase: 'Xóa hết dữ liệu của mình',

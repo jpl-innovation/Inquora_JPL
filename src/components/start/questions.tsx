@@ -13,7 +13,7 @@ import { t } from '#words';
 import { newId, send } from '@/lib/firebase';
 import { answer, type Answer } from '@/lib/keep';
 import { isAnswered, missionFor, suggest } from '@/lib/start';
-import { readMe, readStart, writeMe, writeStart } from '@/lib/storage';
+import { readLink, readMe, readStart, writeMe, writeStart } from '@/lib/storage';
 import type { Start, WriteProblem } from '@/lib/types';
 
 export type QuestionsProps = { onStep: () => void; onSkip: () => void; onEnd: () => void; onGo: () => void };
@@ -190,8 +190,12 @@ export function Questions({ onStep, onSkip, onEnd, onGo }: QuestionsProps) {
           <button type="button" className="link" onClick={() => go(step - 1)}>
             {o.back}
           </button>
-        ) : (
+        ) : readLink()?.signedIn ? (
           <span />
+        ) : (
+          <Link href="/settings/#account" transitionTypes={['cover']} className="link" onClick={onGo}>
+            {t.account.enter}
+          </Link>
         )}
         <div className="flex gap-2" aria-hidden="true">
           {Array.from({ length: STEPS }, (_, i) => (

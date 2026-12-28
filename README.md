@@ -7,9 +7,9 @@ A free web app that teaches Vietnamese high school students to do research witho
 - **Community**, peer review with INQUORA's rubrics. The work travels inside a link, and the feedback comes back in another one.
 - **My Research**, the portfolio: what each lesson made, each project with its report and poster, feedback and older versions.
 
-Around them: a notebook cover with three first questions that suggest a lesson, a list of research words (`/words/`), and a page to report a problem (`/report/`). Logging in with Google is built, but only the team can use it for now: `/settings/?login=team`.
+Around them: a notebook cover with three first questions that suggest a lesson, a list of research words (`/words/`), and a page to report a problem (`/report/`). Anybody can log in with Google to keep a copy of their work in an account. Nobody has to. `firebase/README.md` explains the database and what the team has to do for it.
 
-Not built yet: topic groups, posts and comments (they need accounts for everyone and somebody to look after them), filtering the library by research field, and the lessons' intro videos.
+Not built yet: topic groups, posts and comments (they need somebody to look after them every day), filtering the library by research field, and the lessons' intro videos.
 
 ## Run it
 

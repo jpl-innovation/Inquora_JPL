@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import * as english from '../../src/content/legal.en.ts';
+import * as legal from '../../src/content/legal.ts';
+import { NOTICE } from '../../src/lib/account-state.ts';
 import { addressIn } from '../../src/lib/language.ts';
 import { shownRows } from '../../src/lib/record.ts';
 import type { SavedOutput } from '../../src/lib/types.ts';
@@ -69,4 +72,10 @@ test('scores, reflections and helpers never go to a friend, whatever the labels 
       for (const text of own) assert.ok(!row.text.includes(text!), `${record.kind}: ${row.label}`);
     }
   }
+});
+
+test('the day people agree to at the login is the day of the privacy page, in both languages', () => {
+  const [year, month, day] = NOTICE.split('-').map(Number);
+  assert.equal(legal.updated, `Cập nhật ngày ${day} tháng ${month} năm ${year}`);
+  assert.equal(english.updated, `Updated on ${new Date(NOTICE).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`);
 });

@@ -1,7 +1,7 @@
 import { both, flat } from './backup.ts';
 import { newId } from './profile.ts';
 import { isBlank, readItem } from './storage.ts';
-import type { ExerciseProgress, LessonProgress, SavedOutput } from './types.ts';
+import type { ExerciseProgress, LessonProgress, Me, SavedOutput, Start } from './types.ts';
 
 // One account on two devices. Every item is compared with how it was when both sides last agreed. Changed on one side: that
 // one counts. Changed on both: progress and lists are joined, saved work is kept twice, and a draft waits until the student
@@ -34,7 +34,7 @@ const wrap = (data: unknown) => ({ v: 1, data });
 export const isNewer = (item: unknown) => ((item as { v?: unknown } | undefined)?.v ?? 1) !== 1;
 
 /** What two devices know about one lesson or exercise, together. Null when it is not such an item. */
-function join(key: string, a: unknown, b: unknown): unknown {
+function join(key: string, a: unknown, b: unknown, isFirst: boolean): unknown {
   if (/^(feedback|versions|highlights):/.test(key)) return both(a as unknown[], b as unknown[]);
   if (key.startsWith('progress:lesson:')) {
     const [here, there] = [a as LessonProgress, b as LessonProgress];
@@ -44,7 +44,9 @@ function join(key: string, a: unknown, b: unknown): unknown {
     const [here, there] = [a as ExerciseProgress, b as ExerciseProgress];
     return { savedId: here.savedId ?? there.savedId, finishedAt: here.finishedAt ?? there.finishedAt };
   }
-  return key === 'me' || key === 'start' ? a : null; // the name that was chosen here
+  if (key === 'start') return { ...(b as Start), ...(a as Start) }; // a question that was skipped here takes no answer away
+  if (key === 'me') return isFirst && (b as Me).name ? b : { ...(a as Me), name: (a as Me).name || (b as Me).name }; // before the first login here, somebody else may have chosen this name
+  return null;
 }
 
 export function merge(here: Items, there: Items, base: Base): Merge {
@@ -74,7 +76,7 @@ export function merge(here: Items, there: Items, base: Base): Merge {
     } else if (before === mine) take();
     else if (before === other) plan.there[key] = a;
     else {
-      const joined = join(key, ours, theirs);
+      const joined = join(key, ours, theirs, !before);
       if (joined !== null) {
         plan.there[key] = wrap(joined);
         if (code(wrap(joined)) !== mine) plan.here.set(key, joined);

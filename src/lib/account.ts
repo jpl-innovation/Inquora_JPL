@@ -1,5 +1,5 @@
 import type { Auth, User } from 'firebase/auth';
-import { accountState, setAccountState, type AccountState } from './account-state.ts';
+import { accountState, NOTICE, setAccountState, type AccountState, type Yes } from './account-state.ts';
 import { firebase, HOST, PLACE } from './firebase.ts';
 import { answer, watchAnswer } from './keep.ts';
 import { forgetReport } from './report.ts';
@@ -51,13 +51,16 @@ export function mayBeElses(uid: string): boolean {
   return link ? link.uid !== uid && Object.keys(allItems() ?? {}).length > 0 : listSaved().records.length + countDrafts() > 0;
 }
 
-export async function logIn(): Promise<'done' | 'blocked' | 'left' | 'failed'> {
+let agreed = ''; // who said yes to what, at the login of just now
+
+export async function logIn(yes: Yes): Promise<'done' | 'blocked' | 'left' | 'failed'> {
+  agreed = `${yes} ${NOTICE}`;
   try {
     const [it, { sdk, provider }] = await Promise.all([load(true), google({ prompt: 'select_account' })]); // a shared computer may have somebody else's account open
     const { user } = await sdk.signInWithPopup(it, provider, sdk.browserPopupRedirectResolver);
     listen();
     if (!mayBeElses(user.uid)) await connect();
-    else if ((await write(user, {}, null)).status === 403) await refuse(user, (await ask(user, HOST + mine(user))).status === 404); // not in the test: gone before anything is asked
+    else if ((await write(user, {}, null)).status === 403) await refuse(user, (await ask(user, HOST + mine(user))).status === 404); // login is closed: gone before anything is asked
     else setAccountState({ is: 'mine?', email: user.email ?? '', at: null, waiting: [] });
     return 'done';
   } catch (e) {
@@ -71,7 +74,7 @@ export async function logIn(): Promise<'done' | 'blocked' | 'left' | 'failed'> {
 export async function connect() {
   const user = (await load()).currentUser!;
   const before = readLink();
-  writeLink(before?.uid === user.uid ? { ...before, signedIn: true } : { uid: user.uid, signedIn: true, at: null, base: {} });
+  writeLink(before?.uid === user.uid ? { ...before, signedIn: true, agreed } : { uid: user.uid, signedIn: true, agreed, at: null, base: {} });
   if (!readLink()?.signedIn) return setAccountState({ is: 'noRoom', email: user.email ?? '', at: null, waiting: [] }); // not even for that
   await sync();
 }
@@ -142,11 +145,12 @@ const ask = async (user: User, url: string, init: RequestInit = {}) =>
 const write = async (user: User, items: Items, doc: { updateTime: string } | null) => {
   const work = await pack(items);
   if (work.length > MOST) return { ok: false, status: 413 };
+  const link = readLink();
   return ask(user, `${HOST}${PLACE}:commit`, {
     method: 'POST',
     body: JSON.stringify({
       writes: [{
-        update: { name: mine(user), fields: { work: { stringValue: work } } },
+        update: { name: mine(user), fields: { work: { stringValue: work }, agreed: { stringValue: link?.signedIn ? link.agreed : agreed } } },
         updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }],
         currentDocument: doc ? { updateTime: doc.updateTime } : { exists: false },
       }],
@@ -267,7 +271,7 @@ async function match(user: User) {
   throw new Error('no end');
 }
 
-/** The database only takes work from our team for now. Of anybody else, nothing stays: the new account goes again too. */
+/** The database takes nothing more: login was closed (firebase/README.md). Nothing stays of somebody new, the new account goes again too. */
 async function refuse(user: User, isNew: boolean) {
   const email = user.email ?? '';
   writeLink(null);

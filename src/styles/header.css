@@ -37,6 +37,11 @@ html[data-theme="dark"] .knob { background: #e8f0ec; }
   @keyframes blink { 50% { scale: 1 0.1; } }
 }
 
+/* "Log in", or "Account" for who has: both words keep their room, so nothing moves when it is known which one it is. */
+.btn.enter { display: inline-grid; min-height: 44px; margin-right: 8px; padding: 4px 14px; border-color: currentColor; background: none; color: inherit; }
+.enter span { grid-area: 1 / 1; }
+body:has([data-band="yellow"]) > header .enter { --ink: #fff; }
+
 /* The sun turns, the moon rocks, the two knobs of the settings change sides. */
 .tools { display: flex; align-items: center; gap: 4px; }
 .brand:focus-visible .logo { rotate: -14deg; scale: 1.16; }

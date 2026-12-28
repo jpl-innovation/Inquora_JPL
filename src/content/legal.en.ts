@@ -58,9 +58,11 @@ export const legal: Record<LegalId, LegalPage> = {
       {
         title: 'When you log in with Google',
         lines: [
-          'You do not need an account to learn here. Only the INQUORA team can log in for now. If you are not in the team, INQUORA deletes the INQUORA account it just made for you straight away. Your Google account does not change.',
+          'You do not need an account to learn here. If you want, you can log in with a Google account. If you are under 16, a parent or guardian needs to read this and agree first.',
           'Google tells INQUORA the name, email address and profile picture of the account you choose. INQUORA never sees your password. The login window belongs to Google, and Google uses cookies there under its own rules.',
-          'Your work, progress, highlights, feedback, nickname and three answers are copied to your account, so you can open them on another device. INQUORA does not use them for anything else.',
+          'Your work, progress, highlights, feedback, nickname and three first-visit answers are copied to your account, so you can open them on another device. INQUORA does not use them for anything else.',
+          'INQUORA also keeps your answer about who agreed, you or a parent or guardian, and the date of this page at that time. It shows the team which version of this page that answer was about.',
+          'On a shared computer, at school or in an internet cafe, open INQUORA in an incognito window before you log in. When you close every incognito window, the browser keeps none of your work and logs you out of Google. Files you downloaded stay on the computer.',
           ['You can delete your account at any time in ', 'Settings', '/settings/', '. All the work in it is deleted too. Google may need up to 180 days to remove every backup copy.'],
         ],
       },
@@ -154,6 +156,7 @@ export const legal: Record<LegalId, LegalPage> = {
           ['That handout is also shared under ', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', '.'],
           'APA Style belongs to the American Psychological Association. INQUORA explains how to cite in its own words, with its own examples.',
           ['The fonts Bricolage Grotesque and Be Vietnam Pro use the SIL Open Font License. The site uses React, Next.js, Firebase and a few other open-source libraries, under the MIT and Apache 2.0 licences. Read ', 'the full licences', '/licences.txt', '.'],
+          'The Google logo on the login button is a trademark of Google LLC, used under Google’s guidelines.',
         ],
       },
       { title: 'INQUORA is independent', lines: ['The authors, universities, publishers and companies named here do not sponsor, review or have any link with INQUORA.', 'Sources marked as made up were written by the team. Any match with a real name is a coincidence.'] },

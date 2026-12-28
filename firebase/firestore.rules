@@ -35,14 +35,17 @@ service cloud.firestore {
     match /people/{uid} {
       allow get, delete: if isMe(uid);
       allow create, update: if isMe(uid) && (isOpen() || isTeam())
-        && only(['work', 'at'])
+        && only(['work', 'agreed', 'at'])
         && request.resource.data.work is string
         && request.resource.data.work.toUtf8().size() <= 900000
+        // Who said yes, and the day of the privacy page they said yes to: "self 2026-12-28", or "parent" under 16.
+        && request.resource.data.agreed is string
+        && request.resource.data.agreed.matches('(self|parent) 20[0-9]{2}-[0-9]{2}-[0-9]{2}')
         && request.resource.data.at == request.time;
     }
 
-    // While this says false, only the team can save. Say true to open it for every student.
-    function isOpen() { return false; }
+    // Login is open to everybody. Say false to close it in an emergency: from then on only the team can save.
+    function isOpen() { return true; }
     // One empty document for each address in the collection team, made by hand in the console.
     function isTeam() {
       return request.auth.token.email_verified == true

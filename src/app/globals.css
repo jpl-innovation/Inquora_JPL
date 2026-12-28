@@ -185,6 +185,27 @@
     background: transparent;
     color: var(--color-leaf);
   }
+  /* Google's own button at 1.2 times the size they give, so that a finger fits (components/settings/account.tsx) */
+  .btn.google {
+    --ink: #3030301a;
+    --on-ink: #1f1f1f;
+    gap: 14.4px;
+    min-height: 48px;
+    padding: 0 14.4px;
+    border: 1px solid #747775;
+    border-radius: 4.8px;
+    background: #fff;
+    color: #1f1f1f;
+    font: 500 16.8px/1.43 "Google Sans", Roboto, Arial, sans-serif;
+    letter-spacing: 0.3px;
+  }
+  html[data-theme="dark"] .btn.google {
+    --ink: #ffffff1f;
+    --on-ink: #e3e3e3;
+    border-color: #8e918f;
+    background: #131314;
+    color: #e3e3e3;
+  }
   .link {
     display: inline-flex;
     align-items: center;

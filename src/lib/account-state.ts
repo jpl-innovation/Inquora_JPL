@@ -1,8 +1,10 @@
 // What the pages show about the account. account.ts does the work, and is only loaded by who has one.
 
-/** Who can log in: only our team for now, through the test link /settings/?login=team. To open it for everyone, say true here
- *  and in isOpen() of firebase/firestore.rules, in that order: first the rules, then this. See firebase/README.md. */
-export const LOGIN_OPEN = false;
+/** What people agree to when they log in: the privacy page of this day (`updated` in content/legal.ts). It is kept in their
+ *  account together with who said yes, because the law asks the team to show that somebody did. */
+export const NOTICE = '2026-12-28';
+/** Somebody of 16 or older for themself, or a parent for somebody younger. */
+export type Yes = 'self' | 'parent';
 
 export type AccountState = {
   is: 'mine?' | 'saving' | 'saved' | 'offline' | 'full' | 'noRoom' | 'unreadable' | 'ended' | 'closed';
@@ -14,6 +16,7 @@ export type AccountState = {
 let now: AccountState | null = null; // null: nobody is logged in here
 const watching = new Set<() => void>();
 export const accountState = () => now;
+export const isIn = (state: AccountState | null) => state !== null && state.is !== 'ended' && state.is !== 'closed';
 export function setAccountState(next: AccountState | null) {
   now = next;
   watching.forEach((changed) => changed());

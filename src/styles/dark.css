@@ -59,7 +59,7 @@
     color: var(--color-ink);
   }
   /* a green button is lost on a coloured field in the dark */
-  html[data-theme="dark"] :is(.tone-yellow, .tone-sky, .tone-mint) .btn:not(.btn-quiet, .slip *) {
+  html[data-theme="dark"] :is(.tone-yellow, .tone-sky, .tone-mint) .btn:not(.btn-quiet, .google, .slip *) {
     --ink: #fff;
     border-color: var(--color-yellow);
     background: var(--color-yellow);

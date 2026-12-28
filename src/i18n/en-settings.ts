@@ -3,7 +3,7 @@ import type { settings as vi } from './vi-settings.ts';
 
 export const settings: Same<typeof vi> = {
   title: 'Settings',
-  lead: 'Your name, your character, the look of the site and your work.',
+  lead: 'Your account, your name, your character, the look of the site and your work.',
   open: 'Settings',
   back: 'Back to My Research',
   card: 'Your profile',
@@ -24,7 +24,6 @@ export const settings: Same<typeof vi> = {
   looks: { light: 'Light', dark: 'Dark', device: 'Same as my device' },
   language: 'Language',
   accountTitle: 'Account',
-  accountText: 'You do not need an account for now. All your work is in this browser, on this device. To move to another computer, download your work and open the file there.',
   eraseTitle: 'Delete everything',
   eraseText: 'Delete all saved work, unfinished work, feedback, your nickname, your character and your three first-visit answers from this browser.',
   erase: 'Delete all my data',

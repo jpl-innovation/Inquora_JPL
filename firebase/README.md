@@ -6,8 +6,8 @@ INQUORA uses the free plan of Google Firebase, project `inquora-d3747`. The data
 |---|---|---|
 | `reports` | What people send from `/report/` | Anybody can add one. Nobody can read, change or delete |
 | `answers` | The three first answers, only from people who ticked the box | The same |
-| `people` | The work of one logged-in person, packed in one piece | Only that person |
-| `team` | One empty document for each address that may log in during the test | Nobody. Edited in the console |
+| `people` | The work of one logged-in person, packed in one piece, and who agreed to that | Only that person |
+| `team` | One empty document for each address that can still save while login is closed | Nobody. Edited in the console |
 
 ## Every day: read the reports
 
@@ -19,16 +19,19 @@ Do not open somebody's work in `people` unless they ask, a fault cannot be found
 
 ## Who can log in
 
-Now: only the addresses in `team`. Anybody else who tries is logged out again and their new account is deleted at once. That can fail when their connection breaks at that moment, so look at Authentication, Users now and then: an address there that is not in `team` can be deleted. To add somebody to the test, add a document to `team` whose ID is their full Google address in small letters. It needs no fields. They open `/settings/?login=team`.
+Everybody with a Google account. Under 16, the login asks for a parent's yes first. Each document in `people` has `agreed`: who said yes, and the day of the privacy page they said yes to, for example `parent 2026-12-28`. When that page changes, change the date in `src/content/legal.ts`, `legal.en.ts` and `NOTICE` in `src/lib/account-state.ts` together. A test compares them.
 
-To open login for everyone, in this order:
+**To close login in an emergency**, let `isOpen()` in `firestore.rules` return `false` and publish the rules. The site does not need an update. From then on only the addresses in `team` can save. Everybody else is logged out at their next save and reads that login is closed for now. Their work stays on their device and in their account, and they can log in again when `isOpen()` says `true`. A new account made in between is deleted again.
 
-1. Have the privacy page and the age question read by the school or a lawyer: students under 16 need a parent's yes, and their data leaves Vietnam.
-2. Use Google's own button with its logo in `src/components/settings/account.tsx`. Their branding rules ask for it.
-3. Switch on App Check, so that only the real website can write.
-4. In `firestore.rules`, let `isOpen()` return `true`, publish the rules, run the check below.
-5. Change the sentences about the test in `src/content/legal.ts`, `legal.en.ts` and `src/i18n/vi-account.ts`, `en-account.ts`.
-6. Set `LOGIN_OPEN = true` in `src/lib/account-state.ts` and publish the site.
+An address is in `team` when there is a document with that ID: the full Google address in small letters. It needs no fields.
+
+## When somebody asks to see or delete their data
+
+The law gives the team two working days for a first answer. After that it has 10 days to show or correct the data, 15 to stop using it and 20 to delete it (Decree 356/2025, article 5). So somebody has to read the INQUORA mailbox every working day.
+
+1. The quickest way is in Settings: there they download everything themselves, or delete the account with everything in it.
+2. If that does not work for them, make sure it is really them: the message has to come from the address of the account. When a parent writes, ask for a short message from the child's address too.
+3. Authentication, Users: find the address and copy the User UID. Delete the user first, then the document with that ID in Firestore, `people`.
 
 ## Change the rules
 
@@ -46,6 +49,6 @@ A **service account** key (a `.json` file with `private_key`) opens everything. 
 
 ## Known limits
 
-- shortcut: anybody can send many reports, up to the free limit of 20,000 writes a day, and nothing stops them. App Check, when it happens.
+- shortcut: anybody can send many reports, and anybody with a Google account can save often, up to the free limit of 20,000 writes a day. Then nobody can save until the next day, and the work waits on their devices. Firebase's App Check would stop scripts, but it loads Google's reCAPTCHA for every visitor and the privacy page promises no tracking. When somebody misuses the database, change that page first, then switch App Check on.
 - shortcut: the packed work of one person must fit in 900,000 bytes. When it does not, Settings says so and the newest work stays on the device only. Split it when somebody reaches it.
 - The free plan makes no backups. The students' own devices hold their work too.

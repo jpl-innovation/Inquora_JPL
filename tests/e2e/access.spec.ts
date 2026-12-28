@@ -15,7 +15,7 @@ const NEW: Record<string, string[]> = {
   'The Knowledge Brief': steps('/milestones/knowledge-brief/'),
   'Research Report': path('research-report', ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish']),
   'Research Poster': path('research-poster', ['read-poster', 'findings', 'chart', 'design', 'present', 'finish']),
-  'words, report and settings': ['/words/', '/report/', '/settings/', '/settings/?login=team', '/privacy/'],
+  'words, report and settings': ['/words/', '/report/', '/settings/', '/privacy/'],
   'saved work': [...['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'].map((id) => `/my-research/view/?id=${id}`), '/my-research/', '/community/?work=evidence-argument', '/home/'],
 };
 

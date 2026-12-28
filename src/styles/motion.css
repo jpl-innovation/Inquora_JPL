@@ -20,6 +20,7 @@
 :is(label.tile, .source-card, .rate label, .choice):not(:has(:disabled)):active::before, button.node:active::before,
 :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked))::before { transform: none; }
 .btn::before { inset: -2px; background: var(--ink); }
+.google::before { inset: -1px; }
 .btn:is(:active, :focus-visible):not(:disabled, [aria-disabled="true"]) { color: var(--on-ink); }
 .btn:is(:active, :focus-visible):not(:disabled, [aria-disabled="true"])::before { transform: none; }
 @media (hover: hover) {

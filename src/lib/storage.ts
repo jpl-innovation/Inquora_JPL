@@ -408,10 +408,10 @@ export function bring(items: Map<string, unknown>): WriteResult {
   return result;
 }
 
-/** Which account this browser was last matched with, and how every item was then (lib/sync.ts). */
-export type Link = { uid: string; signedIn: boolean; at: string | null; base: Record<string, string> };
+/** Which account this browser was last matched with, who agreed to that (lib/account-state.ts), and how every item was then (lib/sync.ts). */
+export type Link = { uid: string; signedIn: boolean; agreed: string; at: string | null; base: Record<string, string> };
 const toLink = (data: unknown): Link | null =>
-  isObject(data) && isText(data.uid) ? { uid: data.uid, signedIn: data.signedIn === true, at: isText(data.at) ? data.at : null, base: only(data.base, isText) } : null;
+  isObject(data) && isText(data.uid) && isText(data.agreed) ? { uid: data.uid, signedIn: data.signedIn === true, agreed: data.agreed, at: isText(data.at) ? data.at : null, base: only(data.base, isText) } : null;
 export function readLink(): Link | null {
   const got = read('account', toLink);
   return got.ok ? got.value : null;

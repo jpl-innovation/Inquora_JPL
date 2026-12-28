@@ -62,6 +62,21 @@ test('what was changed on one side only wins, whichever device comes first', () 
   assert.deepEqual(a.items['draft:data-lab:exercise'], work('three'));
 });
 
+test('questions skipped on a new device, or a name chosen there before the login, take nothing away from the account', () => {
+  const { a, b } = world();
+  const me = wrap({ name: 'Mây', hair: 'an', shirt: 'sky' });
+  a.set({ me, start: wrap({ level: 'new', work: 'school', start: 'sources' }) });
+  a.sync();
+  b.set({ me: wrap({ name: 'Em của Mây', hair: 'linh', shirt: 'coral' }), start: wrap({ start: 'writing' }) });
+  b.sync(); a.sync();
+  same(a.items, b.items);
+  assert.deepEqual(a.items, { me, start: wrap({ level: 'new', work: 'school', start: 'writing' }) });
+  a.set({ me: wrap({ name: '', hair: 'linh', shirt: 'sky' }) });
+  b.set({ me: wrap({ name: 'Mây Nhỏ', hair: 'an', shirt: 'sky' }) });
+  b.sync(); a.sync();
+  assert.deepEqual(a.items.me, wrap({ name: 'Mây Nhỏ', hair: 'linh', shirt: 'sky' }), 'later, the last choice counts, but no name is lost');
+});
+
 test('a draft changed on both sides waits, both versions stay, and the choice counts everywhere', () => {
   const key = 'draft:evidence-argument:lesson';
   for (const which of ['here', 'there'] as const) {

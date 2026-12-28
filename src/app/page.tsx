@@ -3,6 +3,7 @@ import { ClassScene, Trio } from '@/components/art/students';
 import { LandingDemo } from '@/components/question-builder/landing-demo';
 import { Peek } from '@/components/ui/logo';
 import { Shelf } from '@/components/ui/shelf';
+import { AccountLink } from '@/components/ui/site-nav';
 import { milestones } from '#content/milestones';
 import { example, rubric } from '#content/question-builder/lesson';
 import { t } from '#words';
@@ -59,6 +60,7 @@ export default function Landing() {
             <a href="#ask" className="link text-ink">
               {l.try}
             </a>
+            <AccountLink plain />
           </div>
         </div>
         <div className="hero-art">

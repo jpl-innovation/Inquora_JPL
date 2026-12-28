@@ -1,40 +1,24 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Account } from './account';
 import { CarryWork } from '@/components/research/carry-work';
 import { ReportLink } from '@/components/report/report-link';
 import { useStart } from '@/components/start/suggestion';
+import { Choices } from '@/components/ui/choices';
 import { Face } from '@/components/ui/face';
 import { LanguageSwitch } from '@/components/ui/language-switch';
 import { decide, useAnswer } from '@/components/ui/permission';
 import { legal } from '#content/legal';
 import { t } from '#words';
 import { logOut } from '@/lib/account';
-import { accountState, watchAccount } from '@/lib/account-state';
+import { accountState, isIn, watchAccount } from '@/lib/account-state';
 import { twoLanguages } from '@/lib/language';
 import { askAgain, chosenCover, isAnswered, setCover, type Cover } from '@/lib/start';
 import { eraseAll, listSaved, readLink, readMe, writeMe } from '@/lib/storage';
 import { chosenLook, setLook, watchTheme, type Look } from '@/lib/theme';
 import type { Me, WriteProblem } from '@/lib/types';
-
-function Choices<T extends string>({ name, legend, all, value, onPick, children }: { name: string; legend: string; all: Record<T, string>; value: T | null; onPick: (to: T, from: HTMLElement) => void; children?: (id: T) => ReactNode }) {
-  return (
-    <fieldset>
-      <legend className="font-semibold">{legend}</legend>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {(Object.keys(all) as T[]).map((id) => (
-          <label key={id} className="choice min-h-[48px] grid-flow-col gap-3 px-4">
-            <input type="radio" name={name} className="sr-only" checked={value === id} onChange={(e) => onPick(id, e.currentTarget.parentElement!)} />
-            {children?.(id)}
-            <span className="font-semibold">{all[id]}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 export function Settings() {
   const s = t.settings;
@@ -49,8 +33,7 @@ export function Settings() {
   const start = useStart();
   const o = t.opening;
   const look = useSyncExternalStore(watchTheme, chosenLook, (): Look => 'device');
-  const account = useSyncExternalStore(watchAccount, accountState, () => null);
-  const loggedIn = account !== null && account.is !== 'ended' && account.is !== 'closed';
+  const loggedIn = isIn(useSyncExternalStore(watchAccount, accountState, () => null));
 
   function change(part: Partial<Me>) {
     const next = { ...me, ...part };
@@ -70,6 +53,7 @@ export function Settings() {
 
   return (
     <div className="grid gap-16">
+      <Account />
       <section aria-labelledby="me">
         <h2 id="me" className="section-title">
           {s.meTitle}
@@ -147,7 +131,6 @@ export function Settings() {
         </div>
       </section>
 
-      <Account />
       <div key={fresh} className="-mt-16">
         <CarryWork onLoaded={() => setMe(readMe())} />
       </div>

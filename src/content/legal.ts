@@ -1,7 +1,7 @@
 // What the site tells people about their data, the rules and who owns what. Every sentence must stay true:
 // tests/e2e/legal.spec.ts checks that no page sends anything by itself or sets a cookie, and that a report holds only what
 // this page names. What may arrive at all is in firebase/firestore.rules. Change this page before the site stores or sends more.
-// Change `updated` with the words. Checked by ChatGPT and Gemini on 28 December 2026, not by a lawyer.
+// Change `updated` with the words, and NOTICE in lib/account-state.ts with it. Checked by ChatGPT and Gemini on 28 December 2026, not by a lawyer.
 
 /** A sentence, or a sentence with one link in it: before, the link's words, its address, after. */
 export type Line = string | [before: string, label: string, href: string, after: string];
@@ -71,9 +71,11 @@ export const legal: Record<LegalId, LegalPage> = {
       {
         title: 'Khi bạn đăng nhập bằng Google',
         lines: [
-          'Bạn không cần tài khoản để học. Hiện chỉ nhóm INQUORA đăng nhập được. Nếu bạn không ở trong nhóm, INQUORA xóa ngay tài khoản INQUORA vừa tạo. Tài khoản Google của bạn không thay đổi.',
+          'Bạn không cần tài khoản để học. Nếu muốn, bạn có thể đăng nhập bằng tài khoản Google. Nếu bạn chưa đủ 16 tuổi, cha mẹ hoặc người giám hộ cần đọc và đồng ý trước.',
           'Google cho INQUORA biết tên, địa chỉ email và ảnh đại diện của tài khoản bạn chọn. INQUORA không thấy mật khẩu của bạn. Cửa sổ đăng nhập là của Google, và Google dùng cookie ở đó theo quy định của họ.',
-          'Bài làm, tiến độ, câu đã tô màu, góp ý, biệt danh và ba câu trả lời được lưu thêm một bản trong tài khoản, để bạn mở được trên máy khác. INQUORA không dùng chúng vào việc khác.',
+          'Bài làm, tiến độ, câu đã tô màu, góp ý, biệt danh và ba câu trả lời khi bạn mới vào được lưu thêm một bản trong tài khoản, để bạn mở được trên máy khác. INQUORA không dùng chúng vào việc khác.',
+          'INQUORA cũng lưu câu trả lời của bạn về việc ai đã đồng ý, chính bạn hay cha mẹ, người giám hộ, và ngày cập nhật của trang này lúc đó. Nhờ vậy, nhóm biết sự đồng ý ấy dành cho bản nào.',
+          'Trên máy chung ở trường hay quán net, hãy mở INQUORA trong cửa sổ ẩn danh rồi mới đăng nhập. Khi bạn đóng hết cửa sổ ẩn danh, trình duyệt không giữ lại bài của bạn và tự đăng xuất Google. File bạn đã tải về vẫn còn trên máy.',
           ['Bạn có thể xóa tài khoản bất cứ lúc nào trong ', 'Cài đặt', '/settings/', '. Mọi bài trong tài khoản sẽ bị xóa theo. Google có thể cần tới 180 ngày để xóa hết các bản sao lưu.'],
         ],
       },
@@ -167,6 +169,7 @@ export const legal: Record<LegalId, LegalPage> = {
           ['Tài liệu gốc đó cũng dùng giấy phép ', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', '.'],
           'APA Style là của American Psychological Association. INQUORA giải thích cách ghi nguồn bằng lời và ví dụ của mình.',
           ['Phông chữ Bricolage Grotesque và Be Vietnam Pro dùng giấy phép SIL Open Font License. Trang dùng React, Next.js, Firebase và vài thư viện mã nguồn mở khác, theo giấy phép MIT và Apache 2.0. Đọc ', 'toàn văn các giấy phép', '/licences.txt', '.'],
+          'Logo Google trên nút đăng nhập là nhãn hiệu của Google LLC, được dùng theo hướng dẫn của Google.',
         ],
       },
       { title: 'INQUORA là dự án độc lập', lines: ['Các tác giả, trường, nhà xuất bản và công ty có tên ở đây không tài trợ, không kiểm duyệt và không liên kết với INQUORA.', 'Những nguồn được ghi là tưởng tượng do nhóm tự viết. Nếu trùng tên với ai thì chỉ là ngẫu nhiên.'] },

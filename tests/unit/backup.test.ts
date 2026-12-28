@@ -184,7 +184,7 @@ test('an item cut off in the middle does not count as taken away', () => {
 });
 
 test('before work goes into an account, it asks whose it is', () => {
-  const link = (uid: string) => storage.writeLink({ uid, signedIn: false, at: null, base: {} });
+  const link = (uid: string) => storage.writeLink({ uid, signedIn: false, agreed: 'self 2026-12-28', at: null, base: {} });
   assert.equal(mayBeElses('a'), false); // nothing here
   storage.writeMe({ ...storage.readMe(), name: 'Mây' });
   assert.equal(mayBeElses('a'), false); // the first account of this browser, and only a nickname
