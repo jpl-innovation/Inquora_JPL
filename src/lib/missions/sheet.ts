@@ -93,10 +93,10 @@ export function calculate(input: string, rows: (string | number)[][]): Result {
       let test = take();
       if (test.startsWith('"')) test = test.slice(1, -1);
       else while (peek() !== ')' && peek() !== '') test += take();
-      const m = /^\s*(<=|>=|<>|<|>|=)?\s*(-?\d+(?:\.\d+)?)\s*$/.exec(test);
+      const m = /^\s*(<=|>=|<>|<|>|=)?\s*(-?\d+(?:[.,]\d+)?)\s*$/.exec(test);
       if (!m) throw new Stop('syntax');
       take(')');
-      return values.filter((v) => TESTS[m[1] ?? '=']!(v, Number(m[2]))).length;
+      return values.filter((v) => TESTS[m[1] ?? '=']!(v, Number(m[2]!.replace(',', '.')))).length;
     }
     const values: number[] = [];
     for (;;) {

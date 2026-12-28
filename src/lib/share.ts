@@ -22,14 +22,14 @@ export async function pack(data: unknown): Promise<string> {
 }
 
 /** What was packed, or null when the code is broken, cut off or far too big. */
-export async function unpack(code: string): Promise<unknown> {
+export async function unpack(code: string, most = MOST): Promise<unknown> {
   try {
     const bytes = Uint8Array.from(atob(code.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0));
     const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).pipeThrough(new TextDecoderStream()).getReader();
     let text = '';
     for (let part = await reader.read(); !part.done; part = await reader.read()) {
       text += part.value;
-      if (text.length > MOST) {
+      if (text.length > most) {
         void reader.cancel();
         return null;
       }
@@ -51,7 +51,7 @@ export function readWork(data: unknown): SharedWork | null {
   const id = short(data.id, 80);
   const title = short(data.title, 600);
   if (!id || !title || !(isWorkKind(kind) || kind === 'inquiry-profile' || kind === 'source-sheet')) return null;
-  const rows = data.rows.slice(0, 80).flatMap((row) => (isObject(row) && short(row.text, 1).trim() ? [{ label: short(row.label, 200), text: short(row.text, 20_000) }] : []));
+  const rows = data.rows.slice(0, 80).flatMap((row) => (isObject(row) && short(row.text, 20_000).trim() ? [{ label: short(row.label, 200), text: short(row.text, 20_000) }] : []));
   return { id, kind, title, rows };
 }
 

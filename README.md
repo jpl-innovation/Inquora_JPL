@@ -7,7 +7,9 @@ A free web app that teaches Vietnamese high school students to do research witho
 - **Community**, peer review with INQUORA's rubrics. The work travels inside a link, and the feedback comes back in another one.
 - **My Research**, the portfolio: what each lesson made, each project with its report and poster, feedback and older versions.
 
-Not built yet: topic groups, posts and comments (they need accounts, a server and somebody to look after them), filtering the library by research field, and the lessons' intro videos.
+Around them: a notebook cover with three first questions that suggest a lesson, a list of research words (`/words/`), and a page to report a problem (`/report/`). Logging in with Google is built, but only the team can use it for now: `/settings/?login=team`.
+
+Not built yet: topic groups, posts and comments (they need accounts for everyone and somebody to look after them), filtering the library by research field, and the lessons' intro videos.
 
 ## Run it
 
@@ -36,7 +38,7 @@ To run the browser journeys against the published site: `SITE=https://jpl-innova
 
 | To change | Open |
 |---|---|
-| Interface words | `src/i18n/vi.ts`, and `vi-tools.ts` for the tools of lessons 3 to 5, Stage 2 and peer review |
+| Interface words | `src/i18n/vi.ts` and the `vi-….ts` files beside it: tools, missions, settings, first questions, reports, account |
 | Lesson text and the rubrics | `lesson.ts` in the lesson's folder in `src/content/` |
 | The sample report, poster and data of Stage 2 | `src/content/stage-two/sample.ts` |
 | The short guide of each Stage 2 step, and the questions judges ask | `src/content/stage-two/guide.ts` |
@@ -48,12 +50,17 @@ To run the browser journeys against the published site: `SITE=https://jpl-innova
 | Milestones and their status | `src/content/milestones.ts` |
 | Colours and type | `src/app/globals.css`, and the parts in `src/styles/` |
 | What a peer-review link holds, and how one is checked | `src/lib/share.ts` |
-| How work is stored | `src/lib/storage.ts` (the only file that touches localStorage) |
+| How work is stored | `src/lib/storage.ts` |
+| How work goes to an account, and how two devices are brought together | `src/lib/account.ts`, `src/lib/sync.ts` |
+| Which lesson the first questions suggest | `src/lib/start.ts` |
+| The study the missions use, and the pages of its PDF | `src/content/paper.ts` |
+| Reports, answers and accounts: the database, its rules, who reads them | `firebase/README.md` |
+| Privacy, terms and credits | `src/content/legal.ts`. Change it before the site stores or sends anything more |
 
 When a lesson's intro video is recorded, put the file in `public/` and set `video.recorded` in that lesson's `lesson.ts` to its full web address, starting with `https://`.
 
 ## Good to know
 
-- Student work stays in the browser it was written in. INQUORA sends nothing anywhere. A peer-review link holds the work itself, after the `#`, so whoever has the link can read it.
+- Student work stays in the browser it was written in. Nothing is sent by itself: only a report, the first answers (if the student ticks the box) and, for somebody who logs in, their work. A peer-review link holds the work itself, after the `#`, so whoever has the link can read it.
 - The class, its answers, all five sources, the survey data, and the sample report and poster are made up, and the pages say so. When real ones arrive, with their authors' permission, they replace `sample.ts`.
 - To add a language, copy `vi.ts` and pass the new words in; the lesson content needs its own copy too.

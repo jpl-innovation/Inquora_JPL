@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Who may do what in INQUORA's database. The copy that works is in the Firebase console (Firestore, Rules).
+// Change it here first, then paste all of it there and publish, so that both stay the same (see README.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Anybody can send a report, and their answers to the first questions. Nobody can read, change or delete them
+    // through the website: the team reads them in the Firebase console, which these rules do not stop.
+    match /reports/{id} {
+      allow create: if isNew(id)
+        && only(['kind', 'message', 'page', 'device', 'language', 'at'])
+        && request.resource.data.kind in ['broken', 'unclear', 'unsafe', 'idea']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.message.trim().size() > 0
+        // Both may be empty: the student can leave them out.
+        && request.resource.data.page is string
+        && request.resource.data.page.size() <= 100
+        && request.resource.data.page.matches('(/[a-z0-9/-]*([?][a-z]+=[a-z0-9-]+)?)?')
+        && request.resource.data.device is string
+        && request.resource.data.device.size() <= 80
+        && request.resource.data.device.matches('[A-Za-z0-9 ,.]*');
+    }
+
+    match /answers/{id} {
+      allow create: if isNew(id)
+        && only(['level', 'work', 'start', 'language', 'at'])
+        && request.resource.data.level in ['new', 'first', 'some']
+        && request.resource.data.work in ['learn', 'school', 'contest', 'own']
+        && request.resource.data.start in ['question', 'sources', 'evidence', 'writing', 'project', 'unsure'];
+    }
+
+    // The saved work of one person, in one piece. Only that person can open or delete it.
+    match /people/{uid} {
+      allow get, delete: if isMe(uid);
+      allow create, update: if isMe(uid) && (isOpen() || isTeam())
+        && only(['work', 'at'])
+        && request.resource.data.work is string
+        && request.resource.data.work.toUtf8().size() <= 900000
+        && request.resource.data.at == request.time;
+    }
+
+    // While this says false, only the team can save. Say true to open it for every student.
+    function isOpen() { return false; }
+    // One empty document for each address in the collection team, made by hand in the console.
+    function isTeam() {
+      return request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/team/$(request.auth.token.email.lower()));
+    }
+    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    function only(names) {
+      return request.resource.data.keys().hasOnly(names) && request.resource.data.keys().hasAll(names);
+    }
+    function isNew(id) {
+      return id.matches('[0-9a-f]{32}')
+        && request.resource.data.at == request.time
+        && request.resource.data.language in ['vi', 'en'];
+    }
+    // Everything not named above is closed.
+  }
+}

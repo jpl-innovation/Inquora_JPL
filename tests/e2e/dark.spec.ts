@@ -48,9 +48,30 @@ test('paper is printed light', async ({ page }) => {
   expect(await page.getByRole('article').first().evaluate((el) => getComputedStyle(el).color)).toBe('rgb(20, 35, 31)');
 });
 
+test('the chosen look comes back when something else, like a browser extension, changed the page first', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ colorScheme: 'light' });
+  await context.addInitScript(() => {
+    localStorage.setItem('inquora:theme', 'dark');
+    sessionStorage.setItem('inquora-opened', '1');
+    new MutationObserver((_, seen) => {
+      const main = document.querySelector('main');
+      if (!main) return;
+      seen.disconnect();
+      main.prepend(document.createElement('div'));
+    }).observe(document, { childList: true, subtree: true });
+  });
+  const page = await context.newPage();
+  const again = page.waitForEvent('pageerror'); // React says that it draws the page again
+  await page.goto(`${baseURL!.replace(/\/$/, '')}/home/`);
+  expect((await again).message).toContain('#418');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect.poll(() => paper(page)).toBe(DARK);
+  await context.close();
+});
+
 const steps = (slug: string, names = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save']) => names.map((s) => `/milestones/${slug}/?step=${s}`);
 const PLACES: Record<string, string[]> = {
-  pages: ['/', '/home/', '/community/', '/simulation/', '/my-research/', '/my-research/print/', '/no-such-page/', '/community/?work=evidence-argument', ...['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'].map((id) => `/my-research/view/?id=${id}`)],
+  pages: ['/', '/home/', '/community/', '/simulation/', '/my-research/', '/my-research/print/', '/words/', '/report/', '/settings/', '/settings/?login=team', '/privacy/', '/no-such-page/', '/community/?work=evidence-argument', ...['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'].map((id) => `/my-research/view/?id=${id}`)],
   exercises: ['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor'].map((id) => `/simulation/${id}/`),
   'lessons 1 and 2': [...steps('question-builder'), ...steps('source-detective')],
   'lessons 3 and 4': [...steps('evidence-challenge'), ...steps('citation-clinic')],

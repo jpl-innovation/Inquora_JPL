@@ -7,7 +7,7 @@ const lessons = ['question-builder', 'source-detective', 'evidence-challenge', '
 const steps = (slug: string, names: string[]) => names.map((s) => `/milestones/${slug}/?step=${s}`);
 const ALL = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'];
 const PLACES: Record<string, string[]> = {
-  pages: ['/', '/home/', '/community/', '/simulation/', '/my-research/', '/my-research/print/', '/privacy/', '/terms/', '/credits/', '/no-such-page/', ...['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor'].map((id) => `/simulation/${id}/`)],
+  pages: ['/', '/home/', '/community/', '/simulation/', '/my-research/', '/my-research/print/', '/privacy/', '/terms/', '/credits/', '/words/', '/report/', '/settings/', '/settings/?login=team', '/no-such-page/', ...['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor'].map((id) => `/simulation/${id}/`)],
   'lessons 1 and 2': lessons.slice(0, 2).flatMap((slug) => steps(slug, ALL)),
   'lessons 3 to 5': lessons.slice(2).flatMap((slug) => steps(slug, ALL)),
   projects: [...steps('research-report', ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish']), ...steps('research-poster', ['read-poster', 'findings', 'chart', 'design', 'present', 'finish'])],

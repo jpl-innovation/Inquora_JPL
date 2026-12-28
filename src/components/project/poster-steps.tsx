@@ -115,7 +115,7 @@ export function ChartBuilder(props: ToolProps) {
           <div className="mt-2 grid gap-3">
             {(['scatter', 'groups'] as const).map((id) => (
               <label key={id} className="tile">
-                <input type="radio" name="chart" checked={draft.picks.chart === id} onChange={() => update({ picks: { ...draft.picks, chart: id } })} />
+                <input type="radio" name="chart" checked={kind === id} onChange={() => update({ picks: { ...draft.picks, chart: id } })} />
                 <span>
                   <span className="block font-semibold">{p.chartTypes[id].name}</span>
                   <span className="text-base">{p.chartTypes[id].text}</span>

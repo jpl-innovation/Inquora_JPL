@@ -1,0 +1,122 @@
+/* The cover of the notebook over the front page and Home (components/start/opening.tsx). lib/start.ts puts data-opening on
+   <html> before the first picture. The dialog is an empty frame, the cover in it turns on its left edge and shows the page. */
+.opening { display: none; position: fixed; inset: 0; z-index: 40; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; overflow: hidden; background: none; color: var(--on); perspective: 200vw; pointer-events: none; }
+.opening, .opening::backdrop { background: none; transition: none; } /* not the fade of other windows: the cover would be seen once more after it has opened */
+html[data-opening] .opening { display: block; opacity: 1; translate: none; }
+/* the page behind stands still, and the place of its scroll bar takes the colour of the cover */
+html:is([data-opening="first"], [data-opening="ask"], [data-opening="shut"]) { overflow: hidden; background: var(--field-yellow); scrollbar-gutter: stable; }
+html[data-opening] body { background: var(--color-paper); }
+.opening-cover { position: relative; height: 100%; overflow: hidden auto; overscroll-behavior: contain; background: var(--tone); transform-origin: 0 50%; pointer-events: auto; }
+.opening-cover::before { content: ""; position: fixed; inset: 0 auto 0 0; width: clamp(12px, 3vw, 44px); background: rgb(0 0 0 / 0.2); }
+
+/* the student's glass, and the name label with what is written on it */
+.opening-in { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); width: 100%; max-width: 1440px; min-height: 100%; margin-inline: auto; padding: clamp(14px, 3.4vh, 44px) clamp(14px, 4vw, 64px) clamp(14px, 3.4vh, 44px) calc(clamp(12px, 3vw, 44px) + clamp(12px, 4vw, 64px)); }
+.opening-q { --look: 0px 6.4px; --look-from: -6px 5px; grid-area: 1 / 1; justify-self: end; width: clamp(92px, 19dvh, 200px); height: auto; margin: 0 7% -34px 0; }
+.opening-q .look { translate: var(--look); } /* at the label, until there is a pointer to follow (ui/look.tsx) */
+.opening-sheet { --cut: 20px; --fill: var(--color-sheet); --on: var(--color-ink); display: flex; position: relative; grid-area: 2 / 1; flex-direction: column; padding: clamp(18px, 3vw, 44px) clamp(18px, 3.4vw, 52px); color: var(--color-ink); }
+@media (min-width: 900px) {
+  .opening-in { grid-template: minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; column-gap: clamp(24px, 4vw, 72px); }
+  .opening-sheet { grid-area: 1 / 1; min-height: min(560px, 84dvh); }
+  .opening-q { --look: -4.6px 5px; --look-from: -7px 3.4px; grid-area: 1 / 2; justify-self: center; width: min(100%, 60dvh); margin: 0; }
+}
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 860px) { /* a tablet held upright: the label is as tall as what is on it */
+  .opening-in { grid-template-rows: auto auto; align-content: center; }
+  .opening-sheet { min-height: 600px; }
+}
+
+/* before anything is asked */
+.opening-front { margin-block: auto; }
+.opening-name { font: 800 clamp(3.6rem, 19vw, 8.5rem) / 0.98 var(--font-head); font-stretch: 75%; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.opening-line { margin-top: clamp(12px, 2.4vh, 24px); max-width: 24em; font-size: clamp(1.25rem, 1rem + 1.5vw, 1.875rem); line-height: 1.42; }
+.opening-hi { display: none; font-size: clamp(2.8rem, 11vw, 6.4rem); }
+.opening-hi::after { content: var(--hi, var(--you)); }
+.opening-line[data-line] { display: none; }
+html[data-opening="again"] :is(.opening-name:not(.opening-hi), .opening-line:not([data-line])) { display: none; }
+html[data-opening="again"] .opening-hi { display: block; }
+html[data-opening="again"][data-fact="0"] .opening-line[data-line="0"],
+html[data-opening="again"][data-fact="1"] .opening-line[data-line="1"],
+html[data-opening="again"][data-fact="2"] .opening-line[data-line="2"],
+html[data-opening="again"][data-fact="3"] .opening-line[data-line="3"] { display: block; }
+
+/* a question */
+.opening-top, .opening-foot { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; }
+.opening-top { margin-top: -8px; font-size: 1rem; line-height: 1.35; }
+.opening-top .link { flex: none; white-space: nowrap; }
+.opening-foot { min-height: 44px; margin-top: auto; padding-top: 12px; }
+.opening-foot .still { width: 20px; height: 20px; }
+.opening-step { margin-block: clamp(8px, 2.4vh, 26px) 8px; }
+.opening-ask { font: 760 clamp(1.7rem, 1.2rem + 2.3vw, 3.1rem) / 1.08 var(--font-head); font-stretch: 78%; text-wrap: balance; }
+.opening-picks { display: grid; gap: 10px; margin-top: clamp(14px, 2.6vh, 26px); }
+.choice.pick { grid-template-columns: 22px minmax(0, 1fr); justify-items: start; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 9px 18px; color: var(--color-ink); font-weight: 600; line-height: 1.32; text-align: start; }
+.pick .still { margin: 0; }
+.pick[data-on]::before { transform: none; }
+.opening-share { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; max-width: 36rem; margin-top: 14px; padding-block: 8px; line-height: 1.45; }
+.opening-share + .link { margin-block: -6px; }
+@media (min-width: 640px) {
+  .opening-picks:is(.work, .start) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opening-picks > li { display: grid; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .opening-q { width: 84px; }
+  .choice.pick { min-height: 48px; padding-block: 6px; }
+  .opening-picks { gap: 8px; }
+}
+@media (max-width: 899px) and (max-height: 480px) { .opening-q { display: none; } }
+
+/* the lesson to begin with */
+.opening-end { display: grid; grid-template-columns: clamp(92px, 25vw, 188px) minmax(0, 1fr); align-items: center; gap: 14px clamp(18px, 3vw, 36px); margin-block: auto; }
+.opening-end .opening-ask { font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.5rem); }
+.opening-end > :last-child { grid-column: 1 / -1; }
+@media (max-width: 639px) {
+  .opening-book .plate { min-height: 0; padding: 5cqi; }
+  .opening-book .plate-title { font-size: 12.5cqi; }
+  .opening-book .plate-line { display: none; }
+}
+@media (min-width: 640px) {
+  .opening-end { grid-template-rows: auto auto; }
+  .opening-book { grid-row: 1 / span 2; }
+  .opening-end .opening-ask { align-self: end; }
+  .opening-end > :last-child { grid-column: 2; align-self: start; }
+}
+
+/* It opens by itself: after a moment on every later visit, much later on the first, when the questions did not come. */
+html[data-opening="again"] .opening-cover { --after: 1.35s; }
+html[data-opening="first"] .opening-cover { --after: 4s; }
+html:is([data-opening="again"], [data-opening="first"], [data-opening="leave"]) .opening-cover { animation: cover-fade 0.2s linear var(--after, 0s) forwards; }
+@keyframes cover-fade { to { opacity: 0; visibility: hidden; } }
+
+/* A page that is slow to come: a bookmark over the page that is still there. */
+.bookmark { display: grid; position: fixed; top: 0; left: 50%; z-index: 35; justify-items: center; gap: 6px; width: min(20rem, 84vw); margin-left: calc(-1 * min(10rem, 42vw)); padding: 14px 20px 32px; background: var(--color-coral); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 18px), 0 100%); color: var(--color-night); line-height: 1.4; text-align: center; }
+.bookmark .link { color: inherit; }
+.waits { display: flex; align-items: center; gap: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-opening="again"], [data-opening="first"], [data-opening="leave"]) .opening-cover { animation: cover-open 0.62s var(--ease-turn) var(--after, 0s) forwards; }
+  html[data-opening="shut"] .opening-cover { animation: cover-open 0.5s var(--ease-ink) reverse; }
+  @keyframes cover-open { to { transform: rotateY(-97deg); visibility: hidden; } }
+
+  html:is([data-opening="again"], [data-opening="first"]) .opening-q .look { animation: cover-read 1s var(--ease-turn) 0.45s backwards; }
+  @keyframes cover-read { from { translate: var(--look-from); } }
+  .opening .eyes { transform-box: fill-box; transform-origin: center; animation: cover-wake 0.36s var(--ease-spring) 0.14s backwards; }
+  @keyframes cover-wake { from { transform: scaleY(0.05); } }
+  .opening-front .mark { animation: sweep 0.7s var(--ease-settle) 0.4s backwards; }
+
+  .opening-step > *, .opening-step > form > *, .opening-picks > li { animation: cover-write 0.34s ease-out calc(var(--n, 0) * 0.05s) backwards; }
+  .opening-step > .opening-picks { animation: none; }
+  .opening-step > :nth-child(2), .opening-step > form > :nth-child(2) { --n: 1; }
+  .opening-picks > li { --n: 2; }
+  .opening-picks > li:nth-child(2), .opening-step > form > :nth-child(3) { --n: 3; }
+  .opening-picks > li:nth-child(3), .opening-step > form > :nth-child(4) { --n: 4; }
+  .opening-picks > li:nth-child(4), .opening-step > form > :nth-child(n + 5) { --n: 5; }
+  .opening-picks > li:nth-child(5) { --n: 6; }
+  .opening-picks > li:nth-child(6) { --n: 7; }
+  .opening-step > .opening-book { animation: none; }
+  @keyframes cover-write { from { opacity: 0; transform: translateY(12px); } }
+
+  .bookmark { animation: cover-drop 0.4s var(--ease-spring); }
+  @keyframes cover-drop { from { transform: translateY(-100%); } }
+  .waits { animation: cover-late 0.2s 0.25s backwards; } /* a page that is there at once shows nothing of this */
+  @keyframes cover-late { from { opacity: 0; } }
+  :is(.bookmark, .waits) .eyes-only { animation: cover-blink 2.4s 0.8s 4; }
+  @keyframes cover-blink { 0%, 90%, 100% { scale: 1; } 95% { scale: 1 0.1; } }
+}

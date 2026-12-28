@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   env: { SITE_FOLDER: folder, SITE_LANGUAGE: english ? 'en' : 'vi', SITE_LANGUAGES: process.env.SITE_LANGUAGES ?? '1' },
   turbopack: {
     root: import.meta.dirname,
-    rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } },
+    rules: { '*.css': { loaders: ['./scripts/touch-styles.mjs', '@tailwindcss/turbopack'], as: '*.css' } },
     // The words of the language being built. Vietnamese is what package.json gives without this.
     resolveAlias: english ? { '#words': './src/i18n/en.ts', ...Object.fromEntries(lessons.map((name) => [`#content/${name}`, `./src/content/${name}.en.ts`])) } : {},
   },

@@ -165,3 +165,20 @@ for (const id of which) {
     await expect(heading(page)).toHaveText('Bạn đã đi hết nhiệm vụ');
   });
 }
+
+test('Back, pressed while the next stage is still coming in, goes back to the one before', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('inquora:draft:poster-explorer:exercise', JSON.stringify({ v: 1, data: { texts: {}, picks: { '@far': 'end' }, list: [], scores: {}, reflection: '', helpUsed: '' } })));
+  const { title } = missions['poster-explorer'].stages[0]!;
+  for (const wait of [0, 5, 10, 20, 40]) {
+    await page.goto('/simulation/poster-explorer/');
+    await expect(heading(page)).toHaveText(title);
+    await page.evaluate(async (ms) => {
+      document.querySelector<HTMLElement>('a.tab:not([aria-current])')!.click();
+      await new Promise((r) => setTimeout(r, ms));
+      history.back();
+      await new Promise((r) => setTimeout(r, 700)); // it was right for a moment, and then went forward again by itself
+    }, wait);
+    await expect.soft(page, `${wait} ms`).toHaveURL(/stage=tour$/);
+    await expect.soft(heading(page), `${wait} ms`).toHaveText(title);
+  }
+});

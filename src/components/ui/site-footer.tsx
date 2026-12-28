@@ -3,6 +3,7 @@ import jpl from '@/assets/jpl-innovation.webp';
 import { legal, type LegalId } from '#content/legal';
 import { milestones } from '#content/milestones';
 import { t } from '#words';
+import { ReportLink } from '@/components/report/report-link';
 import { looks } from './shelf';
 
 const pages = [
@@ -32,6 +33,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li lang={t.lang}>
+                <Link prefetch={false} href="/words/" className="link">
+                  {t.wordList.title}
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>
@@ -67,6 +73,9 @@ export function SiteFooter() {
                 <Link prefetch={false} href="/settings/#keep" className="link">
                   {f.keep}
                 </Link>
+              </li>
+              <li>
+                <ReportLink />
               </li>
             </ul>
           </nav>

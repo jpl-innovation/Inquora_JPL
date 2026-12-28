@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { ExerciseDone } from '@/components/lesson/exercise-done';
+import { PaperCard } from '@/components/mission/paper';
 import { OpenBook } from '@/components/ui/open-book';
 import { ToolCard } from '@/components/ui/tool-card';
 import { exercises, missionSkills, projectTools, type Skill } from '#content/simulations';
@@ -28,7 +29,7 @@ const toolLooks: Partial<Record<StepId, { tone: Tone; art: ArtName }>> = {
 };
 
 /** Lower case, without accents, so that "bieu do" also finds "biểu đồ". */
-const flat = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replaceAll('Đ', 'D').toLowerCase();
+export const flat = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replaceAll('Đ', 'D').toLowerCase();
 
 export function SimulationLibrary() {
   const s = t.simulationList;
@@ -81,6 +82,7 @@ export function SimulationLibrary() {
             {t.mission.libraryTitle}
           </h2>
           <p className="mt-3 max-w-[66ch]">{t.mission.libraryText}</p>
+          <PaperCard />
           {first.length > 0 && (
             <div className="open-books mt-6 lg:mt-14">
               {first.map((id) => (

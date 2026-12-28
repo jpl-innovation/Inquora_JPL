@@ -4,6 +4,7 @@
 .footer-in { display: grid; column-gap: 48px; padding-top: 44px; }
 .footer-say { display: grid; align-content: start; gap: 20px; padding-bottom: 44px; }
 .footer-pages { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 36px; font-size: 1.125rem; }
+.footer-pages li:last-child { grid-column: 1 / -1; } /* the long one: a narrow phone has no room for it in one column */
 .spines { display: flex; align-items: flex-end; gap: 6px; }
 .spines li { flex: 1; max-width: 88px; }
 .spine { display: grid; position: relative; place-items: center; height: 236px; padding: 18px 4px 30px; border-radius: 5px 5px 0 0; background: var(--tone); color: var(--on); font: 700 1.375rem / 1 var(--font-head); font-stretch: 78%; }

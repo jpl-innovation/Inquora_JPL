@@ -9,14 +9,16 @@ export const paper = {
   year: '2021',
   link: 'https://doi.org/10.3390/ijerph18031346',
   license: 'https://creativecommons.org/licenses/by/4.0/',
+  file: '/ijerph-18-01346-v3.pdf', // in public/, exactly as it was published. Its page numbers are the `page` below
   credit: 'Bản rút gọn để học, do INQUORA viết lại bằng tiếng Việt từ bài báo gốc. Bài gốc dài hơn, © 2021 các tác giả, dùng giấy phép CC BY 4.0.',
 };
 
 /** The short version, in five parts. */
-export const parts: Record<PaperPart, { name: string; vi: string; text: string[]; rows?: [string, string][]; findings?: { id: string; title: string; text: string; numbers: string; source: string }[] }> = {
+export const parts: Record<PaperPart, { name: string; vi: string; page: number; text: string[]; rows?: [string, string][]; findings?: { id: string; title: string; text: string; numbers: string; source: string; page: number }[] }> = {
   background: {
     name: 'Background',
     vi: 'Bối cảnh',
+    page: 1,
     text: [
       'Nhiều nghiên cứu trước đây ghi nhận mối liên hệ giữa việc dùng mạng xã hội nhiều và chất lượng giấc ngủ kém. Tuy nhiên, gần như tất cả chỉ khảo sát một lần nên chưa xác định được điều gì xảy ra trước.',
       'Nhóm tác giả tách hai điều: [[tần suất dùng|frequency]] mạng xã hội, và [[dùng có vấn đề|problematic]], tức là mất kiểm soát và ảnh hưởng tới việc hằng ngày.',
@@ -26,11 +28,13 @@ export const parts: Record<PaperPart, { name: string; vi: string; text: string[]
   question: {
     name: 'Research question',
     vi: 'Câu hỏi nghiên cứu',
+    page: 3,
     text: ['Tần suất dùng mạng xã hội và việc dùng có vấn đề liên hệ thế nào với giờ đi ngủ và chất lượng giấc ngủ tự đánh giá của thanh thiếu niên? Quy định của cha mẹ về Internet và điện thoại trước giờ ngủ có làm mối liên hệ đó thay đổi không?'],
   },
   method: {
     name: 'Methods',
     vi: 'Phương pháp',
+    page: 4,
     text: ['Ban đầu có 2.708 học sinh ở sáu trường tham gia. Sau khi một trường rút lui, còn 2.030 học sinh, trong đó 608 học sinh không trả lời lần hai. Sau khi loại những dữ liệu không dùng được, nhóm nghiên cứu phân tích dữ liệu của 2.021 học sinh.'],
     rows: [
       ['Thiết kế', '[[Longitudinal|longitudinal]], hỏi hai lần cách nhau một năm'],
@@ -44,17 +48,19 @@ export const parts: Record<PaperPart, { name: string; vi: string; text: string[]
   findings: {
     name: 'Key findings',
     vi: 'Phát hiện chính',
+    page: 6,
     text: [],
     findings: [
-      { id: 'bedtime', title: 'Tần suất dùng và giờ đi ngủ', text: 'Những học sinh cho biết mình dùng mạng xã hội thường xuyên hơn trong lần khảo sát đầu có xu hướng đi ngủ muộn hơn một năm sau.', numbers: '[[β|beta]] = 0,14, [[p|p-value]] < 0,001', source: 'Results 3.3, Table 2' },
-      { id: 'quality', title: 'Tần suất dùng và chất lượng giấc ngủ', text: 'Tần suất dùng mạng xã hội mà học sinh cho biết trong lần khảo sát đầu không dự đoán được chất lượng giấc ngủ các bạn tự đánh giá một năm sau.', numbers: '[[β|beta]] = −0,04, không có [[ý nghĩa thống kê|significant]]', source: 'Results 3.3, Table 2' },
-      { id: 'problematic', title: 'Dùng có vấn đề và giờ đi ngủ', text: 'Khi xét riêng, việc dùng có vấn đề cũng dự đoán giờ đi ngủ muộn hơn (β = 0,07, p < 0,01). Khi xét cùng lúc với tần suất dùng, chỉ còn tần suất dùng là có ý nghĩa thống kê.', numbers: 'Mô hình chung: tần suất β = 0,13, dùng có vấn đề β = 0,04 (không có ý nghĩa thống kê)', source: 'Results 3.3, Table 2' },
-      { id: 'rules', title: 'Quy định của cha mẹ', text: 'Trong nhóm học sinh ít dùng mạng xã hội, những bạn có cha mẹ đặt quy định nghiêm ngặt hơn trước giờ ngủ thường đi ngủ sớm hơn và tự đánh giá giấc ngủ tốt hơn. Ở nhóm dùng nhiều, nhóm nghiên cứu không thấy mối liên hệ rõ ràng này.', numbers: '4 trong 8 phép thử có hoặc gần có ý nghĩa thống kê', source: 'Results 3.4' },
+      { id: 'bedtime', title: 'Tần suất dùng và giờ đi ngủ', text: 'Những học sinh cho biết mình dùng mạng xã hội thường xuyên hơn trong lần khảo sát đầu có xu hướng đi ngủ muộn hơn một năm sau.', numbers: '[[β|beta]] = 0,14, [[p|p-value]] < 0,001', source: 'Results 3.3, Table 2', page: 6 },
+      { id: 'quality', title: 'Tần suất dùng và chất lượng giấc ngủ', text: 'Tần suất dùng mạng xã hội mà học sinh cho biết trong lần khảo sát đầu không dự đoán được chất lượng giấc ngủ các bạn tự đánh giá một năm sau.', numbers: '[[β|beta]] = −0,04, không có [[ý nghĩa thống kê|significant]]', source: 'Results 3.3, Table 2', page: 6 },
+      { id: 'problematic', title: 'Dùng có vấn đề và giờ đi ngủ', text: 'Khi xét riêng, việc dùng có vấn đề cũng dự đoán giờ đi ngủ muộn hơn (β = 0,07, p < 0,01). Khi xét cùng lúc với tần suất dùng, chỉ còn tần suất dùng là có ý nghĩa thống kê.', numbers: 'Mô hình chung: tần suất β = 0,13, dùng có vấn đề β = 0,04 (không có ý nghĩa thống kê)', source: 'Results 3.3, Table 2', page: 7 },
+      { id: 'rules', title: 'Quy định của cha mẹ', text: 'Trong nhóm dùng mạng xã hội ít hơn mức trung bình, những bạn hầu như không được dùng Internet trước giờ ngủ hoặc mang điện thoại vào phòng ngủ thường đi ngủ sớm hơn hoặc tự đánh giá giấc ngủ tốt hơn. Ở nhóm dùng nhiều, nhóm nghiên cứu không thấy mối liên hệ này.', numbers: '4 trong 8 phép thử có hoặc gần có ý nghĩa thống kê', source: 'Results 3.4', page: 7 },
     ],
   },
   limits: {
     name: 'Limitations',
     vi: 'Hạn chế',
+    page: 9,
     text: [
       'Dữ liệu do học sinh tự khai, không đo bằng máy.',
       'So với nhóm tiếp tục tham gia, những học sinh bỏ khảo sát giữa chừng thường lớn tuổi hơn, dùng mạng xã hội nhiều hơn và đi ngủ muộn hơn.',
@@ -62,6 +68,18 @@ export const parts: Record<PaperPart, { name: string; vi: string; text: string[]
       'Nghiên cứu không hỏi về sức khỏe, kể cả sức khỏe tinh thần, hay việc sử dụng caffeine và nicotine. Đây là những điều cũng ảnh hưởng tới giấc ngủ.',
     ],
   },
+};
+
+/** One number to look up in the real paper, as a researcher would. */
+export const check = {
+  title: 'Tự kiểm tra một con số',
+  text: 'Bản tóm tắt ghi β = 0,14 cho giờ đi ngủ. Con số đó ở đâu trong bài gốc?',
+  steps: [
+    'Mở trang 6 và tìm Table 2.',
+    'Trong phần “Frequency of Social Media Use”, xem dòng cuối, “Frequency social media use T1”. Ở cột β dưới “Bedtime T2”, bạn sẽ thấy 0.14 kèm hai dấu sao.',
+    'Xem dòng “Note” dưới bảng, ở trang 7: hai dấu sao nghĩa là p < 0.001.',
+  ],
+  why: 'Ở phần cuối của bảng, cùng dòng đó lại ghi 0.13. Đó là vì mô hình cuối xét cùng lúc hai điều: tần suất dùng mạng xã hội và việc dùng có vấn đề.',
 };
 
 /** Hard words. Pressing one in a mission shows its meaning. */

@@ -9,7 +9,7 @@ export function Look() {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const eyes = () => document.querySelectorAll<SVGGElement>('.look');
-    let at: PointerEvent;
+    let at: Pick<PointerEvent, 'clientX' | 'clientY'>;
     let frame = 0;
     const turn = () => {
       frame = 0;
@@ -23,8 +23,8 @@ export function Look() {
         el.style.translate = `${dx + toX * reach}px ${dy + toY * reach}px`;
       }
     };
-    const move = (event: PointerEvent) => {
-      at = event;
+    const move = (event: PointerEvent | TouchEvent) => {
+      at = 'touches' in event ? event.touches[0]! : event;
       frame ||= requestAnimationFrame(turn);
     };
     const rest = () => {
@@ -35,11 +35,13 @@ export function Look() {
     const root = document.documentElement;
     root.addEventListener('pointermove', move, { passive: true });
     root.addEventListener('pointerdown', move, { passive: true });
+    root.addEventListener('touchmove', move, { passive: true }); // goes on while the page scrolls, the pointer does not
     root.addEventListener('mouseleave', rest);
     return () => {
       cancelAnimationFrame(frame);
       root.removeEventListener('pointermove', move);
       root.removeEventListener('pointerdown', move);
+      root.removeEventListener('touchmove', move);
       root.removeEventListener('mouseleave', rest);
     };
   }, []);

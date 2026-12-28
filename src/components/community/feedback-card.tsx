@@ -3,10 +3,10 @@ import { showDate } from '@/lib/profile';
 import { rubricFor } from '@/lib/record';
 import type { Feedback, SavedOutput } from '@/lib/types';
 
-/** What one friend wrote back. */
-export function FeedbackCard({ kind, feedback: { from, at, scores, good, ask } }: { kind: SavedOutput['kind']; feedback: Feedback }) {
+/** What one friend wrote back. Without the work itself, its scores have no names. */
+export function FeedbackCard({ kind, feedback: { from, at, scores, good, ask } }: { kind: SavedOutput['kind'] | undefined; feedback: Feedback }) {
   const p = t.peer;
-  const rubric = rubricFor(kind);
+  const rubric = kind ? rubricFor(kind) : {};
   const rated = Object.keys(rubric).filter((c) => scores[c]);
   return (
     <div className="judge">

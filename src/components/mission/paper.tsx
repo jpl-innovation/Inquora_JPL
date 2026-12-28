@@ -1,7 +1,44 @@
-import { paper, parts } from '#content/paper';
+import { check, paper, parts } from '#content/paper';
 import { t } from '#words';
 import type { PaperPart } from '@/lib/missions/type';
 import { Rich } from './rich';
+
+const file = (process.env.SITE_FOLDER ?? '') + paper.file;
+
+/** Opens the published paper at one page. A phone may open it at the first page, so the link says which page it is. */
+function Page({ at }: { at: number }) {
+  return (
+    <a href={`${file}#page=${at}`} className="link inline" target="_blank" rel="noreferrer">
+      {t.mission.onPage(at)}
+    </a>
+  );
+}
+
+/** The whole paper, as it was published: a card for the library. */
+export function PaperCard() {
+  const m = t.mission;
+  return (
+    <div className="paper-card">
+      <div className="paper-sheet">
+        <h3 className="voice-3 text-3xl leading-tight">{m.paperTitle}</h3>
+        <p className="mt-2 max-w-[62ch]">{m.paperText}</p>
+        <p lang="en" className="mt-4 max-w-[62ch] font-semibold">
+          {paper.title}
+        </p>
+        <p lang="en" className="text-base text-soft">
+          {paper.authors} ({paper.year}). {paper.journal}.
+        </p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-5">
+          <a href={file} className="link" target="_blank" rel="noreferrer">
+            <span className="paper-all" aria-hidden="true" />
+            {m.file}
+          </a>
+          <span className="text-base text-soft">{m.fileSize}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
 
 /** Who wrote the study, its licence, and that this is a changed version: what CC BY 4.0 asks for. */
 export function PaperCredit() {
@@ -13,8 +50,11 @@ export function PaperCredit() {
       </span>{' '}
       <a href={paper.link} className="link inline" target="_blank" rel="noreferrer">
         {m.original}
-      </a>
-      . {paper.credit}{' '}
+      </a>{' '}
+      <a href={file} className="link inline" target="_blank" rel="noreferrer">
+        {m.file}
+      </a>{' '}
+      ({m.fileSize}). {paper.credit}{' '}
       <a href={paper.license} className="link inline" target="_blank" rel="noreferrer">
         {m.license}
       </a>
@@ -26,7 +66,7 @@ export function PaperCredit() {
 export function PaperParts({ show, level = 3 }: { show: PaperPart[]; level?: 2 | 3 }) {
   const H = `h${level}` as const;
   return show.map((id) => {
-    const { name, vi, text, rows, findings } = parts[id];
+    const { name, vi, page, text, rows, findings } = parts[id];
     return (
       <section key={id} className="paper-part">
         <H className="voice-3 text-2xl leading-tight">
@@ -70,10 +110,17 @@ export function PaperParts({ show, level = 3 }: { show: PaperPart[]; level?: 2 |
                 <p className="mt-2">
                   <Rich text={f.numbers} />
                 </p>
-                <p className="text-base text-soft">{f.source}</p>
+                <p className="text-base text-soft">
+                  {f.source}. <Page at={f.page} />
+                </p>
               </li>
             ))}
           </ul>
+        )}
+        {!findings && (
+          <p className="mt-2 text-base">
+            <Page at={page} />
+          </p>
         )}
       </section>
     );
@@ -89,7 +136,26 @@ export function PaperAtHand() {
         <h2 lang="en" className="voice-3 text-3xl leading-tight">
           {paper.title}
         </h2>
+        <p className="mt-3 mb-7">
+          <a href={file} className="link inline" target="_blank" rel="noreferrer">
+            {t.mission.file}
+          </a>{' '}
+          <span className="text-base text-soft">({t.mission.fileSize})</span>
+        </p>
         <PaperParts show={['background', 'question', 'method', 'findings', 'limits']} />
+        <section className="panel cut tone-yellow mt-8">
+          <h3 className="voice-3 text-2xl leading-tight">{check.title}</h3>
+          <p className="mt-2 max-w-[66ch]">{check.text}</p>
+          <ol className="mt-3 grid max-w-[66ch] list-decimal gap-2 pl-6">
+            {check.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <p className="mt-3 max-w-[66ch]">{check.why}</p>
+          <a href={`${file}#page=6`} className="btn mt-5 max-sm:w-full" target="_blank" rel="noreferrer">
+            {t.mission.onPage(6)}
+          </a>
+        </section>
       </div>
     </details>
   );

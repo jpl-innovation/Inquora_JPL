@@ -61,12 +61,18 @@ export function Glide({ at, now, line, follow }: Props) {
     const again = () => go(home(), false); // the words change width when their font arrives
     document.fonts.addEventListener('loadingdone', again);
 
+    let wait = 0;
     const to = (event: Event) => {
-      if (event instanceof PointerEvent && event.pointerType !== 'mouse') return;
+      clearTimeout(wait);
       const item = (event.target as Element).closest<HTMLElement>('a')?.querySelector<HTMLElement>(follow!);
       if (item) go(item);
     };
-    const back = () => go(home());
+    const back = (event: Event) => {
+      clearTimeout(wait);
+      // a finger is lifted before the page it asked for is there: the line waits for it
+      if (event instanceof PointerEvent && event.pointerType === 'touch') wait = window.setTimeout(() => go(home()), 420);
+      else go(home());
+    };
     if (follow) {
       box.addEventListener('pointerover', to);
       box.addEventListener('focusin', to);
@@ -74,6 +80,7 @@ export function Glide({ at, now, line, follow }: Props) {
       box.addEventListener('focusout', back);
     }
     return () => {
+      clearTimeout(wait);
       watch.disconnect();
       document.fonts.removeEventListener('loadingdone', again);
       box.removeEventListener('pointerover', to);

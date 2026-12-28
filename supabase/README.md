@@ -1,5 +1,7 @@
 # Accounts, feedback and questions: the database
 
+**Not used.** Since 28 December 2026 INQUORA uses Google Firebase (`firebase/README.md`). These drafts stay only as notes for the feedback and question pages.
+
 **Nothing here is switched on.** These files were written before there was a database to run them on, so they have never been run.
 The website does not use them yet. No key, address or real data belongs in this folder.
 

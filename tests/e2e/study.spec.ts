@@ -208,6 +208,7 @@ test('what goes to an AI is shown first, and what is copied is what the student 
 test('the line on the class chart runs through the dots', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${LESSON}?step=case-study`);
+  await expect(page.getByRole('checkbox').first()).toBeVisible(); // or there is nothing to tick yet
   for (const box of await page.getByRole('checkbox').all()) await box.check();
   await expect(page.locator('.room.chart')).toBeVisible();
   const [line, room] = await Promise.all([page.locator('.trend').boundingBox(), page.locator('.room').boundingBox()]);

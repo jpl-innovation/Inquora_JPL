@@ -6,6 +6,12 @@ export type Lang = 'en' | 'vi';
 export type Hair = 'short' | 'linh' | 'khoi' | 'an';
 export type Shirt = 'coral' | 'sky' | 'yellow' | 'green' | 'mint';
 export type Me = { name: string; hair: Hair; shirt: Shirt };
+/** What the student said on the first visit. Empty when they passed over the questions. */
+export type Start = {
+  level?: 'new' | 'first' | 'some';
+  work?: 'learn' | 'school' | 'contest' | 'own';
+  start?: 'question' | 'sources' | 'evidence' | 'writing' | 'project' | 'unsure';
+};
 export type Words = Record<Lang, string>;
 
 // Lessons

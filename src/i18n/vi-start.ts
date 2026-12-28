@@ -1,0 +1,76 @@
+/** The notebook cover that opens the site, the questions of the first visit, and what is shown while a page is slow. Part of `t` in vi.ts. */
+export const opening = {
+  hello: 'Chào',
+  you: 'bạn',
+  first: ['Nơi bạn tập làm nghiên cứu, bắt đầu từ ', 'điều bạn tò mò', '.'],
+  facts: [
+    ['Bài nghiên cứu bạn sắp đọc dựa trên câu trả lời của ', '2.021 học sinh', '.'],
+    ['Hai việc thường xảy ra cùng nhau ', 'chưa chắc việc này gây ra việc kia', '.'],
+    ['Câu hỏi tốt cho biết ', 'cần hỏi ai và hỏi về điều gì', '.'],
+    ['Người nghiên cứu giỏi nói rõ cả ', 'điều mình chưa biết', '.'],
+  ],
+  title: 'Vài câu hỏi để chọn bài hợp với bạn',
+  skip: 'Bỏ qua',
+  back: 'Quay lại',
+  at: (n: number, all: number) => `Bước ${n}/${all}`,
+  asks: {
+    level: {
+      ask: 'Bạn đã từng làm nghiên cứu chưa?',
+      hint: 'Ví dụ: hỏi ý kiến các bạn trong lớp rồi ghi lại kết quả.',
+      all: { new: 'Chưa bao giờ', first: 'Đang làm lần đầu', some: 'Rồi, ít nhất một lần' },
+    },
+    work: {
+      ask: 'Hiện tại bạn cần nghiên cứu cho việc gì?',
+      hint: 'Chọn câu đúng với bạn nhất.',
+      all: { learn: 'Chưa có đề tài, mình muốn học trước', school: 'Bài tập hoặc dự án ở trường', contest: 'Dự án dự thi', own: 'Một chủ đề mình muốn tự tìm hiểu' },
+    },
+    start: {
+      ask: 'Bạn muốn bắt đầu từ việc nào?',
+      hint: 'Bạn vẫn học được mọi bài khác bất cứ lúc nào.',
+      all: {
+        question: 'Chọn chủ đề và đặt câu hỏi nghiên cứu', sources: 'Tìm nguồn đáng tin', evidence: 'Hiểu số liệu và kết quả nghiên cứu',
+        writing: 'Viết bài và ghi nguồn', project: 'Thu thập số liệu, làm báo cáo hoặc poster', unsure: 'Mình chưa biết',
+      },
+    },
+  },
+  name: 'Bạn muốn INQUORA gọi bạn là gì?',
+  nameHint: 'Dùng biệt danh, đừng ghi tên thật. Có thể bỏ trống.',
+  nameLabel: 'Biệt danh',
+  share: 'Gửi ba câu trả lời, ngôn ngữ và thời gian gửi cho nhóm INQUORA để cải thiện bài học. Không gửi biệt danh.',
+  keep: 'Bạn có muốn lưu câu trả lời và bài làm trong trình duyệt này không?',
+  yes: 'Lưu trên máy này',
+  no: 'Không lưu, chỉ xem thử',
+  done: 'Xong',
+  result: (name: string) => (name ? `${name} ơi, thử bắt đầu với bài này nhé.` : 'Thử bắt đầu với bài này nhé.'),
+  why: {
+    question: 'Vì bạn muốn chọn chủ đề và đặt câu hỏi nghiên cứu.',
+    sources: 'Vì bạn muốn tìm nguồn đáng tin.',
+    evidence: 'Vì bạn muốn hiểu số liệu và kết quả nghiên cứu.',
+    writing: 'Vì bạn muốn viết bài và ghi nguồn.',
+    project: 'Vì bạn muốn thu thập số liệu, làm báo cáo hoặc poster.',
+    unsure: 'Vì nghiên cứu nào cũng bắt đầu từ một câu hỏi.',
+  },
+  learn: 'Bắt đầu bài học',
+  practise: 'Làm thử ngay',
+  all: 'Xem tất cả bài',
+  // on Home and in Settings
+  offer: 'Chưa biết bắt đầu từ đâu?',
+  offerAction: 'Trả lời ba câu để nhận gợi ý',
+  change: 'Đổi câu trả lời',
+  bridge: {
+    learn: null,
+    school: 'Bạn đang có bài tập hoặc dự án ở trường. Research Report giúp bạn làm từng bước, từ câu hỏi đến bản in.',
+    contest: 'Bạn đang có một dự án dự thi. Hãy làm Research Report trước, rồi dùng Research Poster để tập trả lời giám khảo.',
+    own: 'Bạn đang tò mò về một chủ đề. Khi sẵn sàng, hãy biến nó thành nghiên cứu của riêng bạn ở Stage 2.',
+  },
+  settingsTitle: 'Gợi ý cho bạn',
+  settingsText: 'INQUORA dùng ba câu trả lời này để gợi ý bài học trên trang Home.',
+  none: 'Bạn chưa trả lời ba câu hỏi.',
+  cover: 'Bìa vở khi mở trang',
+  covers: { on: 'Hiện', off: 'Không hiện' },
+};
+export const waiting = {
+  opening: 'Đang mở trang…',
+  slow: 'Trang mở lâu hơn bình thường. Bài bạn đã lưu không bị ảnh hưởng.',
+  again: 'Thử mở lại',
+};

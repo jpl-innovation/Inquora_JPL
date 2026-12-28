@@ -109,18 +109,19 @@ function Finished({ id, draft, go }: { id: MissionId; draft: WorkDraft; go: (sta
   );
 }
 
-/** Names the page after the stage that is open, and starts each new stage at its top. */
-function useStage(now: string, title: string) {
+/** Names the page after the stage that is open, and starts each new stage at its top. `asked` is the stage in the address. */
+function useStage(asked: string | null, now: string, title: string) {
   const shown = useRef(now);
   useLayoutEffect(() => {
     document.title = `${title} | INQUORA`;
     // So the Back button can return here, and an address of a stage that is still shut does not open it later by itself.
-    if (new URLSearchParams(location.search).get('stage') !== now) window.history.replaceState(null, '', `?stage=${now}`);
+    // Not the address of this moment: somebody may have pressed Back while the stage was still coming in.
+    if (asked !== now) window.history.replaceState(null, '', `?stage=${now}`);
     if (shown.current === now) return;
     shown.current = now;
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
-  }, [now, title]);
+  }, [asked, now, title]);
 }
 
 /** A mission: one stage at a time, kept as the student goes, and a finished piece at the end. */
@@ -138,8 +139,8 @@ export function Mission({ id }: { id: MissionId }) {
   // A stage opens once every one before it is done; one that was open stays open while an answer is being changed.
   const firstOpen = stages.findIndex((stage) => openIn(draft, stage).length > 0);
   const furthest = Math.max(firstOpen < 0 ? ids.length - 1 : firstOpen, ids.indexOf(draft.picks['@far'] ?? ''));
-  const asked = useSearchParams().get('stage') ?? draft.picks['@stage'] ?? '';
-  const index = Math.max(0, Math.min(furthest, ids.indexOf(asked)));
+  const asked = useSearchParams().get('stage');
+  const index = Math.max(0, Math.min(furthest, ids.indexOf(asked ?? draft.picks['@stage'] ?? '')));
   const now = ids[index]!;
   const stage = stages[index];
   const open = stage ? openIn(draft, stage) : [];
@@ -164,7 +165,7 @@ export function Mission({ id }: { id: MissionId }) {
     go(to);
   }
   const title = stage ? stage.title : m.doneTitle;
-  useStage(now, `${title} | ${name}`);
+  useStage(asked, now, `${title} | ${name}`);
 
   return (
     <>

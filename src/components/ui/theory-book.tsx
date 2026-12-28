@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Word } from '@/content/lesson-type';
 import { t } from '#words';
@@ -105,6 +106,9 @@ export function TheoryBook({ page, theory: { texts, words, body } }: { page: Mil
                   </div>
                 ))}
               </dl>
+              <Link prefetch={false} href="/words/" className="link mt-3">
+                {t.wordList.title}
+              </Link>
             </section>
             <Coloured page={page} texts={texts} />
           </div>

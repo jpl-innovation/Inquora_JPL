@@ -60,6 +60,7 @@ body:has([data-band="green"]) > header { --on: #fff; background: var(--field-gre
   background: var(--tone);
   color: var(--on);
 }
+.band { overflow-x: clip; } /* the notebooks fan out past the edge of a phone, and the page must not get wider */
 .band-in {
   position: relative;
   display: flex;
@@ -358,4 +359,21 @@ body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
 .pile { position: absolute; right: 0; bottom: calc(-1 * clamp(28px, 4vw, 56px)); width: 100%; height: 115%; }
 @media (max-width: 767px) {
   .pile { position: static; height: auto; max-width: 260px; margin-bottom: -28px; }
+}
+
+/* The word list: the tabs down the side of an address book. */
+.word-list { display: grid; gap: 34px; margin-top: 26px; }
+.word-list > section { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 12px 26px; align-items: start; }
+.word-list h2 { position: sticky; top: 14px; display: grid; place-items: center; height: 60px; padding-bottom: 8px; background: var(--color-yellow); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%); color: var(--color-night); font-size: 2rem; line-height: 1; }
+.word-list dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 8px 20px; }
+.word-list dl > div { position: relative; padding: 12px 16px 16px; border-radius: 6px; transition: transform 0.22s var(--ease-settle); }
+.word-list dl > div::before { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--color-sheet); opacity: 0; transition: opacity 0.18s; content: ""; }
+.word-list dl > div:hover { transform: translateY(-5px); }
+.word-list dl > div:hover::before { opacity: 1; }
+.word-list dl > div:active { transform: scale(0.98); }
+.word-list dt a { font-size: 1.5rem; line-height: 1.2; text-decoration: underline; text-decoration-color: var(--color-leaf); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.word-list dt a::after { position: absolute; inset: 0; content: ""; } /* the whole entry can be pressed */
+@media (max-width: 479px) {
+  .word-list > section { grid-template-columns: minmax(0, 1fr); }
+  .word-list h2 { position: static; width: 52px; height: 52px; font-size: 1.7rem; }
 }

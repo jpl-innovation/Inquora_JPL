@@ -4,7 +4,7 @@ import type { WriteResult } from './types.ts';
 // which is gone when the tab closes. Work kept here before this question existed stays while it is not answered.
 const PREFIX = 'inquora:';
 const KEY = 'inquora:keep';
-const SETTINGS = [KEY, 'inquora:theme', 'inquora:language'];
+const SETTINGS = [KEY, 'inquora:theme', 'inquora:language', 'inquora:opening'];
 const CHANGED = 'inquora:keep-changed';
 
 export type Answer = 'yes' | 'no';

@@ -10,6 +10,7 @@ import { Band } from '@/components/ui/band';
 import { SaveProblem } from '@/components/ui/save-problem';
 import { StillAsking } from '@/components/ui/still-asking';
 import { TextArea } from '@/components/ui/text-area';
+import { useLeaving } from '@/components/ui/use-leaving';
 import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import { rubricFor, titleOf } from '@/lib/record';
@@ -74,13 +75,14 @@ function Arrived({ what, code }: { what: 'r' | 'f'; code: string }) {
 /** A friend's work, the rubric of its lesson, and two questions. */
 function Review({ work }: { work: SharedWork }) {
   const p = t.peer;
-  // shortcut: lost when the page is reloaded before the link is made, keep a draft if reviews get long
   const [scores, setScores] = useState<Partial<Record<string, Score>>>({});
   const [good, setGood] = useState('');
   const [ask, setAsk] = useState('');
   const [from, setFrom] = useState(() => readMe().name);
   const [made, setMade] = useState('');
   const [said, setSaid] = useState('');
+  const unsent = !made && Boolean(good.trim() || ask.trim());
+  useLeaving(unsent, p.leave); // not kept in the browser: it is about the work of somebody else, maybe on a shared phone
   const change = (set: (text: string) => void) => (text: string) => {
     set(text);
     setMade('');
@@ -90,13 +92,17 @@ function Review({ work }: { work: SharedWork }) {
       setSaid(p.need);
       return goToPart(good.trim() ? 'ask' : 'good');
     }
-    setSaid('');
-    setMade(await link('f', { id: work.id, title: work.title, feedback: { from: from.trim(), at: new Date().toISOString(), scores, good: good.trim(), ask: ask.trim() } }));
+    try {
+      setMade(await link('f', { id: work.id, title: work.title, feedback: { from: from.trim(), at: new Date().toISOString(), scores, good: good.trim(), ask: ask.trim() } }));
+      setSaid('');
+    } catch {
+      setSaid(p.oldBack); // no CompressionStream here
+    }
   }
   return (
     <>
       <Title title={p.reviewTitle} lead={p.reviewLead(t.works[work.kind].name)} />
-      <div className="page pt-10 pb-20">
+      <div className="page pt-10 pb-20" data-busy={unsent || undefined}>
         <article aria-label={p.work} className="page-sheet">
           <h2 className="font-body text-base font-normal text-soft">{p.work}</h2>
           <p className="voice-3 mt-1 font-head text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] leading-[1.16] wrap-anywhere">{work.title}</p>
@@ -154,7 +160,8 @@ function Received({ id, title, feedback }: SharedFeedback) {
     <>
       <Title title={p.gotTitle} lead={p.gotLead(feedback.from, title)} />
       <div className="page max-w-[56rem] pt-10 pb-20">
-        {work ? <FeedbackCard kind={work.kind} feedback={feedback} /> : <p className="max-w-[60ch] text-lg">{p.notHere}</p>}
+        <FeedbackCard kind={work?.kind} feedback={feedback} />
+        {!work && <p className="mt-6 max-w-[60ch] text-lg">{p.notHere}</p>}
         {work && (
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
             {kept ? (

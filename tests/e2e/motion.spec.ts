@@ -176,6 +176,7 @@ test('a press on what is still sliding in counts', async ({ page }, info) => {
 
 test('the marks sit on the current item at every width', async ({ page }, info) => {
   await page.goto(`${LESSON}?step=concepts`);
+  await expect(page.locator('.tab[aria-current]')).toHaveCount(1); // the lesson is there
   const off = () => page.evaluate(() => [['nav .glides, nav.glides', '.here'], ['.tabs', '[aria-current]']].map(([boxes, at]) => {
     const box = document.querySelector(boxes!)!, mark = box.querySelector<HTMLElement>(':scope > .glide')!, item = box.querySelector(at!)!.getBoundingClientRect(), outer = box.getBoundingClientRect();
     const px = (name: string) => parseFloat(getComputedStyle(mark).getPropertyValue(name));
@@ -244,4 +245,147 @@ test('the eyes of Curious look at the pointer and stay in the glass', async ({ p
       for (const eye of eyes) expect(Math.hypot(eye.x - mx, eye.y - my) + eye.r, `${glass} ${dx} ${dy}`).toBeLessThan(lens.width / 2);
     }
   }
+});
+
+// A finger. Playwright can only tap, so these go through the browser itself.
+const finger = async (page: Page) => {
+  const browser = await page.context().newCDPSession(page);
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', touchPoints: { x: number; y: number }[]) => browser.send('Input.dispatchTouchEvent', { type, touchPoints });
+  return { down: (x: number, y: number) => send('touchStart', [{ x, y }]), move: (x: number, y: number) => send('touchMove', [{ x, y }]), up: () => send('touchEnd', []) };
+};
+/** At rest, and nothing is showing itself because it was scrolled to. */
+const calm = async (page: Page) => {
+  await page.waitForTimeout(150);
+  await expect.poll(() => page.locator('[data-wake], [data-finger]').evaluateAll((all) => all.map((e) => `${e.className} ${e.textContent!.slice(0, 30)}`))).toEqual([]);
+  await settled(page);
+};
+
+for (const [device, width, height] of [['phone', 360, 740], ['tablet', 820, 1180]] as const) {
+  for (const url of device === 'phone' ? PLACES : ['/home/', '/simulation/', '/my-research/', `${LESSON}?step=simulation`]) {
+    test(`a control under a finger changes what is seen, and rests again after: ${device} ${url}`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'phone', 'needs a screen that is touched');
+      await page.setViewportSize({ width, height });
+      await page.goto(url);
+      if (url.startsWith(SOURCES)) await weigh(page);
+      const { down, up } = await finger(page);
+      const weak: string[] = [];
+      const controls = await oneOfEach(page);
+      await page.evaluate(() => window.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true }));
+      for (const { i, name } of controls) {
+        const control = page.locator(`[data-try="${i}"]`);
+        if (await control.evaluate((e) => e.matches('.field, [aria-current], :has(.here), [aria-pressed="true"], :has(:checked)'))) continue;
+        await control.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await calm(page);
+        const box = (await control.boundingBox())!;
+        const x = Math.max(0, box.x - 8), y = Math.max(0, box.y - 8);
+        const clip = { x, y, width: Math.min(width - x, box.width + 16), height: Math.min(height - y, box.height + 16) };
+        const before = await page.screenshot({ clip });
+        await down(box.x + box.width / 2, box.y + box.height / 2);
+        await page.waitForTimeout(550);
+        const seen = await changed(page, before, await page.screenshot({ clip }));
+        await up();
+        if (seen < 0.035) weak.push(`${name}: ${(seen * 100).toFixed(1)}%`);
+      }
+      expect(weak).toEqual([]);
+      await calm(page);
+    });
+  }
+}
+
+test('a quick tap is seen, and a finger slides along the notebooks', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'needs a screen that is touched');
+  await page.goto('/home/');
+  const { down, move, up } = await finger(page);
+  const spines = page.locator('.spine');
+  await spines.first().scrollIntoViewIfNeeded();
+  await calm(page);
+  const at = await spines.evaluateAll((all) => all.map((e) => { const { x, y, width } = e.getBoundingClientRect(); return { x: x + width / 2, y: y + 110 }; }));
+  const risen = () => spines.evaluateAll((all) => all.map((e) => parseFloat(getComputedStyle(e).translate.split(' ')[1] ?? '0') < -4));
+  await down(at[0]!.x, at[0]!.y);
+  for (const [i, { x }] of at.entries()) {
+    await move(x, at[0]!.y);
+    await expect.poll(risen).toEqual(at.map((_, n) => n === i));
+  }
+  await up();
+  await expect.poll(risen).toEqual([false, false, false, false, false]);
+  await expect(page).toHaveURL(/\/home\/$/); // a slide opens nothing
+  await page.evaluate(() => window.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true })); // or the site waits for a page that never comes
+  await down(at[2]!.x, at[2]!.y);
+  await up();
+  await expect.poll(risen).toEqual([false, false, true, false, false]);
+  await calm(page);
+});
+
+test('notebooks and cards show themselves once when they are scrolled to, and the eyes follow the finger', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'needs a screen that is touched');
+  await page.goto('/home/');
+  const book = page.locator('.now-book').nth(3);
+  await calm(page);
+  const lifted = () => book.evaluate((e) => getComputedStyle(e).getPropertyValue('--up'));
+  expect(await lifted()).toBe('0px');
+  await book.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(lifted, { intervals: [50] }).toBe('16px');
+  expect(await book.evaluate((e) => e.closest('.open-books')!.querySelectorAll('.book').length)).toBeGreaterThan(1);
+  await calm(page);
+  expect(await lifted()).toBe('0px');
+
+  await page.goto('/');
+  await page.waitForTimeout(2800); // the eyes open first
+  const { down, move, up } = await finger(page);
+  const eyes = () => page.locator('.hero-art .look').first().evaluate((e) => parseFloat(e.style.translate));
+  await down(10, 600);
+  await expect.poll(eyes).toBeLessThan(0);
+  await up();
+  await calm(page);
+  await down(350, 600);
+  for (let y = 600; y > 300; y -= 25) await move(350, y);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(150);
+  await expect.poll(eyes).toBeGreaterThan(0);
+  await expect(page.locator('[data-finger]')).toHaveCount(0); // it scrolls, so it is not pointing at anything
+  await up();
+});
+
+test('a card at the very edge of where cards wake shows itself once, and does not hop for ever', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'needs a screen that is touched');
+  await page.goto('/simulation/');
+  const card = page.locator('.tool').nth(6);
+  await card.evaluate((e) => {
+    e.setAttribute('data-times', '0');
+    new MutationObserver(() => e.hasAttribute('data-wake') && e.setAttribute('data-times', String(Number(e.getAttribute('data-times')) + 1))).observe(e, { attributeFilter: ['data-wake'] });
+    window.scrollTo({ top: e.getBoundingClientRect().bottom + scrollY - innerHeight * 0.12 - 4, behavior: 'instant' }); // rising takes it out of there
+  });
+  await page.waitForTimeout(4000);
+  await expect(card).toHaveAttribute('data-times', '1');
+});
+
+test('nothing that shows itself makes the page wider than the phone', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'needs a screen that is touched');
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.addInitScript(() => {
+    const look = () => {
+      if (document.body && document.documentElement.scrollWidth > 320) document.documentElement.dataset.wide = `${document.documentElement.scrollWidth}`;
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  for (const url of ['/', '/home/', '/community/', '/simulation/', '/my-research/']) {
+    await page.goto(url);
+    await page.waitForTimeout(900);
+    const end = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y < end; y += 400) {
+      await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
+      await page.waitForTimeout(130);
+    }
+    expect.soft(await page.evaluate(() => document.documentElement.dataset.wide), url).toBeUndefined();
+  }
+});
+
+test('with reduced motion nothing shows itself', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'needs a screen that is touched');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/home/');
+  await page.evaluate(() => new MutationObserver(() => (document.title = 'woke')).observe(document.body, { subtree: true, attributeFilter: ['data-wake'] }));
+  await page.locator('.now-book').nth(3).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(500);
+  expect(await page.title()).not.toBe('woke');
 });

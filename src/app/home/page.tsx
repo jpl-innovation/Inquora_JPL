@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ContinueLesson } from '@/components/lesson/continue-lesson';
 import { StageProgress } from '@/components/lesson/stage-progress';
+import { Bridge } from '@/components/start/suggestion';
 import { Band } from '@/components/ui/band';
 import { OpenBook } from '@/components/ui/open-book';
 import { looks } from '@/components/ui/shelf';
@@ -30,7 +31,9 @@ export default function Home() {
         {milestones.map((m, i) => book(m, t.milestone(i + 1)))}
         <div className="panel cut tone-yellow self-center">
           <p className="voice-3 font-head text-[clamp(1.75rem,1.3rem+1.7vw,2.75rem)] leading-[1.08]">{h.bridge}</p>
-          <p className="mt-3 text-lg">{h.bridgeText}</p>
+          <p className="mt-3 text-lg">
+            <Bridge />
+          </p>
           <a href="#stage-2" className="link mt-2">
             {h.bridgeAction}
           </a>

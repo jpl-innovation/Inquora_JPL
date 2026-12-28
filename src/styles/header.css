@@ -26,6 +26,7 @@ html[data-theme="dark"] .knob { background: #e8f0ec; }
   .languages[data-at="en"]:is(:hover, :has(:focus-visible)) .knob i::after { translate: -1.5px 0; }
 
   /* The logo glances at the menu item under the pointer, and blinks when the look changes. */
+  .brand .logo { transition: rotate 0.34s var(--ease-spring), scale 0.34s var(--ease-spring); }
   .look { transition: translate 0.16s ease-out; } /* they follow the pointer: components/ui/look.tsx */
   .brand .eyes { transform-box: fill-box; transform-origin: center; transition: translate 0.25s var(--ease-ink); }
   header:has(nav a:focus-visible) .brand .eyes { translate: 4px 1px; }
@@ -38,14 +39,16 @@ html[data-theme="dark"] .knob { background: #e8f0ec; }
 
 /* The sun turns, the moon rocks, the two knobs of the settings change sides. */
 .tools { display: flex; align-items: center; gap: 4px; }
+.brand:focus-visible .logo { rotate: -14deg; scale: 1.16; }
 .sliders circle { fill: var(--color-paper); }
 .sliders[aria-current] circle { fill: currentColor; }
 @media (hover: hover) {
+  .brand:hover .logo { rotate: -14deg; scale: 1.16; }
   .sky-switch:hover .rays { rotate: 45deg; }
   [data-theme="dark"] .sky-switch:hover svg { rotate: -22deg; }
   .sliders:hover .slide { transform: translateX(8px); }
   .sliders:hover .back { transform: translateX(-8px); }
-  .languages button[aria-pressed="false"]:hover .short { scale: 1.16; }
+  .languages button[aria-pressed="false"]:hover .short { scale: 1.3; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sky-switch svg, .slide, .short { transition: rotate 0.5s var(--ease-spring), scale 0.3s var(--ease-spring), transform 0.45s var(--ease-spring); }

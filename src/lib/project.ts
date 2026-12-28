@@ -21,7 +21,13 @@ export type Section = (typeof sections)[number];
 const REQUIRED: Section[] = ['title', 'introduction', 'literature', 'methodology', 'results', 'discussion', 'conclusion', 'references'];
 
 export const projectTitle = (draft: WorkDraft) => get(draft, 'question');
-export const columnNames = (draft: WorkDraft) => ({ x: get(draft, 'xName') || sampleNames.x, y: get(draft, 'yName') || sampleNames.y });
+/** The names of the example only belong to the example's numbers. */
+export function columnNames(draft: WorkDraft) {
+  const none = draft.picks.sample ? sampleNames : t.project.unnamed;
+  return { x: get(draft, 'xName') || none.x, y: get(draft, 'yName') || none.y };
+}
+/** A name inside a sentence. One that is all capitals, such as GPA, stays as it is. */
+const inside = (name: string) => (/^\p{Lu}{2}/u.test(name) ? name : name.charAt(0).toLocaleLowerCase('vi') + name.slice(1));
 
 const paragraphs = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join('\n\n');
 const sentence = (text: string) => (/[.!?…]$/.test(text) ? text : `${text}.`);
@@ -46,7 +52,7 @@ export function firstVersion(draft: WorkDraft, section: Section): string {
   if (section === 'results') {
     const names = columnNames(draft);
     const bars = groups(rowsOf(draft, 'data'));
-    return paragraphs(bars.length > 1 && `${names.y}, ${p.compose.average} ${names.x.toLocaleLowerCase('vi')}: ${bars.map((bar) => `${bar.name}: ${show(bar.value)}`).join('; ')}.`, get(draft, 'reading') && sentence(get(draft, 'reading')));
+    return paragraphs(bars.length > 1 && `${names.y}, ${p.compose.average} ${inside(names.x)}: ${bars.map((bar) => `${bar.name}: ${show(bar.value)}`).join('; ')}.`, get(draft, 'reading') && sentence(get(draft, 'reading')));
   }
   if (section === 'references') return filled(rowsOf(draft, 'study'), 'source').map((s) => s.source!.trim()).join('\n');
   return '';
@@ -110,7 +116,7 @@ export function donePath(slug: PathSlug, progress: LessonProgress, draft: WorkDr
       : {
           'read-poster': allSeen(draft, 'saw', poster.areas),
           findings: filled(rowsOf(draft, 'finding'), 'text').length > 0,
-          chart: Boolean(draft.picks.chart) && has('chart:title'),
+          chart: Boolean(draft.picks.chart || rowsOf(draft, 'data').some((row) => row.y?.trim())) && has('chart:title'), // the right kind is already chosen for the data
           design: progress.read.includes('design'),
           present: answered(draft).length >= 3,
           finish: saved,

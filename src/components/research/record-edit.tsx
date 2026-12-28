@@ -5,6 +5,7 @@ import type { DraftOf } from '@/components/lesson/use-draft';
 import { Band } from '@/components/ui/band';
 import { Gaps } from '@/components/ui/gaps';
 import { SaveProblem } from '@/components/ui/save-problem';
+import { useLeaving } from '@/components/ui/use-leaving';
 import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import { save as keep, type Work } from '@/lib/save';
@@ -32,21 +33,7 @@ export function RecordEdit<D, R extends SavedOutput, G extends string>({ work, r
   const dirty = !work.same(draft, record);
 
   useEffect(() => title.current?.focus(), []);
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    // Links inside the site do not trigger beforeunload.
-    const ask = (event: MouseEvent) => {
-      const link = event.target instanceof Element && event.target.closest('a[href]:not([href^="#"])');
-      if (link && !window.confirm(e.leave)) event.preventDefault();
-    };
-    window.addEventListener('beforeunload', warn);
-    document.addEventListener('click', ask, true);
-    return () => {
-      window.removeEventListener('beforeunload', warn);
-      document.removeEventListener('click', ask, true);
-    };
-  }, [dirty, e.leave]);
+  useLeaving(dirty, e.leave);
   useEffect(() => {
     if (tried) list.current?.focus();
   }, [tried]);
@@ -68,7 +55,7 @@ export function RecordEdit<D, R extends SavedOutput, G extends string>({ work, r
           {e.title(w.name)}
         </h1>
       </Band>
-      <div className="page pb-10">
+      <div className="page pb-10" data-busy={dirty || undefined}>
         {children({ draft, update })}
         {tried && gaps.length > 0 && <Gaps ref={list} title={t.save.missingTitle} gaps={gaps} words={w.missing as Record<G, string>} onFix={goToPart} className="mt-10" />}
         <div className="mt-10 flex flex-wrap gap-4">

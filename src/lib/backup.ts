@@ -2,7 +2,7 @@ import { isMission, MISSIONS } from './missions/ids.ts';
 import { newId } from './profile.ts';
 import { works, profiles, sheets } from './save.ts';
 import { allItems, emptyDraft, emptySources, emptyWork, readItem, writeAll } from './storage.ts';
-import type { ExerciseProgress, LessonProgress, Me, SavedOutput, WriteResult } from './types.ts';
+import type { ExerciseProgress, LessonProgress, SavedOutput, WriteResult } from './types.ts';
 
 // A student's work as one file, to keep or to open in another browser. Nothing here is ever replaced by what is in a file:
 // the same piece of work with other words in it becomes a second copy, and an unfinished lesson that is already under way stays.
@@ -24,8 +24,8 @@ export type Loading = {
 
 const isObject = (x: unknown): x is Items => typeof x === 'object' && x !== null && !Array.isArray(x);
 /** The same whatever order the fields are in. */
-const flat = (x: unknown) => JSON.stringify(x, (_, v) => (isObject(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
-const both = <T>(here: T[], there: T[]): T[] => {
+export const flat = (x: unknown): string => JSON.stringify(x, (_, v) => (isObject(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
+export const both = <T>(here: T[], there: T[]): T[] => {
   const known = new Set(here.map(flat));
   return [...here, ...there.filter((x) => !known.has(flat(x)))];
 };
@@ -82,9 +82,8 @@ export function readBackup(text: string): Loading | null {
     }
   }
 
-  // A name and a character, for a browser that has none yet.
-  const me = from<Me>('me');
-  if (me && !('me' in now)) plan.items.set('me', me);
+  // A name and a character, and the answers of the first visit, for a browser that has none yet.
+  for (const key of ['me', 'start']) if (there.has(key) && !(key in now)) plan.items.set(key, there.get(key));
 
   // Sentences coloured in either place.
   for (const [key, item] of there) {

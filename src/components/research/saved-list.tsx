@@ -16,6 +16,7 @@ import { listSaved } from '@/lib/storage';
 import { isMission } from '@/lib/missions/ids';
 import type { SavedOutput } from '@/lib/types';
 import { CarryWork } from './carry-work';
+import { MyCard } from './my-card';
 
 const outputs = [profiles, sheets, works['evidence-argument'], works['citation-record'], works['knowledge-brief']];
 
@@ -47,6 +48,7 @@ function Books({ records }: { records: SavedOutput[] }) {
 export function SavedList() {
   const m = t.myResearch;
   const [{ records, damaged, blocked }, setSaved] = useState(listSaved);
+  const [loaded, setLoaded] = useState(0); // the card reads again after a file was opened
   const projects = records.filter((r) => r.kind === 'research-project');
   const learned = records.filter((r) => r.kind !== 'research-project' && !isMission(r.kind));
   const done = records.filter((r) => isMission(r.kind));
@@ -60,6 +62,7 @@ export function SavedList() {
     );
   return (
     <div>
+      <MyCard key={loaded} />
       {records.length > 0 && <TabOnly className="mb-6 max-w-[66ch] font-semibold" />}
       {damaged > 0 && (
         <p className="mb-6 flex max-w-[66ch] gap-3">
@@ -136,7 +139,7 @@ export function SavedList() {
           </Link>
         </section>
       )}
-      <CarryWork onLoaded={() => setSaved(listSaved())} />
+      <CarryWork onLoaded={() => (setSaved(listSaved()), setLoaded(loaded + 1))} />
     </div>
   );
 }

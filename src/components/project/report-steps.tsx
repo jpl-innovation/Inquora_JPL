@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { CopyButton } from '@/components/ui/copy-button';
 import { StillAsking } from '@/components/ui/still-asking';
 import { Note } from '@/components/worksheet/note';
 import { write } from '@/components/worksheet/reading';
@@ -16,7 +17,7 @@ import { goToPart } from '@/lib/focus';
 import { missions } from '@/lib/missions';
 import { focusName, topicName } from '@/lib/missions/tree';
 import { reportRemarks } from '@/lib/report-check';
-import { columnNames, firstVersion, rowsOf, sections, setRows, studyFields, type Section } from '@/lib/project';
+import { columnNames, firstVersion, projectTitle, rowsOf, sections, setRows, studyFields, type Section } from '@/lib/project';
 import { listSaved } from '@/lib/storage';
 import type { Fields, Lang, SourceId } from '@/lib/types';
 import type { ToolProps } from './path-frame';
@@ -166,6 +167,7 @@ export function Literature(props: ToolProps) {
 /** The method, and a plan clear enough for somebody else to repeat. */
 export function Method(props: ToolProps) {
   const { draft, update } = props;
+  const invitation = p.invite.letter(projectTitle(draft));
   return (
     <>
       <fieldset>
@@ -195,6 +197,14 @@ export function Method(props: ToolProps) {
           ))}
         </div>
         <p className="mt-5 max-w-[66ch]">{p.askTeacher}</p>
+        <details className="mt-4 max-w-[66ch]">
+          <summary className="link">{p.invite.title}</summary>
+          <p className="mt-2">{p.invite.text}</p>
+          <p className="page-sheet mt-3 whitespace-pre-line wrap-anywhere">{invitation}</p>
+          <div className="mt-3">
+            <CopyButton plain text={invitation} label={p.invite.copy} done={t.citation.copied} failed={t.citation.failed} />
+          </div>
+        </details>
       </Part>
     </>
   );
@@ -297,7 +307,7 @@ export function Data(props: ToolProps) {
               {p.addRows}
             </button>
             {kept.some((row) => row.x || row.y) ? (
-              <button type="button" className="link" onClick={() => window.confirm(p.clearSure) && update({ ...set([]), picks: { ...draft.picks, sample: '' } })}>
+              <button type="button" className="link" onClick={() => window.confirm(p.clearSure) && update({ ...set([]), ...(draft.picks.sample && { texts: { ...draft.texts, xName: '', yName: '' } }), picks: { ...draft.picks, sample: '' } })}>
                 {p.clearRows}
               </button>
             ) : (

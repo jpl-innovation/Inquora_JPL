@@ -35,7 +35,8 @@ test('peer review goes out in a link, and the feedback comes home', async ({ pag
 
   // the friend does not have the work, so there is nowhere to keep the feedback
   await friend.goto(back);
-  await expect(friend.getByText('Không tìm thấy bài này trong trình duyệt.')).toBeVisible();
+  await expect(friend.getByText('Con số rất rõ.')).toBeVisible(); // it can still be read
+  await expect(friend.getByText('Bài này không có trong trình duyệt đang mở')).toBeVisible();
   await friend.context().close();
 
   await page.goto(at(back));

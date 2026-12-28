@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import { loadBackup, makeBackup, readBackup } from '../../src/lib/backup.ts';
+import { mayBeElses } from '../../src/lib/account.ts';
 import * as storage from '../../src/lib/storage.ts';
+import { code, merge } from '../../src/lib/sync.ts';
 
 const box = new Map<string, string>();
 let room = Infinity; // characters the browser still takes
@@ -145,4 +147,54 @@ test('deleting everything leaves only the look of the site', () => {
   assert.ok(storage.eraseAll().ok);
   assert.deepEqual([...box.keys()].sort(), ['inquora:theme', 'somebody-else']);
   assert.deepEqual(storage.readMe(), storage.nobody());
+});
+
+test('the first answers travel too, never replace those given here, and are only taken when they are real answers', () => {
+  storage.writeStart({ level: 'new', work: 'school', start: 'sources' });
+  const file = makeBackup()!;
+  box.clear();
+  loadBackup(readBackup(file)!);
+  assert.deepEqual(storage.readStart(), { level: 'new', work: 'school', start: 'sources' });
+  storage.writeStart({ level: 'some', work: 'own', start: 'project' });
+  loadBackup(readBackup(file)!);
+  assert.equal(storage.readStart()!.start, 'project');
+  box.set('inquora:start', JSON.stringify({ v: 1, data: { level: 'new', work: '<b>', start: 5 } }));
+  assert.deepEqual(storage.readStart(), { level: 'new' });
+});
+
+test('unfinished work counts only when there is something in it', () => {
+  storage.writeDraft('lesson', storage.emptyDraft());
+  storage.writeWork('data-lab', 'exercise', storage.emptyWork());
+  assert.equal(storage.countDrafts(), 0);
+  storage.writeWork('data-lab', 'exercise', { ...storage.emptyWork(), reflection: 'x' });
+  assert.equal(storage.countDrafts(), 1);
+});
+
+test('an item cut off in the middle does not count as taken away', () => {
+  const key = 'draft:question:lesson';
+  fill();
+  const there = storage.allItems()!;
+  box.set(`inquora:${key}`, box.get(`inquora:${key}`)!.slice(0, 30));
+  assert.equal(key in storage.allItems()!, false); // not in a file to keep
+  const here = storage.allItems(true)!;
+  assert.equal(here[key], null);
+  const plan = merge(here, there, Object.fromEntries(Object.entries(there).map(([k, item]) => [k, code(item)])));
+  assert.equal(code(plan.there), code(there));
+  assert.ok(plan.here.get(key));
+});
+
+test('before work goes into an account, it asks whose it is', () => {
+  const link = (uid: string) => storage.writeLink({ uid, signedIn: false, at: null, base: {} });
+  assert.equal(mayBeElses('a'), false); // nothing here
+  storage.writeMe({ ...storage.readMe(), name: 'Mây' });
+  assert.equal(mayBeElses('a'), false); // the first account of this browser, and only a nickname
+  link('a');
+  assert.equal(mayBeElses('a'), false);
+  assert.equal(mayBeElses('b'), true); // a nickname, the first answers and coloured sentences are somebody's too
+  box.clear();
+  link('a');
+  assert.equal(mayBeElses('b'), false);
+  box.clear();
+  fill();
+  assert.equal(mayBeElses('a'), true);
 });

@@ -1,19 +1,26 @@
 import { looking } from '@/components/art/glass';
 
-/** The eyes alone, looking over the top edge of a main button when it is pointed at (styles/motion.css). */
+/** The eyes alone. */
+export function Eyes() {
+  return (
+    <svg viewBox="0 0 46 24" width="46" height="24" stroke="#14231f" strokeWidth="2.5" aria-hidden="true" className="eyes-only">
+      <g fill="#fff">
+        <circle cx="12" cy="13" r="10.5" />
+        <circle cx="34" cy="13" r="10.5" />
+      </g>
+      <g fill="#e0a100">
+        <circle cx="15" cy="12" r="4.5" />
+        <circle cx="37" cy="12" r="4.5" />
+      </g>
+    </svg>
+  );
+}
+
+/** They look over the top edge of a main button when it is pointed at (styles/motion.css). */
 export function Peek() {
   return (
-    <span className="peek" aria-hidden="true">
-      <svg viewBox="0 0 46 24" width="46" height="24" stroke="#14231f" strokeWidth="2.5">
-        <g fill="#fff">
-          <circle cx="12" cy="13" r="10.5" />
-          <circle cx="34" cy="13" r="10.5" />
-        </g>
-        <g fill="#e0a100">
-          <circle cx="15" cy="12" r="4.5" />
-          <circle cx="37" cy="12" r="4.5" />
-        </g>
-      </svg>
+    <span className="peek">
+      <Eyes />
     </span>
   );
 }

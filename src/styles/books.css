@@ -1,5 +1,6 @@
 /* A notebook that is pointed at is pulled off the shelf: first it goes straight up, then it opens, a ribbon pops up,
    and the picture on the cover does its own job once. The others step back. The link itself stays where it is. */
+:is(.shelf, .kit, .spines) { touch-action: pan-y pinch-zoom; } /* a finger can slide along the notebooks: ui/touch.tsx */
 .book { position: relative; perspective: 1100px; perspective-origin: 50% 100%; }
 .book::before {
   content: "";
@@ -80,7 +81,7 @@
 .faces .mate-face:nth-child(3) { --n: 2; }
 
 @media (hover: hover) {
-  .kit li:has(:hover) .pale .cover { opacity: 1; }
+  .kit li:has(:hover) .pale .cover, .pale:hover .cover { opacity: 1; }
   .tool:hover { translate: 0 -8px; box-shadow: inset 0 0 0 2.5px var(--color-night), 0 8px 0 var(--color-night); }
   html[data-theme="dark"] .tool:hover { box-shadow: inset 0 0 0 2.5px var(--color-leaf), 0 8px 0 var(--color-leaf); }
   .tool:hover::after { content: ""; position: absolute; inset: 0 0 -10px; z-index: -1; }

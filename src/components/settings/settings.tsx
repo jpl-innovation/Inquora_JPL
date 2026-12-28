@@ -2,14 +2,20 @@
 
 import Link from 'next/link';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { Account } from './account';
 import { CarryWork } from '@/components/research/carry-work';
+import { ReportLink } from '@/components/report/report-link';
+import { useStart } from '@/components/start/suggestion';
 import { Face } from '@/components/ui/face';
 import { LanguageSwitch } from '@/components/ui/language-switch';
 import { decide, useAnswer } from '@/components/ui/permission';
 import { legal } from '#content/legal';
 import { t } from '#words';
+import { logOut } from '@/lib/account';
+import { accountState, watchAccount } from '@/lib/account-state';
 import { twoLanguages } from '@/lib/language';
-import { eraseAll, listSaved, readMe, writeMe } from '@/lib/storage';
+import { askAgain, chosenCover, isAnswered, setCover, type Cover } from '@/lib/start';
+import { eraseAll, listSaved, readLink, readMe, writeMe } from '@/lib/storage';
 import { chosenLook, setLook, watchTheme, type Look } from '@/lib/theme';
 import type { Me, WriteProblem } from '@/lib/types';
 
@@ -39,15 +45,21 @@ export function Settings() {
   const [said, setSaid] = useState('');
   const [erased, setErased] = useState('');
   const [fresh, setFresh] = useState(0); // the file box starts again when everything is gone
+  const [cover, setShown] = useState(chosenCover);
+  const start = useStart();
+  const o = t.opening;
   const look = useSyncExternalStore(watchTheme, chosenLook, (): Look => 'device');
+  const account = useSyncExternalStore(watchAccount, accountState, () => null);
+  const loggedIn = account !== null && account.is !== 'ended' && account.is !== 'closed';
 
   function change(part: Partial<Me>) {
     const next = { ...me, ...part };
     setMe(next);
     setSaid(writeMe(next).ok ? s.kept : s.failed);
   }
-  function erase() {
+  async function erase() {
     if (!window.confirm(s.eraseSure(listSaved().records.length))) return;
+    if (loggedIn || readLink()?.signedIn) await logOut(false); // or the account would bring it all back
     const { ok } = eraseAll();
     setErased(ok ? s.erased : s.failed);
     if (!ok) return;
@@ -88,12 +100,44 @@ export function Settings() {
         </div>
       </section>
 
+      <section aria-labelledby="suggestions">
+        <h2 id="suggestions" className="section-title">
+          {o.settingsTitle}
+        </h2>
+        <p className="mt-3 max-w-[66ch]">{o.settingsText}</p>
+        {isAnswered(start) ? (
+          <dl className="fact-rows max-w-[66ch]">
+            {(['level', 'work', 'start'] as const).map((key) => (
+              <div key={key}>
+                <dt>{o.asks[key].ask}</dt>
+                <dd>{(o.asks[key].all as Record<string, string>)[start[key]]}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="mt-2">{o.none}</p>
+        )}
+        <button type="button" className="btn btn-quiet mt-5 max-sm:w-full" onClick={askAgain}>
+          {isAnswered(start) ? o.change : o.offerAction}
+        </button>
+      </section>
+
       <section aria-labelledby="look">
         <h2 id="look" className="section-title mb-6">
           {s.lookTitle}
         </h2>
         <div className="grid gap-6">
           <Choices name="look" legend={s.look} all={s.looks} value={look} onPick={setLook} />
+          <Choices
+            name="cover"
+            legend={o.cover}
+            all={o.covers}
+            value={cover}
+            onPick={(to: Cover) => {
+              setCover(to);
+              setShown(to);
+            }}
+          />
           {twoLanguages && (
             <div>
               <p className="mb-2 font-semibold">{s.language}</p>
@@ -103,12 +147,7 @@ export function Settings() {
         </div>
       </section>
 
-      <section aria-labelledby="account">
-        <h2 id="account" className="section-title">
-          {s.accountTitle}
-        </h2>
-        <p className="mt-3 max-w-[66ch]">{s.accountText}</p>
-      </section>
+      <Account />
       <div key={fresh} className="-mt-16">
         <CarryWork onLoaded={() => setMe(readMe())} />
       </div>
@@ -130,11 +169,20 @@ export function Settings() {
           {keepProblem && t.trouble[keepProblem]}
         </p>
       </section>
+      <section aria-labelledby="report">
+        <h2 id="report" className="section-title">
+          {t.report.title}
+        </h2>
+        <p className="mt-3 mb-5 max-w-[66ch]">{t.report.settingsText}</p>
+        <ReportLink className="btn btn-quiet max-sm:w-full" />
+      </section>
       <section aria-labelledby="erase">
         <h2 id="erase" className="section-title">
           {s.eraseTitle}
         </h2>
-        <p className="mt-3 max-w-[66ch]">{s.eraseText}</p>
+        <p className="mt-3 max-w-[66ch]">
+          {s.eraseText} {loggedIn && t.account.erase}
+        </p>
         <button type="button" className="btn btn-quiet mt-5 max-sm:w-full" onClick={erase}>
           {s.erase}
         </button>

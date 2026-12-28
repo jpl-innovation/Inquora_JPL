@@ -1,0 +1,35 @@
+import type { Same } from './same-shape.ts';
+import type { report as vi } from './vi-report.ts';
+
+export const report: Same<typeof vi> = {
+  title: 'Report a problem',
+  lead: 'Something’s broken, a lesson is confusing, or you have an idea? Tell the INQUORA team. You don’t need an account and you don’t need to give your name.',
+  link: 'Report a problem',
+  kind: 'What would you like to report?',
+  kinds: { broken: 'Something’s broken', unclear: 'Something’s wrong or confusing in a lesson', unsafe: 'Something made me feel unsafe', idea: 'I have an idea' },
+  safeTitle: 'Are you unsafe right now?',
+  safeText: 'Tell an adult you trust straight away. In Vietnam you can call 111, the national child protection helpline. It is free, day and night. If you need help now, do not wait for the INQUORA team, because it only reads reports about once a day.',
+  call: 'Call 111',
+  message: 'Tell us more',
+  hints: {
+    broken: 'What did you press, and what did the page do?',
+    unclear: 'Which sentence, in which part? What seems wrong or hard to understand?',
+    unsafe: 'What happened, and where on INQUORA?',
+    idea: 'What should INQUORA add? How would it help you?',
+  },
+  noNames: 'Leave out names, schools, phone numbers and addresses, yours or anyone else’s.',
+  left: (n) => `${n} characters left.`,
+  attach: 'Send the details below too, so the team can find the problem faster. Untick this to leave them out.',
+  onPage: (page) => `page ${page}`,
+  send: 'Send report',
+  sending: 'Sending…',
+  empty: 'Write a few words before you send it.',
+  where: ['Your report is kept in Google Firebase in Singapore and deleted after 12 months at the latest. The INQUORA team reads it there. Nobody can see it through this website. ', 'Read more about privacy'],
+  sentTitle: 'Sent. Thank you.',
+  sentText: 'The team reads reports about once a day. Your report has no name on it, so we cannot reply to it. If you need an answer, write to ',
+  failed: 'It could not be sent. What you wrote is still there. Check your connection and press send again, or copy it and email it to ',
+  copy: 'Copy the report',
+  another: 'Report something else',
+  back: 'Back to the page I was on',
+  settingsText: 'Found a mistake, something confusing, or have an idea? Tell the team.',
+};

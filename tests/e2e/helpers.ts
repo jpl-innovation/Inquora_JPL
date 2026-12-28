@@ -2,8 +2,13 @@ import { expect, test as base, type Page } from '@playwright/test';
 import type { LessonWork } from '../../src/lib/types.ts';
 import { finished, record } from '../samples.ts';
 
-/** Every test also fails on a page error, a console error or a missing file. */
-export const test = base.extend<{ clean: void }>({
+/** Every test also fails on a page error, a console error or a missing file. The notebook cover is away unless a test asks for it (start.spec.ts). */
+export const test = base.extend<{ clean: void; cover: boolean }>({
+  cover: [false, { option: true }],
+  context: async ({ context, cover }, run) => {
+    if (!cover) await context.addInitScript(() => sessionStorage.setItem('inquora-opened', '1'));
+    await run(context);
+  },
   // The published site lives in a folder, so '/home/' has to become '/<folder>/home/'.
   page: async ({ page, baseURL }, run) => {
     const folder = new URL(baseURL!).pathname.replace(/\/$/, '');
@@ -16,7 +21,7 @@ export const test = base.extend<{ clean: void }>({
       const problems: string[] = [];
       page.on('pageerror', (e) => problems.push(e.message));
       page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
-      page.on('response', (r) => r.status() >= 400 && !r.url().includes('/no-such-page') && problems.push(`${r.status()} ${r.url()}`));
+      page.on('response', (r) => r.status() >= 400 && !/\/no-such-page|\.googleapis\.com\//.test(r.url()) && /* the tests play Google themselves */ problems.push(`${r.status()} ${r.url()}`));
       await use();
       expect(problems.filter((p) => !p.includes('Failed to load resource'))).toEqual([]);
     },

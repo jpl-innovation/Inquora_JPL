@@ -24,7 +24,7 @@ export const settings = {
   accountTitle: 'Tài khoản',
   accountText: 'Bây giờ bạn chưa cần tài khoản. Mọi bài làm nằm trong trình duyệt này, trên thiết bị này. Để chuyển bài sang máy khác, hãy tải bài về rồi mở file đó trên máy mới.',
   eraseTitle: 'Xóa hết',
-  eraseText: 'Xóa mọi bài đã lưu, bài đang làm, góp ý, biệt danh và nhân vật khỏi trình duyệt này.',
+  eraseText: 'Xóa mọi bài đã lưu, bài đang làm, góp ý, biệt danh, nhân vật và ba câu trả lời khi bạn mới vào khỏi trình duyệt này.',
   erase: 'Xóa hết dữ liệu của mình',
   eraseSure: (n: number) => `Xóa mọi thứ của bạn khỏi trình duyệt này, gồm ${n} bài đã lưu? Bạn sẽ không lấy lại được. Nếu còn cần, hãy bấm Hủy và tải bài về trước.`,
   erased: 'Đã xóa hết. Bạn có thể bắt đầu lại từ đầu.',

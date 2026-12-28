@@ -15,14 +15,17 @@ const NEW: Record<string, string[]> = {
   'The Knowledge Brief': steps('/milestones/knowledge-brief/'),
   'Research Report': path('research-report', ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish']),
   'Research Poster': path('research-poster', ['read-poster', 'findings', 'chart', 'design', 'present', 'finish']),
+  'words, report and settings': ['/words/', '/report/', '/settings/', '/settings/?login=team', '/privacy/'],
   'saved work': [...['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'].map((id) => `/my-research/view/?id=${id}`), '/my-research/', '/community/?work=evidence-argument', '/home/'],
 };
 
 const TAPPED = 'button:visible, a:visible, summary:visible, input:not([type=radio]):not([type=checkbox]):visible, textarea:visible, select:visible, .rate label:visible, .tile:visible, .choice:visible';
 const tooSmall = (all: Element[]) =>
-  all.filter((el) => el.getAttribute('href') !== '#main' && el.getBoundingClientRect().height < 43.5).map((el) => `${el.textContent} ${el.getBoundingClientRect().height}`);
+  all.map((el) => ({ el, height: (el.closest('.word-list dl > div') ?? el).getBoundingClientRect().height })) // there the whole entry can be pressed (words.spec.ts)
+    .filter(({ el, height }) => el.getAttribute('href') !== '#main' && !el.matches('p .inline, li .inline') && height < 43.5).map(({ el, height }) => `${el.textContent} ${height}`);
 
 async function check(page: Page, where: string) {
+  await expect(page.locator('h1')).toBeVisible(); // a lesson is drawn by its script
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect.soft(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`), where).toEqual([]);
   expect.soft(await sideways(page), `${where} scrolls sideways`).toBe(0);
@@ -77,6 +80,7 @@ for (const [name, urls] of Object.entries(NEW)) {
 test('axe finds nothing while sources are weighed', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(SOURCE_STEPS[3]!);
+  await expect(page.getByRole('checkbox').first()).toBeVisible(); // or there is nothing to tick yet
   for (const box of await page.getByRole('checkbox').all()) await box.check();
   await check(page, 'case study, everything open');
   await page.goto(SOURCE_STEPS[4]!);
@@ -282,6 +286,7 @@ test('tap targets are at least 44 pixels high', async ({ page }) => {
 
 test('Vietnamese is drawn with our own fonts in headings and in text', async ({ page, context }) => {
   await page.goto('/home/');
+  await page.waitForFunction(() => Object.keys(document.querySelector('main')!).some((key) => key.startsWith('__reactProps'))); // or React draws the page again without these two
   await page.evaluate(async () => {
     for (const tag of ['h2', 'p']) {
       const el = document.createElement(tag);

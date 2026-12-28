@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { t } from '#words';
 import { answer, setAnswer, watchAnswer, type Answer } from '@/lib/keep';
-import { listSaved } from '@/lib/storage';
+import { countDrafts, listSaved } from '@/lib/storage';
 import type { WriteProblem } from '@/lib/types';
 
 /** What the student said about keeping work in this browser. 'blocked' while the page is built and where the browser allows nothing. */
@@ -21,10 +21,10 @@ export const useAnswer = () =>
     () => 'blocked',
   );
 
-/** A no takes saved work out of the browser when the tab closes, so it asks first. Says what went wrong, if anything did. */
+/** A no takes work out of the browser when the tab closes, so it asks first. Says what went wrong, if anything did. */
 export function decide(to: Answer): WriteProblem | null {
-  const saved = to === 'no' ? listSaved().records.length : 0;
-  if (saved && !window.confirm(t.keep.sure(saved))) return null;
+  const [saved, begun] = to === 'no' ? [listSaved().records.length, countDrafts()] : [0, 0];
+  if ((saved || begun) && !window.confirm(t.keep.sure(saved, begun))) return null;
   const result = setAnswer(to);
   return result.ok ? null : result.why;
 }

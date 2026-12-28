@@ -3,8 +3,15 @@ import { box } from './keep.ts';
 
 const KEY = 'inquora:theme';
 
-/** Runs in the page's head, before anything is painted: the saved choice first, then what the device asks for, also when that changes in the evening. */
-export const themeScript = `(function(){var m=matchMedia('(prefers-color-scheme: dark)');function f(){var s;try{s=sessionStorage.getItem('${KEY}')||localStorage.getItem('${KEY}')}catch(e){}document.documentElement.dataset.theme=s==='dark'||s==='light'?s:m.matches?'dark':'light'}f();m.addEventListener('change',f)})()`;
+/**
+ * Runs in the page's head, before anything is painted: the saved choice first, then what the device asks for, also when that
+ * changes in the evening. When something else changed the page first, like a browser extension, React draws it again and the
+ * look is gone from it: then it is put back.
+ */
+export const themeScript =
+  `(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');` +
+  `function f(){var s;try{s=sessionStorage.getItem('${KEY}')||localStorage.getItem('${KEY}')}catch(e){}r.dataset.theme=s==='dark'||s==='light'?s:m.matches?'dark':'light'}f();m.addEventListener('change',f);` +
+  `new MutationObserver(function(){if(!r.dataset.theme)f()}).observe(r,{attributeFilter:['data-theme']})})()`;
 
 export const isDark = () => document.documentElement.dataset.theme === 'dark';
 export function watchTheme(changed: () => void) {

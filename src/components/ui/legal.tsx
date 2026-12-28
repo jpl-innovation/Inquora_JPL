@@ -15,7 +15,7 @@ function Words({ line }: { line: Line }) {
           {label}
         </Link>
       ) : (
-        <a href={href.startsWith('/') ? FOLDER + href : href} className="link inline" target="_blank" rel="noreferrer">
+        <a href={href.startsWith('/') ? FOLDER + href : href} className="link inline" {...(!href.startsWith('mailto:') && { target: '_blank', rel: 'noreferrer' })}>
           {label}
         </a>
       )}

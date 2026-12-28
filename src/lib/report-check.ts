@@ -7,6 +7,7 @@ export type Remark = { section: Section; kind: RemarkKind; word: string };
 
 const count = (text: string) => text.split(/\s+/).filter(Boolean).length;
 const YEAR = /(?<!\d)(1[89]|20)\d\d(?!\d)/; // a year is what every way of citing has in common
+const CITED = /\([^()]*(?<!\d)(1[89]|20)\d\d[a-z]?\s*\)/; // outside the literature a year alone may be just a date
 const EARLIER = /nghiên cứu (trước|khác)|previous|earlier (stud|research)|other studies|et al/iu;
 const STRONG = /(?<!(không|chưa)( thể)? |\bnot |n[’']t )(?<!\p{L})(chứng minh|prove[sdn]?)(?!\p{L})/iu;
 
@@ -17,7 +18,7 @@ export function reportRemarks(draft: WorkDraft): Remark[] {
     const text = draft.texts[`r:${section}`]?.normalize('NFC').trim() ?? '';
     const say = (kind: RemarkKind, word = '') => found.push({ section, kind, word });
     const words = count(text);
-    const cited = YEAR.test(draft.texts['r:literature'] ?? '');
+    const cited = YEAR.test(draft.texts['r:literature'] ?? '') || (['introduction', 'methodology', 'discussion'] as const).some((id) => CITED.test(draft.texts[`r:${id}`] ?? ''));
     if (!text) say(section === 'references' && cited ? 'noList' : 'empty');
     else if (section === 'title' && words > 20) say('longTitle', String(words));
     else if (section === 'abstract' && words > 250) say('longAbstract', String(words));

@@ -1,9 +1,10 @@
 // The only file that touches the student's work in the browser (the look is in theme.ts, and keep.ts says which box it goes in). Swap this one for a database later.
-import { box as place, ours, tellAnswer } from './keep.ts';
+import { box as place, tellAnswer } from './keep.ts';
 import { MISSIONS } from './missions/ids.ts';
+import { forgetReport } from './report.ts';
 import type {
   Choice, ExerciseId, ExerciseProgress, Feedback, Fields, Hair, Highlight, InquiryProfile, LessonProgress, LessonStep, Me, MilestoneSlug, Path, PathSlug, QuestionDraft, Ratings, ReadResult, SavedOutput, Score, Shirt,
-  Slot, SourceDraft, SourceId, SourceSheet, StepId, Version, WorkDraft, WorkKind, Worksheet, WriteResult,
+  Slot, SourceDraft, SourceId, SourceSheet, Start, StepId, Version, WorkDraft, WorkKind, Worksheet, WriteResult,
 } from './types.ts';
 
 const VERSION = 1;
@@ -50,9 +51,14 @@ function read<T>(key: string, parse: (data: unknown) => T | null): ReadResult<T>
   return { ok: false, why: 'unreadable' };
 }
 
+let told: ((key: string) => void) | undefined;
+/** Hears the name of every item that was written or taken away (lib/account.ts). */
+export const whenWritten = (hear: (key: string) => void) => void (told = hear);
+
 function write(key: string, data: unknown): WriteResult {
   try {
     place().setItem(PREFIX + key, JSON.stringify({ v: VERSION, data }));
+    told?.(key);
     return { ok: true };
   } catch (e) {
     return { ok: false, why: e instanceof DOMException && /quota/i.test(e.name) ? 'full' : 'blocked' };
@@ -211,8 +217,16 @@ export const nobody = (): Me => ({ name: '', hair: 'short', shirt: 'coral' });
 const toMe = (data: unknown): Me | null =>
   isObject(data) ? { name: isText(data.name) ? data.name.slice(0, 40) : '', hair: HAIRS.find((x) => x === data.hair) ?? 'short', shirt: SHIRTS.find((x) => x === data.shirt) ?? 'coral' } : null;
 
+const STARTS = { level: ['new', 'first', 'some'], work: ['learn', 'school', 'contest', 'own'], start: ['question', 'sources', 'evidence', 'writing', 'project', 'unsure'] } satisfies { [K in keyof Start]-?: NonNullable<Start[K]>[] };
+const toStart = (data: unknown): Start | null =>
+  isObject(data) ? Object.fromEntries(Object.entries(STARTS).filter(([key, all]) => (all as unknown[]).includes(data[key])).map(([key]) => [key, data[key]])) : null;
+
 const toExercise = (data: unknown): ExerciseProgress | null =>
   isObject(data) ? { savedId: isText(data.savedId) ? data.savedId : null, finishedAt: isText(data.finishedAt) ? data.finishedAt : null } : null;
+
+/** Nothing is written or chosen in it yet. The language of a question does not count. */
+export const isBlank = (x: unknown): boolean =>
+  x === null || x === '' || x === false || (typeof x === 'object' && Object.entries(x).every(([key, value]) => key === 'lang' || isBlank(value)));
 
 // ---- what the app uses ----
 
@@ -257,10 +271,29 @@ export const writeExercise = (id: ExerciseId, progress: ExerciseProgress) => wri
 
 export const readMe = () => readOr('me', toMe, nobody).value;
 export const writeMe = (me: Me) => write('me', me);
-/** Takes everything of the student out of this browser. The look of the site stays. */
+/** Null when the student was never asked. */
+export function readStart(): Start | null {
+  const got = read('start', toStart);
+  return got.ok ? got.value : null;
+}
+export function writeStart(start: Start): WriteResult {
+  const result = write('start', start);
+  tellAnswer(); // Home may be open under the questions
+  return result;
+}
+/** As it is kept, so that a page can tell whether it changed. */
+export function rawStart(): string {
+  try {
+    return place().getItem(`${PREFIX}start`) ?? '';
+  } catch {
+    return '';
+  }
+}
+/** Takes everything of the student out of this browser, also what Google's login keeps here. The look of the site stays. */
 export function eraseAll(): WriteResult {
   try {
-    for (const place of [localStorage, sessionStorage]) for (const key of ours(place)) if (key !== `${PREFIX}theme`) place.removeItem(key);
+    for (const place of [localStorage, sessionStorage]) for (const key of Object.keys(place)) if (/^(inquora|firebase):/.test(key) && key !== `${PREFIX}theme`) place.removeItem(key);
+    forgetReport();
     tellAnswer(); // the answer went too, so the question is asked again
     return { ok: true };
   } catch {
@@ -273,6 +306,7 @@ export const writeSaved = (record: SavedOutput) => write(SAVED + record.id, reco
 export function deleteSaved(id: string): WriteResult {
   try {
     for (const key of [SAVED, 'feedback:', 'versions:']) place().removeItem(PREFIX + key + id);
+    told?.(SAVED + id);
     return { ok: true };
   } catch {
     return { ok: false, why: 'blocked' };
@@ -297,6 +331,7 @@ export function listSaved(): { records: SavedOutput[]; damaged: number; blocked:
 /** Which reader understands an item, by its name. Null for anything that is not a student's work. */
 function readerOf(key: string): ((data: unknown) => unknown) | null {
   if (key === 'me') return toMe;
+  if (key === 'start') return toStart;
   const [kind = '', a = '', b = '', ...rest] = key.split(':');
   if (rest.length || !/^[\w-]{1,80}$/.test(b || a)) return null;
   const isSlot = b === 'lesson' || b === 'exercise';
@@ -315,8 +350,8 @@ export function readItem(key: string, raw: unknown): unknown {
   return reader && isObject(raw) && raw.v === VERSION ? reader(raw.data) : null;
 }
 
-/** Everything the student has here, as it is kept. Copies of damaged work and settings stay behind. */
-export function allItems(): Record<string, unknown> | null {
+/** Everything the student has here, as it is kept. Copies of damaged work and settings stay behind. What is damaged itself is left out, or null. */
+export function allItems(withDamaged = false): Record<string, unknown> | null {
   try {
     const all: Record<string, unknown> = {};
     for (const name of Object.keys(place())) {
@@ -325,7 +360,7 @@ export function allItems(): Record<string, unknown> | null {
       try {
         all[key] = JSON.parse(place().getItem(name)!);
       } catch {
-        // damaged: another browser could not read it either
+        if (withDamaged) all[key] = null; // another browser could not read it either
       }
     }
     return all;
@@ -334,7 +369,10 @@ export function allItems(): Record<string, unknown> | null {
   }
 }
 
-/** Writes all of it, or none of it: when there is no room left, everything goes back to how it was. */
+/** How many pieces are begun and hold something. */
+export const countDrafts = () => Object.entries(allItems() ?? {}).filter(([key, item]) => key.startsWith('draft:') && !isBlank(readItem(key, item))).length;
+
+/** Writes all of it, or none of it: when there is no room left, everything goes back to how it was. An item that is undefined is taken away. */
 export function writeAll(items: Map<string, unknown>): WriteResult {
   const before = new Map<string, string | null>();
   let here: Storage | undefined; // one box from start to end, whatever is in it on the way
@@ -343,7 +381,8 @@ export function writeAll(items: Map<string, unknown>): WriteResult {
     try {
       here ??= place();
       before.set(key, here.getItem(PREFIX + key));
-      result = write(key, data);
+      if (data === undefined) here.removeItem(PREFIX + key);
+      result = data === undefined ? { ok: true } : write(key, data);
     } catch {
       result = { ok: false, why: 'blocked' };
     }
@@ -357,4 +396,31 @@ export function writeAll(items: Map<string, unknown>): WriteResult {
     return result;
   }
   return { ok: true };
+}
+
+let brought = 0;
+/** How often work came in from the account, so that an open page reads again. */
+export const timesBrought = () => brought;
+export function bring(items: Map<string, unknown>): WriteResult {
+  const result = writeAll(items);
+  if (result.ok) brought += 1;
+  tellAnswer();
+  return result;
+}
+
+/** Which account this browser was last matched with, and how every item was then (lib/sync.ts). */
+export type Link = { uid: string; signedIn: boolean; at: string | null; base: Record<string, string> };
+const toLink = (data: unknown): Link | null =>
+  isObject(data) && isText(data.uid) ? { uid: data.uid, signedIn: data.signedIn === true, at: isText(data.at) ? data.at : null, base: only(data.base, isText) } : null;
+export function readLink(): Link | null {
+  const got = read('account', toLink);
+  return got.ok ? got.value : null;
+}
+export function writeLink(link: Link | null) {
+  try {
+    if (link) place().setItem(`${PREFIX}account`, JSON.stringify({ v: VERSION, data: link }));
+    else place().removeItem(`${PREFIX}account`);
+  } catch {
+    // no room: next time everything is compared again, and nothing is lost by that
+  }
 }

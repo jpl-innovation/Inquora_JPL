@@ -27,6 +27,7 @@ test('formulas: the functions, both separators, any case, spaces, arithmetic', (
   assert.equal(value('=COUNT(A2:C4)'), 6);
   for (const s of ['=COUNTIF(C2:C4;"<=2")', '=countif(C2:C4,<=2)', '=COUNTIF(C2:C4; “<=2”)']) assert.equal(value(s), 2, s);
   assert.equal(value('=COUNTIF(C2:C4,5)'), 1);
+  for (const s of ['=COUNTIF(B2:B4;">=20,5")', '=COUNTIF(B2:B4;">=20.5")']) assert.equal(value(s), 1, s);
   assert.equal(value('=COUNTIF(C2:C4;"<=2")/COUNT(C2:C4)*100'), (2 / 3) * 100);
   assert.equal(value('=SUM(B2;B3,1+1)'), 32);
   assert.equal(value('=-(B2+2)*2'), -24);

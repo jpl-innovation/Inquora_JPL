@@ -154,7 +154,7 @@ test('the practice library filters by skill, and finds words without accents', a
   await expect(page.getByText('Không có bài nào khớp.')).toBeVisible();
   await page.getByRole('button', { name: 'Xem lại tất cả' }).click();
   await expect(page.getByText('29 bài thực hành')).toBeVisible();
-  const links = await page.locator('main a').evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).search))]);
+  const links = await page.locator('main a:not([href$=".pdf"])').evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).search))]);
   expect(links).toHaveLength(29);
   for (const url of links) {
     await page.goto(url);

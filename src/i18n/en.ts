@@ -1,7 +1,10 @@
 import type { LessonWork, Lang } from '../lib/types.ts';
+import { account } from './en-account.ts';
 import { mission, missionWorks } from './en-missions.ts';
 import { footer, keep } from './en-keep.ts';
 import { settings } from './en-settings.ts';
+import { report } from './en-report.ts';
+import { opening, waiting } from './en-start.ts';
 import { tools } from './en-tools.ts';
 import type { Same } from './same-shape.ts';
 import type { t as vi } from './vi.ts';
@@ -13,6 +16,18 @@ export const t: Same<typeof vi> = {
   footer,
   keep,
   settings,
+  opening,
+  waiting,
+  report,
+  account,
+  wordList: {
+    title: 'Research word list',
+    lead: 'Words you often see in research. Press a word to open the lesson that uses it.',
+    search: 'Find a word',
+    hint: 'claim, citation, chart…',
+    found: (n: number) => `${n} ${n === 1 ? 'word' : 'words'}`,
+    none: 'This word is not here yet. Try a shorter one.',
+  },
   lang: 'en' as Lang,
   locale: 'en-GB',
   and: 'and',
@@ -370,7 +385,7 @@ export const t: Same<typeof vi> = {
   },
   ai: {
     title: 'AI Assessment Guide',
-    lead: 'Optional. You can copy this text into an AI tool. It will ask you one question at a time so you can fix your work yourself, and will not write it for you. INQUORA sends nothing anywhere.',
+    lead: 'Optional. You can copy this text into an AI tool. It will ask you one question at a time so you can fix your work yourself, and will not write it for you. INQUORA sends nothing to that tool.',
     declare: 'If you enter a competition, note which parts AI helped with and ask your teacher about the competition rules.',
     agesTitle: 'Which tool are you old enough to use?',
     ages: [
@@ -532,7 +547,7 @@ export const t: Same<typeof vi> = {
     title: 'My Research',
     lead: 'What you have saved.',
     privacy:
-      'Your work is only in this browser, on this device. Anyone who can open this browser can see it. Clearing browsing data deletes it too, and Safari may delete it if you stay away for a long time. Download your work as a file to keep it.',
+      'Your work is in this browser, on this device. Anyone who can open this browser can see it. Clearing browsing data deletes it from here too, and Safari may delete it if you stay away for a long time. Download your work as a file to keep it.',
     emptyText: 'In each lesson, you create something you can save. Once you save it, it appears on this page.',
     portfolio: 'Learning Portfolio',
     portfolioText: (n: number) => `The five things you make in Stage 1. You have ${n}/5.`,

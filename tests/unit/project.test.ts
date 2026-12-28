@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sampleData } from '../../src/content/stage-two/sample.ts';
 import { correlation, groups, median, pattern, ticks, toNumber, toPoints, toRows } from '../../src/lib/data.ts';
-import { blocks, candidates, donePath, firstVersion, layoutOf, move, posterText, rowsOf, sections, setRows } from '../../src/lib/project.ts';
+import { blocks, candidates, columnNames, donePath, firstVersion, layoutOf, move, posterText, rowsOf, sections, setRows } from '../../src/lib/project.ts';
 import { reportRemarks } from '../../src/lib/report-check.ts';
 import { inLink, pack, readBack, readWork, toShare, unpack } from '../../src/lib/share.ts';
 import { emptyWork } from '../../src/lib/storage.ts';
@@ -86,12 +86,29 @@ test('the report has the eleven sections of the team, and one finished before th
   assert.ok(!project.texts['r:abstract']);
 });
 
+test('own data is never called by the names of the example', () => {
+  const own = with_({ ...emptyWork(), ...setRows(emptyWork(), 'data', [{ x: 'Nam', y: '6' }, { x: 'Nữ', y: '8' }]) }, {});
+  assert.deepEqual(columnNames(own), { x: 'Cột thứ nhất', y: 'Cột thứ hai' });
+  assert.match(columnNames(with_(own, { picks: { sample: 'yes' } })).x, /mạng xã hội/);
+  assert.match(firstVersion(with_(own, { texts: { xName: 'GPA', yName: 'Điểm Toán' } }), 'results'), /^Điểm Toán, trung bình theo GPA: /);
+  assert.match(firstVersion(with_(own, { texts: { xName: 'Lớp 10A1', yName: 'Giờ ngủ' } }), 'results'), /theo lớp 10A1: /);
+});
+
+test('a chart of the kind that fits the data needs only its title', () => {
+  const progress = { step: 'chart', read: [], seconds: 0, savedId: null, completedAt: null } as const;
+  const data = { ...emptyWork(), ...setRows(emptyWork(), 'data', [{ x: 'Nam', y: '6' }]) };
+  const done = (draft: WorkDraft) => donePath('research-poster', { ...progress, read: [] }, draft, false).includes('chart');
+  assert.deepEqual([done(data), done(with_(data, { texts: { 'chart:title': 'a' } })), done(with_(emptyWork(), { texts: { 'chart:title': 'a' } }))], [false, true, false]);
+});
+
 test('the checks of a report point at real things', () => {
   const said = (texts: Record<string, string>) => reportRemarks(with_(emptyWork(), { texts })).filter((r) => r.kind !== 'empty').map((r) => r.section + ' ' + r.kind);
   assert.equal(reportRemarks(emptyWork()).length, 11);
   assert.deepEqual(said({ 'r:results': 'Điện thoại khiến các bạn ngủ muộn' }), ['results noNumber', 'results cause']);
   assert.deepEqual(said({ 'r:literature': 'Các nghiên cứu đều thấy vậy (Nguyễn, 2021).' }), ['references noList']);
   assert.deepEqual(said({ 'r:literature': '2.021 học sinh đã trả lời' }), ['literature noCitation']);
+  assert.deepEqual(said({ 'r:introduction': 'Theo Nguyễn (2021), nhiều bạn ngủ muộn.' }), ['references noList']);
+  assert.deepEqual(said({ 'r:methodology': 'Phát phiếu vào tháng 3 năm 2026.' }), []);
   assert.deepEqual(said({ 'r:conclusion': 'Nghiên cứu này chưa chứng minh được điều gì là nguyên nhân.' }), []);
   assert.deepEqual(said({ 'r:conclusion': 'This does not prove it.' }), []);
   assert.deepEqual(said({ 'r:conclusion': 'Kết quả chứng minh điều đó.', 'r:objectives': 'Mô tả giấc ngủ', 'r:discussion': 'Kết quả thú vị' }), ['objectives noQuestion', 'discussion noStudies', 'conclusion strong']);
@@ -103,6 +120,10 @@ test('the poster takes its words from the report until the student writes shorte
   assert.equal(posterText(with_(project, { texts: { 'p:title': ' Ngắn ' } }), 'title'), 'Ngắn');
   assert.ok(candidates(project).includes('Nhóm dùng trên 80 phút chấm 4,8 điểm.'));
   assert.equal(new Set(candidates(project)).size, candidates(project).length);
+});
+
+test('a row that starts with an empty line is not lost on the way to a friend', () => {
+  assert.equal(readWork({ id: 'a', kind: 'knowledge-brief', title: 'b', rows: [{ label: 'c', text: '\n Bài của mình' }, { label: 'd', text: ' \n ' }] })?.rows.length, 1);
 });
 
 test('rows of one kind do not touch the others', () => {

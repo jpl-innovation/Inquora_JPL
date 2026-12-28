@@ -47,7 +47,7 @@
   }
   /* the words on them, and on everything that has turned yellow */
   html[data-theme="dark"] :is(.daylight, .cover, .spine, .slip, .poster, .web, .as-poster),
-  html[data-theme="dark"] :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked), :is(label.tile, .source-card, .rate label, .choice):not(:has(:disabled)):active, button.node:active) {
+  html[data-theme="dark"] :is(.tile:has(:checked), .sel > .node, .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked), :is(label.tile, .source-card, .rate label, .choice):not(:has(:disabled)):active, button.node:active, .pick[data-on]) {
     --color-ink: #14231f;
     --wake: #ffc83d;
     --color-soft: #46534f;
@@ -55,7 +55,7 @@
     --color-edge: #14231f99;
     --color-leaf: #1f6b52;
   }
-  html[data-theme="dark"] :is(.slip, .poster, .web, .as-poster, .tile:has(:checked), .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked)) {
+  html[data-theme="dark"] :is(.slip, .poster, .web, .as-poster, .tile:has(:checked), .source-card:has(:checked), .rate label:has(:checked), .choice:has(:checked), .pick) {
     color: var(--color-ink);
   }
   /* a green button is lost on a coloured field in the dark */

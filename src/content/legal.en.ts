@@ -1,24 +1,24 @@
-import { contact, github, type LegalId, type LegalPage } from './legal.ts';
-export { contact, github };
+import { contact, github, google, mail, type LegalId, type LegalPage } from './legal.ts';
+export { contact, github, google, mail };
 
-export const updated = 'Updated on 27 December 2026';
+export const updated = 'Updated on 28 December 2026';
 export const others = 'Read next';
 
 export const legal: Record<LegalId, LegalPage> = {
   privacy: {
     title: 'Privacy',
-    lead: 'Your work stays in your browser. INQUORA never sends it to the team or to anyone else by itself.',
+    lead: 'Your work stays in your browser. INQUORA only receives something when you choose to send it or log in.',
     parts: [
       {
         title: 'Who makes this site',
-        lines: ['INQUORA is a free learning project by JPL Innovation, a student team in Vietnam.', ['You can ask a question or report a problem publicly on ', 'GitHub Issues', contact, '. Anyone can read it and see your username, so leave out personal details and links to your work.']],
+        lines: ['INQUORA is a free learning project by JPL Innovation, a student team in Vietnam. The team is responsible for what you send through this site.', ['Do you have a question, or want to see or delete your information? Write to ', contact, mail, '.']],
       },
       {
         title: 'What your browser saves',
         lines: [
-          'Your work, drafts, progress and feedback, so you can carry on next time.',
+          'Your work, drafts, progress, highlights and feedback, so you can carry on next time.',
           'The nickname and character you choose. You can leave these empty. Leave out your full name, school and phone number.',
-          'Your language, light or dark mode, and whether you chose to save.',
+          'Your three first-visit answers, your language, light or dark mode, whether the notebook cover is shown, and whether you chose to save.',
         ],
       },
       {
@@ -32,31 +32,65 @@ export const legal: Record<LegalId, LegalPage> = {
       {
         title: 'When something leaves your device',
         lines: [
-          ['When you open a page: the site is hosted on GitHub, a company in the United States. GitHub may record your IP address and a few other details of the visit, under ', 'GitHub’s privacy statement', github, '.'],
+          ['When you open a page: the site runs on GitHub Pages, a service of GitHub in the United States. GitHub records your IP address for security, under ', 'GitHub’s privacy statement', github, '.'],
           'When you send a link to ask for feedback: the link holds a copy of your work. Anyone who has the link can read it and pass it on, even after you delete the work from your device.',
           'When you paste your work or a prompt into an AI tool: the company behind that tool receives what you paste, under its own rules.',
           'When you download or print something: from then on, that copy is yours to look after.',
+          'When you send a report, send your three answers or log in: the next three parts say what INQUORA receives.',
         ],
       },
-      { title: 'What INQUORA does not do', lines: ['No cookies, no ads, no tracking and no visitor counting.', 'No accounts, and nobody’s data is sold.'] },
+      {
+        title: 'When you send a report',
+        lines: [
+          'INQUORA receives the kind of problem, what you wrote, the language you use and the time. When you report something broken, wrong or confusing, the address of the page you were on, the name of your browser, your operating system and your screen size can go with it. The box for these details is ticked at first. You see them before you send and can untick the box to leave them out.',
+          'Your name and email are not part of a report. The team uses reports to fix the site and keep learners safe, and deletes them when they are no longer needed, after 12 months at the latest.',
+          'Because a report has no name, the team cannot tell which one is yours. If you want it deleted sooner, email the team and say what you sent and when.',
+        ],
+      },
+      {
+        title: 'When you send your three answers',
+        lines: [
+          'On your first visit, INQUORA asks three questions so it can suggest a lesson. Your answers are only sent to the team if you tick the box yourself. Only the language you use and the time go with them, not your nickname.',
+          'The team uses the answers to decide which lessons to make next, and deletes them after 12 months at the latest.',
+          'If you log in, your three answers are also kept in your account, even if you left that box empty.',
+        ],
+      },
+      {
+        title: 'When you log in with Google',
+        lines: [
+          'You do not need an account to learn here. Only the INQUORA team can log in for now. If you are not in the team, INQUORA deletes the INQUORA account it just made for you straight away. Your Google account does not change.',
+          'Google tells INQUORA the name, email address and profile picture of the account you choose. INQUORA never sees your password. The login window belongs to Google, and Google uses cookies there under its own rules.',
+          'Your work, progress, highlights, feedback, nickname and three answers are copied to your account, so you can open them on another device. INQUORA does not use them for anything else.',
+          ['You can delete your account at any time in ', 'Settings', '/settings/', '. All the work in it is deleted too. Google may need up to 180 days to remove every backup copy.'],
+        ],
+      },
+      {
+        title: 'Who keeps what you sent',
+        lines: [
+          ['Reports, answers and the work in accounts are kept in Firebase, a Google service, on servers in Singapore. When you send something or log in, Google also receives your IP address. Login details are processed in the United States, and the IP address from a login is kept for a few weeks, as described on ', 'Firebase’s privacy page', google, '.'],
+          'Nobody can see this data through the website. The people who run INQUORA can open it in Firebase, and they only open the work in your account if you ask them to, if they need to fix a problem, or if the law requires it.',
+        ],
+      },
+      { title: 'What INQUORA does not do', lines: ['No cookies, no ads, no tracking and no visitor counting.', 'INQUORA never sells anyone’s data.'] },
       {
         title: 'See, download and delete',
         lines: [
           'You can see and edit saved work in My Research.',
-          ['You can download everything, change your mind about saving or delete it all in ', 'Settings', '/settings/', '. The team has no copy, so it cannot recover or delete your work for you.'],
-          'Vietnam’s Law on Personal Data Protection (No. 91/2025/QH15) gives you rights over your data. For anything GitHub records, you need to ask GitHub.',
-          'If you are under 16, read this page with a parent or guardian, and ask them before you send your work to anyone.',
+          ['You can download everything, change your mind about saving or delete it all in ', 'Settings', '/settings/', '. If you have no account, the team has no copy, so it cannot recover or delete your work for you.'],
+          'Vietnam’s Law on Personal Data Protection (No. 91/2025/QH15) gives you rights over your data, such as seeing it, correcting it, deleting it and withdrawing your consent. To use them, email the team. For anything GitHub or Google records for itself, you need to ask them.',
+          'If you are under 16, read this page with a parent or guardian, and get their permission before you save work, send your answers, send a report, log in or share your work. They can also use the rights above for you.',
+          'If something makes you feel unsafe, you can always report it straight away, without asking first.',
         ],
       },
-      { title: 'If this changes', lines: ['If INQUORA adds accounts or online saving, this page will be updated first. Work already on your device will only be sent if you agree.'] },
+      { title: 'If this changes', lines: ['This page will be updated before INQUORA stores or receives anything new. If your consent is needed, INQUORA will ask you again.'] },
     ],
   },
   terms: {
     title: 'Terms of use',
     lead: 'A few short rules so that everyone can learn comfortably and safely.',
     parts: [
-      { title: 'Who INQUORA is for', lines: ['INQUORA is free, for high school students and anyone who wants to practise research.', 'If you are under 16, ask a parent or guardian for permission before you use this site and save your work.'] },
-      { title: 'Your work belongs to you', lines: ['You keep your rights to the work you write. It is handled inside your browser so that you can see, edit and save it or make a link.', 'Download anything you want to keep for a long time. If your browser clears its data, the team cannot get your work back.'] },
+      { title: 'Who INQUORA is for', lines: ['INQUORA is free, for high school students and anyone who wants to practise research.', 'If you are under 16, ask a parent or guardian for permission before you use this site, save your work or log in.'] },
+      { title: 'Your work belongs to you', lines: ['You keep your rights to the work you write. It is handled inside your browser so that you can see, edit and save it or make a link. If you log in, INQUORA keeps another copy so you can open it on a different device.', 'Download anything you want to keep for a long time. If you have no account and your browser clears its data, the team cannot get your work back.'] },
       {
         title: 'When you write and share',
         lines: [
@@ -82,7 +116,7 @@ export const legal: Record<LegalId, LegalPage> = {
         lines: [
           'The site may change, pause or close. The date at the top shows the latest update.',
           'These rules follow the law of Vietnam and do not take away any right the law gives you.',
-          ['You can report a problem publicly on ', 'GitHub Issues', contact, '. Leave out personal details and links to your work.'],
+          ['Something wrong? Tell the team on the page ', 'Report a problem', '/report/', '.'],
         ],
       },
     ],
@@ -98,11 +132,12 @@ export const legal: Record<LegalId, LegalPage> = {
         lines: [
           ['van den Eijnden, R. J. J. M., Geurts, S. M., ter Bogt, T. F. M., van der Rijst, V. G., & Koning, I. M. (2021). Social Media Use and Adolescents’ Sleep: A Longitudinal Study on the Protective Role of Parental Rules Regarding Internet Use before Sleep. International Journal of Environmental Research and Public Health, 18(3), 1346. ', 'Read the original', 'https://doi.org/10.3390/ijerph18031346', ''],
           ['© 2021 the authors, published by MDPI, under the ', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', ' licence.'],
+          ['INQUORA also keeps a copy of the ', 'full paper (PDF)', '/ijerph-18-01346-v3.pdf', ', exactly as it was published.'],
           'INQUORA shortened, translated and rewrote it, and redrew tables and charts from its numbers. If anything differs, trust the original.',
         ],
       },
       {
-        title: 'Five studies retold in short',
+        title: 'Short summaries of five studies',
         lines: [
           ['Cain and Gradisar (2010), ', 'Sleep Medicine 11, 735-742', 'https://doi.org/10.1016/j.sleep.2010.02.006', ''],
           ['Woods and Scott (2016), ', 'Journal of Adolescence 51, 41-49', 'https://doi.org/10.1016/j.adolescence.2016.05.008', ''],
@@ -118,14 +153,14 @@ export const legal: Record<LegalId, LegalPage> = {
           ['The CRAAP Test was created by Sarah Blakeslee, Meriam Library, California State University, Chico. INQUORA rewrote the five questions, based on the ', 'original handout', 'https://library.csuchico.edu/sites/default/files/craap-test.pdf', '.'],
           ['That handout is also shared under ', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', '.'],
           'APA Style belongs to the American Psychological Association. INQUORA explains how to cite in its own words, with its own examples.',
-          ['The fonts Bricolage Grotesque and Be Vietnam Pro use the SIL Open Font License. The site uses React, Next.js and a few other open-source libraries, under the MIT and Apache 2.0 licences. Read ', 'the full licences', '/licences.txt', '.'],
+          ['The fonts Bricolage Grotesque and Be Vietnam Pro use the SIL Open Font License. The site uses React, Next.js, Firebase and a few other open-source libraries, under the MIT and Apache 2.0 licences. Read ', 'the full licences', '/licences.txt', '.'],
         ],
       },
       { title: 'INQUORA is independent', lines: ['The authors, universities, publishers and companies named here do not sponsor, review or have any link with INQUORA.', 'Sources marked as made up were written by the team. Any match with a real name is a coincidence.'] },
       {
         title: 'Is something here yours?',
         lines: [
-          ['Tell the team on ', 'GitHub Issues', contact, ' which page and which part to check, with a link to the original if there is one. That page is public, so do not post personal documents.'],
+          ['Write to ', contact, mail, ' and tell the team which page and which part to check, with a link to the original if there is one.'],
           'The team will look into it. If the report is right, the team will add the credit, correct that part or take it down.',
         ],
       },

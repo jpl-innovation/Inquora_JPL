@@ -1,7 +1,10 @@
 import type { LessonWork, Lang } from '../lib/types.ts';
+import { account } from './vi-account.ts';
 import { mission, missionWorks } from './vi-missions.ts';
 import { footer, keep } from './vi-keep.ts';
 import { settings } from './vi-settings.ts';
+import { report } from './vi-report.ts';
+import { opening, waiting } from './vi-start.ts';
 import { tools } from './vi-tools.ts';
 
 // Every interface word. Section and milestone names stay in English, as in the team's plan.
@@ -12,6 +15,18 @@ export const t = {
   footer,
   keep,
   settings,
+  opening,
+  waiting,
+  report,
+  account,
+  wordList: {
+    title: 'Từ điển nghiên cứu',
+    lead: 'Những từ tiếng Anh hay gặp khi làm nghiên cứu. Bấm vào một từ để mở bài học có từ đó.',
+    search: 'Tìm một từ',
+    hint: 'claim, trích dẫn, biểu đồ…',
+    found: (n: number) => `${n} từ`,
+    none: 'Chưa có từ này. Hãy thử một từ ngắn hơn.',
+  },
   lang: 'vi' as Lang,
   locale: 'vi-VN',
   and: 'và',
@@ -369,7 +384,7 @@ export const t = {
   },
   ai: {
     title: 'AI Assessment Guide',
-    lead: 'Không bắt buộc. Bạn có thể chép đoạn này vào một công cụ AI. Nó sẽ hỏi bạn từng câu một để bạn tự sửa, không viết thay bạn. INQUORA không gửi gì đi.',
+    lead: 'Không bắt buộc. Bạn có thể chép đoạn này vào một công cụ AI. Nó sẽ hỏi bạn từng câu một để bạn tự sửa, không viết thay bạn. INQUORA không tự gửi gì cho công cụ đó.',
     declare: 'Nếu bạn đi thi, hãy ghi lại phần AI đã giúp và hỏi thầy cô về quy định của cuộc thi.',
     agesTitle: 'Bạn đủ tuổi dùng công cụ nào?',
     ages: [
@@ -531,7 +546,7 @@ export const t = {
     title: 'My Research',
     lead: 'Những gì bạn đã lưu.',
     privacy:
-      'Bài của bạn chỉ nằm trong trình duyệt này, trên thiết bị này. Ai mở được trình duyệt này cũng xem được. Xóa dữ liệu duyệt web sẽ xóa luôn bài, và Safari có thể tự xóa nếu bạn lâu không quay lại. Hãy tải bài của bạn về một file để giữ.',
+      'Bài của bạn nằm trong trình duyệt này, trên thiết bị này. Ai mở được trình duyệt này cũng xem được. Xóa dữ liệu duyệt web sẽ xóa luôn bài ở đây, và Safari có thể tự xóa nếu bạn lâu không quay lại. Hãy tải bài của bạn về một file để giữ.',
     emptyText: 'Mỗi bài học cho bạn một sản phẩm. Khi bạn lưu, nó sẽ hiện ở trang này.',
     portfolio: 'Learning Portfolio',
     portfolioText: (n: number) => `Năm sản phẩm của Stage 1. Bạn đã có ${n}/5.`,

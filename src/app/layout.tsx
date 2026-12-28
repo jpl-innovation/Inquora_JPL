@@ -1,13 +1,18 @@
 import type { Metadata, Viewport } from 'next';
 import { Be_Vietnam_Pro, Bricolage_Grotesque } from 'next/font/google';
+import { AccountNotice } from '@/components/settings/account-notice';
+import { Opening } from '@/components/start/opening';
 import { Ink } from '@/components/ui/ink';
 import { Look } from '@/components/ui/look';
+import { Touch } from '@/components/ui/touch';
 import { Permission } from '@/components/ui/permission';
 import { SiteFooter } from '@/components/ui/site-footer';
 import { SiteNav } from '@/components/ui/site-nav';
 import { Pages } from '@/components/ui/turn';
+import { Waiting } from '@/components/ui/waiting';
 import { t } from '#words';
 import { languageScript, twoLanguages } from '@/lib/language';
+import { openingScript } from '@/lib/start';
 import { themeScript } from '@/lib/theme';
 import './globals.css';
 
@@ -24,9 +29,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang={t.lang} data-scroll-behavior="smooth" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: languageScript + themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${languageScript}${themeScript};${openingScript}` }} />
       </head>
       <body className="flex min-h-svh flex-col">
+        <Opening />
         <a href="#main" className="btn no-print absolute top-2 left-2 z-20 not-focus:sr-only">
           {t.site.skip}
         </a>
@@ -38,9 +44,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <Pages>{children}</Pages>
         </main>
         <SiteFooter />
+        <AccountNotice />
         <Permission />
+        <Waiting />
         <Ink />
         <Look />
+        <Touch />
         {/* The blackboard duster, seen only while the language changes (styles/motion.css). Last on the page, so the head waits for it. */}
         {twoLanguages && (
           <div id="page-end" aria-hidden="true" className="duster">

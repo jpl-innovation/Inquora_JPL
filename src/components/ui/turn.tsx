@@ -5,7 +5,7 @@ import { useEffect, ViewTransition, type ReactNode } from 'react';
 
 type Change = { ready: Promise<void>; finished: Promise<void>; skipTransition(): void };
 const running = () => (document as { activeViewTransition?: Change | null }).activeViewTransition; // not in every browser yet
-const way = { back: 'turn-back', default: 'turn' };
+const way = { back: 'turn-back', cover: 'none', default: 'turn' }; // cover: the page changes under the cover of the notebook (start/opening.tsx)
 
 /** What `id` names leaves, and what it names next comes in: from the right, or from the left when the way is back. */
 export function Turn({ id, children }: { id: string; children: ReactNode }) {
@@ -61,7 +61,7 @@ export function Pages({ children }: { children: ReactNode }) {
 /** A notebook on one page and the coloured top of the page it opens share a name, so one grows into the other. */
 export function Opens({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <ViewTransition name={`book-${name}`} share="open" default="none">
+    <ViewTransition name={`book-${name}`} share={{ cover: 'none', default: 'open' }} default="none">
       {children}
     </ViewTransition>
   );
