@@ -27,7 +27,7 @@ export function SiteFooter() {
             <ul lang="en" className="footer-pages">
               {pages.map(({ href, name }) => (
                 <li key={href}>
-                  <Link href={href} className="link">
+                  <Link prefetch={false} href={href} className="link">
                     {name}
                   </Link>
                 </li>
@@ -39,7 +39,7 @@ export function SiteFooter() {
           <ul lang="en" className="spines">
             {milestones.map(({ slug, title }) => (
               <li key={slug}>
-                <Link href={`/milestones/${slug}/`} className={`spine tone-${looks[slug]!.tone === 'ink' ? 'mint' : looks[slug]!.tone}`}>
+                <Link prefetch={false} href={`/milestones/${slug}/`} className={`spine tone-${looks[slug]!.tone === 'ink' ? 'mint' : looks[slug]!.tone}`}>
                   <span>{title}</span>
                 </Link>
               </li>
@@ -58,13 +58,13 @@ export function SiteFooter() {
             <ul className="footer-rules">
               {(Object.keys(legal) as LegalId[]).map((id) => (
                 <li key={id}>
-                  <Link href={`/${id}/`} className="link">
+                  <Link prefetch={false} href={`/${id}/`} className="link">
                     {legal[id].title}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/settings/#keep" className="link">
+                <Link prefetch={false} href="/settings/#keep" className="link">
                   {f.keep}
                 </Link>
               </li>

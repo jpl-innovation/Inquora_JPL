@@ -29,6 +29,25 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+test('the question does not cover what already has the focus when it arrives', async ({ page }) => {
+  let go = () => {};
+  const scripts = new Promise<void>((done) => (go = done));
+  await page.route('**/*.js', async (route) => {
+    await scripts;
+    await route.continue();
+  });
+  await page.goto('/home/', { waitUntil: 'commit' });
+  const link = page.locator('footer .spine').first();
+  await link.evaluate((el: HTMLElement) => {
+    scrollBy({ top: el.getBoundingClientRect().top - innerHeight + 40, behavior: 'instant' });
+    el.focus({ preventScroll: true });
+  });
+  go();
+  await expect(page.locator('.permission')).toBeVisible();
+  await expect(link).toBeFocused();
+  await expect.poll(() => page.evaluate(() => document.querySelector('.permission')!.getBoundingClientRect().top - document.activeElement!.getBoundingClientRect().top)).toBeGreaterThan(40);
+});
+
 test('nothing is kept before an answer, and yes keeps what was already written', async ({ page }) => {
   await page.goto(`${LESSON}?step=simulation`);
   await page.getByLabel('Population').fill('Grade 10 students');

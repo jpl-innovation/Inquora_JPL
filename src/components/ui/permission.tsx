@@ -39,7 +39,15 @@ export function Permission() {
     if (said !== null) return;
     const root = document.documentElement.style;
     // what else sits at the bottom of the screen stands on top of the bar
-    const size = new ResizeObserver(() => root.setProperty('--bar', `${bar.current?.offsetHeight ?? 0}px`));
+    const size = new ResizeObserver(() => {
+      if (!bar.current) return;
+      root.setProperty('--bar', `${bar.current.offsetHeight}px`);
+      // the bar can arrive on top of what already has the focus
+      const at = document.activeElement;
+      const { top } = bar.current.getBoundingClientRect();
+      const under = at?.getBoundingClientRect();
+      if (under && at !== document.body && !bar.current.contains(at) && under.top < innerHeight && under.bottom > top) at!.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
     size.observe(bar.current!);
     return () => {
       size.disconnect();
