@@ -4,7 +4,7 @@ import { account as english } from '../../src/i18n/en-account.ts';
 import { t } from '../../src/i18n/vi.ts';
 import { pack } from '../../src/lib/share.ts';
 import { cloud } from './cloud.ts';
-import { expect, finished, record, sideways, test, vietnamese } from './helpers.ts';
+import { expect, finished, inFolder, record, sideways, test, vietnamese } from './helpers.ts';
 
 // The work of a logged-in student on several devices. Google is played by cloud.ts, so nothing real is opened or sent.
 const a = t.account;
@@ -32,7 +32,7 @@ async function device(google: ReturnType<typeof cloud>, browser: Browser, { proj
   const { viewport, isMobile, hasTouch, deviceScaleFactor } = project.use;
   const context = await google.device(browser, site, items, { baseURL: site, viewport, isMobile, hasTouch, deviceScaleFactor, ...more });
   devices.push(context);
-  const page = await context.newPage();
+  const page = inFolder(await context.newPage(), site);
   page.on('pageerror', (e) => wrong.push(e.message));
   await page.goto('/settings/');
   return page;

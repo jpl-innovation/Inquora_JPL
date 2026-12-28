@@ -2,6 +2,14 @@ import { expect, test as base, type Page } from '@playwright/test';
 import type { LessonWork } from '../../src/lib/types.ts';
 import { finished, record } from '../samples.ts';
 
+/** The published site lives in a folder, so '/home/' has to become '/<folder>/home/'. */
+export function inFolder(page: Page, site: string) {
+  const folder = new URL(site).pathname.replace(/\/$/, '');
+  const goto = page.goto.bind(page);
+  page.goto = (url, options) => goto(folder && !url.startsWith(`${folder}/`) ? folder + url : url, options);
+  return page;
+}
+
 /** Every test also fails on a page error, a console error or a missing file. The notebook cover is away unless a test asks for it (start.spec.ts). */
 export const test = base.extend<{ clean: void; cover: boolean }>({
   cover: [false, { option: true }],
@@ -9,13 +17,7 @@ export const test = base.extend<{ clean: void; cover: boolean }>({
     if (!cover) await context.addInitScript(() => sessionStorage.setItem('inquora-opened', '1'));
     await run(context);
   },
-  // The published site lives in a folder, so '/home/' has to become '/<folder>/home/'.
-  page: async ({ page, baseURL }, run) => {
-    const folder = new URL(baseURL!).pathname.replace(/\/$/, '');
-    const goto = page.goto.bind(page);
-    page.goto = (url, options) => goto(folder && !url.startsWith(`${folder}/`) ? folder + url : url, options);
-    await run(page);
-  },
+  page: ({ page, baseURL }, run) => run(inFolder(page, baseURL!)),
   clean: [
     async ({ page }, use) => {
       const problems: string[] = [];
