@@ -145,7 +145,7 @@ export function BriefEditor(props: DraftOf<WorkDraft>) {
                   </div>
                 )}
               </div>
-              <article aria-label={b.preview} className="page-sheet lg:sticky lg:top-6">
+              <article aria-label={b.preview} className="page-sheet beside">
                 <p className="flex gap-2 text-base text-soft">{b.preview}</p>
                 {parts.map((key) => (
                   <section key={key} className="mt-5">

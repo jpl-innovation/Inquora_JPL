@@ -46,10 +46,10 @@
 
 @media (min-width: 1024px) {
   .ex-report { grid-template-columns: 17rem minmax(0, 1fr); }
-  .ex-list { position: sticky; top: 16px; }
+  .ex-list { position: sticky; top: calc(16px + var(--menu, 0px)); }
   .ex-list ul { grid-template-columns: minmax(0, 1fr); }
   .ex-split { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
-  .ex-side { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .ex-side { position: sticky; top: calc(16px + var(--menu, 0px)); max-height: calc(100dvh - 32px - var(--menu, 0px)); overflow-y: auto; }
 }
 
 @media (hover: hover) {

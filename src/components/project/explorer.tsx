@@ -75,7 +75,7 @@ export function Explorer({ draft, update, parts, prefix, note, layout, head, ext
             </section>
           ))}
         </div>
-        <aside aria-live="polite" className="panel cut tone-yellow max-lg:hidden lg:sticky lg:top-6">
+        <aside aria-live="polite" className="panel cut tone-yellow max-lg:hidden beside">
           {now ? <About key={now.id} part={now} /> : <p className="text-xl">{p.look}</p>}
         </aside>
       </div>

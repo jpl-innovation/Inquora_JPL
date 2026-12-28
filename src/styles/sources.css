@@ -26,13 +26,16 @@
 /* one source: the bar stays in sight while the page is read */
 .ask-bar {
   position: sticky;
-  top: 0;
+  top: var(--menu, 0px);
   z-index: 2;
   min-height: 188px;
   padding: 12px 16px 14px;
   border-radius: 6px 6px 0 0;
   background: var(--field-ink);
   color: #fff;
+}
+@media (max-height: 480px) {
+  .ask-bar { top: auto; } /* a phone on its side needs the room to read */
 }
 .letter {
   position: relative;

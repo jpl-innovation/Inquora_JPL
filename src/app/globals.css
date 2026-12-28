@@ -48,6 +48,7 @@
   --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-turn: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.3, 0.5, 1);
+  --ease-slide: cubic-bezier(0.32, 0.72, 0, 1); /* the menu (ui/site-nav.tsx): it starts about as fast as a finger scrolls */
 }
 
 /* The coloured fields: the top of a page, a panel, a tab. */
@@ -74,7 +75,7 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-padding-block: 88px 96px;
+    scroll-padding-block: calc(var(--high) + 24px) 96px; /* clear of the menu, which comes back on the way up */
   }
   body {
     font: 400 1.0625rem/1.6 var(--font-body);

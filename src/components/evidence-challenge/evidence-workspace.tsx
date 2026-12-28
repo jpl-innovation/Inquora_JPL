@@ -99,7 +99,7 @@ export function EvidenceWorkspace(props: DraftOf<WorkDraft>) {
               </li>
             ))}
           </ul>
-          <div className="weigh lg:sticky lg:top-6" style={{ '--tilt': tilt } as CSSProperties}>
+          <div className="weigh beside" style={{ '--tilt': tilt } as CSSProperties}>
             <Zones
               cards={evidence}
               zones={trays}
@@ -147,7 +147,7 @@ export function EvidenceWorkspace(props: DraftOf<WorkDraft>) {
             </WriteArea>
             <WriteArea {...props} id="reasoning" ask={e.reasoning} rows={4} />
           </div>
-          <div className="panel cut tone-yellow lg:sticky lg:top-6">
+          <div className="panel cut tone-yellow beside">
             <h3 className="font-body text-base font-normal">{e.together}</h3>
             <p className="mt-2 text-xl leading-normal wrap-anywhere">{all || '…'}</p>
             {all && (

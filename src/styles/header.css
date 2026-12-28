@@ -1,3 +1,20 @@
+/* The menu leaves with the page on the way down and slides back in on the way up. ui/site-nav.tsx follows the page,
+   and writes down how high the menu really is: with large letters it takes three lines. */
+:root { --high: 6.5rem; }
+@media (min-width: 1024px) { :root { --high: 3.75rem; } }
+body > header { position: relative; z-index: 7; }
+:where(body > header) { background: var(--color-paper); }
+html:has(body > header :focus) { scroll-padding-top: 0; } /* the menu is in sight already: the page must not move for it */
+@media (min-height: 240px) { /* on a screen zoomed in further than that it would cover half of what is read */
+  body > header { position: sticky; top: calc(-1 * var(--high)); }
+  body > header[data-shown] { top: 0; }
+  /* What stays in sight while the page goes by makes room for it. */
+  body > header[data-shown] ~ main :is(.say, .ask-bar, .beside, .chart-preview, .ex-list, .ex-side, .word-list h2) { --menu: var(--high); }
+}
+@media (min-width: 1024px) {
+  .beside { position: sticky; top: calc(24px + var(--menu, 0px)); }
+}
+
 /* The logo and the language switch. */
 .logo { flex: none; overflow: visible; }
 /* The eyes are gold everywhere: on light colours they look out of a white glass, on dark ones out of the dark. */

@@ -123,7 +123,7 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
               <p role="status">{said && <span key={said + draft.list.length} className="swap block">{said}</span>}</p>
             </div>
           </div>
-          <div className="panel cut tone-sky lg:sticky lg:top-6">
+          <div className="panel cut tone-sky beside">
             <h3 className="voice-3 text-3xl leading-none">{c.previewTitle}</h3>
             <dl className="mt-4 grid gap-5">
               {([

@@ -332,7 +332,7 @@ export function Data(props: ToolProps) {
           </div>
         </section>
 
-        <section aria-labelledby="see-title" className="lg:sticky lg:top-6">
+        <section aria-labelledby="see-title" className="beside">
           <h2 id="see-title" className="section-title">
             {p.seeTitle}
           </h2>
@@ -390,7 +390,7 @@ export function Write(props: ToolProps) {
   const unused = refs.filter((ref) => !text('references').includes(ref));
   return (
     <div className="report-editor grid grid-cols-1 items-start gap-x-14 gap-y-10 lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <nav aria-label={p.preview} className="lg:sticky lg:top-6">
+      <nav aria-label={p.preview} className="beside">
         <ul className="grid max-lg:grid-cols-2">
           {sections.map((id) => (
             <li key={id} className="flex min-h-[44px] items-center gap-3">

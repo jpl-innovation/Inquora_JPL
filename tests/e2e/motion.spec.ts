@@ -7,7 +7,10 @@ const PLACES = ['/', '/home/', '/community/', '/simulation/', '/my-research/', `
 const moving = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline).length);
 const sliding = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition-new')))).toBe(true);
 /** Everything has come to rest. What never stops, a classmate's blink, does not count. */
-const settled = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline && a.effect!.getTiming().iterations !== Infinity).length)).toBe(0);
+const settled = async (page: Page) => {
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))); // a move that follows from a scroll starts a frame later
+  await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline && a.effect!.getTiming().iterations !== Infinity).length)).toBe(0);
+};
 
 /** One visible control of every kind on the page, marked so that it can be found again. */
 async function oneOfEach(page: Page) {
@@ -106,6 +109,7 @@ for (const url of PLACES) {
     for (const { i, name } of controls) {
       const control = page.locator(`[data-try="${i}"]`);
       await control.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await settled(page); // the menu may be on its way back in
       const { x, y, height } = (await control.boundingBox())!;
       const edge = await control.evaluate((e) => (e.matches('.now-book') ? 14 : 2)); // that one stands at an angle
       await page.mouse.move(x + edge, y + height / 2);

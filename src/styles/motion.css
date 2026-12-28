@@ -157,6 +157,9 @@
 @media (prefers-reduced-motion: no-preference) {
   html[data-by="pointerdown"] { scroll-behavior: smooth; } /* never for the keyboard: focus has to be seen at once (see ui/turn.tsx) */
   body > header { transition: background-color 0.5s var(--ease-turn), color 0.5s var(--ease-turn); }
+  html[data-changing] > body > header, html[data-changing] .enter { transition: none; } /* the circle brings the new colours: a slow change would leave the words unreadable */
+  :is(.say, .ask-bar, .beside, .chart-preview, .ex-list, .ex-side, .word-list h2) { transition: top 0.35s var(--ease-slide), max-height 0.35s var(--ease-slide); }
+  body > header[data-shown] ~ main :is(.say, .ask-bar, .beside, .chart-preview, .ex-list, .ex-side, .word-list h2) { transition-duration: 0.45s; }
 
   /* Pressed: in at once, back with a little spring. While it is smaller, a clear edge keeps the click inside it. */
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice) { --press: 0.97; }
@@ -306,6 +309,12 @@
 ::view-transition { pointer-events: none; }
 ::view-transition-group(root), ::view-transition-new(root) { animation: none; }
 ::view-transition-old(root) { display: none; }
+/* The menu stays above both pages: the one that leaves would cover it for a moment, when the menu had come back halfway down. */
+html:not([data-changing]) > body > header { view-transition-name: menu; }
+html:active-view-transition-type(lang) > body > header { view-transition-name: none; }
+::view-transition-group(menu) { z-index: 2; animation: none; }
+::view-transition-old(menu) { display: none; }
+::view-transition-new(menu) { animation: none; }
 ::view-transition-old(.turn), ::view-transition-old(.turn-back) {
   animation: vt-out 0.14s ease-out both, vt-leave 0.45s var(--ease-ink) both;
 }
@@ -344,6 +353,7 @@
     .languages button:first-of-type .short { view-transition-name: lang-vi; }
     .languages button:last-of-type .short { view-transition-name: lang-en; }
   }
+  html:has(#lang-turn) .duster { display: none; } /* on the page that is left it would only stand in the corner and wait */
   html:active-view-transition-type(lang)::view-transition-old(root) { display: block; mix-blend-mode: normal; animation: none; }
   html:active-view-transition-type(lang)::view-transition-new(root) { mix-blend-mode: normal; animation: wipe 0.46s var(--ease-turn) both; }
   html:active-view-transition-type(lang)::view-transition-group(duster) { animation: dust 0.46s var(--ease-turn) both; }

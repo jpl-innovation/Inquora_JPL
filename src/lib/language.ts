@@ -12,6 +12,7 @@ const CALM = '(prefers-reduced-motion: reduce)';
 declare global {
   interface Window {
     __came?: number;
+    __menu?: string;
   }
 }
 const FOLDER = process.env.SITE_FOLDER ?? '';
@@ -36,15 +37,17 @@ export const languageScript = twoLanguages
     `if(e&&m==='vi')t=f+'/en/404.html';else if(c==='en'&&m==='vi')t=f+'/en'+p.slice(f.length)+l.search+l.hash;else if(c==='vi'&&m==='en')t=f+p.slice(f.length+3)+l.search+l.hash;` +
     `if(t){var s=document.documentElement.style;s.visibility='hidden';setTimeout(function(){s.visibility=''},1000);l.replace(t)}})();` +
     `(function(){var d=document,v;try{v=sessionStorage.getItem('${COMING}');sessionStorage.removeItem('${COMING}')}catch(x){}` +
-    `if(!v)return;v=v.split(',');if(Date.now()-v[1]>1e4)return;var y=window.__came=+v[0];` +
+    `if(!v)return;v=v.split(',');if(Date.now()-v[1]>1e4)return;var y=window.__came=+v[0],m=window.__menu=v[3];` +
     `function add(e){return d.head.appendChild(d.createElement(e))}` +
     `var w=add('link');w.rel='expect';w.href='#page-end';w.setAttribute('blocking','render');setTimeout(function(){w.remove()},800);` +
     `if(window.CSS&&CSS.supports('${CAN}')&&!matchMedia('${CALM}').matches){var r=add('style');r.textContent='${RULE}';` +
     `addEventListener('pagereveal',function(e){function x(){r.remove()}e.viewTransition?e.viewTransition.finished.then(x,x):x()})}` +
     // at the first picture, when the styles are in: before them the place would be measured on a bare page
-    `function a(){if(!d.getElementById('page-end'))return addEventListener('DOMContentLoaded',a,{once:true});scrollTo({top:y,behavior:'instant'});var b=d.querySelector('.languages [aria-pressed="true"]');b&&b.focus({preventScroll:true,focusVisible:v[2]==='true'})}` +
+    `function a(){if(!d.getElementById('page-end'))return addEventListener('DOMContentLoaded',a,{once:true});scrollTo({top:y,behavior:'instant'});if(m)d.querySelector('body>header').setAttribute('data-shown','');var b=d.querySelector('.languages [aria-pressed="true"]');b&&b.focus({preventScroll:true,focusVisible:v[2]==='true'})}` +
     `addEventListener('onpagereveal' in window?'pagereveal':'DOMContentLoaded',a,{once:true})})();`
   : '';
+
+const menu = () => document.querySelector<HTMLElement>('body > header')!;
 
 /** Moves to the other language after the knob has had its start. What it returns calls that off. */
 export function turnTo(to: Lang): () => void {
@@ -60,7 +63,7 @@ export function turnTo(to: Lang): () => void {
     try {
       for (const place of [localStorage, sessionStorage]) place.removeItem(KEY);
       box().setItem(KEY, to);
-      sessionStorage.setItem(COMING, `${window.scrollY},${Date.now()},${document.activeElement?.matches(':focus-visible') ?? false}`);
+      sessionStorage.setItem(COMING, `${window.scrollY},${Date.now()},${document.activeElement?.matches(':focus-visible') ?? false},${menu().hasAttribute('data-shown') ? 'shown' : ''}`);
     } catch {
       // blocked: the page still opens in the other language, from the top
     }
@@ -79,9 +82,12 @@ export function turnTo(to: Lang): () => void {
 export function keepPlace(): () => void {
   const y = window.__came ?? 0;
   delete window.__came;
+  const shown = window.__menu;
   if (!y) return () => {};
   const grown = new ResizeObserver(() => {
-    if (window.scrollY < y) window.scrollTo({ top: y, behavior: 'instant' });
+    if (window.scrollY >= y) return;
+    window.scrollTo({ top: y, behavior: 'instant' });
+    if (shown) menu().setAttribute('data-shown', '');
   });
   const theirs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
   const stop = () => {

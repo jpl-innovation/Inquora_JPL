@@ -93,7 +93,7 @@
 }
 .say {
   position: sticky;
-  top: 0;
+  top: var(--menu, 0px);
   z-index: 2;
   margin-top: 14px;
   padding: 12px 0;

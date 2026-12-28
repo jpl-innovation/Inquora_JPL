@@ -51,7 +51,7 @@ export function Findings({ draft, update }: ToolProps) {
           })}
         </ul>
       </section>
-      <section aria-labelledby="chosen-title" className="lg:sticky lg:top-6">
+      <section aria-labelledby="chosen-title" className="beside">
         <h2 id="chosen-title" className="voice-3 text-4xl leading-tight">
           <span role="status">{p.chosen(rows.length)}</span>
         </h2>
@@ -127,7 +127,7 @@ export function ChartBuilder(props: ToolProps) {
         <WriteArea {...props} id="chart:title" ask={p.chartTitle} rows={2} max={160} />
         <WriteArea {...props} id="chart:note" ask={p.chartNote} rows={2} max={200} />
       </div>
-      <div className="page-sheet lg:sticky lg:top-6">
+      <div className="page-sheet beside">
         <p className="voice-3 mb-5 font-head text-[clamp(1.5rem,1.2rem+1.2vw,2.2rem)] leading-[1.16] wrap-anywhere">{draft.texts['chart:title']?.trim() || '…'}</p>
         <ProjectChart draft={draft} kind={kind} />
         {draft.texts['chart:note']?.trim() && <p className="mt-3 text-base text-soft">{draft.texts['chart:note']}</p>}
