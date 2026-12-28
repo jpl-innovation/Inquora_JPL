@@ -55,7 +55,7 @@ export const opening = {
   all: 'Xem tất cả bài',
   // on Home and in Settings
   offer: 'Chưa biết bắt đầu từ đâu?',
-  offerAction: 'Trả lời ba câu để nhận gợi ý',
+  offerAction: 'Trả lời ba câu hỏi để nhận gợi ý',
   change: 'Đổi câu trả lời',
   bridge: {
     learn: null,

@@ -1,46 +1,62 @@
 'use client';
 
 import Link from 'next/link';
+import { NextLesson } from '@/components/lesson/stage-progress';
 import { Face } from '@/components/ui/face';
+import { useAnswer } from '@/components/ui/permission';
 import { t } from '#words';
 import { isMission, MISSIONS } from '@/lib/missions/ids';
 import { listSaved, readFeedback, readLesson, readLink, readMe, SLUGS } from '@/lib/storage';
 
-/** The student at the top of their own research: who they are here, and how far they got. */
+/** The student at the top of their own research: who they are here, the lesson to open next, and how far they got. */
 export function MyCard() {
   const s = t.settings;
+  const m = t.myResearch;
   const me = readMe();
   const { records } = listSaved();
+  const kept = useAnswer() !== 'no'; // else the page already says that it goes with the tab
   const counts = {
-    lessons: `${SLUGS.filter((slug) => readLesson(slug).completedAt !== null).length}/${SLUGS.length}`,
-    missions: `${new Set(records.filter((r) => isMission(r.kind)).map((r) => r.kind)).size}/${MISSIONS.length}`,
+    lessons: SLUGS.filter((slug) => readLesson(slug).completedAt !== null).length,
+    missions: new Set(records.filter((r) => isMission(r.kind)).map((r) => r.kind)).size,
     saved: records.length,
     feedback: records.reduce((sum, r) => sum + readFeedback(r.id).length, 0),
   };
+  const of: Partial<typeof counts> = { lessons: SLUGS.length, missions: MISSIONS.length };
+  const some = (Object.keys(counts) as (keyof typeof counts)[]).filter((id) => counts[id] > 0);
   return (
-    <section aria-label={s.card} className="my-card mb-14">
+    <section aria-label={s.card} className="my-card mb-16">
       <Face hair={me.hair} shirt={me.shirt} />
-      <div className="min-w-0">
-        <h2 className="voice-3 text-[clamp(1.9rem,1.4rem+2vw,3rem)] leading-[1.06] wrap-anywhere">{me.name || s.noName}</h2>
-        <div className="mt-1 flex flex-wrap gap-x-7">
+      <h2 className="section-title wrap-anywhere">{records.length ? me.name || s.noName : m.none(me.name)}</h2>
+      <div className="my-rest">
+        {!records.length && <p className="mb-5 max-w-[54ch] text-lg">{m.emptyText}</p>}
+        <NextLesson className="mb-3" />
+        <p className="flex flex-wrap items-center gap-x-7">
           <Link href="/settings/" className="link">
             {s.open}
           </Link>
           {!readLink()?.signedIn && (
-            <Link href="/settings/#account" className="link">
-              {t.account.open}
-            </Link>
+            <span>
+              {records.length > 0 && kept && `${m.onlyHere} `}
+              <Link href="/settings/#account" className="link inline">
+                {t.account.open}
+              </Link>
+            </span>
           )}
-        </div>
+        </p>
       </div>
-      <dl>
-        {(Object.keys(counts) as (keyof typeof counts)[]).map((id) => (
-          <div key={id}>
-            <dt className="text-base">{s.counts[id]}</dt>
-            <dd className="voice-3 font-head text-4xl leading-none">{counts[id]}</dd>
-          </div>
-        ))}
-      </dl>
+      {some.length > 0 && (
+        <dl>
+          {some.map((id) => (
+            <div key={id}>
+              <dt className="text-base">{s.counts[id]}</dt>
+              <dd className="voice-3 font-head text-6xl leading-none">
+                {counts[id]}
+                {of[id] && `/${of[id]}`}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </section>
   );
 }

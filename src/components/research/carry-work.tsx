@@ -25,7 +25,7 @@ function Titles({ label, records }: { label: string; records: SavedOutput[] }) {
 }
 
 /** The student's work as a file: to keep, or to open in another browser. */
-export function CarryWork({ onLoaded }: { onLoaded: () => void }) {
+export function CarryWork({ why, onLoaded }: { why?: string; onLoaded: () => void }) {
   const c = t.carry;
   const [said, setSaid] = useState('');
   const [plan, setPlan] = useState<Loading | null>(null);
@@ -67,9 +67,10 @@ export function CarryWork({ onLoaded }: { onLoaded: () => void }) {
       <h2 id="carry" className="section-title">
         {c.title}
       </h2>
+      {why && <p className="mt-3 max-w-[66ch]">{why}</p>}
       <p className="mt-3 max-w-[66ch]">{c.text}</p>
       <div className="mt-5 flex flex-wrap gap-4">
-        <button type="button" className="btn max-sm:w-full" onClick={download}>
+        <button type="button" className="btn btn-quiet max-sm:w-full" onClick={download}>
           {c.download}
         </button>
         <button type="button" className="btn btn-quiet max-sm:w-full" onClick={() => file.current?.click()}>

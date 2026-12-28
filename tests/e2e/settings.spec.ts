@@ -5,7 +5,7 @@ import { expect, seed, sideways, test } from './helpers.ts';
 test('a name and a character are kept and shown at the top of My Research', async ({ page }) => {
   await page.goto('/my-research/');
   const card = page.getByRole('region', { name: 'Hồ sơ của bạn' });
-  await expect(card).toContainText('Nhà nghiên cứu chưa đặt tên');
+  await expect(card.getByRole('heading')).toHaveText('Bạn chưa lưu bài nào');
   await card.getByRole('link', { name: 'Cài đặt' }).click();
   await expect(page.locator('main h1')).toHaveText('Cài đặt');
   await page.getByLabel('Tên gọi').fill('Mèo con');
@@ -16,7 +16,7 @@ test('a name and a character are kept and shown at the top of My Research', asyn
   await expect(page.getByLabel('Tên gọi')).toHaveValue('Mèo con');
   await expect(page.getByRole('radio', { name: 'Tóc búi' })).toBeChecked();
   await page.goto('/my-research/');
-  await expect(card).toContainText('Mèo con');
+  await expect(card.getByRole('heading')).toHaveText('Mèo con, bạn chưa lưu bài nào');
   expect(await sideways(page)).toBe(0);
 });
 

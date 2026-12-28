@@ -70,9 +70,9 @@ body:has([data-band="green"]) > header { --on: #fff; background: var(--field-gre
   padding-block: clamp(20px, 3vw, 40px) clamp(28px, 4vw, 56px);
 }
 .band h1 {
-  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5.25rem);
+  font-size: clamp(2.5rem, 1.35rem + 6.3vw, 7.25rem);
   font-stretch: 75%;
-  font-weight: 760;
+  font-weight: 780;
   line-height: 1.02;
 }
 .band-lead {
@@ -90,7 +90,7 @@ body:has([data-band="green"]) > header { --on: #fff; background: var(--field-gre
 }
 @media (max-width: 767px) {
   .band-in { display: block; min-height: 0; }
-  .band-art { width: 100%; margin-top: 20px; }
+  .band-art { width: min(100%, 250px); margin: 20px auto 0; }
 }
 
 /* a colour of the picture that would be lost on a cover of the same colour */
@@ -245,6 +245,15 @@ html[data-theme="dark"] .hero .eyes { fill: var(--color-yellow); }
   font-weight: 760;
   line-height: 1.04;
 }
+/* a few big words with what they mean beside them (components/ui/big-words.tsx) */
+.big-words { display: grid; gap: 22px 40px; }
+.big-words > * { display: grid; row-gap: 4px; }
+.the-word { font-size: var(--word, clamp(3.25rem, 2.2rem + 4.6vw, 6.25rem)); font-family: var(--font-head); line-height: 1; }
+.the-word + * { max-width: 54ch; }
+@media (min-width: 640px) {
+  .big-words { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .big-words > * { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+}
 .close {
   position: relative;
   overflow: hidden;
@@ -272,11 +281,15 @@ body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
 .open-books { display: grid; gap: 52px 56px; padding-block: 28px 64px; }
 .open-book { display: grid; grid-template-columns: minmax(104px, 34%) minmax(0, 1fr); align-items: center; gap: 20px; }
 .open-work { grid-column: 1 / -1; }
+@media (max-width: 639px) {
+  .open-book > :nth-child(2) { display: contents; } /* what it is about gets the whole width, below the cover */
+  .open-book > :nth-child(2) > p { grid-column: 1 / -1; margin-top: 0; }
+}
 /* too small for the title, which is written beside it */
 @container (max-width: 170px) {
-  .now-book .plate { min-height: 0; }
+  .now-book .plate { min-height: 0; padding-inline: 0; }
   .now-book .plate-title { display: none; }
-  .now-book .plate-line { border: 0; padding: 0; }
+  .now-book .plate-line { border: 0; padding: 0; text-align: center; white-space: nowrap; }
 }
 @media (min-width: 640px) {
   .open-book { grid-template-rows: auto 1fr; align-items: start; gap: 24px 28px; }
@@ -286,6 +299,7 @@ body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
 @media (min-width: 1000px) {
   .open-books { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 0 80px; }
   .open-book > :nth-child(2) { padding-top: 40px; }
+  .open-work { align-self: end; }
   .now-book { margin-top: -32px; rotate: -2.5deg; }
 }
 /* the same, on a dark field */

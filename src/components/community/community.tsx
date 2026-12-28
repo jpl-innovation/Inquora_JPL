@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
-import { Agora, CoverArt } from '@/components/art/cover-art';
+import { Agora } from '@/components/art/cover-art';
 import { recordUrl } from '@/components/lesson/save-box';
 import { SelfCheck } from '@/components/lesson/self-check';
 import { Band } from '@/components/ui/band';
+import { NextLesson } from '@/components/lesson/stage-progress';
+import { BigWords } from '@/components/ui/big-words';
 import { SaveProblem } from '@/components/ui/save-problem';
 import { StillAsking } from '@/components/ui/still-asking';
 import { TextArea } from '@/components/ui/text-area';
@@ -201,17 +203,8 @@ function Desk() {
           <h2 id="how" className="section-title">
             {p.how}
           </h2>
-          <ol className="mt-6 grid gap-4 md:grid-cols-3">
-            {p.howText.map((text, i) => (
-              <li key={text} className="tool-look text-lg">
-                <div className={`tool-top daylight tone-${(['sky', 'yellow', 'green'] as const)[i]}`}>
-                  <CoverArt name={(['report', 'ask', 'source'] as const)[i]!} />
-                </div>
-                <p className="tool-in">{text}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 max-w-[70ch]">{p.privacy}</p>
+          <BigWords steps all={p.howText} className="mt-8 text-lg" />
+          <p className="mt-8 max-w-[70ch]">{p.privacy}</p>
         </section>
         <section aria-labelledby="groups" className="panel cut tone-mint mt-14">
           <h2 id="groups" className="voice-3 text-4xl leading-tight">
@@ -250,9 +243,7 @@ function AskFor() {
             <StillAsking />
             {p.askNone}
           </p>
-          <Link href="/milestones/question-builder/" className="btn mt-5 max-sm:w-full">
-            {p.askStart}
-          </Link>
+          <NextLesson className="mt-5" />
         </>
       ) : (
         <>

@@ -388,13 +388,16 @@ export const tools = {
 
   // Community
   peer: {
-    how: 'Góp ý hoạt động thế nào?',
-    howText: ['Bạn chọn một bài đã lưu. INQUORA tạo một đường dẫn có chứa bài đó.', 'Bạn gửi đường dẫn cho một bạn học, qua ứng dụng bạn vẫn dùng.', 'Bạn ấy đọc, chấm theo rubric của INQUORA, rồi gửi lại cho bạn một đường dẫn khác.'],
+    how: 'Làm sao để nhận góp ý?',
+    howText: [
+      ['Chọn', 'Bạn chọn một bài đã lưu. INQUORA tạo một đường dẫn chứa bài đó.'],
+      ['Gửi', 'Bạn gửi đường dẫn cho một bạn học qua ứng dụng bạn hay dùng.'],
+      ['Nhận', 'Bạn ấy đọc và chấm theo rubric của INQUORA, rồi gửi lại cho bạn một đường dẫn để xem góp ý.'],
+    ],
     privacy: 'Bài nằm ngay trong đường dẫn và không đi qua INQUORA. Ai có đường dẫn đều đọc được. Chỉ gửi cho người bạn tin, và đừng để tên hay chuyện riêng trong bài.',
     askTitle: 'Xin góp ý',
     askPick: 'Bạn muốn xin góp ý cho bài nào?',
     askNone: 'Bạn chưa lưu bài nào. Hãy làm một bài học trước.',
-    askStart: 'Mở bài học đầu tiên',
     willShow: 'Bạn của bạn sẽ thấy đúng những dòng này',
     make: 'Tạo đường dẫn',
     link: 'Đường dẫn để gửi',

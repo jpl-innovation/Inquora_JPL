@@ -100,15 +100,16 @@ export function ReportForm() {
     );
 
   return (
-    <form className="grid max-w-[52rem] gap-9" onSubmit={submit} noValidate data-busy={message !== '' || undefined}>
+    <form className="grid gap-9 *:max-w-[52rem] first:*:max-w-none" onSubmit={submit} noValidate data-busy={message !== '' || undefined}>
       <fieldset>
         <legend className="voice-3 font-head text-3xl leading-tight">{r.kind}</legend>
-        <div className="answers grid-cols-1 sm:grid-cols-2">
+        <div className="answers">
           {(Object.keys(r.kinds) as Report['kind'][]).map((one) => (
-            <label key={one} className="choice answer">
+            <label key={one} className="choice answer big">
               <input type="radio" name="kind" className="sr-only" checked={kind === one} onChange={() => setKind(one)} />
               <span aria-hidden="true" className="answer-box" />
-              <span className="font-semibold">{r.kinds[one]}</span>
+              <span className="voice-3 big-word">{r.kinds[one][0]}</span>
+              <span className="big-text">{r.kinds[one][1]}</span>
             </label>
           ))}
         </div>
@@ -159,7 +160,7 @@ export function ReportForm() {
                 </>
               )}
             </p>
-            {state === 'failed' && <CopyButton plain text={[r.kinds[kind], message, technical && attach ? along : ''].filter(Boolean).join('\n')} label={r.copy} done={t.citation.copied} failed={t.citation.failed} />}
+            {state === 'failed' && <CopyButton plain text={[r.kinds[kind].join(': '), message, technical && attach ? along : ''].filter(Boolean).join('\n')} label={r.copy} done={t.citation.copied} failed={t.citation.failed} />}
           </div>
         </div>
       )}

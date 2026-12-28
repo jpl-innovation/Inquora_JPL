@@ -1,43 +1,58 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo } from 'react';
-import { useStart } from '@/components/start/suggestion';
-import { useInBrowser } from '@/components/ui/browser';
+import { Peek } from '@/components/ui/logo';
 import { StillAsking } from '@/components/ui/still-asking';
-import { milestones, stageTwo } from '#content/milestones';
 import { t } from '#words';
-import { askAgain, isAnswered, suggest } from '@/lib/start';
-import { readLesson } from '@/lib/storage';
+import { askAgain, isAnswered } from '@/lib/start';
+import { useNext } from './next-lesson';
 
-/** How much of Stage 1 is finished, and what to open next: the lesson that fits what the student said on the first visit, until it is done. */
+/** The way into the lesson to open next, as long as there is one. */
+export function NextLesson({ className = '' }: { className?: string }) {
+  const { next, begun } = useNext();
+  if (!next) return null;
+  return (
+    <Link href={`/milestones/${next.slug}/`} className={`btn max-sm:w-full ${className}`}>
+      <Peek />
+      <span>
+        {begun ? t.home.continue : t.home.begin} <span lang="en">{next.title}</span>
+      </span>
+    </Link>
+  );
+}
+
+/** What to open next, why while it is not begun, and how much of Stage 1 is finished once something is. */
 export function StageProgress() {
   const h = t.home;
-  const ready = useInBrowser();
-  const done = useMemo(() => milestones.map(({ slug }) => ready && readLesson(slug).completedAt !== null), [ready]);
-  const start = useStart();
-  const wished = start && suggest(start)?.lesson;
-  const fits = ready && wished && !readLesson(wished).completedAt ? [...milestones, ...stageTwo].find(({ slug }) => slug === wished) : undefined;
-  const next = fits ?? milestones[done.indexOf(false)];
+  const { stage1, start, fits, next, begun } = useNext();
+  const many = stage1.filter(Boolean).length;
   return (
-    <div className="mt-6">
-      <div className="flex gap-3" aria-hidden="true">
-        {done.map((is, i) => (
-          <StillAsking key={i} done={is} />
-        ))}
-      </div>
-      <p className="mt-2.5 flex flex-wrap items-center gap-x-6">
-        <span>{next ? h.stage1Done(done.filter(Boolean).length, done.length) : h.allDone}</span>
-        <Link href={`/milestones/${next?.slug ?? 'research-report'}/`} className="link band-link">
-          {next ? h.nextLesson(next.title) : h.toStage2}
+    <div className="mt-7">
+      {many > 0 && (
+        <>
+          <div className="flex gap-3" aria-hidden="true">
+            {stage1.map((done, i) => (
+              <StillAsking key={i} done={done} />
+            ))}
+          </div>
+          <p className="mt-2.5 mb-5">{!next ? h.everyLesson : many < stage1.length ? h.stage1Done(many, stage1.length) : h.allDone}</p>
+        </>
+      )}
+      <NextLesson />
+      {!next && (
+        <Link href="/my-research/" className="btn max-sm:w-full">
+          <Peek />
+          {h.seeWork}
         </Link>
-      </p>
-      <p>
-        {fits ? t.opening.why[start!.start!] : !isAnswered(start) && t.opening.offer}{' '}
-        <button type="button" className="link inline band-link" onClick={askAgain}>
-          {isAnswered(start) ? t.opening.change : t.opening.offerAction}
-        </button>
-      </p>
+      )}
+      {next && !begun && (
+        <p className="mt-3">
+          {fits ? t.opening.why[start!.start!] : !isAnswered(start) && t.opening.offer}{' '}
+          <button type="button" className="link inline band-link" onClick={askAgain}>
+            {isAnswered(start) ? t.opening.change : t.opening.offerAction}
+          </button>
+        </p>
+      )}
     </div>
   );
 }

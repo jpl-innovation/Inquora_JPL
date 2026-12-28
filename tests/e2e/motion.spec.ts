@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, finish, LESSON, next, SOURCES, test, weigh } from './helpers.ts';
 
-const KINDS = '.btn, .link:not(.tool .link), .brand, nav a, .languages [aria-pressed="false"], .icon-button, .tab, .book, .tool, .pale, label.tile, button.node, .choice, .step-button, .mtree-branch, .mtree-node, .ex-list button, .piece h3 button, .hard-word, .source-card, .rate label, .line, .letter, .field, summary';
-const PLACES = ['/', '/home/', '/community/', '/simulation/', '/my-research/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/simulation/question-mission/', '/simulation/report-explorer/', '/settings/'];
+const KINDS = '.btn, .link:not(.inline):not(.tool .link), .link.inline, .brand, nav a, .languages [aria-pressed="false"], .icon-button, .tab, .book, .tool, .pale, label.tile, button.node, .choice, .step-button, .mtree-branch, .mtree-node, .ex-list button, .piece h3 button, .hard-word, .source-card, .rate label, .line, .letter, .field, summary';
+const PLACES = ['/', '/home/', '/community/', '/simulation/', '/my-research/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/simulation/question-mission/', '/simulation/report-explorer/', '/report/', '/settings/'];
 /** How many things move by themselves. What is tied to the scroll stands still when the page does. */
 const moving = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline).length);
 const sliding = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition-new')))).toBe(true);

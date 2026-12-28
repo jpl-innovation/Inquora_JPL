@@ -6,7 +6,12 @@ export const report: Same<typeof vi> = {
   lead: 'Something’s broken, a lesson is confusing, or you have an idea? Tell the INQUORA team. You don’t need an account and you don’t need to give your name.',
   link: 'Report a problem',
   kind: 'What would you like to report?',
-  kinds: { broken: 'Something’s broken', unclear: 'Something’s wrong or confusing in a lesson', unsafe: 'Something made me feel unsafe', idea: 'I have an idea' },
+  kinds: {
+    broken: ['Broken', 'A page or a button does not work.'],
+    unclear: ['Lesson', 'Something is wrong or hard to understand.'],
+    unsafe: ['Unsafe', 'Something made me feel unsafe.'],
+    idea: ['Idea', 'I have a suggestion to make INQUORA better.'],
+  },
   safeTitle: 'Are you unsafe right now?',
   safeText: 'Tell an adult you trust straight away. In Vietnam you can call 111, the national child protection helpline. It is free, day and night. If you need help now, do not wait for the INQUORA team, because it only reads reports about once a day.',
   call: 'Call 111',

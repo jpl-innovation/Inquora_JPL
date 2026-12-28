@@ -18,7 +18,7 @@ test('landing: one choice makes the question more focused, and nothing is stored
 
 test('a new student goes from the landing page to a saved profile, then edits and deletes it', async ({ page }) => {
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText('Đã xong 0/8 bước');
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)8 bước/);
   await page.goto('/');
   await page.getByRole('link', { name: 'Bắt đầu học' }).click();
 
@@ -95,7 +95,7 @@ test('a student can type a topic of their own, leave halfway and carry on', asyn
 
   await page.goto('/home/');
   await expect(page.getByText('Bước tiếp theo: Simulation')).toBeVisible();
-  await page.getByRole('link', { name: 'Tiếp tục' }).click();
+  await page.getByRole('link', { name: 'Tiếp tục The Question Builder' }).click();
   await expect(question(page)).toHaveText(/hours of gaming/);
 });
 
@@ -150,7 +150,7 @@ test('the exercise works on its own and stays out of the lesson', async ({ page 
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText('Đã xong 0/8 bước');
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)8 bước/);
   await page.goto('/my-research/');
   await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/simulation/');

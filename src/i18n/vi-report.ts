@@ -4,7 +4,12 @@ export const report = {
   lead: 'Trang bị lỗi, bài khó hiểu, hay bạn có ý tưởng? Hãy báo cho nhóm INQUORA biết. Bạn không cần tài khoản và không cần ghi tên.',
   link: 'Báo cáo vấn đề',
   kind: 'Bạn muốn báo điều gì?',
-  kinds: { broken: 'Trang bị lỗi', unclear: 'Bài viết sai hoặc khó hiểu', unsafe: 'Có điều làm mình thấy không an toàn', idea: 'Mình có ý tưởng' },
+  kinds: {
+    broken: ['Bị lỗi', 'Một trang hoặc nút bấm không hoạt động.'],
+    unclear: ['Bài học', 'Có chỗ sai hoặc khó hiểu.'],
+    unsafe: ['Không an toàn', 'Có điều khiến mình thấy không an toàn.'],
+    idea: ['Ý tưởng', 'Mình có gợi ý để INQUORA tốt hơn.'],
+  },
   safeTitle: 'Bạn đang không an toàn?',
   safeText: 'Hãy nói ngay với một người lớn bạn tin tưởng, hoặc gọi 111, Tổng đài điện thoại quốc gia bảo vệ trẻ em. Gọi miễn phí, cả ngày lẫn đêm. Nếu cần giúp ngay, đừng chờ nhóm INQUORA, vì nhóm chỉ đọc báo cáo khoảng một ngày một lần.',
   call: 'Gọi 111',

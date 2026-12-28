@@ -76,6 +76,7 @@ test('a pasted message is opened, and a broken link is explained', async ({ page
 test('a new student is sent to a lesson before asking for feedback', async ({ page }) => {
   await page.goto('/community/');
   await expect(page.getByText('Bạn chưa lưu bài nào.')).toBeVisible();
-  await page.getByRole('link', { name: 'Mở bài học đầu tiên' }).click();
+  await expect(page.getByRole('list').filter({ hasText: 'INQUORA tạo một đường dẫn chứa bài đó' }).getByRole('listitem')).toHaveCount(3);
+  await page.getByRole('link', { name: 'Bắt đầu The Question Builder' }).click();
   await expect(page).toHaveURL(/question-builder/);
 });

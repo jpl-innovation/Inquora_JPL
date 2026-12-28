@@ -57,7 +57,7 @@ test('the first visit: a cover, three questions, a name, and a lesson that fits'
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('inquora:me')!).data.name)).toBe('Mây');
 
   await page.goto('/home/');
-  await expect(page.locator('main')).toContainText('Nên học tiếp: The Source Detective');
+  await expect(page.getByRole('link', { name: 'Bắt đầu The Source Detective' })).toBeVisible();
   await expect(page.locator('main')).toContainText(o.why.sources);
   await expect(page.locator('main')).toContainText(o.bridge.school);
   const later = await context.newPage(); // the next visit: a hello, no questions, and it opens by itself
@@ -78,7 +78,7 @@ test('someone who has done research before may practise first, and can try witho
   await expect(cover(page).getByRole('link').first()).toHaveAttribute('href', /\/simulation\/evidence-mission\/$/);
   await press(page, o.all);
   await expect(cover(page)).toBeHidden();
-  await expect(page.locator('main')).toContainText('Nên học tiếp: The Evidence Challenge');
+  await expect(page.getByRole('link', { name: 'Bắt đầu The Evidence Challenge' })).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
   expect(sent).toEqual([]); // nothing goes without the tick
 });

@@ -391,13 +391,16 @@ export const tools: Same<typeof vi> = {
 
   // Community
   peer: {
-    how: 'How does feedback work?',
-    howText: ['You choose something you saved. INQUORA creates a link that holds it.', 'You send the link to a classmate, using an app you already use.', 'They read it, score it with INQUORA’s rubric, then send you back another link.'],
+    how: 'How do I get feedback?',
+    howText: [
+      ['Choose', 'You choose something you saved. INQUORA creates a link with your work in it.'],
+      ['Send', 'You send the link to a classmate through an app you already use.'],
+      ['Receive', 'They read it and score it with INQUORA’s rubric, then send you a link to their feedback.'],
+    ],
     privacy: 'The work is inside the link and does not pass through INQUORA. Anyone with the link can read it. Only send it to people you trust, and leave names and private matters out of it.',
     askTitle: 'Ask for feedback',
     askPick: 'Which work do you want feedback on?',
     askNone: 'You have no saved work yet. Do a lesson first.',
-    askStart: 'Open the first lesson',
     willShow: 'Your classmate will see exactly these lines',
     make: 'Make a link',
     link: 'Link to send',

@@ -141,7 +141,7 @@ test('the exercise works on its own, and "two other sources" starts empty', asyn
   await expect(page.getByRole('region', { name: 'Interactive Evaluation Table' })).toContainText('Bạn đã làm xong bài này.');
   await expect(page.getByRole('region', { name: 'Topic Narrowing Tree' })).not.toContainText('Bạn đã làm xong bài này.');
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Source Detective' })).toContainText('Đã xong 0/8 bước');
+  await expect(page.getByRole('region', { name: 'The Source Detective' })).toContainText(/(?<!\/)8 bước/);
 });
 
 test('both lessons keep their own work, side by side in My Research', async ({ page }) => {

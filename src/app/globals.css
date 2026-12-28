@@ -224,6 +224,7 @@
     background: var(--color-yellow);
     color: var(--color-night);
   }
+  :is(.tone-green, .tone-ink) .btn-quiet { border-color: #fff; background: transparent; color: #fff; }
   .tone-coral .btn {
     border-color: var(--color-ink);
     background: var(--color-ink);

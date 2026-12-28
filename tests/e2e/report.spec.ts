@@ -19,7 +19,7 @@ async function database(page: Page, answers: number[] = []) {
   });
   return sent;
 }
-const kind = (page: Page, which: keyof typeof r.kinds) => page.locator('label').filter({ hasText: r.kinds[which] }).click();
+const kind = (page: Page, which: keyof typeof r.kinds) => page.locator('label').filter({ hasText: r.kinds[which][1] }).click();
 const box = (page: Page) => page.getByLabel(r.message);
 const alert = (page: Page) => page.locator('form').getByRole('alert'); // Next has one of its own
 const send = (page: Page) => page.getByRole('button', { name: r.send }).click();
@@ -84,7 +84,7 @@ test('nothing is lost when it cannot be sent, and it never arrives twice', async
     await expect(box(page)).toHaveValue('Thêm bài về phỏng vấn.');
   }
   await page.getByRole('button', { name: r.copy }).click();
-  expect((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r', '')).toBe(`${r.kinds.idea}\nThêm bài về phỏng vấn.`);
+  expect((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r', '')).toBe(`${r.kinds.idea.join(': ')}\nThêm bài về phỏng vấn.`);
   await expect(alert(page).getByRole('link')).toHaveAttribute('href', 'mailto:inquora.learning@gmail.com');
   // looking at another page keeps the words
   await page.locator('.footer-rules').getByRole('link', { name: 'Quyền riêng tư', exact: true }).click();
@@ -152,7 +152,7 @@ test('in English from the first word to the thanks', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText(english.title);
   const press = () => page.getByRole('button', { name: english.send }).click();
   for (const which of ['broken', 'unclear', 'idea', 'unsafe'] as const) {
-    await page.locator('label').filter({ hasText: english.kinds[which] }).click();
+    await page.locator('label').filter({ hasText: english.kinds[which][1] }).click();
     expect.soft(await vietnamese(page), which).toEqual([]);
   }
   await page.getByLabel(english.message).fill('Somebody asked for my number.');

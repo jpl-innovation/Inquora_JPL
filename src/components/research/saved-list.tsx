@@ -74,7 +74,7 @@ export function SavedList() {
         <h2 id="portfolio" lang="en" className="section-title">
           {m.portfolio}
         </h2>
-        <p className="mt-3">{records.length ? m.portfolioText(have.size) : m.emptyText}</p>
+        <p className="mt-3">{m.portfolioText(have.size)}</p>
         <ul className="kit">
           {outputs.map(({ kind, lesson }, i) => {
             const made = learned.find((r) => r.kind === kind);
@@ -92,7 +92,7 @@ export function SavedList() {
                       {t.works[kind].name}
                     </span>
                   ) : (
-                    <Link href={`/milestones/${lesson}/`} className="link -mt-2.5">
+                    <Link href={`/milestones/${lesson}/`} className="link -mt-2.5 py-2.5">
                       {m.make(t.works[kind].name)}
                     </Link>
                   )}
@@ -122,7 +122,7 @@ export function SavedList() {
         ) : (
           <>
             <p className="mt-2">{m.projectNone}</p>
-            <Link href="/milestones/research-report/" className="btn mt-5 max-sm:w-full">
+            <Link href="/milestones/research-report/" className="btn btn-quiet mt-5 max-sm:w-full">
               {m.projectStart}
             </Link>
           </>
@@ -134,12 +134,12 @@ export function SavedList() {
             {t.printAll.section}
           </h2>
           <p className="mt-3 max-w-[66ch]">{t.printAll.text}</p>
-          <Link href="/my-research/print/" className="btn mt-5 max-sm:w-full">
+          <Link href="/my-research/print/" className="btn btn-quiet mt-5 max-sm:w-full">
             {t.printAll.open}
           </Link>
         </section>
       )}
-      <CarryWork onLoaded={() => (setSaved(listSaved()), setLoaded(loaded + 1))} />
+      <CarryWork why={m.privacy} onLoaded={() => (setSaved(listSaved()), setLoaded(loaded + 1))} />
     </div>
   );
 }

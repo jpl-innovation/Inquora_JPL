@@ -15,11 +15,10 @@ export default function MyResearch() {
         <h1 lang="en">{m.title}</h1>
         <p className="band-lead">{m.lead}</p>
       </Band>
-      <div className="page grid grid-cols-1 gap-x-14 gap-y-12 pt-12 pb-20 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="page pt-12 pb-20">
         <InBrowser>
           <SavedList />
         </InBrowser>
-        <p>{m.privacy}</p>
       </div>
     </>
   );

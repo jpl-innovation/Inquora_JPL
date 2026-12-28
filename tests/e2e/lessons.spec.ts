@@ -176,6 +176,38 @@ test('Home counts five lessons and two pathways, and all of them open', async ({
   await expect(page.getByRole('link', { name: 'Làm Inquiry Profile' })).toBeVisible();
 });
 
+test('Home points at one lesson to open next, and a newcomer sees no zeros', async ({ page }) => {
+  const filled = page.locator('main .btn:not(.btn-quiet)');
+  const none = /(?<!\d)0(?!\d)/;
+  await page.goto('/home/');
+  await expect(filled).toHaveText(['Bắt đầu The Question Builder', 'Bắt đầu: The Question Builder']);
+  await expect(page.getByText('Chưa biết bắt đầu từ đâu?')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(none);
+  await page.goto('/my-research/');
+  const card = page.getByRole('region', { name: 'Hồ sơ của bạn' });
+  await expect(card.getByRole('link', { name: 'Bắt đầu The Question Builder' })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(none);
+  await seed(page, { 'progress:lesson:question-builder': { step: 'save', read: [], seconds: 0, savedId: null, completedAt: '2026-12-20T09:00:00.000Z' } });
+  await page.goto('/home/');
+  await expect(filled).toHaveText(['Bắt đầu The Source Detective', 'Bắt đầu: The Source Detective']);
+  await expect(page.getByText('Bạn đã xong 1/5 Milestone')).toBeVisible();
+  await page.goto('/my-research/');
+  await expect(card.getByRole('definition')).toHaveText(['1/7']);
+  await seed(page, { 'progress:lesson:evidence-challenge': { step: 'simulation', read: [], seconds: 0, savedId: null, completedAt: null } }); // begun, so it comes first
+  await page.goto('/home/');
+  await expect(filled).toHaveText(['Tiếp tục The Evidence Challenge', 'Tiếp tục: The Evidence Challenge']);
+  await expect(page.getByText('Chưa biết bắt đầu từ đâu?')).toBeHidden();
+  await seed(page, everything); // much is saved, and still only one button stands out
+  await page.goto('/my-research/');
+  await expect(card.getByRole('link', { name: 'Tiếp tục The Evidence Challenge' })).toBeVisible();
+  await expect(filled).toHaveCount(1);
+  const all = ['question-builder', 'source-detective', 'evidence-challenge', 'citation-clinic', 'knowledge-brief', 'research-report', 'research-poster'];
+  await seed(page, Object.fromEntries(all.map((slug) => [`progress:lesson:${slug}`, { completedAt: '2026-12-20T09:00:00.000Z' }])));
+  await page.goto('/home/');
+  await expect(page.getByText('Bạn đã học xong tất cả các bài.')).toBeVisible();
+  await expect(filled).toHaveText(['Xem bài làm trong My Research']);
+});
+
 test('a saved piece keeps how it read before it was changed', async ({ page }) => {
   await seed(page, everything);
   await page.goto('/my-research/view/?id=evidence-argument');

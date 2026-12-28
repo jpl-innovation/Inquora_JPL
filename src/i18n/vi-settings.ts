@@ -6,7 +6,7 @@ export const settings = {
   back: 'Về My Research',
   card: 'Hồ sơ của bạn',
   noName: 'Nhà nghiên cứu chưa đặt tên',
-  counts: { lessons: 'Milestone đã xong', missions: 'Nhiệm vụ đã lưu', saved: 'Tất cả bài đã lưu', feedback: 'Góp ý đã nhận' },
+  counts: { lessons: 'Milestone đã xong', missions: 'Nhiệm vụ đã lưu', saved: 'Bài đã lưu', feedback: 'Góp ý đã nhận' },
   meTitle: 'Bạn là ai?',
   meText: 'Chọn biệt danh và nhân vật của bạn. Cả hai sẽ hiện trong My Research và khi bạn gửi góp ý cho bạn bè.',
   name: 'Tên gọi',

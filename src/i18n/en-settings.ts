@@ -8,7 +8,7 @@ export const settings: Same<typeof vi> = {
   back: 'Back to My Research',
   card: 'Your profile',
   noName: 'A researcher with no name yet',
-  counts: { lessons: 'Milestones finished', missions: 'Missions saved', saved: 'All saved work', feedback: 'Feedback received' },
+  counts: { lessons: 'Milestones finished', missions: 'Missions saved', saved: 'Saved in total', feedback: 'Feedback received' },
   meTitle: 'Who are you?',
   meText: 'Choose a name and a character. You will see them in My Research and when you give feedback to a friend.',
   name: 'Nickname',

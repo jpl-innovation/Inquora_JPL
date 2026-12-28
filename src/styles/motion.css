@@ -105,11 +105,21 @@
   pointer-events: none;
 }
 .link { isolation: isolate; }
+/* inside a sentence a link cannot rise: there the marker runs through its words, from line to line */
+.link.inline {
+  margin-inline: -3px;
+  border-radius: 3px;
+  padding: 2px 3px;
+  background: linear-gradient(color-mix(in srgb, currentColor 17%, transparent) 0 0) 100% 0 / 0% 100% no-repeat;
+}
+.link.inline::after { content: none; }
+.link.inline:is(:active, :focus-visible) { background-position: 0 0; background-size: 100% 100%; text-decoration-thickness: 3px; }
 :is(.link, .brand):focus-visible::after { transform: none; transform-origin: 0 50%; }
 .link:not(.inline):focus-visible::before { background-size: 100% 100%; background-position: 0 0; }
 @media (hover: hover) {
   .link:hover::after, .brand:hover::after, .line:hover::before { transform: none; transform-origin: 0 50%; }
   .link:not(.inline):hover::before { background-size: 100% 100%; background-position: 0 0; pointer-events: auto; }
+  .link.inline:hover { background-position: 0 0; background-size: 100% 100%; text-decoration-thickness: 3px; }
 }
 
 /* A round button with a picture: a disc swells behind the picture and the picture answers in its own way. */
@@ -150,7 +160,8 @@
 
   /* Pressed: in at once, back with a little spring. While it is smaller, a clear edge keeps the click inside it. */
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice) { --press: 0.97; }
-  :is(label.tile, .source-card, .line) { --press: 0.985; }
+  :is(label.tile, .source-card, .line, .choice.answer, .choice.pick) { --press: 0.985; } /* the wider, the less: it may not shrink by more than the 8px below on either side */
+  .choice.answer.big { --press: 0.99; }
   :is(.btn, .link, .tab, .letter, .node, .rate label, .choice, label.tile, .source-card, .line) {
     transition: scale 0.42s var(--ease-spring), translate 0.24s var(--ease-spring), color 0.2s 0.04s, background-color 0.18s, box-shadow 0.24s var(--ease-spring);
   }
@@ -178,6 +189,7 @@
   .glide[data-way="left"] { transition: --l 0.24s var(--ease-ink), --e 0.4s var(--ease-turn); }
 
   .link::before { transition: background-size 0.4s var(--ease-settle); }
+  .link.inline { transition: background-size 0.4s var(--ease-settle), text-decoration-thickness 0.2s 0.05s; }
   .link::after, .brand::after { transition: transform 0.4s var(--ease-settle); }
   .link::after { transition-delay: 0.05s; }
   .line::before { transition: transform 0.45s var(--ease-ink); }

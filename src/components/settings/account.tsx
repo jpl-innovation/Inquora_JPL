@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from 'react';
+import { BigWords } from '@/components/ui/big-words';
 import { Choices } from '@/components/ui/choices';
 import { CopyButton } from '@/components/ui/copy-button';
 import { t } from '#words';
@@ -64,14 +65,7 @@ function Before({ onLeave, onDone }: { onLeave: () => void; onDone: () => void }
       <h3 ref={title} tabIndex={-1} className="voice-3 text-3xl leading-tight">
         {a.beforeTitle}
       </h3>
-      <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)]">
-        {a.before.map(([word, text]) => (
-          <div key={word} className="grid gap-1 sm:contents">
-            <dt className="font-head voice-3 self-center text-5xl leading-none sm:text-6xl">{word}</dt>
-            <dd className="max-w-[54ch] self-center">{text}</dd>
-          </div>
-        ))}
-      </dl>
+      <BigWords all={a.before} className="mt-4 [--word:clamp(3rem,2.6rem+1.6vw,3.75rem)]" />
       <Link href="/privacy/" className="link mt-4">
         {a.privacy}
       </Link>

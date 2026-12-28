@@ -18,6 +18,15 @@
 /* answers: a box that fills, never colour alone */
 .answers { display: grid; gap: 10px; margin-top: 18px; max-width: 52rem; }
 .choice.answer { grid-template-columns: 24px minmax(0, 1fr); justify-items: start; align-items: center; gap: 14px; padding: 12px 18px; text-align: start; }
+/* the same as a few big words, each with what it means beside it */
+.answers:has(.big) { grid-template-columns: auto auto minmax(0, 1fr); max-width: none; }
+.choice.answer.big { grid-column: 1 / -1; gap: 2px 18px; padding: 16px 20px; }
+.big-word { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); font-family: var(--font-head); line-height: 1.05; }
+.big-text { grid-column: 2; }
+@media (min-width: 768px) {
+  .choice.answer.big { grid-template-columns: subgrid; column-gap: 28px; padding: 16px 28px; }
+  .big-text { grid-column: 3; font-size: 1.125rem; }
+}
 .answer-box { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--color-edge); }
 .answer:has([type="checkbox"]) .answer-box { border-radius: 4px; }
 .answer:has(:checked) .answer-box { background: var(--color-night); box-shadow: inset 0 0 0 2px var(--color-night), inset 0 0 0 6px var(--color-yellow); }
@@ -94,11 +103,13 @@
 @media print { .mate { display: none; } }
 
 /* the student's own card, and the stage on which the character is chosen */
-.my-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px 24px; }
-.my-card .mate-face { width: 112px; height: 112px; }
-.my-card dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px 24px; border-radius: 6px; padding: 18px 20px; background: var(--color-mint); }
-.my-card dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
-@media (max-width: 479px) { .my-card { grid-template-columns: 76px minmax(0, 1fr); gap: 12px 16px; } .my-card .mate-face { width: 76px; height: 76px; } }
+.my-card { display: grid; grid-template-columns: 180px minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-items: center; gap: 14px 40px; }
+.my-card .mate-face { grid-row: 1 / 4; width: 180px; height: 180px; }
+.my-rest { grid-column: 2; }
+.my-card dl { grid-column: 2; display: flex; flex-wrap: wrap; justify-self: start; align-self: start; gap: 16px 48px; border-radius: 6px; padding: 18px 28px; background: var(--color-mint); }
+.my-card dl > div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 14px; }
+.my-card dt { max-width: 6.5em; line-height: 1.35; }
+@media (max-width: 639px) { .my-card { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; } .my-card .mate-face { grid-row: 1; width: 76px; height: 76px; } .my-rest, .my-card dl { grid-column: 1 / -1; } }
 .mate-face { --head: var(--color-night); overflow: visible; }
 @media screen { html[data-theme="dark"] .mate-face { --head: #4a7564; } } /* night on night cannot be seen */
 .me-stage { display: grid; place-items: end center; padding: 24px 12px 0; }
