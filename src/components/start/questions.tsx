@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Cover } from '@/components/art/cover';
 import { Peek } from '@/components/ui/logo';
@@ -25,7 +24,6 @@ const STEPS = NAME + 1;
 export function Questions({ onStep, onSkip, onEnd, onGo }: QuestionsProps) {
   const o = t.opening;
   const kept = useAnswer();
-  const atHome = usePathname().replace(/\/$/, '') === '/home';
   const [step, setStep] = useState(0);
   const [said, setSaid] = useState<Start>(() => readStart() ?? {});
   const [picked, setPicked] = useState('');
@@ -69,11 +67,6 @@ export function Questions({ onStep, onSkip, onEnd, onGo }: QuestionsProps) {
   if (step === STEPS) {
     const { lesson, practiseFirst } = suggest(said)!;
     const { slug, title: named, skill } = [...milestones, ...stageTwo].find((m) => m.slug === lesson)!;
-    const ways = [
-      { href: `/milestones/${slug}/`, words: o.learn },
-      { href: `/simulation/${missionFor[slug]}/`, words: o.practise },
-    ];
-    if (practiseFirst) ways.reverse();
     return (
       <div className="opening-step opening-end">
         <div className="opening-book landed" aria-hidden="true">
@@ -87,31 +80,24 @@ export function Questions({ onStep, onSkip, onEnd, onGo }: QuestionsProps) {
         {heading(o.result(name.trim()))}
         <div className="min-w-0">
           <p>
+            {o.suits}{' '}
             <span lang="en" className="font-semibold">
-              {named}.
-            </span>{' '}
-            {skill}
+              {named}
+            </span>
+            . {skill}
           </p>
           <p className="mt-2">{o.why[said.start!]}</p>
           <p role="alert" className="mt-2 font-semibold empty:hidden">
             {problem && t.trouble[problem]}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-            {ways.map(({ href, words }, i) => (
-              <Link key={href} href={href} transitionTypes={['cover']} className={`btn max-sm:w-full ${i ? 'btn-quiet' : ''}`} onClick={onGo}>
-                {i === 0 && <Peek />}
-                {words}
-              </Link>
-            ))}
-            {atHome ? (
-              <button type="button" className="link" onClick={onEnd}>
-                {o.all}
-              </button>
-            ) : (
-              <Link href="/home/" transitionTypes={['cover']} className="link" onClick={onGo}>
-                {o.all}
-              </Link>
-            )}
+            <button type="button" className="btn max-sm:w-full" onClick={onEnd}>
+              <Peek />
+              {o.look}
+            </button>
+            <Link href={practiseFirst ? `/simulation/${missionFor[slug]}/` : `/milestones/${slug}/`} transitionTypes={['cover']} className="link" onClick={onGo}>
+              {practiseFirst ? o.practise : o.learn}
+            </Link>
           </div>
         </div>
       </div>

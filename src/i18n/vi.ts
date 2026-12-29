@@ -46,7 +46,7 @@ export const t = {
   landing: {
     title: ['Từ tò mò đến', 'câu hỏi nghiên cứu'],
     lead: 'INQUORA giúp học sinh cấp ba tập làm nghiên cứu, kể cả khi chưa có ai hướng dẫn. Miễn phí, không cần tài khoản.',
-    start: 'Bắt đầu học',
+    start: 'Xem các bài học',
     try: 'Thử hỏi một lớp học',
     demoTitle: 'Hỏi thử cả lớp 10A1',
     demoText: 'Đây là một lớp giả định. Câu hỏi còn mơ hồ thì cả lớp hỏi lại. Câu hỏi đủ rõ thì 40 bạn cùng trả lời.',
@@ -88,8 +88,10 @@ export const t = {
   },
 
   steps: {
+    read: 'Đọc',
+    practise: 'Thực hành',
+    'look-back': 'Nhìn lại',
     intro: 'Giới thiệu',
-    video: 'Video',
     concepts: 'Khái niệm',
     'case-study': 'Case study',
     simulation: 'Simulation',
@@ -154,12 +156,7 @@ export const t = {
     firstPlaceholder: 'Ví dụ: Mạng xã hội có hại không?',
     firstTips: ['Gần đây có chuyện gì ở lớp, ở nhà làm bạn thắc mắc?', 'Điều gì bạn hay tranh luận với bạn bè?'],
   },
-  video: {
-    title: 'Chủ đề, vấn đề và câu hỏi',
-    placeholder: 'Video này chưa được quay. Phần lời bên dưới có đủ nội dung để bạn học tiếp.',
-    transcript: 'Lời của video',
-    keyPoints: 'Ý chính',
-  },
+  leadIn: { title: 'Chủ đề, vấn đề và câu hỏi', points: 'Ý chính' },
   concepts: {
     title: 'Một ví dụ, ba bậc',
     lead: 'Cùng một ý, càng xuống dưới càng rõ. Đây là ví dụ để học, không phải kết quả nghiên cứu.',
@@ -262,37 +259,36 @@ export const t = {
 
   // The Source Detective
   sourceTitles: {
-    intro: 'Nguồn nào đáng tin?',
-    video: 'Ba nhóm nguồn, năm manh mối',
-    concepts: 'Hiểu nguồn trước khi dùng',
-    'case-study': 'Đẹp chưa chắc đã đáng tin',
+    read: 'Nguồn nào đáng tin?',
+    practise: 'Kiểm tra một nghiên cứu có thật',
+    'look-back': 'Bạn nhớ được bao nhiêu?',
     simulation: 'Soi hai nguồn, chọn một',
     'self-assessment': 'Tự chấm cách bạn đánh giá',
     reflection: 'Nhìn lại cách bạn tìm nguồn',
-    save: 'Giữ lại phiếu đánh giá nguồn',
+  },
+  /** The lessons with three steps: read, practise, look back. */
+  short: {
+    practise: {
+      lead: 'Bạn sẽ dùng những gì vừa đọc để kiểm tra một nghiên cứu có thật. Trong lúc làm, nếu cần xem lại bài đọc, hãy bấm nút Lý thuyết ở góc màn hình.',
+      time: (minutes: string) => `Khoảng ${minutes.replace('-', ' đến ')} phút, qua bốn việc:`,
+      start: 'Vào Simulation',
+      again: 'Mở lại Simulation',
+      yours: 'Bạn đã làm xong. Đây là câu trả lời của bạn cho câu lạc bộ báo trường:',
+    },
+    back: { title: 'Còn một bước nữa', text: 'Quay lại bài học để xem bạn nhớ được bao nhiêu, rồi lưu bài.', go: 'Nhìn lại bài học' },
+    recall: { title: 'Tự trả lời trước', lead: 'Đừng mở đáp án ngay. Hãy nói câu trả lời thành tiếng hoặc viết ra giấy, rồi mới so.', show: 'Xem đáp án', again: 'Đọc lại phần này' },
+    save: { title: 'Lưu bài học', lead: 'INQUORA lưu bài thực hành và những gì bạn viết ở trên thành một bài trong My Research.' },
   },
   sourceIntro: {
-    credibility: 'Source credibility là độ tin cậy của nguồn: bạn có thể dựa vào thông tin trong đó đến mức nào.',
     lead: 'Sau bài này, bạn có thể:',
-    craap: 'Năm manh mối cần tìm',
-    craapText: 'CRAAP Test là năm câu hỏi để soi một nguồn, do Sarah Blakeslee (Meriam Library, California State University, Chico) tạo ra.',
     firstLabel: 'Cần tìm thông tin, bạn vào đâu đầu tiên?',
     firstHint: 'Viết thật. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.',
     firstPlaceholder: 'Ví dụ: gõ lên Google rồi mở kết quả đầu tiên',
     firstTips: ['Bài tập gần nhất, bạn đã mở trang nào?', 'Vì sao bạn tin trang đó?'],
   },
-  sourceConcepts: {
-    types: 'Ba nhóm nguồn',
-    typesNote: 'Không phải nguồn nào cũng hợp với mọi việc. Một bài báo giúp bạn hiểu bối cảnh, nhưng chưa chắc đủ để làm bằng chứng học thuật.',
-    use: 'Dùng để',
-    craap: 'CRAAP Test',
-    craapNote: 'CRAAP Test không phải công thức tính ra đúng hay sai. Nó giúp bạn nói rõ vì sao mình dùng một nguồn.',
-    old: 'Nguồn cũ có bỏ đi không?',
-    oldText: 'Không hẳn. Những lý thuyết nền tảng và nghiên cứu kinh điển vẫn có thể rất quan trọng. Hãy hỏi: với câu hỏi này, điều đó còn đúng không?',
-  },
   sourceCase: {
-    lead: 'Hai trang này là ví dụ, không có thật. Cả hai đều nói về giấc ngủ của học sinh. Nhìn qua, bạn tin trang nào hơn?',
-    group: 'Kiểm tra từng điều',
+    title: 'Ví dụ: hai trang web về giấc ngủ',
+    lead: 'Hai trang này không có thật. Nhìn qua, bạn tin trang nào hơn? Hãy đọc bốn điều vừa học ở từng trang.',
     shiny: { site: 'dennguxinh.example', title: 'Ánh sáng xanh đang đánh cắp giấc ngủ của bạn!' },
     plain: { site: 'kyyeu.example', title: 'Khảo sát giờ đi ngủ của học sinh trường mình' },
     turn: 'Trang đẹp hơn lại không ghi tên tác giả, không có bằng chứng và còn đang bán hàng. Hình thức chuyên nghiệp không có nghĩa là nguồn đáng tin. Luôn tìm bằng chứng.',
@@ -348,17 +344,11 @@ export const t = {
     sameChoice: 'Bạn cũng chọn như vậy.',
     otherChoice: 'Bạn chọn khác. Hãy đọc lại điểm mạnh và hạn chế ở trên. Nếu bạn vẫn có lý do tốt, cứ giữ lựa chọn và viết rõ lý do.',
   },
-  sourceCheck: {
-    lead: 'Chọn mức mô tả đúng nhất cách bạn vừa làm. Không ai khác thấy điểm này, và bạn đổi lại được bất cứ lúc nào.',
-    yours: 'Bạn đã chọn',
-    none: 'Bạn chưa chọn nguồn nào. Hãy quay lại bước Simulation trước khi chấm.',
-    go: 'Đánh giá hai nguồn',
-  },
   sourceReflection: {
     first: 'Trước bài này, bạn tìm ở',
     now: 'Trong bài này, bạn chọn',
-    noFirst: 'Bạn đã bỏ qua phần này ở bước Giới thiệu.',
-    noNow: 'Bạn chưa chọn nguồn ở bước Simulation.',
+    noFirst: 'Hãy nghĩ lại: trước bài này, bạn thường tìm thông tin ở đâu?',
+    noNow: 'Bạn chưa chọn nguồn nào.',
     next: { label: 'Lần tới tìm tài liệu, bạn sẽ kiểm tra điều gì trước?', hint: 'Chọn một hoặc hai điều bạn thật sự sẽ làm.', tips: ['Trong năm chữ cái CRAAP, chữ nào bạn hay quên nhất?'] },
   },
   sheet: {

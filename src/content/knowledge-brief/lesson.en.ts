@@ -4,7 +4,7 @@ import type { Kind, LessonContent } from '../lesson-type.ts';
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Many sources, one story', video: 'Summarising or synthesising?', concepts: 'Eight ideas to know', 'case-study': 'Three separate sentences become one paragraph',
+    intro: 'Many sources, one story', concepts: 'Eight ideas to know', 'case-study': 'Three separate sentences become one paragraph',
     simulation: 'Knowledge Brief Editor', 'self-assessment': 'Score your own brief', reflection: 'Look back at your brief', save: 'Save your Knowledge Brief',
   },
   lead: 'A Knowledge Brief is a short text that brings together what you’ve learned from many sources so readers can quickly get an accurate picture of the topic.',
@@ -17,17 +17,16 @@ export const lesson: LessonContent = {
     { term: 'References', vi: 'sources you used', text: 'Which sources did you use?', tone: 'mint' },
   ],
   first: { label: 'You have to read three articles to write one paragraph. How do you do it?', hint: 'Write how you usually do it. You will compare at the end of the lesson. You can skip this.', placeholder: 'For example: I summarise each article, then put them together.', tips: ['Which article do you read first, and what do you note down?'] },
-  video: {
-    recorded: null,
-    transcript: [
-      'Hi there. You already know how to choose sources, look at evidence and write citations. Now we bring it all together.',
+  opening: {
+    title: 'Summarising or synthesising?',
+    text: [
+      'You already know how to choose sources, look at evidence and write citations. Now we bring it all together.',
       'When you summarise, you pick out the main ideas from one source and explain them briefly. When you synthesise, you connect ideas from several sources to see the bigger picture.',
       'If you write “source A says this, source B says that”, that is still only summarising. Ask: where are the sources alike, where are they different, and why?',
       'A difference does not always mean someone is wrong. Studies may ask different groups of people, in different ways.',
       'A Knowledge Brief has five parts: Topic & Background, Key Findings, Supporting Evidence, Key Takeaways and References.',
-      'In the Simulation step, you choose three sources, take the main ideas, group them, then write your own brief.',
     ],
-    keyPoints: ['A summary is about one source. A synthesis joins many sources.', 'Look for both what is alike and what is different.', 'Every idea in the brief has a source behind it.'],
+    points: ['A summary is about one source. A synthesis joins many sources.', 'Look for both what is alike and what is different.', 'Every idea in the brief has a source behind it.'],
   },
   concepts: [
     { term: 'Summarising', vi: 'making it shorter', text: 'Saying the main ideas of one source in fewer words, while keeping the meaning.', example: 'A ten-page article becomes a few sentences: aim, method, main result.', note: 'One source, a few main ideas.' },

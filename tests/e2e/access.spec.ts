@@ -1,14 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
-import { briefPath, everything, expect, finish, finishSheet, focus, LESSON, question, seed, sideways, SOURCES, test, weigh } from './helpers.ts';
+import { briefPath, everything, expect, finish, finishSheet, focus, LESSON, question, seed, sideways, SOURCES, TABLE, test, weigh } from './helpers.ts';
 
 test.describe.configure({ timeout: 90_000 }); // one test here checks up to nine pages
 
 const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/simulation/evaluation-table/', '/my-research/', '/simulation/evidence-workspace/', '/simulation/citation-builder/', '/simulation/brief-editor/', '/no-such-page/'];
-const steps = (lesson: string) => ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${lesson}?step=${s}`);
+const steps = (lesson: string) => ['intro', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${lesson}?step=${s}`);
 const STEPS = steps(LESSON);
-const SOURCE_STEPS = steps(SOURCES);
 const path = (slug: string, names: string[]) => names.map((s) => `/milestones/${slug}/?step=${s}`);
+const SOURCE_STEPS = path('source-detective', ['read', 'practise', 'look-back']);
 const NEW: Record<string, string[]> = {
   'The Evidence Challenge': steps('/milestones/evidence-challenge/'),
   'The Citation Clinic': steps('/milestones/citation-clinic/'),
@@ -79,11 +79,10 @@ for (const [name, urls] of Object.entries(NEW)) {
 
 test('axe finds nothing while sources are weighed', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(SOURCE_STEPS[3]!);
-  await expect(page.getByRole('checkbox').first()).toBeVisible(); // or there is nothing to tick yet
-  for (const box of await page.getByRole('checkbox').all()) await box.check();
-  await check(page, 'case study, everything open');
-  await page.goto(SOURCE_STEPS[4]!);
+  await page.goto(SOURCE_STEPS[2]!);
+  for (const answer of await page.locator('main details > summary').all()) await answer.click();
+  await check(page, 'look back, every answer open');
+  await page.goto(TABLE);
   await weigh(page);
   await check(page, 'weighed');
   await page.getByRole('button', { name: 'Xem INQUORA đọc thế nào' }).click();
@@ -94,7 +93,7 @@ test('axe finds nothing while sources are weighed', async ({ page }) => {
 test('axe finds nothing once two sources are weighed, or in the sheet', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await finishSheet(page);
-  for (const url of [...SOURCE_STEPS.slice(5), '/my-research/', '/home/', '/simulation/']) {
+  for (const url of [TABLE, '/my-research/', '/home/', '/simulation/']) {
     await page.goto(url);
     await check(page, `${url} finished`);
   }
@@ -110,7 +109,7 @@ test('axe finds nothing once two sources are weighed, or in the sheet', async ({
 test('axe finds nothing once the work is done', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await finish(page);
-  for (const url of [...STEPS.slice(4), '/my-research/', '/home/']) {
+  for (const url of [...STEPS.slice(3), '/my-research/', '/home/']) {
     await page.goto(url);
     await check(page, `${url} finished`);
   }
@@ -131,13 +130,13 @@ test('axe finds nothing in the profile, its dialog or its edit form', async ({ p
   await check(page, 'edit');
 });
 
-for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 5)], ['source steps', SOURCE_STEPS.slice(0, 4)], ['finished work', []], ['finished sheet', []]] as const) {
+for (const [name, urls] of [['pages', PAGES], ['steps', STEPS.slice(0, 4)], ['source steps', SOURCE_STEPS], ['finished work', []], ['finished sheet', []]] as const) {
   test(`nothing scrolls sideways from 320 to 1920 pixels wide: ${name}`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone', 'the widths are set here');
     const list: string[] = [...urls];
     if (!list.length) {
       await (name === 'finished work' ? finish : finishSheet)(page);
-      list.push(...(name === 'finished work' ? STEPS : SOURCE_STEPS).slice(4), (await page.getByRole('link', { name: /^Xem (Inquiry|Source)/ }).getAttribute('href'))!);
+      list.push(...(name === 'finished work' ? STEPS.slice(3) : [TABLE]), (await page.getByRole('link', { name: /^Xem (Inquiry|Source)/ }).getAttribute('href'))!);
     }
     for (const url of list) {
       await page.goto(url);
@@ -200,11 +199,13 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
   };
   const go = page.getByRole('button', { name: 'Tiếp tục', exact: true });
 
-  await press(page.getByRole('link', { name: 'Bắt đầu học' }));
+  await press(page.getByRole('link', { name: 'Xem các bài học' }));
+  await expect(page).toHaveURL(/\/home\/$/);
+  await press(page.getByRole('link', { name: 'Bắt đầu The Question Builder' }));
   await expect(page).toHaveURL(/step=intro/);
   await tabTo(page.getByLabel('Bạn đang tò mò điều gì?'));
   await page.keyboard.type('Is my phone bad for me?');
-  for (const step of ['video', 'concepts', 'case-study']) {
+  for (const step of ['concepts', 'case-study']) {
     await press(go);
     await expect(page).toHaveURL(new RegExp(`step=${step}`));
     await expect(page.locator('h1')).toBeFocused();
@@ -276,10 +277,10 @@ test('the class sits still until something changes', async ({ page }) => {
 });
 
 test('tap targets are at least 44 pixels high', async ({ page }) => {
-  for (const url of ['/', '/home/', `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/my-research/']) {
+  for (const url of ['/', '/home/', `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=read`, TABLE, '/my-research/']) {
     await page.goto(url);
     await page.waitForLoadState('networkidle');
-    if (url.startsWith(SOURCES)) await weigh(page);
+    if (url === TABLE) await weigh(page);
     expect.soft(await page.locator(TAPPED).evaluateAll(tooSmall), url).toEqual([]);
   }
 });

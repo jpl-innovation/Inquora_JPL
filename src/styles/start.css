@@ -92,8 +92,9 @@ html:is([data-opening="again"], [data-opening="first"], [data-opening="leave"]) 
 
 @media (prefers-reduced-motion: no-preference) {
   html:is([data-opening="again"], [data-opening="first"], [data-opening="leave"]) .opening-cover { animation: cover-open 0.62s var(--ease-turn) var(--after, 0s) forwards; }
-  html[data-opening="shut"] .opening-cover { animation: cover-open 0.5s var(--ease-ink) reverse; }
+  html[data-opening="shut"] .opening-cover { animation: cover-shut 0.5s var(--ease-ink) reverse; }
   @keyframes cover-open { to { transform: rotateY(-97deg); visibility: hidden; } }
+  @keyframes cover-shut { to { transform: rotateY(-97deg); } } /* never hidden, or the first question cannot take the focus */
 
   html:is([data-opening="again"], [data-opening="first"]) .opening-q .look { animation: cover-read 1s var(--ease-turn) 0.45s backwards; }
   @keyframes cover-read { from { translate: var(--look-from); } }

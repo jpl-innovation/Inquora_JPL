@@ -141,7 +141,7 @@ export const tools = {
     alike: 'Điểm chung',
     unlike: 'Điểm khác',
     sourcesTitle: 'Chọn ba nguồn',
-    sourcesText: 'Đây là những nguồn bạn đã gặp ở The Source Detective. Cả năm đều được viết ra để luyện tập.',
+    sourcesText: 'Chọn ba trong năm nguồn dưới đây. Cả năm đều được viết ra để luyện tập.',
     picked: (n: number) => `Đã chọn ${n}/3.`,
     full: 'Muốn đổi, hãy bỏ chọn một nguồn trước.',
     weighed: 'Bạn đã đánh giá nguồn này',

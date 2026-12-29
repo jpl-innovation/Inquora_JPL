@@ -28,7 +28,7 @@ test('no page sends anything to another site by itself or sets a cookie', async 
     if (!['GET', 'HEAD'].includes(r.method())) away.push(`${r.method()} ${r.url()}`);
   });
   await seed(page, everything);
-  for (const url of ['/', '/home/', '/community/', '/my-research/', '/settings/', '/report/', '/words/', '/simulation/evidence-workspace/', `${LESSON}?step=video`, '/milestones/research-report/?step=read-report', ...PAGES]) {
+  for (const url of ['/', '/home/', '/community/', '/my-research/', '/settings/', '/report/', '/words/', '/simulation/evidence-workspace/', `${LESSON}?step=concepts`, '/milestones/research-report/?step=read-report', ...PAGES]) {
     await page.goto(url);
     await expect(page.locator('h1')).toBeVisible();
     await page.waitForLoadState('networkidle');

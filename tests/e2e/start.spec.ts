@@ -47,9 +47,8 @@ test('the first visit: a cover, three questions, a name, and a lesson that fits'
   await expect(cover(page)).toContainText('The Source Detective');
   await expect(cover(page)).toContainText(o.why.sources);
   await expect.poll(() => sent).toEqual([{ to: 'answers', fields: { level: 'new', work: 'school', start: 'sources', language: 'vi' } }]); // and no name
-  const ways = cover(page).getByRole('link');
-  await expect(ways.first()).toHaveText(o.learn);
-  await ways.first().click();
+  await expect(cover(page).locator('.btn')).toHaveText(o.look); // nobody is sent into a lesson: that is the small link
+  await cover(page).getByRole('link', { name: o.learn }).click();
   await expect(page).toHaveURL(/\/milestones\/source-detective\//);
   await expect(cover(page)).toBeHidden();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -74,13 +73,23 @@ test('someone who has done research before may practise first, and can try witho
   await answer(page, 'some', 'own', 'evidence');
   await press(page, o.no);
   await expect(ask(page)).toHaveText(o.result(''));
-  await expect(cover(page).getByRole('link').first()).toHaveText(o.practise);
-  await expect(cover(page).getByRole('link').first()).toHaveAttribute('href', /\/simulation\/evidence-mission\/$/);
-  await press(page, o.all);
+  await expect(cover(page).getByRole('link', { name: o.practise })).toHaveAttribute('href', /\/simulation\/evidence-mission\/$/);
+  await press(page, o.look);
   await expect(cover(page)).toBeHidden();
   await expect(page.getByRole('link', { name: 'Bắt đầu The Evidence Challenge' })).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
   expect(sent).toEqual([]); // nothing goes without the tick
+});
+
+test('a newcomer stays on the front page after the questions, and its button leads to the lessons', async ({ page }) => {
+  await page.goto('/');
+  await answer(page, 'new', 'learn', 'unsure');
+  await press(page, o.no);
+  await press(page, o.look);
+  await expect(cover(page)).toBeHidden();
+  expect(new URL(page.url()).pathname).toMatch(/^\/(Inquora_JPL\/)?$/);
+  await page.locator('.hero .btn').click();
+  await expect(page).toHaveURL(/\/home\/$/);
 });
 
 test('saying no and then Cancel keeps nothing of the answers', async ({ page }) => {
@@ -235,7 +244,7 @@ test('in English, and the answers hold in the other language', async ({ page }) 
   await press(page, 'Save on this device');
   await expect(cover(page)).toContainText('The Citation Clinic');
   expect.soft(await vietnamese(page)).toEqual([]);
-  await press(page, 'See all lessons');
+  await press(page, 'Look around');
   await expect(cover(page)).toBeHidden();
   await page.locator('header').getByRole('button', { name: 'Tiếng Việt', exact: true }).click();
   await expect(page).toHaveURL(/(?<!\/en)\/home\/$/);

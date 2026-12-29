@@ -3,9 +3,12 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { agree, code, differ, merge, type Base, type Items } from '../../src/lib/sync.ts';
 import { pack, unpack } from '../../src/lib/share.ts';
+import { readItem } from '../../src/lib/storage.ts';
 
 const old = JSON.parse(readFileSync(new URL('../fixtures/records.json', import.meta.url), 'utf8')) as Record<string, unknown>;
 const start = Object.fromEntries(Object.entries(old).filter(([k]) => k.startsWith('inquora:')).map(([k, v]) => [k.slice(8), v]));
+/** The old lesson progress as it is written back: with the steps of now (backup.test.ts says which). */
+const now = Object.fromEntries(Object.entries(start).map(([k, item]) => [k, k.startsWith('progress:lesson:') ? { v: 1, data: readItem(k, item) } : item]));
 const wrap = (data: unknown) => ({ v: 1, data });
 const saved = Object.keys(start).find((k) => k.startsWith('saved:'))!;
 const work = (text: string) => wrap({ texts: { a: text }, picks: {}, list: [], scores: {}, reflection: '', helpUsed: '' });
@@ -42,6 +45,7 @@ test('work made on one device is there on the other, and comes back changed', ()
   const { a, b } = world();
   a.set(start);
   a.sync(); b.sync();
+  b.sync(); a.sync(); // this old work has steps that are gone: b writes its place among those of now, and a takes that
   same(a.items, b.items);
   b.set({ 'draft:evidence-argument:lesson': work('from b') });
   b.sync(); a.sync();
@@ -120,11 +124,11 @@ test('progress is joined, and never goes backwards', () => {
   const { a, b } = world();
   const key = 'progress:lesson:question-builder';
   const lesson = (change: object) => wrap({ step: 'intro', read: [], seconds: 0, savedId: null, completedAt: null, ...change });
-  a.set({ [key]: lesson({ step: 'video', read: ['video'], seconds: 60 }) });
+  a.set({ [key]: lesson({ step: 'case-study', read: ['case-study'], seconds: 60 }) });
   b.set({ [key]: lesson({ step: 'concepts', read: ['concepts'], seconds: 90, completedAt: '2026-12-01T00:00:00.000Z' }) });
   a.sync(); b.sync(); a.sync();
   const got = (a.items[key] as { data: { read: string[]; seconds: number; completedAt: string } }).data;
-  assert.deepEqual([...got.read].sort(), ['concepts', 'video']);
+  assert.deepEqual([...got.read].sort(), ['case-study', 'concepts']);
   assert.equal(got.seconds, 90);
   assert.ok(got.completedAt);
 });
@@ -149,7 +153,7 @@ test('an empty browser takes everything and removes nothing', () => {
   a.sync();
   b.sync();
   same(there(), start);
-  same(b.items, start);
+  same(b.items, now);
 });
 
 test('what this device has not taken yet is offered again, and is not sent back as a deletion', () => {

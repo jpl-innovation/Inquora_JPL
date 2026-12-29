@@ -151,9 +151,10 @@ test('the keyboard brings the menu back, and while it is in there the page and t
   await page.locator('main a').first().evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
   await page.keyboard.press('Shift+Tab');
   await expect.poll(() => top(page)).toBe(0);
+  await page.waitForTimeout(200); // the last pixel of the way
   const here = await place(page);
   expect(here).toBeGreaterThan(0); // not all the way back to the start
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Shift+Tab');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Shift+Tab', { delay: 80 }); // as fast as a hand
   expect([await top(page), await place(page)]).toEqual([0, here]);
   await page.mouse.wheel(0, 200);
   await expect.poll(() => place(page)).toBe(here + 200);

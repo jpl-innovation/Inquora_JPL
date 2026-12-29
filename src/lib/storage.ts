@@ -4,21 +4,26 @@ import { MISSIONS } from './missions/ids.ts';
 import { forgetReport } from './report.ts';
 import type {
   Choice, ExerciseId, ExerciseProgress, Feedback, Fields, Hair, Highlight, InquiryProfile, LessonProgress, LessonStep, Me, MilestoneSlug, Path, PathSlug, QuestionDraft, Ratings, ReadResult, SavedOutput, Score, Shirt,
-  Slot, SourceDraft, SourceId, SourceSheet, Start, StepId, Version, WorkDraft, WorkKind, Worksheet, WriteResult,
+  ShortStep, Slot, SourceDraft, SourceId, SourceSheet, Start, StepId, Version, WorkDraft, WorkKind, Worksheet, WriteResult,
 } from './types.ts';
 
 const VERSION = 1;
 const PREFIX = 'inquora:';
 const SAVED = 'saved:';
 
-export const STEPS: LessonStep[] = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'];
+export const STEPS: LessonStep[] = ['intro', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'];
+/** The lessons that are already one reading, one practice and a look back. */
+export const SHORT: MilestoneSlug[] = ['source-detective'];
+const SHORT_STEPS: ShortStep[] = ['read', 'practise', 'look-back'];
+/** Where a student who was in the middle of the old steps goes on. A video step was there until 2026-12-29. */
+const NOW: Record<string, ShortStep> = { intro: 'read', video: 'read', concepts: 'read', 'case-study': 'read', simulation: 'practise', 'self-assessment': 'look-back', reflection: 'look-back', save: 'look-back' };
 const PATHS: Record<PathSlug, StepId[]> = {
   'research-report': ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'],
   'research-poster': ['read-poster', 'findings', 'chart', 'design', 'present', 'finish'],
 };
 export const SLUGS: MilestoneSlug[] = ['question-builder', 'source-detective', 'evidence-challenge', 'citation-clinic', 'knowledge-brief', 'research-report', 'research-poster'];
 const EXERCISES: ExerciseId[] = ['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor', 'research-project', ...MISSIONS];
-export const stepsOf = (slug: MilestoneSlug): StepId[] => (slug in PATHS ? PATHS[slug as PathSlug] : STEPS);
+export const stepsOf = (slug: MilestoneSlug): StepId[] => (slug in PATHS ? PATHS[slug as PathSlug] : SHORT.includes(slug) ? SHORT_STEPS : STEPS);
 
 export const emptyDraft = (): QuestionDraft => ({
   lang: 'en', firstQuestion: '', path: [], population: '', context: '', issue: '', question: '', reviewAgain: false,
@@ -202,9 +207,11 @@ function toProfile(data: Raw): InquiryProfile | null {
 function toLesson(data: unknown, steps: StepId[]): LessonProgress | null {
   if (!isObject(data)) return null;
   const isStep = (x: unknown): x is StepId => steps.includes(x as StepId);
+  const old = steps.includes('read') ? NOW[data.step as string] : data.step === 'video' ? 'concepts' : undefined;
+  const read = Array.isArray(data.read) ? data.read : [];
   return {
-    step: isStep(data.step) ? data.step : steps[0]!,
-    read: Array.isArray(data.read) ? data.read.filter(isStep) : [],
+    step: isStep(data.step) ? data.step : isStep(old) ? old : steps[0]!,
+    read: isStep('read') && !read.includes('read') && read.includes('case-study') ? ['read'] : read.filter(isStep),
     seconds: typeof data.seconds === 'number' && data.seconds >= 0 ? data.seconds : 0,
     savedId: isText(data.savedId) ? data.savedId : null,
     completedAt: isText(data.completedAt) ? data.completedAt : null,
@@ -233,7 +240,12 @@ export const isBlank = (x: unknown): boolean =>
 export const readDraft = (slot: Slot) => readOr(`draft:question:${slot}`, toDraft, emptyDraft);
 export const writeDraft = (slot: Slot, draft: QuestionDraft) => write(`draft:question:${slot}`, draft);
 
-export const readSources = (slot: Slot) => readOr(`draft:sources:${slot}`, toSources, emptySources);
+/** Lesson 2 no longer holds the table, so a table that was begun there and never saved goes on in the exercise. */
+export function readSources(slot: Slot) {
+  const own = readOr(`draft:sources:${slot}`, toSources, emptySources);
+  const begun = slot === 'exercise' && !own.blocked && isBlank(own.value) && place().getItem(`${PREFIX}draft:sources:exercise`) === null && readLesson('source-detective').savedId === null;
+  return begun ? readOr('draft:sources:lesson', toSources, emptySources) : own;
+}
 export const writeSources = (slot: Slot, draft: SourceDraft) => write(`draft:sources:${slot}`, draft);
 
 export const readWork = (kind: WorkKind, slot: Slot) => readOr(`draft:${kind}:${slot}`, toWork, emptyWork);

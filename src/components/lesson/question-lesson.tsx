@@ -3,7 +3,7 @@
 import { QuestionBuilder } from '@/components/question-builder/question-builder';
 import { Reflection } from '@/components/question-builder/reflection';
 import { SaveProblem } from '@/components/ui/save-problem';
-import { rubric, video } from '#content/question-builder/lesson';
+import { rubric } from '#content/question-builder/lesson';
 import { topics } from '#content/question-builder/topics';
 import { t } from '#words';
 import { aiPrompt } from '@/lib/ai-prompt';
@@ -19,11 +19,9 @@ import { MissionLink } from '@/components/mission/mission-link';
 import { SaveBox } from './save-box';
 import { SelfCheck } from './self-check';
 import { useDraft } from './use-draft';
-import { Video } from './video';
 
 const titles: Record<LessonStep, string> = {
   intro: t.intro.title,
-  video: t.video.title,
   concepts: t.concepts.title,
   'case-study': t.caseStudy.title,
   simulation: t.simulation.title,
@@ -43,7 +41,6 @@ export function QuestionLesson() {
     <>
       <LessonShell lesson={lesson} tone="yellow" done={doneSteps(progress, draft)} theory={theory}>
         {step === 'intro' && <Intro {...props} />}
-        {step === 'video' && <Video video={video} />}
         {step === 'concepts' && <Concepts />}
         {step === 'case-study' && <CaseStudy />}
         {step === 'simulation' && <QuestionBuilder {...props} />}

@@ -13,7 +13,7 @@ export const originalRef = {
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Borrow an idea, cite the source', video: 'Why cite at all?', concepts: 'Nine ideas to know', 'case-study': 'Three ways to use one sentence',
+    intro: 'Borrow an idea, cite the source', concepts: 'Nine ideas to know', 'case-study': 'Three ways to use one sentence',
     simulation: 'Citation Builder', 'self-assessment': 'Score how you cite', reflection: 'Look back at how you cite', save: 'Save your citations',
   },
   lead: 'Citing helps readers check what you write, and gives credit to the person who did the work.',
@@ -23,17 +23,16 @@ export const lesson: LessonContent = {
     { term: 'Reference list', vi: 'list at the end', text: 'Put the list at the end of your work. Give enough detail for readers to find each source, including the author, year, title, where it was published and a link if available.', tone: 'green' },
   ],
   first: { label: 'Last time you wrote an assignment, how did you cite your sources?', hint: 'Just be honest. You will compare at the end. You can skip this.', placeholder: 'For example: I pasted the link at the end of my work.', tips: ['What did you write: a link, a title, or nothing?'] },
-  video: {
-    recorded: null,
-    transcript: [
-      'Hi. Almost everyone uses other people’s ideas when they write. That’s fine as long as you give credit to the people who came up with those ideas.',
+  opening: {
+    title: 'Why cite at all?',
+    text: [
+      'Almost everyone uses other people’s ideas when they write. That’s fine as long as you give credit to the people who came up with those ideas.',
       'Citation means crediting a source inside your work. Referencing means giving the source’s full details at the end. The two always go together.',
       'You have two ways to use someone’s idea. Quotation: copy the exact words, put them in quotation marks, and cite the source. Paraphrasing: write it again in your own words, and still cite the source.',
       'Swapping a few words for synonyms does not count as paraphrasing. Read until you understand, close the source, then write it the way you would tell a friend.',
       'Using someone else’s words, ideas or work as your own is called plagiarism.',
-      'In the Simulation step, you will build an APA 7 citation, rewrite a passage, and then find mistakes.',
     ],
-    keyPoints: ['When you use someone’s idea, always cite it.', 'When you put someone else’s idea into your own words, you still need to cite the source.', 'The in-text notes and the list at the end must match.'],
+    points: ['When you use someone’s idea, always cite it.', 'When you put someone else’s idea into your own words, you still need to cite the source.', 'The in-text notes and the list at the end must match.'],
   },
   concepts: [
     { term: 'Citation', vi: 'crediting your source', text: 'Saying where you got information, an idea or an argument. Readers then know which ideas are yours and which are someone else’s, and can check them.', note: 'Credit the author, support your argument and help readers check your sources.' },

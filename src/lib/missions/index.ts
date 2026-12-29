@@ -121,6 +121,7 @@ const every = (mission: Mission) => mission.stages.flatMap((stage) => stage.bloc
 /** The blocks of a stage that are there for this student. */
 export const shownIn = (draft: WorkDraft, stage: Stage) => stage.blocks.filter((block) => !block.if || block.if.is.some((id) => list(valueOf(draft, block.if!.of)).includes(id)));
 export const nameOfBlock = (block: Block) => plainWords(('question' in block && block.question) || ('label' in block && block.label) || block.title || block.id);
+export const blockNames = (mission: Mission) => Object.fromEntries(every(mission).map((block) => [block.id, nameOfBlock(block)]));
 export const openIn = (draft: WorkDraft, stage: Stage) => shownIn(draft, stage).filter((block) => !logicOf(block).done(draft, block));
 export const missionGaps = (id: MissionId) => (draft: WorkDraft) => missions[id].stages.flatMap((stage) => openIn(draft, stage).map((block) => block.id));
 

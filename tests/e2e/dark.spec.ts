@@ -69,11 +69,11 @@ test('the chosen look comes back when something else, like a browser extension, 
   await context.close();
 });
 
-const steps = (slug: string, names = ['intro', 'video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save']) => names.map((s) => `/milestones/${slug}/?step=${s}`);
+const steps = (slug: string, names = ['intro', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save']) => names.map((s) => `/milestones/${slug}/?step=${s}`);
 const PLACES: Record<string, string[]> = {
   pages: ['/', '/home/', '/community/', '/simulation/', '/my-research/', '/my-research/print/', '/words/', '/report/', '/settings/', '/privacy/', '/no-such-page/', '/community/?work=evidence-argument', ...['evidence-argument', 'citation-record', 'knowledge-brief', 'research-project'].map((id) => `/my-research/view/?id=${id}`)],
   exercises: ['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor'].map((id) => `/simulation/${id}/`),
-  'lessons 1 and 2': [...steps('question-builder'), ...steps('source-detective')],
+  'lessons 1 and 2': [...steps('question-builder'), ...steps('source-detective', ['read', 'practise', 'look-back'])],
   'lessons 3 and 4': [...steps('evidence-challenge'), ...steps('citation-clinic')],
   'lesson 5 and the report': [...steps('knowledge-brief'), ...steps('research-report', ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'])],
   poster: steps('research-poster', ['read-poster', 'findings', 'chart', 'design', 'present', 'finish']),

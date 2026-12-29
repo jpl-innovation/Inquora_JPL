@@ -47,7 +47,7 @@ export const t: Same<typeof vi> = {
   landing: {
     title: ['From curiosity to', 'a research question'],
     lead: 'INQUORA helps high school students practise research, even with no one to guide them yet. Free, no account needed.',
-    start: 'Start learning',
+    start: 'See the lessons',
     try: 'Try asking a class',
     demoTitle: 'Try asking class 10A1',
     demoText: 'This class is made up. If your question is unclear, the class asks you to explain what you mean. If it is clear enough, all 40 students answer.',
@@ -89,8 +89,10 @@ export const t: Same<typeof vi> = {
   },
 
   steps: {
+    read: 'Read',
+    practise: 'Practise',
+    'look-back': 'Look back',
     intro: 'Introduction',
-    video: 'Video',
     concepts: 'Concepts',
     'case-study': 'Case study',
     simulation: 'Simulation',
@@ -155,12 +157,7 @@ export const t: Same<typeof vi> = {
     firstPlaceholder: 'For example: Is social media harmful?',
     firstTips: ['Has anything at school or at home made you wonder lately?', 'What do you often argue about with friends?'],
   },
-  video: {
-    title: 'Topic, problem and question',
-    placeholder: 'This video has not been filmed yet. The script below has everything you need to keep learning.',
-    transcript: 'Video script',
-    keyPoints: 'Main points',
-  },
+  leadIn: { title: 'Topic, problem and question', points: 'Main points' },
   concepts: {
     title: 'One example, three levels',
     lead: 'The same idea gets clearer as you go down. This is an example for learning, not a research result.',
@@ -263,37 +260,36 @@ export const t: Same<typeof vi> = {
 
   // The Source Detective
   sourceTitles: {
-    intro: 'Which source can you trust?',
-    video: 'Three source types, five clues',
-    concepts: 'Understand a source before using it',
-    'case-study': 'Can you trust a site just because it looks professional?',
+    read: 'Which source can you trust?',
+    practise: 'Check a real study',
+    'look-back': 'How much do you remember?',
     simulation: 'Check two sources, pick one',
     'self-assessment': 'Rate how you evaluated the sources',
     reflection: 'Look back at how you search',
-    save: 'Keep your source sheet',
+  },
+  /** The lessons with three steps: read, practise, look back. */
+  short: {
+    practise: {
+      lead: 'You will use what you just read to check a real study. While you work, press the Theory button in the corner of the screen to see the reading again.',
+      time: (minutes: string) => `About ${minutes.replace('-', ' to ')} minutes, in four tasks:`,
+      start: 'Start the Simulation',
+      again: 'Open the Simulation again',
+      yours: 'You have finished. This is your answer to the school newspaper club:',
+    },
+    back: { title: 'One step left', text: 'Go back to the lesson to see how much you remember, then save your work.', go: 'Look back at the lesson' },
+    recall: { title: 'Answer first', lead: 'Do not open the answers yet. Say your answer out loud or write it down, then compare.', show: 'See the answer', again: 'Read this part again' },
+    save: { title: 'Save the lesson', lead: 'INQUORA saves your practice and what you wrote above as one piece of work in My Research.' },
   },
   sourceIntro: {
-    credibility: 'Source credibility is how much you can rely on the information in a source.',
     lead: 'After this lesson, you can:',
-    craap: 'Five clues to look for',
-    craapText: 'The CRAAP Test is five questions for checking a source, created by Sarah Blakeslee (Meriam Library, California State University, Chico).',
     firstLabel: 'When you need information, where do you go first?',
     firstHint: 'Be honest. You will read it again at the end. You can skip this.',
     firstPlaceholder: 'For example: search on Google and open the first result',
     firstTips: ['For your latest homework, which site did you open?', 'Why did you trust that site?'],
   },
-  sourceConcepts: {
-    types: 'Three source types',
-    typesNote: 'Not every source suits every job. A news article helps you understand the background, but may not be enough as academic evidence.',
-    use: 'Use it to',
-    craap: 'CRAAP Test',
-    craapNote: 'The CRAAP Test is not a formula that tells you right or wrong. It helps you say clearly why you use a source.',
-    old: 'Should you drop old sources?',
-    oldText: 'Not always. Basic theories and classic studies can still matter a lot. Ask: for this question, is it still true?',
-  },
   sourceCase: {
-    lead: 'These two sites are examples and are not real. Both are about students’ sleep. At a glance, which one do you trust more?',
-    group: 'Check each point',
+    title: 'Example: two websites about sleep',
+    lead: 'These two sites are not real. At a glance, which one do you trust more? Read the four things you just learned on each page.',
     shiny: { site: 'dennguxinh.example', title: 'Blue light is stealing your sleep!' },
     plain: { site: 'kyyeu.example', title: 'A survey of bedtimes at our school' },
     turn: 'The better-looking site has no author name, has no evidence and is selling something. A professional look does not mean a source can be trusted. Always look for evidence.',
@@ -349,17 +345,11 @@ export const t: Same<typeof vi> = {
     sameChoice: 'You picked the same.',
     otherChoice: 'You picked differently. Read the strengths and limits above again. If you still have a good reason, keep your choice and write why.',
   },
-  sourceCheck: {
-    lead: 'Pick the level that best describes what you just did. No one else sees this score, and you can change it any time.',
-    yours: 'You picked',
-    none: 'You have not picked a source yet. Go back to the Simulation step before you score.',
-    go: 'Judge the two sources',
-  },
   sourceReflection: {
     first: 'Before this lesson, you searched',
     now: 'In this lesson, you picked',
-    noFirst: 'You skipped this at the Introduction step.',
-    noNow: 'You have not picked a source at the Simulation step.',
+    noFirst: 'Think back: before this lesson, where did you usually look for information?',
+    noNow: 'You have not picked a source.',
     next: { label: 'Next time you search, what will you check first?', hint: 'Choose one or two things you will really do.', tips: ['Which of the five CRAAP letters do you forget most often?'] },
   },
   sheet: {

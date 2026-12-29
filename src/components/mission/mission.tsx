@@ -13,11 +13,11 @@ import { TheoryBook } from '@/components/ui/theory-book';
 import { Opens, Turn } from '@/components/ui/turn';
 import { t } from '#words';
 import { goToPart } from '@/lib/focus';
-import { missionRows, missions, missionTitle, nameOfBlock, openIn, shownIn, tally } from '@/lib/missions';
+import { blockNames, missionRows, missions, missionTitle, nameOfBlock, openIn, shownIn, tally } from '@/lib/missions';
 import type { MissionId } from '@/lib/missions/ids';
 import type { Block, Mission as MissionType } from '@/lib/missions/type';
 import { works } from '@/lib/save';
-import { emptyWork, readExercise, writeExercise } from '@/lib/storage';
+import { emptyWork, readExercise, SHORT, writeExercise } from '@/lib/storage';
 import type { WorkDraft } from '@/lib/types';
 import { AskTask } from './ask-task';
 import { ChartTask } from './chart-task';
@@ -243,36 +243,38 @@ export function Mission({ id }: { id: MissionId }) {
               <div className="mt-8">
                 <Finished id={id} draft={draft} go={go} />
               </div>
-              <section aria-labelledby="save" className="mt-14">
-                <h2 id="save" className="section-title mb-6">
-                  {m.keep}
-                </h2>
-                <SaveBox
-                  work={work}
-                  draft={draft}
-                  label={missionTitle(id, draft)}
-                  tone={mission.tone}
-                  madeIn="exercise"
-                  savedId={progress.savedId}
-                  words={Object.fromEntries(stages.flatMap((s) => s.blocks.map((b) => [b.id, nameOfBlock(b)])))}
-                  onSaved={(record) => {
-                    const kept = { savedId: record.id, finishedAt: progress.finishedAt ?? record.updatedAt };
-                    setProgress(kept);
-                    writeExercise(id, kept);
-                  }}
-                  onFix={(part) => go(stages.find((s) => s.blocks.some((b) => b.id === part))!.id)}
-                  onNew={() => {
-                    const kept = { ...progress, savedId: null };
-                    replace(emptyWork());
-                    setProgress(kept);
-                    writeExercise(id, kept);
-                    startTransition(() => {
-                      addTransitionType('back');
-                      window.history.pushState(null, '', `?stage=${ids[0]}`);
-                    });
-                  }}
-                />
-              </section>
+              {!SHORT.includes(mission.lesson) && ( // that lesson saves it, in its last step
+                <section aria-labelledby="save" className="mt-14">
+                  <h2 id="save" className="section-title mb-6">
+                    {m.keep}
+                  </h2>
+                  <SaveBox
+                    work={work}
+                    draft={draft}
+                    label={missionTitle(id, draft)}
+                    tone={mission.tone}
+                    madeIn="exercise"
+                    savedId={progress.savedId}
+                    words={blockNames(mission)}
+                    onSaved={(record) => {
+                      const kept = { savedId: record.id, finishedAt: progress.finishedAt ?? record.updatedAt };
+                      setProgress(kept);
+                      writeExercise(id, kept);
+                    }}
+                    onFix={(part) => go(stages.find((s) => s.blocks.some((b) => b.id === part))!.id)}
+                    onNew={() => {
+                      const kept = { ...progress, savedId: null };
+                      replace(emptyWork());
+                      setProgress(kept);
+                      writeExercise(id, kept);
+                      startTransition(() => {
+                        addTransitionType('back');
+                        window.history.pushState(null, '', `?stage=${ids[0]}`);
+                      });
+                    }}
+                  />
+                </section>
+              )}
               <NextMission after={id} />
             </>
           )}
@@ -306,9 +308,24 @@ export function Mission({ id }: { id: MissionId }) {
   );
 }
 
-/** Where to go once a mission is finished: the next one in the same pathway, or the next lesson. */
+/** Where to go once a mission is finished: back to its lesson when it is a step of it, or the next one in the same pathway. */
 function NextMission({ after }: { after: MissionId }) {
   const m = t.mission;
+  const { lesson } = missions[after];
+  if (SHORT.includes(lesson)) {
+    const b = t.short.back;
+    return (
+      <section aria-labelledby="next" className="mt-14">
+        <h2 id="next" className="section-title">
+          {b.title}
+        </h2>
+        <p className="mt-3 max-w-[66ch]">{b.text}</p>
+        <Link href={`/milestones/${lesson}/?step=look-back`} className="btn mt-5 max-sm:w-full">
+          {b.go}
+        </Link>
+      </section>
+    );
+  }
   const all = Object.keys(missions) as MissionId[];
   const next = all[all.indexOf(after) + 1];
   return (

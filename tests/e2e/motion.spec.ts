@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
-import { expect, finish, LESSON, next, SOURCES, test, weigh } from './helpers.ts';
+import { expect, finish, LESSON, next, SOURCES, TABLE, test, weigh } from './helpers.ts';
 
 const KINDS = '.btn, .link:not(.inline):not(.tool .link), .link.inline, .brand, nav a, .languages [aria-pressed="false"], .icon-button, .tab, .book, .tool, .pale, label.tile, button.node, .choice, .step-button, .mtree-branch, .mtree-node, .ex-list button, .piece h3 button, .hard-word, .source-card, .rate label, .line, .letter, .field, summary';
-const PLACES = ['/', '/home/', '/community/', '/simulation/', '/my-research/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=simulation`, '/simulation/question-mission/', '/simulation/report-explorer/', '/report/', '/settings/'];
+const PLACES = ['/', '/home/', '/community/', '/simulation/', '/my-research/', `${LESSON}?step=concepts`, `${LESSON}?step=simulation`, `${LESSON}?step=self-assessment`, `${SOURCES}?step=read`, `${SOURCES}?step=look-back`, TABLE, '/simulation/question-mission/', '/simulation/report-explorer/', '/report/', '/settings/'];
 /** How many things move by themselves. What is tied to the scroll stands still when the page does. */
 const moving = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline).length);
 const sliding = (page: Page) => expect.poll(() => page.evaluate(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition-new')))).toBe(true);
@@ -39,7 +39,7 @@ const changed = (page: Page, a: Buffer, b: Buffer) => page.evaluate(async (pictu
 for (const url of PLACES) {
   const open = async (page: Page) => {
     await page.goto(url);
-    if (url.startsWith(SOURCES)) await weigh(page);
+    if (url === TABLE) await weigh(page);
     return oneOfEach(page);
   };
 
@@ -167,7 +167,7 @@ test('presses that come faster than the page can change never load it again', as
 test('a press on what is still sliding in counts', async ({ page }, info) => {
   await page.goto(`${LESSON}?step=simulation`);
   await page.addStyleTag({ content: '::view-transition-old(*), ::view-transition-new(*) { animation-duration: 60s !important; }' });
-  await page.locator('.tab').nth(5).click();
+  await page.locator('.tab').nth(4).click();
   await sliding(page);
   const tile = page.locator('.tile').nth(1);
   await tile.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -190,7 +190,7 @@ test('the marks sit on the current item at every width', async ({ page }, info) 
     await page.setViewportSize({ width, height: 800 });
     await expect.poll(async () => Math.max(...(await off())), { message: `${width}` }).toBeLessThanOrEqual(1);
   }
-  await page.locator('.tab').nth(5).click();
+  await page.locator('.tab').nth(4).click();
   await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=self-assessment');
   await expect.poll(async () => Math.max(...(await off()))).toBeLessThanOrEqual(1);
 });
@@ -224,7 +224,7 @@ test('with reduced motion nothing moves, and everything still works', async ({ p
   await expect(page.locator('.tab').first()).toBeVisible();
   await still('a lesson');
   await next(page);
-  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=video');
+  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=concepts');
   await still('a step');
   await page.goto(`${LESSON}?step=simulation`);
   await page.locator('[data-level="0"] .node').first().click();
@@ -270,7 +270,7 @@ for (const [device, width, height] of [['phone', 360, 740], ['tablet', 820, 1180
       test.skip(info.project.name !== 'phone', 'needs a screen that is touched');
       await page.setViewportSize({ width, height });
       await page.goto(url);
-      if (url.startsWith(SOURCES)) await weigh(page);
+      if (url === TABLE) await weigh(page);
       const { down, up } = await finger(page);
       const weak: string[] = [];
       const controls = await oneOfEach(page);

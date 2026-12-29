@@ -9,7 +9,7 @@ export const originalRef = {
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Mượn ý thì phải ghi nguồn', video: 'Trích dẫn để làm gì?', concepts: 'Chín ý cần nắm', 'case-study': 'Ba cách dùng cùng một câu',
+    intro: 'Mượn ý thì phải ghi nguồn', concepts: 'Chín ý cần nắm', 'case-study': 'Ba cách dùng cùng một câu',
     simulation: 'Citation Builder', 'self-assessment': 'Tự chấm cách bạn ghi nguồn', reflection: 'Nhìn lại cách bạn ghi nguồn', save: 'Lưu phần trích dẫn',
   },
   lead: 'Khi ghi nguồn, bạn vừa giúp người đọc kiểm tra thông tin, vừa ghi nhận công sức của tác giả.',
@@ -19,17 +19,16 @@ export const lesson: LessonContent = {
     { term: 'Reference list', vi: 'danh sách tài liệu', text: 'Đặt ở cuối bài. Đầy đủ: tác giả, năm, tên bài, nơi đăng, đường dẫn, để ai cũng tìm lại được.', tone: 'green' },
   ],
   first: { label: 'Lần gần nhất làm bài, bạn ghi nguồn thế nào?', hint: 'Cứ viết thật. Cuối bài bạn sẽ so lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Mình dán đường link ở cuối bài.', tips: ['Bạn ghi gì: đường dẫn, tên bài, hay không ghi?'] },
-  video: {
-    recorded: null,
-    transcript: [
-      'Chào bạn. Khi viết bài, hầu như ai cũng dùng ý của người khác. Điều đó hoàn toàn bình thường, miễn là bạn nói rõ ý đó của ai.',
+  opening: {
+    title: 'Trích dẫn để làm gì?',
+    text: [
+      'Khi viết bài, hầu như ai cũng dùng ý của người khác. Điều đó hoàn toàn bình thường, miễn là bạn nói rõ ý đó của ai.',
       'Citation là ghi nhận nguồn ngay trong bài. Referencing là ghi đầy đủ thông tin nguồn ở cuối bài. Hai phần này luôn đi cùng nhau.',
       'Bạn có hai cách dùng ý của người khác. Quotation là trích nguyên văn, đặt trong ngoặc kép và ghi nguồn. Paraphrase là diễn đạt lại ý đó bằng lời của bạn. Bạn vẫn phải ghi nguồn.',
       'Chỉ thay vài từ bằng từ đồng nghĩa thì chưa phải là Paraphrase. Hãy đọc đến khi hiểu ý, tạm đóng tài liệu lại rồi viết như thể bạn đang giải thích cho một người bạn.',
       'Dùng lời, ý hoặc công sức của người khác như của mình gọi là plagiarism, tức là đạo văn.',
-      'Ở bước Simulation, bạn sẽ tạo trích dẫn theo APA 7, viết lại một đoạn văn, rồi đi tìm lỗi.',
     ],
-    keyPoints: ['Dùng ý của người khác thì luôn ghi nguồn.', 'Viết lại bằng lời mình vẫn phải ghi nguồn.', 'Trong bài và cuối bài phải khớp nhau.'],
+    points: ['Dùng ý của người khác thì luôn ghi nguồn.', 'Viết lại bằng lời mình vẫn phải ghi nguồn.', 'Trong bài và cuối bài phải khớp nhau.'],
   },
   concepts: [
     { term: 'Citation', vi: 'trích dẫn', text: 'Ghi nhận nơi bạn lấy thông tin, ý tưởng hoặc lập luận. Người đọc nhờ đó biết ý nào là của bạn, ý nào của người khác, và kiểm tra lại được.', note: 'Ghi công tác giả, củng cố lập luận và giúp người đọc kiểm tra nguồn.' },

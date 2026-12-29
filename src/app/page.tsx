@@ -53,7 +53,7 @@ export default function Landing() {
           </h1>
           <p className="band-lead">{l.lead}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-1">
-            <Link href={LESSON} className="btn max-sm:w-full">
+            <Link href="/home/" className="btn max-sm:w-full">
               <Peek />
               {l.start}
             </Link>

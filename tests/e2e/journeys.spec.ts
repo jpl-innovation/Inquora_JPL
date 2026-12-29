@@ -18,15 +18,15 @@ test('landing: one choice makes the question more focused, and nothing is stored
 
 test('a new student goes from the landing page to a saved profile, then edits and deletes it', async ({ page }) => {
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)8 bước/);
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)7 bước/);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Bắt đầu học' }).click();
+  await page.getByRole('link', { name: 'Xem các bài học' }).click();
+  await page.getByRole('link', { name: 'Bắt đầu The Question Builder' }).click();
 
   await expect(page.getByRole('heading', { level: 1, name: 'Từ điều bạn tò mò đến một câu hỏi' })).toBeVisible();
   await page.getByLabel('Bạn đang tò mò điều gì?').fill('Mạng xã hội có hại không?');
   await next(page);
-  await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
-  await next(page);
+  await expect(page.getByRole('heading', { level: 2, name: 'Chủ đề, vấn đề và câu hỏi' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
   await next(page);
 
@@ -124,16 +124,16 @@ test('going back to an earlier branch keeps what fits and the written question',
 test('the browser back button and step links move through the lesson', async ({ page }) => {
   await page.goto(LESSON);
   await next(page);
-  await expect(page).toHaveURL(/step=video/);
+  await expect(page).toHaveURL(/step=concepts/);
   await page.goBack();
   await expect(page.locator('[aria-current="step"]')).toHaveText(/Giới thiệu/);
   await next(page);
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
-  await expect(page).toHaveURL(/step=video/);
+  await expect(page).toHaveURL(/step=concepts/);
   await next(page);
   await page.goBack();
-  await expect(page).toHaveURL(/step=video/);
-  await expect(page.locator('[aria-current="step"]')).toHaveText(/Video/);
+  await expect(page).toHaveURL(/step=concepts/);
+  await expect(page.locator('[aria-current="step"]')).toHaveText(/Khái niệm|Concepts/);
   await page.locator('nav a[href="?step=save"]').click();
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu')).toBeHidden();
@@ -150,7 +150,7 @@ test('the exercise works on its own and stays out of the lesson', async ({ page 
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)8 bước/);
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)7 bước/);
   await page.goto('/my-research/');
   await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/simulation/');

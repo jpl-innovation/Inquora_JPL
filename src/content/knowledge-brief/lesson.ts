@@ -4,7 +4,7 @@ import type { Kind, LessonContent } from '../lesson-type.ts';
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Nhiều nguồn, một câu chuyện', video: 'Tóm tắt khác tổng hợp thế nào?', concepts: 'Tám ý cần nắm', 'case-study': 'Ba câu rời thành một đoạn',
+    intro: 'Nhiều nguồn, một câu chuyện', concepts: 'Tám ý cần nắm', 'case-study': 'Ba câu rời thành một đoạn',
     simulation: 'Knowledge Brief Editor', 'self-assessment': 'Tự chấm Knowledge Brief', reflection: 'Nhìn lại Knowledge Brief', save: 'Lưu Knowledge Brief',
   },
   lead: 'Knowledge Brief là một bản viết ngắn, gom điều bạn biết từ nhiều nguồn để người khác đọc nhanh mà vẫn hiểu đúng.',
@@ -17,17 +17,16 @@ export const lesson: LessonContent = {
     { term: 'References', vi: 'tài liệu tham khảo', text: 'Bạn đã dùng những nguồn nào?', tone: 'mint' },
   ],
   first: { label: 'Phải đọc ba bài để viết một đoạn, bạn làm thế nào?', hint: 'Viết cách bạn vẫn làm. Cuối bài bạn sẽ so lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Mình tóm tắt từng bài rồi ghép lại.', tips: ['Bạn đọc bài nào trước, và ghi lại những gì?'] },
-  video: {
-    recorded: null,
-    transcript: [
-      'Chào bạn. Bạn đã biết chọn nguồn, xem bằng chứng và ghi trích dẫn. Giờ ta gom tất cả lại.',
+  opening: {
+    title: 'Tóm tắt khác tổng hợp thế nào?',
+    text: [
+      'Bạn đã biết chọn nguồn, xem bằng chứng và ghi trích dẫn. Giờ ta gom tất cả lại.',
       'Summarising là rút gọn một nguồn thành vài ý chính. Synthesising là nối nhiều nguồn với nhau để thấy một bức tranh rộng hơn.',
       'Nếu bạn viết “nguồn A nói thế này, nguồn B nói thế kia”, đó mới là tóm tắt. Hãy hỏi: các nguồn giống nhau ở đâu, khác nhau ở đâu, và vì sao?',
       'Hai nghiên cứu cho kết quả khác nhau chưa chắc vì có bên làm sai. Có thể mỗi nghiên cứu khảo sát một nhóm người khác nhau hoặc dùng phương pháp khác nhau.',
       'Một Knowledge Brief có năm phần: Topic & Background, Key Findings, Supporting Evidence, Key Takeaways và References.',
-      'Ở bước Simulation, bạn chọn ba nguồn, rút ra ý chính từ từng nguồn rồi tổng hợp lại để viết Knowledge Brief.',
     ],
-    keyPoints: ['Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.', 'Tìm cả điểm giống lẫn điểm khác.', 'Mỗi ý trong Knowledge Brief đều cần có nguồn làm căn cứ.'],
+    points: ['Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.', 'Tìm cả điểm giống lẫn điểm khác.', 'Mỗi ý trong Knowledge Brief đều cần có nguồn làm căn cứ.'],
   },
   concepts: [
     { term: 'Summarising', vi: 'tóm tắt', text: 'Nói lại ý chính của một nguồn ngắn hơn mà vẫn giữ đúng nghĩa.', example: 'Một bài mười trang rút thành vài câu: mục đích, cách làm, kết quả chính.', note: 'Một nguồn, vài ý chính.' },

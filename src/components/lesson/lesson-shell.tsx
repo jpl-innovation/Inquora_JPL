@@ -69,8 +69,8 @@ export function useLesson(slug: MilestoneSlug, name: string, titles: Partial<Rec
 
 type Props = { lesson: ReturnType<typeof useLesson>; tone: Tone; done: StepId[]; theory: Theory; children: ReactNode };
 
-const READ: StepId[] = ['video', 'concepts', 'read-report', 'read-poster'];
-const NO_BOOK: StepId[] = ['intro', 'video', 'concepts', 'case-study', 'self-assessment', 'reflection', 'save', 'finish']; // every other step is practice
+const READ: StepId[] = ['read', 'concepts', 'read-report', 'read-poster'];
+const NO_BOOK: StepId[] = ['read', 'practise', 'look-back', 'intro', 'concepts', 'case-study', 'self-assessment', 'reflection', 'save', 'finish']; // every other step is practice
 
 /** The frame of every lesson: the step tabs, the title, Back and Next. */
 export function LessonShell({ lesson: { slug, title, step, go, progress, note }, tone, done, theory, children }: Props) {
@@ -133,7 +133,7 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
           {next ? (
             <button
               type="button"
-              className="btn"
+              className={`btn ${step === 'practise' && !done.includes(step) ? 'btn-quiet' : ''}`} // the practice itself is the one to press
               onClick={() => {
                 if (!progress.read.includes(step)) note({ read: [...progress.read, step] });
                 go(next);

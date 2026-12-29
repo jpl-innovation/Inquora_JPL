@@ -1,6 +1,6 @@
 import type { Rubric, SourceCriterion } from '../../lib/types.ts';
 import type { Word } from '../lesson-type.ts';
-import { credibility as viCredibility, sourceTypes as viSourceTypes, type Credibility } from './lesson.ts';
+import { credibility as viCredibility, type Credibility } from './lesson.ts';
 
 export type { Credibility } from './lesson.ts';
 
@@ -12,32 +12,7 @@ export const goals = [
   'use the CRAAP Test to compare two sources and choose one',
 ];
 
-export const video = {
-  recorded: null as string | null, // the address of the video once it exists
-  transcript: [
-    'Hi. You have a research question. Now you need sources: materials that give you information and numbers.',
-    'This lesson covers three types of sources. Academic sources include research articles and specialised books. Institutional sources include reports and figures published by organisations. General sources include news articles and websites written for the public.',
-    'No group is always right, and no group is useless. A news article helps you understand the background, but it is often not enough as evidence.',
-    'So how do you choose? Think like a detective. Look for clues instead of judging a source by its appearance. Who wrote it? When? Where is the evidence? Why was it written?',
-    'Each letter in CRAAP stands for something to check: Currency, Relevance, Authority, Accuracy and Purpose.',
-    'The CRAAP Test helps you explain why you trust one source more than another. A score alone cannot tell you whether the information is correct.',
-    'In the Simulation step, you will check two sources, score each criterion, then choose one source for the research question.',
-  ],
-  keyPoints: [
-    'Each group of sources is good for a different job.',
-    'Looking nice does not mean it is reliable.',
-    'Look for clues first, score later.',
-  ],
-};
-
-const typeWords: Record<(typeof viSourceTypes)[number]['term'], { vi: string; items: string[]; use: string }> = {
-  'Academic Sources': { vi: 'from researchers', items: ['Research articles', 'Academic journals', 'Specialised books'], use: 'Find theories and published research results.' },
-  'Institutional Sources': { vi: 'from organisations', items: ['Reports from organisations', 'Statistics', 'Materials from research institutes'], use: 'Find statistics and background information about large groups or regions.' },
-  'General Sources': { vi: 'for everyone', items: ['News', 'Websites', 'Articles for general readers'], use: 'Learn the background, events and many points of view.' },
-};
-export const sourceTypes = viSourceTypes.map((type) => ({ ...type, ...typeWords[type.term] }));
-
-/** The four things that make a source credible. The case study opens them one at a time, on two pages at once. */
+/** The four things that make a source credible. The reading shows them on two pages side by side. */
 const credibilityWords: Record<Credibility, { vi: string; ask: string; shiny: string; plain: string }> = {
   author: { vi: 'who wrote it', ask: 'Who wrote it? Do they know the subject?', shiny: 'No name is given. It only says “Our team”.', plain: 'Ms Đỗ Lan Chi, Biology teacher. Has a school email address.' },
   evidence: { vi: 'what supports the claim', ask: 'Are there numbers and references?', shiny: '“Scientists have proven it.” It does not say which scientists.', plain: 'A table showing survey results from 86 students, with a copy of the questionnaire.' },

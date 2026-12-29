@@ -9,35 +9,11 @@ export const goals = [
   'dùng CRAAP Test để so sánh hai nguồn và chọn một nguồn phù hợp với câu hỏi nghiên cứu',
 ];
 
-export const video = {
-  recorded: null as string | null, // the address of the video once it exists
-  transcript: [
-    'Chào bạn. Bạn đã có Research Question (câu hỏi nghiên cứu). Giờ bạn cần tìm những nguồn tài liệu có thông tin và số liệu giúp bạn trả lời câu hỏi đó.',
-    'Trong bài này, bạn sẽ gặp ba nhóm nguồn. Academic sources (nguồn học thuật) gồm bài báo khoa học và sách chuyên ngành. Institutional sources (nguồn từ tổ chức) gồm báo cáo và số liệu do các tổ chức công bố. General sources (nguồn phổ thông) gồm báo chí và các trang web dành cho mọi người.',
-    'Không có nhóm nào luôn đúng, và cũng không có nhóm nào vô dụng. Một bản tin giúp bạn hiểu bối cảnh, nhưng thường chưa đủ để làm bằng chứng.',
-    'Vậy làm sao chọn? Hãy làm như thám tử: đừng nhìn vẻ ngoài, hãy tìm manh mối. Ai viết? Khi nào? Bằng chứng ở đâu? Viết để làm gì?',
-    'Mỗi chữ cái trong CRAAP Test là chữ đầu của một tiêu chí: Currency, Relevance, Authority, Accuracy và Purpose.',
-    'CRAAP Test giúp bạn giải thích vì sao bạn chọn một nguồn và vì sao bạn cần thận trọng với nguồn khác. Điểm số không thể cho bạn biết chắc thông tin đúng hay sai.',
-    'Trong Simulation, bạn sẽ xem kỹ hai nguồn, chấm điểm từng nguồn theo từng tiêu chí rồi chọn nguồn phù hợp hơn với Research Question.',
-  ],
-  keyPoints: [
-    'Mỗi nhóm nguồn hợp với một việc khác nhau.',
-    'Trình bày đẹp không có nghĩa là đáng tin.',
-    'Soi manh mối trước, chấm điểm sau.',
-  ],
-};
-
-export const sourceTypes = [
-  { term: 'Academic Sources', vi: 'Nguồn học thuật', items: ['Bài báo khoa học', 'Tạp chí học thuật', 'Sách chuyên ngành'], use: 'Tìm lý thuyết và kết quả nghiên cứu đã công bố.', tone: 'yellow' },
-  { term: 'Institutional Sources', vi: 'Nguồn từ tổ chức', items: ['Báo cáo của tổ chức', 'Số liệu thống kê', 'Tài liệu của cơ quan nghiên cứu'], use: 'Tìm số liệu và bối cảnh ở quy mô lớn.', tone: 'sky' },
-  { term: 'General Sources', vi: 'Nguồn phổ thông', items: ['Báo chí', 'Trang web', 'Bài viết phổ thông'], use: 'Tìm hiểu bối cảnh, sự kiện và nhiều góc nhìn.', tone: 'coral' },
-] as const;
-
-/** The four things that make a source credible. The case study opens them one at a time, on two pages at once. */
+/** The four things that make a source credible. The reading shows them on two pages side by side. */
 export const credibility = [
   { id: 'author', name: 'Author', vi: 'tác giả', ask: 'Ai viết? Có chuyên môn không?', shiny: 'Không ghi tên ai. Chỉ có “Đội ngũ của chúng tôi”.', plain: 'Cô Đỗ Lan Chi, giáo viên Sinh học. Có địa chỉ email của trường.' },
   { id: 'evidence', name: 'Evidence', vi: 'bằng chứng', ask: 'Có số liệu và dẫn chứng không?', shiny: '“Các nhà khoa học đã chứng minh.” Không nói nhà khoa học nào.', plain: 'Bảng kết quả khảo sát 86 học sinh, kèm mẫu phiếu hỏi.' },
-  { id: 'publication', name: 'Publication', vi: 'đơn vị xuất bản', ask: 'Ai xuất bản? Có uy tín không?', shiny: 'Trang của một cửa hàng bán đèn ngủ.', plain: 'Kỷ yếu nghiên cứu của một trường THPT.' },
+  { id: 'publication', name: 'Publisher', vi: 'đơn vị xuất bản', ask: 'Ai xuất bản? Có uy tín không?', shiny: 'Trang của một cửa hàng bán đèn ngủ.', plain: 'Kỷ yếu nghiên cứu của một trường THPT.' },
   { id: 'bias', name: 'Bias', vi: 'thiên kiến', ask: 'Người viết có lợi ích gì không?', shiny: 'Cuối bài có nút “Mua ngay”.', plain: 'Ghi rõ điểm yếu: chỉ hỏi học sinh một trường.' },
 ] as const;
 export type Credibility = (typeof credibility)[number]['id'];

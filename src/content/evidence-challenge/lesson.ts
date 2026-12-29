@@ -7,7 +7,7 @@ export const claim = {
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Bằng chứng nói được đến đâu?', video: 'Claim, Evidence, Reasoning', concepts: 'Tám ý cần nắm', 'case-study': 'Kem có gây cháy nắng không?',
+    intro: 'Bằng chứng nói được đến đâu?', concepts: 'Tám ý cần nắm', 'case-study': 'Kem có gây cháy nắng không?',
     simulation: 'Claim & Evidence Workspace', 'self-assessment': 'Tự chấm lập luận của bạn', reflection: 'Nhìn lại lập luận của bạn', save: 'Lưu lập luận',
   },
   lead: 'Một nhận định nghe có lý chưa chắc đã đúng. Bài này giúp bạn xem bằng chứng có thật sự ủng hộ nhận định đó không.',
@@ -23,17 +23,16 @@ export const lesson: LessonContent = {
     { term: 'Reasoning', vi: 'lập luận nối hai phần', text: 'Khảo sát hỏi đúng nhóm người và đúng hai điều mà claim nói tới, nên nó cho thấy một mối liên hệ.', tone: 'yellow' },
   ],
   first: { label: 'Ngủ lâu hơn có làm bạn học tốt hơn không?', hint: 'Viết điều bạn đang nghĩ và lý do. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Có, vì ngủ đủ thì tỉnh táo hơn.', tips: ['Bạn nghĩ vậy vì đã thấy điều gì?'] },
-  video: {
-    recorded: null,
-    transcript: [
-      'Chào bạn. Bạn đã có câu hỏi, và đã có nguồn. Giờ là lúc hỏi: những gì mình đọc được có đủ để kết luận không?',
+  opening: {
+    title: 'Claim, Evidence, Reasoning',
+    text: [
+      'Bạn đã có câu hỏi, và đã có nguồn. Giờ là lúc hỏi: những gì mình đọc được có đủ để kết luận không?',
       'Fact là điều kiểm tra được. Opinion là ý kiến riêng. Claim là điều bạn cho là đúng và phải dùng bằng chứng để bảo vệ.',
       'Một lập luận tốt có ba phần. Claim là nhận định bạn đưa ra. Evidence là bằng chứng bạn dùng để bảo vệ nhận định đó. Reasoning là phần giải thích vì sao bằng chứng ấy ủng hộ nhận định của bạn.',
       'Bằng chứng phải liên quan: đúng nhóm người, đúng điều đang bàn. Và phải đủ: một con số hay một câu chuyện thường là chưa đủ.',
       'Hãy cẩn thận với chỗ dễ nhầm nhất. Khi hai yếu tố thay đổi cùng nhau, ta nói chúng có tương quan (correlation). Khi yếu tố này làm yếu tố kia thay đổi, đó là quan hệ nhân quả (causation). Chỉ dựa vào tương quan thì chưa thể kết luận có quan hệ nhân quả.',
-      'Ở bước Simulation, bạn sẽ đặt bằng chứng lên cân, rồi viết lập luận của riêng mình.',
     ],
-    keyPoints: ['Claim cần bằng chứng, và bằng chứng cần lời giải thích.', 'Liên quan chưa chắc đã đủ.', 'Đi cùng nhau không có nghĩa là gây ra nhau.'],
+    points: ['Claim cần bằng chứng, và bằng chứng cần lời giải thích.', 'Liên quan chưa chắc đã đủ.', 'Đi cùng nhau không có nghĩa là gây ra nhau.'],
   },
   concepts: [
     { term: 'Fact, Opinion, Claim', vi: 'sự thật, ý kiến, nhận định', text: 'Fact kiểm tra được bằng bằng chứng đáng tin. Opinion là niềm tin hoặc đánh giá của một người. Claim là điều người nghiên cứu đưa ra và cố gắng bảo vệ bằng bằng chứng.', example: '“Mạng xã hội có hại” là opinion. “Dùng mạng xã hội quá nhiều đi cùng với giấc ngủ kém hơn” là claim.', note: 'Kiểm tra được, ý riêng, hay điều cần bảo vệ?' },

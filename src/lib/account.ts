@@ -160,7 +160,7 @@ const write = async (user: User, items: Items, doc: { updateTime: string } | nul
 
 const say = (user: User, change: Partial<AccountState>) => setAccountState({ is: 'saving', at: readLink()?.at ?? null, waiting: [], ...accountState(), email: user.email ?? '', ...change });
 
-/** While somebody types, reads in a window or watches a video, nothing may change under their hands. */
+/** While somebody types, or reads in a window, nothing may change under their hands. */
 const isBusy = () => Boolean(document.activeElement?.matches('textarea, iframe, input:not([type="radio"], [type="checkbox"], [type="file"])') || document.querySelector('dialog[open], [data-busy]'));
 
 function soon(wait: number) {

@@ -9,7 +9,7 @@ A free web app that teaches Vietnamese high school students to do research witho
 
 Around them: a notebook cover with three first questions that suggest a lesson, a list of research words (`/words/`), and a page to report a problem (`/report/`). Anybody can log in with Google to keep a copy of their work in an account. Nobody has to. `firebase/README.md` explains the database and what the team has to do for it.
 
-Not built yet: topic groups, posts and comments (they need somebody to look after them every day), filtering the library by research field, and the lessons' intro videos.
+Not built yet: topic groups, posts and comments (they need somebody to look after them every day), and filtering the library by research field.
 
 ## Run it
 
@@ -56,8 +56,6 @@ To run the browser journeys against the published site: `SITE=https://jpl-innova
 | The study the missions use, and the pages of its PDF | `src/content/paper.ts` |
 | Reports, answers and accounts: the database, its rules, who reads them | `firebase/README.md` |
 | Privacy, terms and credits | `src/content/legal.ts`. Change it before the site stores or sends anything more |
-
-When a lesson's intro video is recorded, put the file in `public/` and set `video.recorded` in that lesson's `lesson.ts` to its full web address, starting with `https://`.
 
 ## Good to know
 

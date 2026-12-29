@@ -128,7 +128,7 @@ test('The Knowledge Brief: three sources, one text, save', async ({ page }) => {
 for (const [slug, kind] of [['evidence-challenge', 'Evidence-based Argument'], ['citation-clinic', 'Citation & Ethics Record'], ['knowledge-brief', 'Knowledge Brief']] as const) {
   test(`${kind}: every step opens in turn, and nothing is saved while parts are missing`, async ({ page }) => {
     await page.goto(`/milestones/${slug}/`);
-    for (const step of ['video', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save']) {
+    for (const step of ['concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save']) {
       await next(page);
       await expect(page).toHaveURL(new RegExp(`step=${step}`));
       await expect(page.locator('h1')).toBeVisible();

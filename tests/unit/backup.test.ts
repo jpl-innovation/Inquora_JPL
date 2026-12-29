@@ -32,6 +32,12 @@ const change = (key: string, field: string, value: unknown) => {
   item.data[field] = value;
   box.set(key, JSON.stringify(item));
 };
+/** When this work was made every lesson had a video step, and lesson 2 had eight steps. It is written back with the steps of now, and loses nothing else. */
+const now = Object.fromEntries(Object.entries(old).map(([key, item]) => {
+  const { data } = item as { data: { read?: string[] } };
+  if (key.endsWith('lesson:source-detective')) return [key, { v: 1, data: { ...data, step: 'look-back', read: ['read'] } }];
+  return [key, data.read?.includes('video') ? { v: 1, data: { ...data, read: data.read.filter((step) => step !== 'video') } } : item];
+}));
 beforeEach(() => { box.clear(); room = Infinity; });
 
 test('old saved work of every kind still opens', () => {
@@ -50,7 +56,7 @@ test('a file opened in an empty browser brings everything back', () => {
   assert.equal(plan.unread, 0);
   assert.deepEqual(plan.kept, []);
   assert.deepEqual(loadBackup(plan), { ok: true });
-  assert.deepEqual(contents(), old);
+  assert.deepEqual(contents(), now);
 });
 
 test('opening the same file twice changes nothing', () => {

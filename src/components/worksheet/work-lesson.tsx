@@ -8,7 +8,6 @@ import { LessonShell, useLesson } from '@/components/lesson/lesson-shell';
 import { SaveBox } from '@/components/lesson/save-box';
 import { SelfCheck } from '@/components/lesson/self-check';
 import { useDraft, type DraftOf } from '@/components/lesson/use-draft';
-import { Video } from '@/components/lesson/video';
 import { MissionLink } from '@/components/mission/mission-link';
 import { SaveProblem } from '@/components/ui/save-problem';
 import type { LessonContent } from '@/content/lesson-type';
@@ -25,7 +24,7 @@ import { theoryOf, WorkConcepts, WorkIntro, WorkReflection } from './reading';
 type Tool = (props: DraftOf<WorkDraft>) => ReactNode;
 type Props = { slug: MilestoneSlug; kind: LessonWork; name: string; tone: Tone; content: LessonContent; Case: () => ReactNode; Tool: Tool };
 
-/** Lessons 3 to 5: the same eight steps, with a case study and a practice tool of their own. */
+/** Lessons 3 to 5: the same seven steps, with a case study and a practice tool of their own. */
 export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Props) {
   const work = works[kind];
   const { draft, update, replace, problem, retry } = useDraft(work, 'lesson');
@@ -39,8 +38,7 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Prop
     <>
       <LessonShell lesson={lesson} tone={tone} done={doneWorkSteps(kind, progress, draft)} theory={theoryOf(content)}>
         {step === 'intro' && <WorkIntro {...props} lesson={content} />}
-        {step === 'video' && <Video video={content.video} />}
-        {step === 'concepts' && <WorkConcepts concepts={content.concepts} />}
+        {step === 'concepts' && <WorkConcepts opening={content.opening} concepts={content.concepts} />}
         {step === 'case-study' && <Case />}
         {step === 'simulation' && <Tool {...props} />}
         {step === 'self-assessment' && (

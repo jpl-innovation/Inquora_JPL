@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { CRAAP, sourceList, sources } from '../../src/content/source-detective/sources.ts';
 import { aiSourcePrompt } from '../../src/lib/ai-prompt.ts';
-import { doneSourceSteps } from '../../src/lib/lesson.ts';
+import { doneSourceSteps, keptSteps } from '../../src/lib/lesson.ts';
 import { findSaved, profiles, save, sheets } from '../../src/lib/save.ts';
 import { better, readings, sheetGaps, sheetText, take } from '../../src/lib/sheet.ts';
 import * as storage from '../../src/lib/storage.ts';
@@ -53,7 +53,33 @@ test('the sheet asks for its parts in order, and the exercise for fewer', () => 
   assert.deepEqual(sheetGaps(storage.emptySources(), 'exercise'), ['picked']);
   assert.deepEqual(sheetGaps({ ...storage.emptySources(), picked: ['journal', 'news'] }, 'lesson'), ['ratings', 'chosen', 'why', 'doubt', 'tradeOff', 'scores', 'reflection']);
   assert.deepEqual(sheetGaps(finished(), 'lesson'), []);
-  assert.deepEqual(doneSourceSteps(storage.emptyLesson(), finished()), ['simulation', 'self-assessment', 'reflection']);
+});
+
+test('lesson 2 has three steps, and a student who was in the eight old ones goes on in the right one', () => {
+  assert.deepEqual(storage.stepsOf('source-detective'), ['read', 'practise', 'look-back']);
+  assert.equal(storage.stepsOf('question-builder').length, 7);
+  box.set('inquora:progress:lesson:question-builder', JSON.stringify({ v: 1, data: { step: 'video', read: ['intro', 'video'], seconds: 60, savedId: null, completedAt: null } }));
+  assert.deepEqual([storage.readLesson('question-builder').step, storage.readLesson('question-builder').read], ['concepts', ['intro']], 'the video is gone, and the reading comes next');
+  const at = (step: string, read: string[] = []) => {
+    box.set('inquora:progress:lesson:source-detective', JSON.stringify({ v: 1, data: { step, read, seconds: 60, savedId: 'old-sheet', completedAt: '2026-12-20T09:00:00.000Z' } }));
+    return storage.readLesson('source-detective');
+  };
+  for (const [then, now] of [['intro', 'read'], ['video', 'read'], ['concepts', 'read'], ['case-study', 'read'], ['simulation', 'practise'], ['self-assessment', 'look-back'], ['reflection', 'look-back'], ['save', 'look-back'], ['data', 'read']]) assert.equal(at(then!).step, now, then);
+  assert.deepEqual(at('concepts', ['intro', 'video']).read, []);
+  assert.deepEqual(at('save', ['intro', 'video', 'concepts', 'case-study']), { step: 'look-back', read: ['read'], seconds: 60, savedId: 'old-sheet', completedAt: '2026-12-20T09:00:00.000Z' });
+  assert.deepEqual(at('practise', ['read']).read, ['read']);
+  assert.deepEqual(keptSteps('source-detective', storage.readLesson('source-detective')), ['read', 'look-back']);
+  assert.deepEqual(doneSourceSteps(storage.emptyLesson()), []);
+});
+
+test('a table that was begun in the lesson and never saved goes on in the exercise', () => {
+  storage.writeSources('lesson', finished());
+  assert.deepEqual(storage.readSources('exercise').value, finished());
+  storage.writeLesson('source-detective', { ...storage.emptyLesson(), savedId: 'old-sheet' });
+  assert.deepEqual(storage.readSources('exercise').value, storage.emptySources(), 'a saved one is in My Research already');
+  storage.writeLesson('source-detective', storage.emptyLesson());
+  storage.writeSources('exercise', storage.emptySources());
+  assert.deepEqual(storage.readSources('exercise').value, storage.emptySources(), 'started again on purpose');
 });
 
 test('a sheet comes back as it was saved, and an edit carries over to the lesson', () => {

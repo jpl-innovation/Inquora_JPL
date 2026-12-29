@@ -1,10 +1,11 @@
+import { readdirSync } from 'node:fs';
 import type { NextConfig } from 'next';
 
 // scripts/build.mjs builds the site once for each language. `next dev` shows Vietnamese, or English with SITE_LANGUAGE=en.
 const folder = process.env.BASE_PATH ?? ''; // GitHub Pages serves the site from a folder named after the repo
 const english = process.env.SITE_LANGUAGE === 'en';
-const missions = ['question-mission', 'paper-detective', 'evidence-mission', 'citation-mission', 'brief-mission', 'report-explorer', 'question-lab', 'literature-studio', 'method-designer', 'data-lab', 'poster-explorer', 'findings-selector', 'chart-studio'];
-const lessons = [...missions.map((id) => `missions/${id}`), 'paper', 'legal', 'milestones', 'simulations', 'question-builder/case-study', 'question-builder/lesson', 'question-builder/topics', 'question-builder/vague-words', 'source-detective/lesson', 'source-detective/sources', 'evidence-challenge/lesson', 'citation-clinic/lesson', 'knowledge-brief/lesson', 'stage-two/guide', 'stage-two/rubric', 'stage-two/sample'];
+/** Every content file that has an English one beside it. */
+const lessons = readdirSync(`${import.meta.dirname}/src/content`, { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.en.ts')).map((name) => name.slice(0, -6).replaceAll('\\', '/'));
 
 const nextConfig: NextConfig = {
   output: 'export', // plain files, so any free host can serve them

@@ -1,39 +1,86 @@
-import { book, expect, finish, finishSheet, line, LESSON, next, rate, SOURCES, test, weigh } from './helpers.ts';
+import type { Page } from '@playwright/test';
+import { book, expect, finish, finishSheet, line, LESSON, next, PRACTISED, rate, seed, SOURCES, TABLE, test, weigh } from './helpers.ts';
 
 const TITLE = 'Dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ của học sinh THPT';
+const REPLY = PRACTISED.texts.reply;
+const lesson = (page: Page) => page.getByRole('region', { name: 'The Source Detective' });
+const filled = (page: Page) => page.locator('main .btn:not(.btn-quiet)').filter({ hasNotText: 'Lý thuyết' }); // the book in the corner is always there
 
-test('a new student goes from Home to a saved sheet, then edits and deletes it', async ({ page }) => {
+test('a new student reads, practises, looks back and saves one piece of work', async ({ page }) => {
   await page.goto('/home/');
-  await page.getByRole('region', { name: 'The Source Detective' }).getByRole('link', { name: 'Bắt đầu' }).click();
+  await expect(lesson(page)).toContainText(/(?<!\/)3 bước/);
+  await lesson(page).getByRole('link', { name: 'Bắt đầu' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Nguồn nào đáng tin?' })).toBeVisible();
   await page.getByLabel('Cần tìm thông tin, bạn vào đâu đầu tiên?').fill('Gõ lên Google');
-  await next(page);
-  await next(page);
-  await expect(page.getByRole('heading', { name: 'Institutional Sources' })).toBeVisible();
-  await next(page);
-  for (const part of ['Author', 'Evidence', 'Publication', 'Bias']) await page.getByRole('checkbox', { name: part }).check();
-  await expect(page.getByText(/Luôn tìm bằng chứng/)).toBeVisible();
+  for (const part of ['Ba nhóm nguồn tài liệu', 'Điều gì làm một nguồn đáng tin?', 'CRAAP Test: năm câu hỏi cho mọi nguồn', 'So sánh hai nguồn', 'Tóm tắt']) await expect(page.getByRole('heading', { level: 2, name: part, exact: true })).toBeVisible();
+  await expect(page.locator('main .note')).toHaveCount(16);
   await next(page);
 
-  await weigh(page);
-  await page.getByRole('button', { name: 'Xem INQUORA đọc thế nào' }).click();
-  await expect(page.getByText('Bạn và INQUORA chấm giống nhau ở 9/10 chỗ')).toBeVisible();
-  await expect(page.getByText('Với câu hỏi này, INQUORA chọn Nguồn A làm bằng chứng chính.')).toBeVisible();
-  await next(page);
-  await expect(page.getByText('Bài hỏi 412 học sinh và in cả phiếu hỏi.', { exact: true })).toBeVisible();
-  for (const group of ['Source Inspection', 'Use of Evidence', 'Justified Choice']) await page.getByRole('group', { name: group }).getByRole('radio').nth(2).check();
-  await next(page);
+  // one practice, and one button that stands out
+  await expect(filled(page)).toHaveText(['Vào Simulation']);
+  await filled(page).click();
+  await expect(page).toHaveURL(/\/simulation\/paper-detective\//);
+  await expect(page.locator('.stages, main h1').first()).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('inquora:draft:paper-detective:exercise')!).data.texts.first)).toBe('Gõ lên Google');
+  await seed(page, { 'draft:paper-detective:exercise': { ...PRACTISED, texts: { ...PRACTISED.texts, first: 'Gõ lên Google' } } });
+  await page.goto('/simulation/paper-detective/?stage=end');
+  await expect(page.getByRole('button', { name: 'Lưu vào My Research' })).toHaveCount(0); // the lesson keeps it
+  await expect(filled(page)).toHaveText(['Nhìn lại bài học']);
+  await filled(page).click();
+
+  // from memory first
+  await expect(page.getByRole('heading', { level: 1, name: 'Bạn nhớ được bao nhiêu?' })).toBeVisible();
+  const answer = page.getByText('Tác giả, bằng chứng, đơn vị xuất bản và thiên kiến.');
+  await expect(answer).toBeHidden();
+  await page.getByText('Xem đáp án').nth(1).click();
+  await expect(answer).toBeVisible();
   await expect(page.getByText('Gõ lên Google')).toBeVisible();
   await page.getByLabel('Lần tới tìm tài liệu, bạn sẽ kiểm tra điều gì trước?').fill('Ai viết.');
-  await next(page);
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
+  await page.getByRole('link', { name: 'Xem Research Paper Detective' }).click();
+  for (const text of [REPLY, 'Gõ lên Google', 'Ai viết.']) await expect(page.getByRole('article')).toContainText(text);
+  await page.goto('/home/');
+  await expect(lesson(page)).toContainText('Bạn đã hoàn thành Milestone này.');
+  await page.goto('/my-research/');
+  await expect(page.getByText('Bạn đã có 1/5.')).toBeVisible();
+  await page.goto(`${SOURCES}?step=practise`);
+  await expect(page.getByText(REPLY)).toBeVisible();
+});
 
-  // open
+test('"read this part again" opens the reading at that part', async ({ page }) => {
+  await page.goto(`${SOURCES}?step=look-back`);
+  await page.getByText('Xem đáp án').nth(2).click();
+  await page.getByRole('button', { name: /^Đọc lại phần này/ }).click();
+  await expect(page).toHaveURL(/step=read/);
+  await expect(page.locator('#part-craap')).toBeFocused();
+  await expect(page.locator('#part-craap')).toBeInViewport();
+});
+
+test('work from before the lesson had three steps is all still there', async ({ page }) => {
+  const at = '2026-12-20T09:00:00.000Z';
+  const old = { step: 'reflection', read: ['intro', 'video', 'concepts', 'case-study'], seconds: 900, savedId: null, completedAt: null };
+  await seed(page, {
+    'progress:lesson:source-detective': old,
+    'draft:sources:lesson': { firstStop: '', picked: ['journal', 'website'], ratings: {}, chosen: null, why: 'Có phiếu hỏi.', doubt: '', tradeOff: '', scores: {}, reflection: '', helpUsed: '' },
+    'draft:paper-detective:exercise': PRACTISED,
+    'progress:exercise:paper-detective': { savedId: 'mine', finishedAt: at },
+    'saved:mine': { ...PRACTISED, kind: 'paper-detective', id: 'mine', createdAt: at, updatedAt: at, madeIn: 'exercise' },
+  });
+  await page.goto(SOURCES);
+  await expect(page.getByRole('heading', { level: 1, name: 'Bạn nhớ được bao nhiêu?' })).toBeVisible(); // where the old step has gone
+  await expect(page.getByText('Đã lưu Research Paper Detective.')).toBeVisible();
+  await page.goto('/home/');
+  await expect(lesson(page)).toContainText('Bạn đã hoàn thành Milestone này.');
+  await page.goto(TABLE); // the table that was begun in the lesson
+  await expect(page.getByText('5 nguồn. Đã chọn 2/2.')).toBeVisible();
+  await expect(page.locator('[id="why"]')).toHaveValue('Có phiếu hỏi.');
+});
+
+test('a sheet of two sources is saved, edited and deleted', async ({ page }) => {
+  await finishSheet(page);
   await page.getByRole('link', { name: 'Xem Source Evaluation Sheet' }).click();
   const sheet = page.getByRole('article');
-  for (const text of [TITLE, 'Con số 90% không ghi lấy từ đâu.', 'Justified Choice: 3/4', 'nguồn giả định', 'Gõ lên Google']) await expect(sheet).toContainText(text);
-
-  // edit the same record
+  for (const text of [TITLE, 'Con số 90% không ghi lấy từ đâu.', 'nguồn giả định']) await expect(sheet).toContainText(text);
   await page.getByRole('button', { name: 'Sửa', exact: true }).click();
   await rate(page, 'website', 'accuracy', 1);
   await page.getByLabel('Nguồn bạn chọn còn thiếu gì?').fill('Học sinh tự khai nên có thể nhớ sai.');
@@ -42,12 +89,8 @@ test('a new student goes from Home to a saved sheet, then edits and deletes it',
   await page.reload();
   await expect(sheet).toContainText('Học sinh tự khai nên có thể nhớ sai.');
   await expect(sheet.getByRole('listitem').filter({ hasText: 'Accuracy' }).first()).toContainText('1/4 Yếu');
-  await page.goto(`${SOURCES}?step=simulation`);
+  await page.goto(TABLE);
   await expect(page.getByLabel('Nguồn bạn chọn còn thiếu gì?')).toHaveValue('Học sinh tự khai nên có thể nhớ sai.');
-  await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Source Detective' })).toContainText('Bạn đã hoàn thành Milestone này.');
-
-  // delete
   await page.goto('/my-research/');
   await page.getByRole('link', { name: TITLE }).click();
   await page.getByRole('button', { name: 'Xóa', exact: true }).click();
@@ -58,7 +101,7 @@ test('a new student goes from Home to a saved sheet, then edits and deletes it',
 });
 
 test('the list narrows by type and year, and only two sources can be taken', async ({ page }) => {
-  await page.goto(`${SOURCES}?step=simulation`);
+  await page.goto(TABLE);
   const cards = page.getByRole('group', { name: 'Chọn hai nguồn bạn muốn so sánh.' }).getByRole('checkbox');
   await expect(cards).toHaveCount(5);
   await page.getByLabel('Loại nguồn').selectOption('institutional');
@@ -76,7 +119,7 @@ test('the list narrows by type and year, and only two sources can be taken', asy
 });
 
 test('only the line that answers the question can be rated, and any letter can be asked first', async ({ page }) => {
-  await page.goto(`${SOURCES}?step=simulation`);
+  await page.goto(TABLE);
   await page.getByRole('checkbox', { name: /Sách chuyên ngành/ }).check();
   await page.getByRole('checkbox', { name: /Bài báo điện tử/ }).check();
   const book = page.getByRole('region', { name: 'Nguồn A' });
@@ -94,12 +137,12 @@ test('only the line that answers the question can be rated, and any letter can b
 });
 
 test('INQUORA’s reading waits for the student’s own, and changes when a line is rated again', async ({ page }) => {
-  await page.goto(`${SOURCES}?step=simulation`);
+  await page.goto(TABLE);
   await weigh(page);
   await page.getByLabel('Vì sao bạn chọn nguồn này?').fill('');
   const see = page.getByRole('button', { name: 'Xem INQUORA đọc thế nào' });
   await see.click();
-  await page.getByRole('button', { name: 'Viết vì sao bạn chọn nguồn đó' }).click();
+  await page.getByRole('button', { name: 'Viết vì sao bạn chọn nguồn đó' }).first().click(); // the save box below lists it too
   await expect(page.getByLabel('Vì sao bạn chọn nguồn này?')).toBeFocused();
   await page.keyboard.type('Có phiếu hỏi.');
   await see.click();
@@ -112,7 +155,7 @@ test('INQUORA’s reading waits for the student’s own, and changes when a line
 });
 
 test('two sources can be found, rated and compared with the keyboard alone', async ({ page }) => {
-  await page.goto(`${SOURCES}?step=simulation`);
+  await page.goto(TABLE);
   await page.getByRole('checkbox', { name: /Bài báo khoa học/ }).focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('Tab');
@@ -141,7 +184,7 @@ test('the exercise works on its own, and "two other sources" starts empty', asyn
   await expect(page.getByRole('region', { name: 'Interactive Evaluation Table' })).toContainText('Bạn đã làm xong bài này.');
   await expect(page.getByRole('region', { name: 'Topic Narrowing Tree' })).not.toContainText('Bạn đã làm xong bài này.');
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Source Detective' })).toContainText(/(?<!\/)8 bước/);
+  await expect(page.getByRole('region', { name: 'The Source Detective' })).toContainText(/(?<!\/)3 bước/);
 });
 
 test('both lessons keep their own work, side by side in My Research', async ({ page }) => {
@@ -159,9 +202,8 @@ test('both lessons keep their own work, side by side in My Research', async ({ p
 
 test('the AI guide copies both sources, the ratings and the reasons', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto(`${SOURCES}?step=simulation`);
+  await page.goto(TABLE);
   await weigh(page);
-  await next(page);
   await page.getByRole('button', { name: 'Chép đoạn này' }).click();
   await expect(page.getByText('Đã chép. Giờ bạn dán vào công cụ AI mình chọn.')).toBeVisible();
   const text = await page.evaluate(() => navigator.clipboard.readText());

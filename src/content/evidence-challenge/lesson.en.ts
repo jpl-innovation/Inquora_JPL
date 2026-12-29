@@ -7,7 +7,7 @@ export type { EvidenceItem } from './lesson.ts';
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'How far can evidence go?', video: 'Claim, Evidence, Reasoning', concepts: 'Eight ideas to know', 'case-study': 'Does ice cream cause sunburn?',
+    intro: 'How far can evidence go?', concepts: 'Eight ideas to know', 'case-study': 'Does ice cream cause sunburn?',
     simulation: 'Claim & Evidence Workspace', 'self-assessment': 'Score your own argument', reflection: 'Look back at your argument', save: 'Save your argument',
   },
   lead: 'A claim that sounds good is not always true. This lesson helps you see whether the evidence really supports it.',
@@ -23,17 +23,16 @@ export const lesson: LessonContent = {
     { term: 'Reasoning', vi: 'how the two connect', text: 'The survey asked the right group about the two things in the claim, so it shows a link.', tone: 'yellow' },
   ],
   first: { label: 'Does sleeping longer make you do better at school?', hint: 'Write what you think now and why. You will read it again at the end. You can skip this.', placeholder: 'For example: Yes, because enough sleep keeps me alert.', tips: ['What have you seen that makes you think so?'] },
-  video: {
-    recorded: null,
-    transcript: [
-      'Hello. You have a question, and you have sources. Now it is time to ask: is what I read enough to reach a conclusion?',
+  opening: {
+    title: 'Claim, Evidence, Reasoning',
+    text: [
+      'You have a question, and you have sources. Now it is time to ask: is what I read enough to reach a conclusion?',
       'A fact is something you can check. An opinion is a personal view. A claim is something you say is true and must defend with evidence.',
       'A good argument has three parts. Claim: what you want to say. Evidence: what supports it. Reasoning: why that evidence supports the claim.',
       'Evidence must be relevant: the right group of people and the right topic. And it must be enough: one number or one story is often not enough.',
       'Be careful with the easiest mistake. Two things that go together are called correlation. One thing making another happen is called causation. Correlation does not mean causation.',
-      'In the Simulation step, you will weigh the evidence and then write your own argument.',
     ],
-    keyPoints: ['A claim needs evidence, and evidence needs an explanation.', 'Even relevant evidence may not be enough.', 'Going together does not mean one causes the other.'],
+    points: ['A claim needs evidence, and evidence needs an explanation.', 'Even relevant evidence may not be enough.', 'Going together does not mean one causes the other.'],
   },
   concepts: [
     { term: 'Fact, Opinion, Claim', vi: 'three kinds of statement', text: 'A fact can be checked with reliable evidence. An opinion is a person’s belief or judgement. A claim is something a researcher puts forward and tries to defend with evidence.', example: '“Social media is harmful” is an opinion. “Using social media too much goes together with poorer sleep” is a claim.', note: 'Can you check it, is it a view, or must it be defended?' },

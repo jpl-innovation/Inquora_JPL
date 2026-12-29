@@ -1,4 +1,5 @@
-import { spoken, type LessonContent } from '@/content/lesson-type';
+import { opened, type LessonContent } from '@/content/lesson-type';
+import { LeadIn } from '@/components/lesson/lead-in';
 import type { DraftOf } from '@/components/lesson/use-draft';
 import { Readable } from '@/components/ui/readable';
 import { TextArea } from '@/components/ui/text-area';
@@ -53,11 +54,12 @@ export function WorkIntro({ lesson, ...props }: DraftOf<WorkDraft> & { lesson: L
   );
 }
 
-/** Each idea once: the term, what it means, and the one thing to remember. */
-export function WorkConcepts({ concepts }: Pick<LessonContent, 'concepts'>) {
+/** The explanation, then each idea once: the term, what it means, and the one thing to remember. */
+export function WorkConcepts({ opening, concepts }: Pick<LessonContent, 'opening' | 'concepts'>) {
   const c = t.workConcepts;
   return (
     <>
+      <LeadIn {...opening} />
       <p className="max-w-[66ch]">{c.lead}</p>
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
         {concepts.map(({ term, vi, example, note }) => (
@@ -90,10 +92,10 @@ export function WorkConcepts({ concepts }: Pick<LessonContent, 'concepts'>) {
   );
 }
 
-export const theoryOf = ({ video, concepts, words }: LessonContent): Theory => ({
-  texts: { ...spoken(video), ...Object.fromEntries(concepts.flatMap(({ term, text, example = '' }) => [[`${term}:text`, text], [`${term}:example`, example]])) },
+export const theoryOf = ({ opening, concepts, words }: LessonContent): Theory => ({
+  texts: { ...opened(opening), ...Object.fromEntries(concepts.flatMap(({ term, text, example = '' }) => [[`${term}:text`, text], [`${term}:example`, example]])) },
   words,
-  body: <WorkConcepts concepts={concepts} />,
+  body: <WorkConcepts opening={opening} concepts={concepts} />,
 });
 
 /** What the student thought before, beside what they made, then what changes next time. */

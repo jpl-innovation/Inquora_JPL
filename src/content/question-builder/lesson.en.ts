@@ -15,18 +15,17 @@ export const goals = [
   'write your own research question that you can answer',
 ];
 
-export const video = {
-  recorded: null as string | null, // the address of the video once it exists
-  transcript: [
-    'Hi. In this lesson, you will turn something you are curious about into a research question.',
+/** The explanation that opens the reading, before the ideas one by one. */
+export const opening = {
+  text: [
+    'In this lesson, you will turn something you are curious about into a research question.',
     'Let’s start with two words: social media. That is a very broad topic. You could read for a long time and still not know what you are looking for.',
     'Now, say you see some classmates scrolling on their phones late at night, and they look very tired the next morning. You wonder if the two things are linked. That is a research problem: something that is not clear yet and is worth finding out.',
     'Last comes the research question, a question you can answer with data. For example: How is social media use before bedtime related to sleep quality among high school students? It asks how using social media before bed is linked to how well students sleep.',
     'To go from a topic to a question, you narrow three things. Population is the people you study. Context is the place, time or situation. Specific issue is the exact thing you look at.',
     'Notice the words “related to”. They ask about a link. A survey can show that two things go together, but it cannot prove that one causes the other.',
-    'In the Simulation, you will narrow your topic. Feedback from fictional classmates will help you spot what is still unclear.',
   ],
-  keyPoints: [
+  points: [
     'A research topic is broad. A research problem is something you still need to understand. A research question is something you can answer with data.',
     'Narrow three things: population, context and specific issue.',
     '“Related to” is not the same as “causes”.',

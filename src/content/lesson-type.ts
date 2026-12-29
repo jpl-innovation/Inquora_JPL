@@ -8,7 +8,7 @@ export type LessonContent = {
   goals: string[];
   parts: { term: string; vi: string; text: string; tone: Tone | 'mint' }[]; // the whole idea, on the first screen
   first: { label: string; hint: string; placeholder: string; tips?: string[] }; // what the student thinks before the lesson
-  video: { recorded: string | null; transcript: string[]; keyPoints: string[] };
+  opening: Opening & { title: string };
   concepts: { term: string; vi: string; text: string; example?: string; note: string }[];
   words: Word[]; // hard words of the practice that are not ideas of the lesson themselves
   rubric: Rubric<string>;
@@ -21,5 +21,8 @@ export type Word = { term: string; vi: string; meaning: string };
 export type Item = { id: string; text: string; answer: string; why: string };
 export type Kind = { id: string; name: string; vi: string; meaning: string };
 
-/** What is said in a video, each part under its own name. */
-export const spoken = (video: { transcript: string[] }) => Object.fromEntries(video.transcript.map((line, i) => [`video:${i}`, line]));
+/** The explanation that opens the reading, before the ideas one by one. */
+export type Opening = { text: string[]; points: string[] };
+/** Each paragraph under its own name. The name is an old one: sentences that students highlighted are kept under it. */
+export const nameOf = (i: number) => `video:${i}`;
+export const opened = ({ text }: Opening) => Object.fromEntries(text.map((line, i) => [nameOf(i), line]));

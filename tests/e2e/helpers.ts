@@ -104,15 +104,11 @@ export async function weigh(page: Page) {
   await page.getByLabel('Vì sao bạn không chọn nguồn kia?').fill('Con số 90% không ghi lấy từ đâu.');
   await page.getByLabel('Nguồn bạn chọn còn thiếu gì?').fill('Chỉ hỏi ở một thành phố.');
 }
-/** The Source Detective from the simulation step to "saved". */
+export const TABLE = '/simulation/evaluation-table/';
+/** The table of two sources, from empty to "saved". */
 export async function finishSheet(page: Page) {
-  await page.goto(`${SOURCES}?step=simulation`);
+  await page.goto(TABLE);
   await weigh(page);
-  await next(page);
-  for (const group of ['Source Inspection', 'Use of Evidence', 'Justified Choice']) await page.getByRole('group', { name: group }).getByRole('radio').nth(2).check();
-  await next(page);
-  await page.getByLabel('Lần tới tìm tài liệu, bạn sẽ kiểm tra điều gì trước?').fill('Ai viết, và con số lấy từ đâu.');
-  await next(page);
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu Source Evaluation Sheet.')).toBeVisible();
 }
@@ -137,6 +133,11 @@ export async function seed(page: Page, data: Record<string, unknown>) {
     for (const [key, value] of Object.entries(all)) localStorage.setItem(`inquora:${key}`, JSON.stringify({ v: 1, data: value }));
   }, data);
 }
+/** Research Paper Detective with nothing left to do. The mission itself is played in missions.spec.ts. */
+export const PRACTISED = {
+  texts: { reply: 'Nghiên cứu này chỉ cho thấy hai điều đi cùng nhau.' }, list: [], scores: {}, reflection: '', helpUsed: '',
+  picks: { '@stage': 'end', about: 'sleep', 'chk:about': 'sleep', '1st:about': 'income', missing: 'chosen', 'chk:missing': 'chosen', '1st:missing': 'chosen', supported: 'no', 'chk:supported': 'no', '1st:supported': 'no', verdict: 'proves', 'chk:verdict': 'proves', '1st:verdict': 'proves', 'chk:reply': 'x' },
+};
 export const KINDS = Object.keys(finished) as LessonWork[];
 /** Every new kind of work: finished in its lesson, in its exercise, and saved. */
 export const everything: Record<string, unknown> = {

@@ -3,14 +3,15 @@
 import { useState } from 'react';
 import { AskTheClass } from '@/components/question-builder/ask-the-class';
 import { caseQuestion, type CaseParts } from '#content/question-builder/case-study';
-import { concepts, example, goals, narrowing, video, words } from '#content/question-builder/lesson';
+import { concepts, example, goals, narrowing, opening, words } from '#content/question-builder/lesson';
 import { Readable } from '@/components/ui/readable';
 import type { Theory } from '@/components/ui/theory-book';
 import { useTips } from '@/components/ui/tips';
 import { t } from '#words';
-import { spoken } from '@/content/lesson-type';
+import { opened } from '@/content/lesson-type';
 import { readyCount } from '@/lib/class';
 import { plain } from '@/lib/question';
+import { LeadIn } from './lead-in';
 import type { DraftProps } from '../question-builder/question-builder';
 
 export function Intro({ draft, update }: DraftProps) {
@@ -56,6 +57,7 @@ export function Concepts() {
   const steps = ['tone-mint voice-0 text-6xl', 'tone-sky voice-1 text-3xl', 'tone-yellow voice-3 text-[clamp(2rem,1.4rem+2.4vw,3.25rem)]'];
   return (
     <>
+      <LeadIn {...opening} title={t.leadIn.title} />
       <p className="max-w-[66ch]">{c.lead}</p>
       <ol className="mt-6 grid gap-3">
         {concepts.map((x, i) => (
@@ -106,7 +108,7 @@ export function Concepts() {
 }
 
 export const theory: Theory = {
-  texts: { ...spoken(video), ...Object.fromEntries(concepts.flatMap((x) => [[`${x.term}:meaning`, x.meaning], [`${x.term}:more`, x.more]])) },
+  texts: { ...opened(opening), ...Object.fromEntries(concepts.flatMap((x) => [[`${x.term}:meaning`, x.meaning], [`${x.term}:more`, x.more]])) },
   words,
   body: <Concepts />,
 };

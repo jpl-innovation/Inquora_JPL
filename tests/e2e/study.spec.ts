@@ -38,11 +38,11 @@ test('every main answer box has tips', async ({ page }) => {
   await seed(page, everything);
   const path = (slug: string, step: string) => `/milestones/${slug}/?step=${step}`;
   const pages = [
-    `${LESSON}?step=intro`, `${LESSON}?step=simulation`, `${SOURCES}?step=intro`, `${EVIDENCE}?step=intro`, `${EVIDENCE}?step=simulation`, path('citation-clinic', 'intro'),
+    `${LESSON}?step=intro`, `${LESSON}?step=simulation`, `${SOURCES}?step=read`, `${SOURCES}?step=look-back`, `${EVIDENCE}?step=intro`, `${EVIDENCE}?step=simulation`, path('citation-clinic', 'intro'),
     path('citation-clinic', 'simulation'), path('knowledge-brief', 'intro'), path('knowledge-brief', 'simulation'), path('research-report', 'ask'), path('research-report', 'method'), path('research-poster', 'findings'), path('research-poster', 'present'),
   ];
   // Boxes for facts, not for thinking: their hint says what goes in.
-  const facts = /^(ref:authors|say:own)$/;
+  const facts = /^(ref:authors|say:own|helpUsed)$/;
   for (const url of pages) {
     await page.goto(url);
     await expect(page.locator('main textarea').first()).toBeVisible();

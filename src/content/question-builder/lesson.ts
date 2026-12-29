@@ -14,18 +14,17 @@ export const goals = [
   'tự viết một Research Question mà bạn có thể trả lời',
 ];
 
-export const video = {
-  recorded: null as string | null, // the address of the video once it exists
-  transcript: [
-    'Chào bạn. Trong bài này, bạn sẽ bắt đầu từ điều bạn tò mò và đặt một Research Question (câu hỏi nghiên cứu).',
+/** The explanation that opens the reading, before the ideas one by one. */
+export const opening = {
+  text: [
+    'Trong bài này, bạn sẽ bắt đầu từ điều bạn tò mò và đặt một Research Question (câu hỏi nghiên cứu).',
     'Hãy bắt đầu với hai chữ: social media, tức là mạng xã hội. Đó là một topic, một chủ đề. Nó rất rộng. Bạn có thể đọc rất lâu mà vẫn chưa biết mình đang tìm gì.',
     'Bây giờ, giả sử bạn thấy vài bạn trong lớp hay lướt điện thoại đến khuya, rồi sáng hôm sau trông rất mệt. Bạn tự hỏi hai việc đó có liên quan không. Đó là research problem: một điều chưa rõ và đáng tìm hiểu.',
     'Cuối cùng là Research Question, câu hỏi bạn có thể trả lời bằng dữ liệu. Ví dụ: How is social media use before bedtime related to sleep quality among high school students? Nghĩa là: việc dùng mạng xã hội trước khi ngủ liên quan thế nào đến chất lượng giấc ngủ của học sinh THPT?',
     'Để đi từ chủ đề đến câu hỏi, bạn cần xác định rõ ba yếu tố. Population là nhóm người bạn muốn tìm hiểu. Context là nơi chốn, thời điểm hoặc hoàn cảnh nghiên cứu. Specific issue là vấn đề cụ thể bạn xem xét.',
     'Một lưu ý nhỏ. Câu hỏi này dùng chữ related to, nghĩa là có liên quan. Một khảo sát có thể cho thấy hai điều đi cùng nhau, nhưng chưa chứng minh được điều này gây ra điều kia.',
-    'Ở bước Simulation, bạn sẽ tự thu hẹp chủ đề của mình. Một lớp học giả định sẽ cho bạn biết chỗ nào còn mơ hồ.',
   ],
-  keyPoints: [
+  points: [
     'Chủ đề còn rộng. Vấn đề nghiên cứu là điều chưa rõ. Research Question là câu hỏi bạn có thể trả lời bằng dữ liệu.',
     'Thu hẹp theo ba yếu tố: population, context và specific issue.',
     '“Có liên quan” khác với “gây ra”.',

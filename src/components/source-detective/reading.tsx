@@ -1,181 +1,160 @@
-'use client';
-
-import { useState } from 'react';
+import { Cornell, type Cue } from '@/components/lesson/cornell';
 import type { DraftOf } from '@/components/lesson/use-draft';
-import { Readable } from '@/components/ui/readable';
-import { StillAsking } from '@/components/ui/still-asking';
 import type { Theory } from '@/components/ui/theory-book';
 import { useTips } from '@/components/ui/tips';
-import { spoken } from '@/content/lesson-type';
-import { credibility, goals, sourceTypes, video, words, type Credibility } from '#content/source-detective/lesson';
-import { CRAAP, craap } from '#content/source-detective/sources';
+import { write } from '@/components/worksheet/reading';
+import { credibility, goals, words } from '#content/source-detective/lesson';
+import { example, how, lead, sections, summary, type Note } from '#content/source-detective/reading';
+import { craap } from '#content/source-detective/sources';
 import { t } from '#words';
-import type { SourceDraft } from '@/lib/types';
+import type { WorkDraft } from '@/lib/types';
 
-/** The five letters, large, each with the question it asks. */
-function Letters({ asks }: { asks?: boolean }) {
-  return (
-    <ul className={`letters ${asks ? 'with-asks' : ''}`}>
-      {CRAAP.map((c) => (
-        <li key={c}>
-          <span aria-hidden="true" className="big">
-            {c[0]!.toUpperCase()}
-          </span>
-          <div>
-            <h3 lang="en" className="voice-3 text-2xl leading-none">
-              {craap[c].name}
-            </h3>
-            <p className="mt-1 text-base">{craap[c].vi}</p>
-            {asks && (
-              <p className="mt-2 font-semibold">
-                <Readable at={`craap:${c}`} />
-              </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function SourceIntro({ draft, update }: DraftOf<SourceDraft>) {
-  const i = t.sourceIntro;
-  const help = useTips('first-stop', i.firstTips, true);
-  return (
-    <>
-      <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div>
-          <p className="text-xl">{i.credibility}</p>
-          <h2 className="mt-8 text-2xl">{i.lead}</h2>
-          <ul className="mt-2 list-disc pl-5 marker:text-ink">
-            {goals.map((goal) => (
-              <li key={goal}>{goal}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="panel cut tone-sky self-start">
-          <label htmlFor="first-stop" className="block voice-3 font-head text-3xl leading-tight">
-            {i.firstLabel}
-          </label>
-          <p id="first-stop-hint" className="mt-2 text-base">
-            {i.firstHint}
-          </p>
-          <textarea id="first-stop" {...help.box} className="field mt-3" rows={3} maxLength={300} placeholder={i.firstPlaceholder} value={draft.firstStop} onChange={(e) => update({ firstStop: e.target.value })} />
-          {help.tips}
-        </div>
-      </div>
-      <h2 className="section-title mt-14">{i.craap}</h2>
-      <p className="mt-3 mb-6">{i.craapText}</p>
-      <Letters />
-    </>
-  );
-}
-
-export function SourceConcepts() {
-  const c = t.sourceConcepts;
-  return (
-    <>
-      <h2 className="section-title">{c.types}</h2>
-      <p className="mt-3 max-w-[66ch]">
-        <Readable at="types" />
-      </p>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {sourceTypes.map(({ term, vi, items, tone }) => (
-          <li key={term} className={`panel cut tone-${tone}`}>
-            <h3 lang="en" className="voice-3 text-3xl leading-none">
-              {term}
-            </h3>
-            <p className="mt-2">{vi}</p>
-            <ul className="mt-4 list-disc pl-5">
-              {items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="mt-4">
-              <span className="block font-semibold">{c.use}</span>
-              <Readable at={`type:${term}`} />
-            </p>
-          </li>
-        ))}
-      </ul>
-      <h2 lang="en" className="section-title mt-14">
-        {c.craap}
-      </h2>
-      <p className="mt-3 mb-6 max-w-[66ch]">
-        <Readable at="craap" />
-      </p>
-      <Letters asks />
-      <details className="mt-4">
-        <summary className="link">{c.old}</summary>
-        <p className="max-w-[66ch]">
-          <Readable at="old" />
-        </p>
-      </details>
-    </>
-  );
-}
-
-const c = t.sourceConcepts;
-export const theory: Theory = {
-  texts: {
-    ...spoken(video), types: c.typesNote, craap: c.craapNote, old: c.oldText,
-    ...Object.fromEntries([...sourceTypes.map(({ term, use }) => [`type:${term}`, use]), ...CRAAP.map((id) => [`craap:${id}`, craap[id].ask])]),
-  },
-  words,
-  body: <SourceConcepts />,
+const cue = (note: Note): Cue => {
+  if (!('craap' in note)) return note;
+  const { ask, name, vi } = craap[note.id];
+  return { id: note.id, text: note.text, ask, term: name, vi: vi.toLowerCase(), letter: name[0]! };
 };
 
-/** A handsome page and a plain one. Each check opens the same line on both. */
-export function SourceCase() {
-  const c = t.sourceCase;
-  const [seen, setSeen] = useState<Partial<Record<Credibility, boolean>>>({});
-  const all = credibility.every(({ id }) => seen[id]);
+/** What the lesson is for, and one question to come back to at the end. */
+function Opening(props: DraftOf<WorkDraft>) {
+  const i = t.sourceIntro;
+  const help = useTips('first', i.firstTips, true);
   return (
-    <>
-      <p className="max-w-[66ch]">{c.lead}</p>
-      <fieldset className="mt-6">
-        <legend className="font-semibold">{c.group}</legend>
-        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {credibility.map(({ id, name, vi, ask }) => (
-            <label key={id} className="tile max-sm:flex-col max-sm:gap-2">
-              <input type="checkbox" checked={seen[id] ?? false} onChange={(e) => setSeen({ ...seen, [id]: e.target.checked })} />
-              <span>
-                <span lang="en" className="voice-3 block font-head text-xl leading-tight">
-                  {name}
-                </span>
-                <span className="block text-base text-soft">{vi}</span>
-                <span className="mt-1 block text-base">{ask}</span>
-              </span>
-            </label>
+    <div className="mb-14 grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="max-w-[66ch]">
+        <p className="text-xl">{lead}</p>
+        <h2 className="mt-8 text-2xl">{i.lead}</h2>
+        <ul className="mt-2 list-disc pl-5 marker:text-ink">
+          {goals.map((goal) => (
+            <li key={goal}>{goal}</li>
           ))}
-        </div>
-      </fieldset>
-      <div className="mt-8 grid grid-cols-1 items-start gap-8 md:grid-cols-2">
+        </ul>
+        <p className="mt-6">{how}</p>
+      </div>
+      <div className="panel cut tone-sky self-start">
+        <label htmlFor="first" className="block voice-3 font-head text-3xl leading-tight">
+          {i.firstLabel}
+        </label>
+        <p id="first-hint" className="mt-2 text-base">
+          {i.firstHint}
+        </p>
+        <textarea id="first" {...help.box} className="field mt-3" rows={3} maxLength={300} placeholder={i.firstPlaceholder} value={props.draft.texts.first ?? ''} onChange={(e) => write(props, 'first')(e.target.value)} />
+        {help.tips}
+      </div>
+    </div>
+  );
+}
+
+/** A handsome page and a plain one, and what the four checks find on both. */
+function TwoPages() {
+  const c = t.sourceCase;
+  return (
+    <div className="worked">
+      <h3 className="voice-3 text-3xl leading-tight">{c.title}</h3>
+      <p className="mt-2 max-w-[66ch]">{c.lead}</p>
+      <div className="two-pages">
         {(['shiny', 'plain'] as const).map((page) => (
           <article key={page} className={`web ${page}`}>
             <p className="web-bar">{c[page].site}</p>
             <div className="web-hero">
-              <h2>{c[page].title}</h2>
+              <h4>{c[page].title}</h4>
             </div>
             <dl className="grid gap-4 p-5">
               {credibility.map((x) => (
-                <div key={x.id} className="relative pl-[29px]">
-                  <dt lang="en" className="font-semibold">
-                    <span className="absolute left-0">
-                      <StillAsking done={seen[x.id]} />
+                <div key={x.id}>
+                  <dt>
+                    <span lang="en" className="font-semibold">
+                      {x.name}
                     </span>
-                    {x.name}
+                    : {x.vi}
                   </dt>
-                  <dd className="min-h-[1.6em]">{seen[x.id] ? <span className="mark sweep">{x[page]}</span> : <span aria-hidden="true" className="hidden-line" />}</dd>
+                  <dd>{x[page]}</dd>
                 </div>
               ))}
             </dl>
           </article>
         ))}
       </div>
-      <p role="status" className="mt-8 max-w-[60ch] text-xl font-semibold empty:hidden">
-        {all ? c.turn : ''}
-      </p>
+      <p className="mt-6 max-w-[60ch] text-xl font-semibold">{c.turn}</p>
+    </div>
+  );
+}
+
+/** The five questions, asked of two sources side by side. */
+function TwoSources() {
+  const [what, a, b] = example.head;
+  return (
+    <div className="worked">
+      <h3 className="voice-3 text-3xl leading-tight">{example.title}</h3>
+      <p className="mt-2 max-w-[66ch]">{example.lead}</p>
+      <table className="versus">
+        <thead>
+          <tr>
+            <th scope="col">{what}</th>
+            <th scope="col">{a}</th>
+            <th scope="col">{b}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {example.rows.map((row) => (
+            <tr key={row.id}>
+              <th scope="row" lang="en">
+                {craap[row.id].name}
+              </th>
+              {([[a, row.a], [b, row.b]] as const).map(([source, text]) => (
+                <td key={source}>
+                  <span className="which">{source!.split(':')[0]}: </span>
+                  {text}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-6 max-w-[60ch] text-xl font-semibold">{example.end}</p>
+    </div>
+  );
+}
+
+function Body() {
+  return (
+    <>
+      {sections.map(({ id, title, notes }) => (
+        <section key={id} aria-labelledby={`part-${id}`} className="reading-part">
+          <h2 id={`part-${id}`} tabIndex={-1} className="section-title">
+            {title}
+          </h2>
+          <Cornell notes={notes.map(cue)}>
+            {id === 'trust' && <TwoPages />}
+            {id === 'compare' && <TwoSources />}
+          </Cornell>
+        </section>
+      ))}
+      <section aria-labelledby="summary" className="panel cut tone-yellow">
+        <h2 id="summary" className="section-title">
+          {summary.title}
+        </h2>
+        <ul className="mt-4 grid max-w-[66ch] list-disc gap-2 pl-5 text-lg marker:text-current">
+          {summary.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <p className="mt-5 max-w-[60ch] text-lg font-semibold">{summary.end}</p>
+      </section>
     </>
   );
 }
+
+export const theory: Theory = {
+  texts: Object.fromEntries(sections.flatMap(({ notes }) => notes.flatMap(({ id, text }) => text.map((line, i) => [`${id}:${i}`, line])))),
+  words,
+  body: <Body />,
+};
+
+/** Lesson 2, on one long page. */
+export const SourceReading = (props: DraftOf<WorkDraft>) => (
+  <>
+    <Opening {...props} />
+    <Body />
+  </>
+);

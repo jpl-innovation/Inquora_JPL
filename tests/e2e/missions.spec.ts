@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { MISSIONS, type MissionId } from '../../src/lib/missions/ids.ts';
 import { missions } from '../../src/lib/missions/index.ts';
 import type { AskBlock, Block, SortBlock, Stage } from '../../src/lib/missions/type.ts';
+import { SHORT } from '../../src/lib/storage.ts';
 import { expect, sideways, test, vietnamese } from './helpers.ts';
 import { own } from './mission-own.ts';
 
@@ -98,6 +99,7 @@ for (const id of which) {
     await expect(heading(page)).toHaveText('Bạn đã đi hết nhiệm vụ');
     await expect(page.locator('.page-sheet')).not.toContainText(/undefined|\[\[|NaN/);
     for (const { label } of mission.piece.rows) await expect.soft(page.locator('.stamped dt').filter({ hasText: label }).first(), `the finished piece has ${label}`).toBeVisible();
+    if (SHORT.includes(mission.lesson)) await page.getByRole('link', { name: 'Nhìn lại bài học' }).click(); // it is saved there
     await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
     await expect(page.getByText(/^Đã lưu /)).toBeVisible();
     await fits(page, 'result');

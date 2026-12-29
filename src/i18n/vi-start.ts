@@ -41,7 +41,8 @@ export const opening = {
   yes: 'Lưu trên máy này',
   no: 'Không lưu, chỉ xem thử',
   done: 'Xong',
-  result: (name: string) => (name ? `${name} ơi, thử bắt đầu với bài này nhé.` : 'Thử bắt đầu với bài này nhé.'),
+  result: (name: string) => (name ? `${name} ơi, cứ dạo một vòng trước nhé.` : 'Cứ dạo một vòng trước nhé.'),
+  suits: 'Khi nào muốn học, bạn có thể bắt đầu với bài',
   why: {
     question: 'Vì bạn muốn chọn chủ đề và đặt câu hỏi nghiên cứu.',
     sources: 'Vì bạn muốn tìm nguồn đáng tin.',
@@ -50,9 +51,9 @@ export const opening = {
     project: 'Vì bạn muốn thu thập số liệu, làm báo cáo hoặc poster.',
     unsure: 'Vì nghiên cứu nào cũng bắt đầu từ một câu hỏi.',
   },
-  learn: 'Bắt đầu bài học',
-  practise: 'Làm thử ngay',
-  all: 'Xem tất cả bài',
+  look: 'Xem trang web',
+  learn: 'Vào bài học này',
+  practise: 'Làm thử bài tập',
   // on Home and in Settings
   offer: 'Chưa biết bắt đầu từ đâu?',
   offerAction: 'Trả lời ba câu hỏi để nhận gợi ý',

@@ -25,7 +25,6 @@ export type MilestoneSlug =
 export type PathSlug = 'research-report' | 'research-poster';
 export type LessonStep =
   | 'intro'
-  | 'video'
   | 'concepts'
   | 'case-study'
   | 'simulation'
@@ -34,7 +33,9 @@ export type LessonStep =
   | 'save';
 export type ReportStep = 'read-report' | 'ask' | 'literature' | 'method' | 'data' | 'write';
 export type PosterStep = 'read-poster' | 'findings' | 'chart' | 'design' | 'present';
-export type StepId = LessonStep | ReportStep | PosterStep | 'finish';
+/** The three steps of a lesson that is one long reading, one practice and a look back. Lesson 2 has them first. */
+export type ShortStep = 'read' | 'practise' | 'look-back';
+export type StepId = LessonStep | ShortStep | ReportStep | PosterStep | 'finish';
 export type Score = 1 | 2 | 3 | 4;
 export type Rubric<C extends string> = Record<C, { name: string; meaning: string; levels: Record<Score, string> }>;
 export type Milestone = {

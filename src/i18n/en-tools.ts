@@ -144,7 +144,7 @@ export const tools: Same<typeof vi> = {
     alike: 'In common',
     unlike: 'Different',
     sourcesTitle: 'Choose three sources',
-    sourcesText: 'You met these sources in The Source Detective. All five were written for practice.',
+    sourcesText: 'Choose three of the five sources below. All five were written for practice.',
     picked: (n: number) => `Chosen ${n}/3.`,
     full: 'To swap, unselect one source first.',
     weighed: 'You have judged this source',

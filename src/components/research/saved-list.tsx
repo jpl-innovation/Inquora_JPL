@@ -11,14 +11,14 @@ import { Opens } from '@/components/ui/turn';
 import { t } from '#words';
 import { showDate } from '@/lib/profile';
 import { titleOf } from '@/lib/record';
-import { profiles, sheets, works } from '@/lib/save';
+import { profiles, works } from '@/lib/save';
 import { listSaved } from '@/lib/storage';
 import { isMission } from '@/lib/missions/ids';
 import type { SavedOutput } from '@/lib/types';
 import { CarryWork } from './carry-work';
 import { MyCard } from './my-card';
 
-const outputs = [profiles, sheets, works['evidence-argument'], works['citation-record'], works['knowledge-brief']];
+const outputs = [profiles, works['paper-detective'], works['evidence-argument'], works['citation-record'], works['knowledge-brief']];
 
 function Books({ records }: { records: SavedOutput[] }) {
   return (
@@ -52,7 +52,8 @@ export function SavedList() {
   const projects = records.filter((r) => r.kind === 'research-project');
   const learned = records.filter((r) => r.kind !== 'research-project' && !isMission(r.kind));
   const done = records.filter((r) => isMission(r.kind));
-  const have = new Set(learned.map((r) => r.kind));
+  /** Before lesson 2 ended in a simulation it made a sheet of two sources. That one still counts. */
+  const madeIn = (kind: SavedOutput['kind']) => records.find((r) => r.kind === kind) ?? (kind === 'paper-detective' ? records.find((r) => r.kind === 'source-sheet') : undefined);
   if (blocked)
     return (
       <p role="alert" className="flex max-w-[66ch] gap-3">
@@ -74,10 +75,10 @@ export function SavedList() {
         <h2 id="portfolio" lang="en" className="section-title">
           {m.portfolio}
         </h2>
-        <p className="mt-3">{m.portfolioText(have.size)}</p>
+        <p className="mt-3">{m.portfolioText(outputs.filter(({ kind }) => madeIn(kind)).length)}</p>
         <ul className="kit">
           {outputs.map(({ kind, lesson }, i) => {
-            const made = learned.find((r) => r.kind === kind);
+            const made = madeIn(kind);
             return (
               <li key={kind}>
                 <Link href={made ? recordUrl(made.id) : `/milestones/${lesson}/`} tabIndex={-1} aria-hidden="true" className={`book ${made ? '' : 'pale'}`}>
@@ -89,7 +90,7 @@ export function SavedList() {
                   <StillAsking done={made !== undefined} />
                   {made ? (
                     <span lang="en" className="font-semibold">
-                      {t.works[kind].name}
+                      {t.works[made.kind].name}
                     </span>
                   ) : (
                     <Link href={`/milestones/${lesson}/`} className="link -mt-2.5 py-2.5">
