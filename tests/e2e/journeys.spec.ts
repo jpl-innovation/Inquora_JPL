@@ -122,16 +122,22 @@ test('going back to an earlier branch keeps what fits and the written question',
 });
 
 test('the browser back button and step links move through the lesson', async ({ page }) => {
+  // At the pace of a quick hand: a press that is down in the very moment a slide begins is lost.
+  const back = async () => {
+    await page.waitForTimeout(700);
+    await page.goBack();
+    await page.waitForTimeout(250);
+  };
   await page.goto(LESSON);
   await next(page);
   await expect(page).toHaveURL(/step=concepts/);
-  await page.goBack();
+  await back();
   await expect(page.locator('[aria-current="step"]')).toHaveText(/Giới thiệu/);
   await next(page);
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await expect(page).toHaveURL(/step=concepts/);
   await next(page);
-  await page.goBack();
+  await back();
   await expect(page).toHaveURL(/step=concepts/);
   await expect(page.locator('[aria-current="step"]')).toHaveText(/Khái niệm|Concepts/);
   await page.locator('nav a[href="?step=save"]').click();

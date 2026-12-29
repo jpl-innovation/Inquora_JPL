@@ -42,7 +42,7 @@ export function cloud({ open = true } = {}) {
       }
       if (!now.online) return route.abort('internetdisconnected');
       if (url.includes('securetoken')) return now.gone ? say(route, 400, { error: { code: 400, message: 'USER_NOT_FOUND' } }) : say(route, 200, { access_token: 'b', refresh_token: 'r', expires_in: '3600', token_type: 'Bearer', user_id: uid });
-      if (url.includes('/v1/projects?')) return say(route, 200, { authorizedDomains: ['localhost'] });
+      if (url.includes('/v1/projects?')) return say(route, 200, { authorizedDomains: ['localhost', 'inquoralearning.org'] });
       if (url.includes('accounts:signInWithIdp')) return (now.gone = false), say(route, 200, { localId: uid, email: EMAIL, idToken: 'a', refreshToken: 'r', expiresIn: '3600', providerId: 'google.com' });
       if (url.includes('accounts:lookup')) return now.gone ? say(route, 400, { error: { code: 400, message: 'USER_NOT_FOUND' } }) : say(route, 200, { users: [{ localId: uid, email: EMAIL, emailVerified: true, displayName: 'Mây', createdAt: '1', lastLoginAt: '1', providerUserInfo: [{ providerId: 'google.com', rawId: '1', email: EMAIL }] }] });
       if (url.includes('accounts:delete')) return (now.gone = true), say(route, 200);

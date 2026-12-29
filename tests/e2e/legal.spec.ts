@@ -36,3 +36,13 @@ test('no page sends anything to another site by itself or sets a cookie', async 
   expect(away).toEqual([]);
   expect(await context.cookies()).toEqual([]);
 });
+
+test('a link that is sent in a chat shows the picture of INQUORA and the name of the page', async ({ page, request }) => {
+  for (const [url, title] of [['/', 'INQUORA'], ['/en/', 'INQUORA'], ['/community/', 'Community']] as const) {
+    await page.goto(url);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', new RegExp(title));
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://inquoralearning.org/share.png');
+  }
+  const picture = await request.get(new URL('../share.png', page.url()).href);
+  expect([picture.status(), picture.headers()['content-type']]).toEqual([200, 'image/png']);
+});

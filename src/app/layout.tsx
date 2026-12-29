@@ -22,6 +22,9 @@ const body = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', 
 export const metadata: Metadata = {
   title: { default: t.site.title, template: `%s | ${t.site.name}` },
   description: t.site.description,
+  // What a chat shows with a link. Without a picture of our own it takes the first one on the page: the JPL logo in the footer.
+  openGraph: { type: 'website', siteName: t.site.name, locale: t.lang === 'vi' ? 'vi_VN' : 'en_US', images: [{ url: 'https://inquoralearning.org/share.png', width: 1200, height: 630, alt: t.site.name }] },
+  twitter: { card: 'summary_large_image' },
 };
 export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f7f9f8' }, { media: '(prefers-color-scheme: dark)', color: '#101a17' }] };
 

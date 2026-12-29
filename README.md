@@ -32,7 +32,7 @@ The finished site in `out/` is plain files, so any static host can serve it.
 
 Every push to `main` checks, builds and publishes the site to GitHub Pages (`.github/workflows/publish.yml`). If a check fails, the site that is already online stays as it is.
 
-To run the browser journeys against the published site: `SITE=https://jpl-innovation.github.io/Inquora_JPL npm run test:e2e`.
+To run the browser journeys against the published site: `SITE=https://inquoralearning.org npm run test:e2e`.
 
 ## Where things are
 
