@@ -1,4 +1,5 @@
 // The only file that touches the student's work in the browser (the look is in theme.ts, and keep.ts says which box it goes in). Swap this one for a database later.
+import { t } from '#words';
 import { box as place, tellAnswer } from './keep.ts';
 import { MISSIONS } from './missions/ids.ts';
 import { forgetReport } from './report.ts';
@@ -27,7 +28,7 @@ export const isPath = (slug: MilestoneSlug): slug is PathSlug => slug in PATHS;
 export const stepsOf = (slug: MilestoneSlug): StepId[] => (isPath(slug) ? PATHS[slug] : SHORT.includes(slug) ? SHORT_STEPS : STEPS);
 
 export const emptyDraft = (): QuestionDraft => ({
-  lang: 'en', firstQuestion: '', path: [], population: '', context: '', issue: '', question: '', reviewAgain: false,
+  lang: t.lang, firstQuestion: '', path: [], population: '', context: '', issue: '', question: '', reviewAgain: false,
   checks: { specific: false, clear: false, researchable: false }, scores: {}, reflection: '', usefulTo: '', helpUsed: '',
 });
 export const emptySources = (): SourceDraft => ({
@@ -101,7 +102,7 @@ function toDraft(data: unknown): QuestionDraft | null {
   for (const key of ['firstQuestion', 'population', 'context', 'issue', 'question', 'reflection', 'usefulTo', 'helpUsed'] as const) {
     if (isText(data[key])) draft[key] = data[key];
   }
-  if (data.lang === 'vi') draft.lang = 'vi';
+  draft.lang = data.lang === 'vi' ? 'vi' : 'en'; // the first saved questions had no language, and were English
   draft.reviewAgain = data.reviewAgain === true;
   if (Array.isArray(data.path)) {
     const broken = data.path.findIndex((x) => !isChoice(x));

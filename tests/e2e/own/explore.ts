@@ -13,6 +13,6 @@ export async function explore(page: Page, block: ExploreBlock, right: boolean): 
     await question.locator('label').filter({ hasText: option.text }).click();
     const check = question.getByRole('button', { name: 'Kiểm tra', exact: true });
     if (await check.count()) await check.click();
-    await expect(question.locator('.verdict')).toContainText(right ? 'Đúng rồi' : 'Chưa phải');
+    await expect(question.locator('.verdict')).toContainText(right ? 'Chính xác' : 'Chưa chính xác');
   }
 }

@@ -123,16 +123,16 @@ test('sentences are coloured by pointer and by keyboard, kept, and listed in the
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${EVIDENCE}?step=concepts`);
   await expect(page.locator('.sentence')).toHaveCount(0); // no extra stops while it is off
-  await page.getByRole('button', { name: 'Highlighter' }).click();
+  await page.getByRole('button', { name: 'Tô sáng' }).click();
   const sentence = (text: string) => page.getByRole('button', { name: text, exact: true });
   await sentence('Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
-  await sentence('Claim nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.').focus();
+  await sentence('Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.').focus();
   await page.keyboard.press('Space');
-  await expect(sentence('Claim nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.')).toHaveAttribute('aria-pressed', 'true');
+  await expect(sentence('Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.')).toHaveAttribute('aria-pressed', 'true');
   await clean(page);
   await sentence('Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
   await page.reload();
-  await expect(page.locator('mark.lit')).toHaveText(['Claim nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.']);
+  await expect(page.locator('mark.lit')).toHaveText(['Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.']);
 
   // One from a text that has been rewritten since.
   await page.evaluate(() => {
@@ -147,14 +147,14 @@ test('sentences are coloured by pointer and by keyboard, kept, and listed in the
   await expect(list.getByRole('listitem')).toHaveCount(2);
   await expect(list.getByRole('listitem').filter({ hasText: 'Câu cũ' })).toContainText('Bài học đã đổi câu này');
   await clean(page);
-  await list.getByRole('button', { name: /Bỏ câu này.*Claim nêu ý chính/ }).click();
+  await list.getByRole('button', { name: /Bỏ câu này.*Nhận định \(claim\) nêu ý chính/ }).click();
   await expect(list.getByRole('listitem')).toHaveCount(1);
   await expect(theory(page).locator('mark.lit')).toHaveCount(0);
 });
 
 test('a sentence of the sample report can be coloured without opening its part', async ({ page }) => {
   await page.goto('/milestones/research-report/?step=read-report');
-  await page.getByRole('button', { name: 'Highlighter' }).click();
+  await page.getByRole('button', { name: 'Tô sáng' }).click();
   const sentence = page.locator('.piece .sentence').first();
   await sentence.click();
   await expect(sentence).toHaveAttribute('aria-pressed', 'true');
@@ -163,7 +163,7 @@ test('a sentence of the sample report can be coloured without opening its part',
 
 test('a highlight that could not be kept says so', async ({ page }) => {
   await page.goto(`${EVIDENCE}?step=concepts`);
-  await page.getByRole('button', { name: 'Highlighter' }).click();
+  await page.getByRole('button', { name: 'Tô sáng' }).click();
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('no', 'QuotaExceededError'); }; });
   await page.locator('.sentence').first().click();
   await expect(page.getByText('Bộ nhớ của trình duyệt đã đầy, nên câu này chưa được tô.')).toBeVisible();

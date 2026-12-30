@@ -65,9 +65,9 @@ const mission: Mission = {
           kinds: [
             { id: 'question', name: 'Research question', vi: 'câu hỏi', room: 1 },
             { id: 'methods', name: 'Methods', vi: 'phương pháp', room: 2 },
-            { id: 'findings', name: 'Key findings', vi: 'kết quả chính', room: 3 },
-            { id: 'conclusion', name: 'Conclusion', vi: 'kết luận', room: 1 },
-            { id: 'limit', name: 'Limitation', vi: 'giới hạn', room: 1 },
+            { id: 'findings', name: 'Phát hiện chính', vi: 'Key findings', room: 3 },
+            { id: 'conclusion', name: 'Kết luận', vi: 'Conclusion', room: 1 },
+            { id: 'limit', name: 'Giới hạn', vi: 'Limitation', room: 1 },
           ],
           cards: [
             { id: 'cause', short: 'Điện thoại gây mất ngủ', text: 'Điện thoại là nguyên nhân gây mất ngủ.', answer: [''], why: 'Người đọc lướt sẽ nhớ đúng câu này, mà khảo sát hỏi một lần không chứng minh được [[quan hệ nhân quả|causation]].' },

@@ -88,13 +88,13 @@ const mission: Mission = {
         {
           type: 'read',
           id: 'snapshot',
-          title: 'Research snapshot',
+          title: 'The study at a glance',
           rows: [
             ['Analysed', '2,021 teenagers, aged 11 to 17'],
             ['Place', 'The Netherlands. The study started in six secondary schools, then one school withdrew'],
             ['Design', 'Asked twice, one year apart'],
             ['How data was collected', 'A questionnaire that students [[answered themselves|self-report]]'],
-            ['Dropout', 'Of the 2,030 left after that school withdrew, 608 [[did not answer the second time|dropout]]'],
+            ['Dropout', 'Of the 2,030 left after that school withdrew, 608 [[did not answer the second time|dropout]]. The researchers analysed data from 2,021 students, including those who only answered the first time'],
           ],
           source: 'Methods and Table 1',
         },
@@ -175,7 +175,7 @@ const mission: Mission = {
           cards: [
             { id: 'fa', short: 'Finding A', text: 'Finding A: frequency of use and bedtime', answer: ['assoc'], why: 'There is a significant predictive relationship. But nobody changed the students’ social media use to test it, so we cannot speak of a cause.' },
             { id: 'fb', short: 'Finding B', text: 'Finding B: frequency of use and sleep quality', answer: ['none'], why: 'In this model there is not enough statistical evidence that frequency of use predicts sleep quality.' },
-            { id: 'fc', short: 'Finding C', text: 'Finding C: two kinds of use looked at together', answer: ['assoc'], why: 'Frequency still predicts bedtime after problematic use is counted too. That strengthens the case a little, but it is still prediction, not cause.' },
+            { id: 'fc', short: 'Finding C', text: 'Finding C: two kinds of use looked at together', answer: ['assoc'], why: 'Frequency still predicts bedtime after problematic use is counted too. Even so, this is still prediction, not cause.' },
           ],
         },
         {

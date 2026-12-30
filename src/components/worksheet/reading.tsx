@@ -7,6 +7,7 @@ import { TextArea } from '@/components/ui/text-area';
 import type { Theory } from '@/components/ui/theory-book';
 import { useTips } from '@/components/ui/tips';
 import { t } from '#words';
+import { named } from '@/lib/named';
 import { RefLine } from './ref-line';
 import type { StepId, WorkDraft } from '@/lib/types';
 
@@ -44,10 +45,8 @@ export function WorkIntro({ lesson, ...props }: DraftOf<WorkDraft> & { lesson: L
       <ul className={`mt-14 grid gap-3 ${parts.length === 2 ? 'md:grid-cols-2' : parts.length === 5 ? 'md:grid-cols-2 lg:grid-cols-6 lg:[&>:nth-child(-n+3)]:col-span-2 lg:[&>:nth-child(n+4)]:col-span-3' : 'md:grid-cols-3'}`}>
         {parts.map(({ term, vi, text, tone, samples }) => (
           <li key={term} className={`panel cut tone-${tone}`}>
-            <h2 lang="en" className="voice-3 text-3xl leading-none">
-              {term}
-            </h2>
-            <p className="mt-1">{vi}</p>
+            <h2 className="voice-3 text-3xl leading-none">{named(term, vi)[0]}</h2>
+            <p className="mt-1">{named(term, vi)[1]}</p>
             <p className="mt-5 text-lg">{text}</p>
             {samples && (
               <dl className="mt-3 grid gap-3">
@@ -73,8 +72,8 @@ export function WorkConcepts({ opening, concepts, extra }: Pick<LessonContent, '
     <>
       <LeadIn {...opening} />
       <section aria-labelledby="key-notes" className="reading-part">
-        <h2 id="key-notes" lang="en" className="section-title">
-          Knowledge &amp; Key Notes
+        <h2 id="key-notes" className="section-title">
+          {c.title}
         </h2>
         <p className="mt-3 max-w-[66ch]">{c.lead}</p>
         <div className="cornell keyed">
@@ -86,10 +85,8 @@ export function WorkConcepts({ opening, concepts, extra }: Pick<LessonContent, '
             <div key={term} className="note">
               <div className="said">
                 <div>
-                  <h3 lang="en" className="voice-3 text-3xl leading-tight">
-                    {term}
-                  </h3>
-                  <p className="text-base text-soft">{vi}</p>
+                  <h3 className="voice-3 text-3xl leading-tight">{named(term, vi)[0]}</h3>
+                  <p className="text-base text-soft">{named(term, vi)[1]}</p>
                 </div>
                 <p>
                   <Readable at={`${term}:text`} />

@@ -1,3 +1,4 @@
+import { t } from '#words';
 import type { Fields } from './types.ts';
 
 // APA 7, for the three kinds of source this lesson teaches.
@@ -77,8 +78,9 @@ export function inText(ref: Ref): { parenthetical: string; narrative: string } {
     const title = get(ref, 'title') || '[title]';
     return { parenthetical: `(“${title}”, ${year})`, narrative: `“${title}” (${year})` };
   }
-  const who = (and: string) => (names.length > 2 ? `${names[0]} et al.` : names.join(and));
-  return { parenthetical: `(${who(' & ')}, ${year})`, narrative: `${who(' and ')} (${year})` };
+  const own = t.lang === 'vi'; // the reference list itself stays as APA writes it
+  const who = (and: string) => (names.length > 2 ? `${names[0]} ${own ? 'và cộng sự' : 'et al.'}` : names.join(and));
+  return { parenthetical: `(${who(' & ')}, ${year})`, narrative: `${who(own ? ' và ' : ' and ')} (${year})` };
 }
 export const sortRefs = (refs: Ref[]) => [...refs].sort((a, b) => plain(reference(a)).localeCompare(plain(reference(b)), 'vi'));
 

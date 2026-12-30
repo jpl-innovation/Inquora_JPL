@@ -39,7 +39,7 @@ test('damaged highlights are dropped, not trusted', () => {
 test('the AI is told to ask, not to write, and gets the work and the criteria', () => {
   const question = 'How is sleep related to marks in Grade 10?';
   for (const [prompt, own, criterion] of [
-    [aiPrompt({ ...emptyDraft(), question }), question, 'Topic Specificity'],
+    [aiPrompt({ ...emptyDraft(), question }), question, 'Độ cụ thể của chủ đề'],
     [aiWorkPrompt('evidence-argument', finished['evidence-argument']), finished['evidence-argument'].texts.claim!, Object.values(lesson.rubric)[0]!.name],
   ] as const) {
     assert.ok(prompt.includes(own) && prompt.includes(criterion));

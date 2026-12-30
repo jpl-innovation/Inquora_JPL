@@ -4,7 +4,7 @@ export const milestones: Milestone[] = [
   {
     slug: 'question-builder',
     title: 'The Question Builder',
-    skill: 'Xác định vấn đề, thu hẹp chủ đề và đặt Research Question (câu hỏi nghiên cứu) rõ ràng.',
+    skill: 'Xác định vấn đề, thu hẹp chủ đề và đặt câu hỏi nghiên cứu rõ ràng.',
     exercise: 'Topic Narrowing Tree',
   },
   {

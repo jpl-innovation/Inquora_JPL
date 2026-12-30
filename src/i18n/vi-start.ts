@@ -67,7 +67,7 @@ export const opening = {
   settingsTitle: 'Gợi ý cho bạn',
   settingsText: 'INQUORA dùng ba câu trả lời này để gợi ý bài học trên trang Home.',
   none: 'Bạn chưa trả lời ba câu hỏi.',
-  cover: 'Bìa vở khi mở trang',
+  cover: 'Màn hình chào khi mở trang',
   covers: { on: 'Hiện', off: 'Không hiện' },
 };
 export const waiting = {

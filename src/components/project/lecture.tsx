@@ -58,7 +58,7 @@ function Table({ rows: [head, ...rows] }: { rows: string[][] }) {
   );
 }
 
-function Block({ piece, at }: { piece: Piece; at: string }): ReactNode {
+function Block({ piece, at, bold }: { piece: Piece; at: string; bold?: string }): ReactNode {
   const l = t.lecture;
   if ('h' in piece) return <h3 className="voice-3 text-2xl leading-tight">{piece.h}</h3>;
   if ('table' in piece) return <Table rows={piece.table} />;
@@ -68,7 +68,7 @@ function Block({ piece, at }: { piece: Piece; at: string }): ReactNode {
     return (
       <p>
         {piece.term && <strong className="font-semibold">{piece.term}: </strong>}
-        <Readable at={at} />
+        <Readable at={at} bold={bold} />
       </p>
     );
   const key = 'key' in piece;
@@ -76,7 +76,7 @@ function Block({ piece, at }: { piece: Piece; at: string }): ReactNode {
     <div className={`lecture-note ${key ? 'is-key' : ''}`}>
       <h3 className="voice-3 text-xl">{key ? l.key : l.remember}</h3>
       <p>
-        <Readable at={at} />
+        <Readable at={at} bold={bold} />
       </p>
     </div>
   );
@@ -94,7 +94,7 @@ export function LectureParts({ step, inBook }: { step: Step; inBook?: boolean })
         <div className="cornell lecture">
           <div>
             {blocks.map((piece, j) => (
-              <Block key={j} piece={piece} at={`${step}:${i}:${j}`} />
+              <Block key={j} piece={piece} at={`${step}:${i}:${j}`} bold={lectures[step].bold} />
             ))}
           </div>
         </div>
@@ -107,13 +107,13 @@ export function Takeaways({ step }: { step: Step }) {
   const { takeaways, end } = lectures[step];
   return (
     <section aria-labelledby="takeaways" className="no-print panel cut tone-yellow mt-16">
-      <h2 id="takeaways" tabIndex={-1} lang="en" className="section-title">
-        Key takeaways
+      <h2 id="takeaways" tabIndex={-1} className="section-title">
+        {t.lecture.takeaways}
       </h2>
       <ol className="mt-5 grid max-w-[66ch] list-decimal gap-3 pl-6 text-lg marker:text-current">
         {takeaways.map(({ term, text }, i) => (
           <li key={text}>
-            <strong lang="en" className="font-semibold">
+            <strong className="font-semibold">
               {term}.
             </strong>{' '}
             <Readable at={`${step}:take:${i}`} />

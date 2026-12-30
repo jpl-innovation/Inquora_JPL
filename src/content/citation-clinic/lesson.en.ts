@@ -28,9 +28,9 @@ export const lesson: LessonContent = {
     'Cite sources and build a reference list in APA 7th edition style.',
   ],
   parts: [
-    { term: 'In-text citation', vi: 'Short note in the text', text: 'Put it right where you use someone else’s idea, with the author’s family name and the year. It has two forms:', tone: 'yellow', samples: [
-      { name: 'Parenthetical', text: 'Enough sleep helps students remember lessons for longer (Nguyễn & Trần, 2024).' },
-      { name: 'Narrative', text: 'According to Nguyễn and Trần (2024), enough sleep helps students remember lessons for longer.' },
+    { term: 'In-text citation', vi: 'Short note in the text', text: 'Put it right where you use someone else’s idea, with the author’s family name and the year. It has two forms (the source in this example is made up):', tone: 'yellow', samples: [
+      { name: 'Parenthetical', text: 'Students who use social media more before bedtime tend to rate their sleep lower (Nguyễn & Trần, 2024).' },
+      { name: 'Narrative', text: 'According to Nguyễn and Trần (2024), students who use social media more before bedtime tend to rate their sleep lower.' },
     ] },
     { term: 'Reference list', vi: 'List at the end', text: 'Put it at the end of your work, with enough detail for anyone to find the source. Every source cited in the text has one entry:', tone: 'green', samples: [{ name: 'Nguyễn & Trần, 2024', text: exampleRef }] },
   ],
@@ -41,7 +41,7 @@ export const lesson: LessonContent = {
       'In academic writing, everyone builds on ideas from earlier research. That is expected, as long as the writer clearly acknowledges where those ideas come from.',
       'This has two parts that always go together: citation, which acknowledges the source right where you use the information, and referencing, which gives the full publication details at the end of your work.',
       'There are two main ways to bring another author’s idea into your writing:',
-      'Quotation: Copy the exact words of the source, put them in quotation marks and add a citation.',
+      'Quotation: Copy the exact words of the source, put them in quotation marks and cite the source, with the page number if there is one. A quotation of 40 words or more goes in its own block, without quotation marks.',
       'Paraphrasing: Present the author’s idea in your own words and sentence structure. You must still acknowledge the source.',
       'Replacing a few words with synonyms does not count as paraphrasing. To paraphrase well, read until you fully understand the original, close it, then explain the idea naturally and clearly, the way you understand it.',
       'Using someone else’s words, ideas or research without proper acknowledgement is plagiarism.',
@@ -57,7 +57,7 @@ export const lesson: LessonContent = {
     { term: 'Citation vs. Referencing', vi: 'in the text, at the end', text: 'Citation refers to acknowledging a source within the body of a research paper. Referencing refers to providing the full publication details of that source so readers can locate it.', more: 'These two practices work together to maintain transparency in academic writing.', ask: 'How do the two differ?', note: 'Citation: acknowledgement in the text. Referencing: full source information.' },
     { term: 'In-text citation', vi: 'short note in text', text: 'An in-text citation appears directly in the sentence or paragraph where information from another source is used.', more: 'It generally includes the author’s surname and publication year in APA style. For example: (Smith, 2022). It helps readers connect an idea to its corresponding reference entry.', ask: 'Where does an in-text citation go?', note: 'Directly within the text (Author, Year).' },
     { term: 'Reference list', vi: 'all your sources', text: 'A reference list appears at the end of an academic paper and provides the complete details of the sources cited in the text.', more: 'Depending on the source type, information may include the author’s name, publication year, title, journal or book, and DOI or URL when available.', ask: 'Where can readers find the full source details?', note: 'In the reference list.' },
-    { term: 'Direct quotation', vi: 'their exact words', text: 'A direct quotation reproduces the exact words of an original source. Quotation marks are used for short quotations, and the source must be cited, with the page number when there is one.', more: 'Direct quotations are useful when the original wording is particularly important, but excessive quotation can weaken the researcher’s own analysis.', ask: 'Are the original words reproduced exactly?', note: 'Use quotation marks and cite the source.' },
+    { term: 'Direct quotation', vi: 'their exact words', text: 'A direct quotation reproduces the exact words of an original source. Quotation marks are used for quotations of fewer than 40 words, and the source must be cited, with the page number when there is one. A quotation of 40 words or more goes in a separate indented block without quotation marks.', more: 'Direct quotations are useful when the original wording is particularly important, but excessive quotation can weaken the researcher’s own analysis.', ask: 'Are the original words reproduced exactly?', note: 'Use quotation marks and cite the source.' },
     { term: 'Paraphrasing', vi: 'in your own words', text: 'Paraphrasing means expressing another author’s idea using your own words and sentence structure while preserving the original meaning.', more: 'Effective paraphrasing requires understanding the original passage before rewriting it. Simply replacing a few words with synonyms is not sufficient. The original source must still be cited because the idea belongs to another author.', ask: 'Is the idea rewritten in your own words?', note: 'Then it is a paraphrase, and you still cite the source.' },
     { term: 'Plagiarism', vi: 'taking without credit', text: 'Plagiarism occurs when someone presents another person’s words, ideas, or work as their own without appropriate acknowledgement.', more: 'It may involve copying text directly without quotation marks and a citation, paraphrasing without citation, or using another person’s work without giving credit. Proper citation and responsible paraphrasing help prevent plagiarism.', ask: 'What is plagiarism?', note: 'Using others’ work without proper acknowledgement.' },
     { term: 'APA 7th edition', vi: 'a set of rules', text: 'APA 7th edition is an academic referencing style commonly used in social sciences and other research fields. It establishes consistent rules for in-text citations and reference entries.', more: 'There are two basic in-text citation formats. A parenthetical citation puts the author’s surname and the year in parentheses: (Smith, 2022). A narrative citation puts the author’s name in the sentence: Smith (2022) argues that…', ask: 'Which citation style is used in this lesson?', note: 'APA 7th edition.' },
@@ -83,16 +83,18 @@ export const judgements: Kind[] = [
 ];
 export const compare: typeof viCompare = {
   source: viCompare.source,
+  sourceVi: '',
   rows: [
-    { ...viCompare.rows[0]!, vi: 'their exact words', why: 'Exact words, quotation marks and a source.' },
-    { ...viCompare.rows[1]!, vi: 'in your own words', why: 'New words and sentence structure, the same meaning, and a source.' },
-    { ...viCompare.rows[2]!, vi: 'not done correctly', why: 'No citation, even though it uses the original author’s idea.' },
+    { ...viCompare.rows[0]!, vi: 'their exact words', textVi: '', why: 'Exact words, quotation marks and a source.' },
+    { ...viCompare.rows[1]!, vi: 'in your own words', textVi: '', why: 'New words and sentence structure, the same meaning, and a source.' },
+    { ...viCompare.rows[2]!, vi: 'not done correctly', textVi: '', why: 'No citation, even though it uses the original author’s idea.' },
   ],
 };
+export const caseSourceVi = '';
 export const cases: Item[] = [
-  { id: 'quote', text: '“Research with adults and children has shown that sleep plays a vital and complex role in multiple physiological systems” (Buckhalt, 2011, p. 59).', answer: 'ok', why: 'This is a direct quotation: the exact words of the source, in quotation marks, with a full citation.' },
-  { id: 'own', text: 'Adequate sleep is essential for maintaining various physiological functions in both young people and adults (Buckhalt, 2011).', answer: 'ok', why: 'This is paraphrasing: the writer uses new words and a new sentence structure, keeps the main meaning and cites the source.' },
-  { id: 'bare', text: 'Sleep is essential for maintaining various physiological functions in both young people and adults.', answer: 'no', why: 'The words are new, but there is no citation. Readers would think the writer discovered this, so it is plagiarism.' },
+  { id: 'quote', text: '“Research with adults and children has shown that sleep plays a vital and complex role in multiple physiological systems” (Buckhalt, 2011, p. 59).', vi: '', answer: 'ok', why: 'This is a direct quotation: the exact words of the source, in quotation marks, with a full citation.' },
+  { id: 'own', text: 'Adequate sleep is essential for maintaining various physiological functions in both young people and adults (Buckhalt, 2011).', vi: '', answer: 'ok', why: 'This is paraphrasing: the writer uses new words and a new sentence structure, keeps the main meaning and cites the source.' },
+  { id: 'bare', text: 'Sleep is essential for maintaining various physiological functions in both young people and adults.', vi: '', answer: 'no', why: 'The words are new, but there is no citation. Readers would think the writer discovered this, so it is plagiarism.' },
 ];
 
 export const mistakes: Kind[] = [
@@ -103,9 +105,9 @@ export const mistakes: Kind[] = [
   { id: 'fine', name: 'No mistake', vi: '', meaning: 'The writer’s own words, with a clear source for the idea.' },
 ];
 export const samples: Item[] = [
-  { id: 'a', text: 'For university students, sleep plays an important role in strengthening memory and learning (Trần et al., 2016).', answer: 'quotes', why: 'This sentence copies the original word for word. Even with a citation, you need to put it in quotation marks and add the page number (p. 262), or write it in your own words.' },
+  { id: 'a', text: 'For university students, sleep plays an important role in strengthening memory and learning (Trần et al., 2016, p. 262).', answer: 'quotes', why: 'This sentence copies the original word for word. Even with a citation and a page number, you need to put it in quotation marks, or write it in your own words.' },
   { id: 'b', text: 'At university, sleep is essential for holding on to new knowledge and studying well.', answer: 'source', why: 'It is written in the student’s own words, but the idea still belongs to the authors of the paper, so the source must be cited.' },
   { id: 'c', text: 'For university students, sleep plays a key part in improving memory and studying (Trần et al., 2016).', answer: 'few', why: 'The writer only swaps “an important role” for “a key part”, “strengthening” for “improving” and “learning” for “studying”, but keeps the structure of the original sentence.' },
-  { id: 'd', text: 'Trần, N. T. Q., Kim, X. L., & Mai, T. T. T. Quality of sleep and its related factors among preventive medicine students at University of Medicine and Pharmacy of Ho Chi Minh City. Y Hoc TP. Ho Chi Minh.', answer: 'info', why: 'This reference is missing the publication year, volume, issue and page numbers.' },
+  { id: 'd', text: 'Trần, N. T. Q., Kim, X. L., & Mai, T. T. T. Quality of sleep and its related factors among preventive medicine students at University of Medicine and Pharmacy of Ho Chi Minh City. Y Hoc TP. Ho Chi Minh.', answer: 'info', why: 'This reference is missing the publication year, volume, issue and page numbers (plus a DOI or link if there is one).' },
   { id: 'e', text: 'According to Trần et al. (2016), students remember what they learn and study better thanks to sleep.', answer: 'fine', why: 'The sentence is fully reworded, keeps the original meaning, and names the source within the sentence (narrative citation).' },
 ];

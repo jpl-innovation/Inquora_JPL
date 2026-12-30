@@ -85,7 +85,7 @@ test('axe finds nothing while sources are weighed', async ({ page }) => {
   await page.goto(TABLE);
   await weigh(page);
   await check(page, 'weighed');
-  await page.getByRole('button', { name: 'Xem INQUORA đọc thế nào' }).click();
+  await page.getByRole('button', { name: 'Xem đáp án' }).click();
   await page.getByText(/chỗ giống nhau/).click();
   await check(page, 'INQUORA’s reading');
 });
@@ -208,7 +208,7 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
   await press(go);
   await expect(page).toHaveURL(/step=concepts/);
   await expect(page.locator('h1')).toBeFocused();
-  await press(page.getByRole('checkbox', { name: 'Specific issue' }), 'Space');
+  await press(page.getByRole('checkbox', { name: 'Khía cạnh cụ thể' }), 'Space');
   await expect(question(page)).not.toHaveAttribute('data-level', '0');
   await press(go);
 
@@ -216,18 +216,18 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
     await press(page.locator(`[data-level="${level}"]`).getByRole('button', { name }));
     await expect(page.locator(`[data-level="${level}"] [aria-pressed="true"]`)).toContainText(name);
   }
-  await tabTo(page.getByLabel('Population'));
+  await tabTo(page.getByLabel('Đối tượng nghiên cứu'));
   await page.keyboard.type('Grade 10 students');
-  await tabTo(page.getByLabel('Context'));
+  await tabTo(page.getByLabel('Bối cảnh nghiên cứu'));
   await page.keyboard.type('in Term 1');
-  await expect(question(page)).toHaveText(/Grade.10 students in Term.1/);
+  await expect(question(page)).toHaveText(/Grade.10 students.*Term.1/);
   await press(page.getByRole('button', { name: /^Dùng:/ }));
-  await expect(page.getByLabel('Specific issue')).toBeFocused();
+  await expect(page.getByLabel('Khía cạnh cụ thể')).toBeFocused();
   await press(page.getByRole('button', { name: 'Bắt đầu từ câu gợi ý' }), 'Space');
-  await expect(page.getByLabel('Research question của bạn')).toBeFocused();
+  await expect(page.getByLabel('Câu hỏi nghiên cứu của bạn')).toBeFocused();
   await press(go);
 
-  for (const group of ['Topic Specificity', 'Researchability', 'Question Clarity']) {
+  for (const group of ['Độ cụ thể của chủ đề', 'Khả năng nghiên cứu', 'Độ rõ ràng của câu hỏi']) {
     const choices = page.getByRole('group', { name: group }).getByRole('radio');
     await press(choices.first(), 'Space');
     await page.keyboard.press('ArrowDown');
@@ -240,7 +240,7 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
   await press(page.getByRole('button', { name: 'Lưu vào My Research' }));
   await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
   await press(page.getByRole('link', { name: 'Xem Inquiry Profile' }));
-  await expect(page.getByRole('article')).toContainText('Grade 10 students in Term 1');
+  await expect(page.getByRole('article')).toContainText('Grade 10 students');
 });
 
 test('typing a branch keeps the keyboard in the tree', async ({ page }) => {

@@ -11,7 +11,7 @@ const mission: Mission = {
     {
       id: 'choose',
       name: 'Chọn dạng',
-      title: 'Số liệu nào, biểu đồ nấy',
+      title: 'Chọn biểu đồ phù hợp với số liệu',
       say: {
         who: 'an',
         text: 'Nhóm mình làm poster về giấc ngủ. Mình có sáu bộ số liệu giả định để tập trước. Ba bộ đầu: với mỗi bộ, hãy hỏi người đọc cần thấy điều gì.',
@@ -33,9 +33,9 @@ const mission: Mission = {
           question: 'Để so sánh giờ ngủ giữa ba nhóm, nên dùng dạng nào?',
           options: [
             { id: 'bar', text: 'Biểu đồ cột (Bar chart)', right: true, why: 'So sánh giá trị giữa các nhóm rời nhau: cột làm việc đó rõ nhất.' },
-            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Đường nối ngụ ý có thứ tự hoặc liên tục. Số liệu này có như vậy không?' },
+            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Biểu đồ đường dùng cho số liệu thay đổi theo thời gian. Ở đây mỗi con số thuộc một nhóm khác nhau, nên biểu đồ cột phù hợp hơn.' },
             { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: 'Ba số giờ trung bình không cộng thành một tổng thể nào.' },
-            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Scatter plot cần hai con số đo trên từng người.' },
+            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Biểu đồ phân tán cần hai số đo cho mỗi người.' },
           ],
         },
         {
@@ -54,9 +54,9 @@ const mission: Mission = {
           question: 'Muốn cho thấy mỗi hoạt động chiếm bao nhiêu trong tổng thể, nên dùng dạng nào?',
           options: [
             { id: 'bar', text: 'Biểu đồ cột (Bar chart)', why: 'Cột so được bốn số, nhưng không cho thấy chúng là các phần của một tổng.' },
-            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Đường nối ngụ ý có thứ tự hoặc liên tục. Số liệu này có như vậy không?' },
+            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Biểu đồ đường dùng cho số liệu thay đổi theo thời gian. Ở đây mỗi con số thuộc một nhóm khác nhau, nên biểu đồ cột phù hợp hơn.' },
             { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', right: true, why: 'Bốn phần cộng lại đúng bằng 120 học sinh, tức 100%.' },
-            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Scatter plot cần hai con số đo trên từng người.' },
+            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Biểu đồ phân tán cần hai số đo cho mỗi người.' },
           ],
         },
         {
@@ -81,14 +81,14 @@ const mission: Mission = {
             },
             { id: 'line', text: 'Biểu đồ đường (Line graph)', right: true, why: 'Các ngày có thứ tự thời gian, đường cho thấy lên và xuống.' },
             { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: 'Số phút trung bình mỗi ngày không phải là một phần của cùng một tổng thể.' },
-            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Scatter plot cần hai con số đo trên từng người.' },
+            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Biểu đồ phân tán cần hai số đo cho mỗi người.' },
           ],
         },
       ],
     },
     {
       id: 'harder',
-      name: 'Khó hơn',
+      name: 'Nâng cao',
       title: 'Ba bộ số liệu khó hơn',
       say: { who: 'khoi', text: 'Ba bộ còn lại dễ nhầm hơn. Nhớ xem các con số có đơn vị gì, và có cộng thành một tổng thể không.' },
       blocks: [
@@ -150,14 +150,14 @@ const mission: Mission = {
           question: 'Người đọc cần tra chính xác cả ba chỉ số của từng nhóm. Nên dùng dạng nào?',
           options: [
             { id: 'bar', text: 'Biểu đồ cột (Bar chart)', why: 'Cột cần một trục chung. Người, giờ và phần trăm không đứng chung một trục được.' },
-            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Đường nối ngụ ý có thứ tự hoặc liên tục. Số liệu này có như vậy không?' },
+            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Biểu đồ đường dùng cho số liệu thay đổi theo thời gian. Ở đây mỗi con số thuộc một nhóm khác nhau, và ba chỉ số dùng ba đơn vị khác nhau, nên bảng phù hợp hơn.' },
             {
               id: 'table',
               text: 'Bảng (Table)',
               right: true,
               why: 'Ba chỉ số khác đơn vị (người, giờ, phần trăm) và cần đọc số chính xác: bảng làm tốt nhất.',
             },
-            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Scatter plot cần hai con số đo trên từng người.' },
+            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Biểu đồ phân tán cần hai số đo cho mỗi người.' },
           ],
         },
         {
@@ -176,9 +176,9 @@ const mission: Mission = {
           question: 'Muốn so sánh tỷ lệ ngủ kém giữa ba nhóm, nên dùng dạng nào?',
           options: [
             { id: 'bar', text: 'Biểu đồ cột (Bar chart)', right: true, why: 'Mỗi tỷ lệ được tính riêng cho một nhóm. Dùng biểu đồ cột để so sánh các tỷ lệ này vì chúng không phải là các phần của cùng một tổng thể 100%.' },
-            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Đường nối ngụ ý có thứ tự hoặc liên tục. Số liệu này có như vậy không?' },
+            { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Biểu đồ đường dùng cho số liệu thay đổi theo thời gian. Ở đây mỗi con số thuộc một nhóm khác nhau, nên biểu đồ cột phù hợp hơn.' },
             { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: '20%, 35,7% và 62,5% cộng lại hơn 100%: mỗi số tính trên một nhóm riêng.' },
-            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Scatter plot cần hai con số đo trên từng người.' },
+            { id: 'scatter', text: 'Biểu đồ phân tán (Scatter plot)', why: 'Biểu đồ phân tán cần hai số đo cho mỗi người.' },
           ],
         },
       ],
@@ -196,26 +196,26 @@ const mission: Mission = {
           type: 'chart',
           id: 'chart',
           title: 'Chart Builder: dựng biểu đồ cho poster',
-          text: 'Hãy vẽ biểu đồ cho phần Results (kết quả) của poster để so sánh số giờ ngủ trung bình giữa ba nhóm có thời gian dùng máy khác nhau. Biểu đồ sẽ hiển thị theo lựa chọn của bạn, kể cả khi lựa chọn đó chưa phù hợp.',
+          text: 'Hãy vẽ biểu đồ cho phần kết quả (Results) của poster để so sánh số giờ ngủ trung bình giữa ba nhóm có thời gian dùng máy khác nhau. Biểu đồ sẽ hiển thị theo lựa chọn của bạn, kể cả khi lựa chọn đó chưa phù hợp.',
           made: 'Số liệu giả định',
           table: {
             caption: 'Số liệu giả định của ba nhóm',
             head: ['Nhóm thời gian dùng máy trước khi ngủ', 'Số học sinh', 'Giờ ngủ trung bình', 'Tỷ lệ ngủ kém'],
             rows: [['Dưới 30 phút', '10', '7,4', '20%'], ['30 đến 60 phút', '14', '6,8', '35,7%'], ['Trên 60 phút', '8', '5,9', '62,5%']],
           },
-          noScatter: 'Không vẽ được scatter plot: bảng chỉ có số của ba nhóm, không có cặp số của từng học sinh.',
+          noScatter: 'Không vẽ được biểu đồ phân tán: bảng chỉ có số của ba nhóm, không có cặp số của từng học sinh.',
           fields: [
             {
               id: 'type',
               label: 'Loại biểu đồ',
               options: [
                 { id: 'bar', text: 'Biểu đồ cột (Bar chart)', right: true, why: 'Ba nhóm rời nhau, so chiều cao cột là thấy.' },
-                { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Đường nối ngụ ý có thứ tự hoặc liên tục. Số liệu này có như vậy không?' },
+                { id: 'line', text: 'Biểu đồ đường (Line graph)', why: 'Biểu đồ đường dùng cho số liệu thay đổi theo thời gian. Ở đây mỗi con số thuộc một nhóm khác nhau, nên biểu đồ cột phù hợp hơn.' },
                 { id: 'pie', text: 'Biểu đồ tròn (Pie chart)', why: 'Biểu đồ tròn chỉ dùng khi các phần cộng thành một tổng thể.' },
                 {
                   id: 'scatter',
                   text: 'Biểu đồ phân tán (Scatter plot)',
-                  why: 'Scatter plot cần hai con số trên từng học sinh. Ở đây chỉ có số của cả nhóm.',
+                  why: 'Biểu đồ phân tán cần hai con số trên từng học sinh. Ở đây chỉ có số của cả nhóm.',
                 },
               ],
             },

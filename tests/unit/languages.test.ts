@@ -13,11 +13,12 @@ const CODES = new Set(['id', 'slug', 'answer', 'tone', 'art', 'step', 'path', 'k
 /** A word that begins small and has a Vietnamese letter. Names begin with a capital, so they pass. */
 const VIETNAMESE = /(?<!\p{L})(?=\p{Ll})\p{L}*[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]\p{L}*/u;
 
+/** What an English word or sentence means in Vietnamese may be empty on the English side: `terms`, `cases` and every key that ends in Vi. */
 function* compare(vi: unknown, en: unknown, at: string, key = ''): Generator<string> {
   if (typeof vi !== typeof en || Array.isArray(vi) !== Array.isArray(en)) return yield `${at}: another kind of thing`;
   if (typeof vi === 'string') {
     const text = (en as string).normalize('NFC').replace('“và”', ''); // the word itself is what one hint is about
-    if (vi && !text.trim()) yield `${at}: empty`;
+    if (vi && !text.trim() && !/^\.(terms|cases)\..*\.vi$|Vi$/.test(at)) yield `${at}: empty`;
     if (/—/.test(text)) yield `${at}: em dash`;
     // Codes have no spaces. "kind" is a code in one place and words in another.
     if (CODES.has(key) && /^[\w:-]+$/.test(vi) && vi !== text) yield `${at}: the code ${vi} became ${text}`;

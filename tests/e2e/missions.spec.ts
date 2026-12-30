@@ -25,7 +25,7 @@ async function ask(page: Page, block: AskBlock, right: boolean) {
     if (block.many ? (await box.isChecked()) !== want.includes(o) : want.includes(o)) await press(page, block.id, o.text);
   }
   await check(page, block.id);
-  await expect(task(page, block.id).locator('.verdict')).toContainText(right ? 'Đúng rồi' : block.many ? 'Đúng một phần' : 'Chưa phải');
+  await expect(task(page, block.id).locator('.verdict')).toContainText(right ? 'Chính xác' : block.many ? 'Đúng một phần' : 'Chưa chính xác');
 }
 async function sort(page: Page, block: SortBlock, right: boolean) {
   const free = block.kinds.some((kind) => kind.room);
@@ -49,7 +49,7 @@ export async function solve(page: Page, block: Block, right = true) {
   if (block.type === 'number') {
     await page.locator(`[id="${block.id}"]`).fill(String(right ? block.answer : block.answer + 37).replace('.', ','));
     await check(page, block.id);
-    return expect(task(page, block.id).locator('.verdict')).toContainText(right ? 'Đúng rồi' : 'Chưa phải');
+    return expect(task(page, block.id).locator('.verdict')).toContainText(right ? 'Chính xác' : 'Chưa chính xác');
   }
   if (block.type === 'order') {
     if (right)
@@ -58,7 +58,7 @@ export async function solve(page: Page, block: Block, right = true) {
         for (let n = 0; n < block.items.length && (await item.evaluate((el) => [...el.parentElement!.children].indexOf(el))) > i; n++) await item.getByRole('button', { name: /^Đưa lên/ }).click();
       }
     await check(page, block.id);
-    return expect(task(page, block.id).locator('.verdict')).toContainText(right ? 'Đúng rồi' : 'đúng chỗ');
+    return expect(task(page, block.id).locator('.verdict')).toContainText(right ? 'Chính xác' : 'đúng chỗ');
   }
   if (block.type === 'write') {
     await page.locator(`[id="${block.id}"]`).fill(right ? (block.sample?.text ?? 'Bài viết của mình cho phần này, đủ dài để đọc được.') : 'Điện thoại gây ra mọi thứ');
@@ -96,7 +96,7 @@ for (const id of which) {
       await shot(page, id, stage.id, info.project.name);
       await next(page);
     }
-    await expect(heading(page)).toHaveText('Bạn đã đi hết nhiệm vụ');
+    await expect(heading(page)).toHaveText('Bạn đã hoàn thành nhiệm vụ');
     await expect(page.locator('.page-sheet')).not.toContainText(/undefined|\[\[|NaN/);
     for (const { label } of mission.piece.rows) await expect.soft(page.locator('.stamped dt').filter({ hasText: label }).first(), `the finished piece has ${label}`).toBeVisible();
     if (SHORT.includes(mission.lesson)) await page.getByRole('link', { name: 'Nhìn lại bài học' }).click(); // it is saved there
@@ -138,7 +138,7 @@ for (const id of which) {
     const work = first!.blocks.some((b) => b.type !== 'read');
     if (work) {
       await next(page);
-      await expect(page.getByText(/^Còn \d+ việc trước khi sang chặng sau/)).toBeVisible();
+      await expect(page.getByText(/^Còn \d+ việc trước khi sang bước sau/)).toBeVisible();
     }
     await play(page, first!, false);
     const kept = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).data, `inquora:draft:${id}:exercise`);
@@ -164,7 +164,7 @@ for (const id of which) {
       await play(page, stage);
       await next(page);
     }
-    await expect(heading(page)).toHaveText('Bạn đã đi hết nhiệm vụ');
+    await expect(heading(page)).toHaveText('Bạn đã hoàn thành nhiệm vụ');
   });
 }
 

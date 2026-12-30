@@ -50,9 +50,18 @@ export function SourceLesson() {
         {step === 'practise' && (
           <>
             <p className="max-w-[66ch] text-xl">{p.lead}</p>
-            <section aria-labelledby="practice" className="panel cut tone-sky mt-8">
-              <h2 id="practice" lang="en" className="section-title">
-                {t.works[PRACTICE].name}
+            <section aria-labelledby="tables" className="panel cut tone-mint mt-8">
+              <h2 id="tables" className="section-title">
+                {t.short.tables.title}
+              </h2>
+              <p className="mt-2 max-w-[66ch]">{t.short.tables.text}</p>
+              <Link href="/simulation/evaluation-table/" className="btn btn-quiet mt-5 max-sm:w-full">
+                {t.short.tables.go}
+              </Link>
+            </section>
+            <section aria-labelledby="practice" className="panel cut tone-sky mt-6">
+              <h2 id="practice" className="section-title">
+                {t.short.paper}
               </h2>
               <p className="mt-2">{p.time(mission.minutes)}</p>
               <ol className="mt-4 list-decimal pl-6 text-lg">
@@ -108,6 +117,7 @@ export function SourceLesson() {
                 madeIn="exercise"
                 savedId={kept.savedId}
                 words={blockNames(mission)}
+                missing={t.short.missing}
                 onSaved={(record) => {
                   keep({ savedId: record.id, finishedAt: kept.finishedAt ?? record.updatedAt });
                   note({ completedAt: progress.completedAt ?? record.updatedAt });

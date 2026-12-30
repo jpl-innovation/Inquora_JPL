@@ -27,8 +27,8 @@ test('The Evidence Challenge: judge, weigh, argue, save', async ({ page }) => {
   await page.goto('/milestones/evidence-challenge/?step=simulation');
   for (const { id, answer } of statements) await choose(page, `statements-${id}`, named(statementKinds, answer));
   await expect(page.locator('#statements').getByText('Chính xác!')).toHaveCount(statements.length);
-  await choose(page, `statements-${statements[0]!.id}`, 'Opinion');
-  await expect(page.locator('#statements').getByText('Đáp án đúng: Fact.')).toBeVisible();
+  await choose(page, `statements-${statements[0]!.id}`, 'Ý kiến (Opinion)');
+  await expect(page.locator('#statements').getByText('Đáp án đúng: Sự thật (Fact).')).toBeVisible();
 
   for (const { id } of evidence.slice(1)) await choose(page, `tray-${id}`, named(trays, 'support'));
   await expect(page.getByText('Còn 1 thẻ.')).toBeVisible();
@@ -227,7 +227,7 @@ for (const [lang, right, notes] of [['', 'Chính xác!', 'Ghi nhớ'], ['en/', '
   test(`the quiz of a lesson sits under its key notes and knows the right answers (${lang || 'vi/'})`, async ({ page }) => {
     for (const [slug, names] of [['knowledge-brief', lang ? ['Common ground', 'Common ground', 'A different angle'] : ['Điểm chung', 'Điểm chung', 'Góc nhìn riêng']], ['citation-clinic', lang ? ['Acceptable', 'Acceptable', 'Not acceptable yet'] : ['Hợp lệ', 'Hợp lệ', 'Chưa hợp lệ']]] as const) {
       await page.goto(`/${lang}milestones/${slug}/?step=concepts`);
-      await expect(page.getByRole('heading', { name: 'Knowledge & Key Notes' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: lang ? 'Knowledge & Key Notes' : 'Nội dung bài giảng và ghi nhớ' })).toBeVisible();
       await expect(page.locator('.keyed-head').getByText(notes)).toBeVisible({ visible: page.viewportSize()!.width > 900 });
       const cards = page.locator('#cases fieldset');
       await expect(cards).toHaveCount(3);

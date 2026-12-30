@@ -140,16 +140,16 @@ test('INQUORA’s reading waits for the student’s own, and changes when a line
   await page.goto(TABLE);
   await weigh(page);
   await page.getByLabel('Vì sao bạn chọn nguồn này?').fill('');
-  const see = page.getByRole('button', { name: 'Xem INQUORA đọc thế nào' });
+  const see = page.getByRole('button', { name: 'Xem đáp án' });
   await see.click();
   await page.getByRole('button', { name: 'Viết vì sao bạn chọn nguồn đó' }).first().click(); // the save box below lists it too
   await expect(page.getByLabel('Vì sao bạn chọn nguồn này?')).toBeFocused();
   await page.keyboard.type('Có phiếu hỏi.');
   await see.click();
-  await page.getByRole('button', { name: /Soi lại dòng này\s*: Nguồn B, Accuracy/ }).click();
+  await page.getByRole('button', { name: /Xem lại dòng này\s*: Nguồn B, Accuracy/ }).click();
   await expect(line(page, 'website', 'accuracy')).toBeFocused();
   await page.locator('.rate label:has([name="website-accuracy"])').first().click();
-  await expect(page.getByText('Bạn và INQUORA chấm giống nhau ở 10/10 chỗ')).toBeVisible();
+  await expect(page.getByText('Bạn chấm khớp đáp án ở 10/10 chỗ')).toBeVisible();
   await page.getByRole('radio', { name: /Nguồn B/ }).check();
   await expect(page.getByText(/^Bạn chọn khác/)).toBeVisible();
 });
@@ -174,6 +174,7 @@ test('two sources can be found, rated and compared with the keyboard alone', asy
 
 test('the exercise works on its own, and "two other sources" starts empty', async ({ page }) => {
   await page.goto('/simulation/');
+  await page.getByText(/^Xem thêm \d+ công cụ/).click();
   await page.getByRole('link', { name: /Interactive Evaluation Table/ }).click();
   await weigh(page);
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
@@ -181,6 +182,7 @@ test('the exercise works on its own, and "two other sources" starts empty', asyn
   await page.getByRole('button', { name: 'So sánh hai nguồn khác' }).click();
   await expect(page.getByText('5 nguồn. Đã chọn 0/2.')).toBeVisible();
   await page.goto('/simulation/');
+  await page.getByText(/^Xem thêm \d+ công cụ/).click();
   await expect(page.getByRole('region', { name: 'Interactive Evaluation Table' })).toContainText('Bạn đã làm xong bài này.');
   await expect(page.getByRole('region', { name: 'Topic Narrowing Tree' })).not.toContainText('Bạn đã làm xong bài này.');
   await page.goto('/home/');
@@ -207,5 +209,5 @@ test('the AI guide copies both sources, the ratings and the reasons', async ({ p
   await page.getByRole('button', { name: 'Sao chép câu lệnh' }).click();
   await expect(page.getByText('Đã sao chép. Giờ bạn dán vào công cụ AI mình chọn.')).toBeVisible();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  for (const part of [TITLE, 'Mình chấm: 2/4', 'Con số 90% không ghi lấy từ đâu.', 'Justified Choice', 'nguồn giả định']) expect(text).toContain(part);
+  for (const part of [TITLE, 'Mình chấm: 2/4', 'Con số 90% không ghi lấy từ đâu.', 'Lý do lựa chọn', 'nguồn giả định']) expect(text).toContain(part);
 });

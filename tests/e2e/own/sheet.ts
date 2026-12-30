@@ -7,6 +7,6 @@ export async function sheet(page: Page, block: SheetBlock, right: boolean): Prom
     const input = page.locator(`[id="${block.id}:${cell.id}"]`);
     await input.fill(right ? String(cell.answer) : '=B999');
     await input.press('Enter');
-    await expect(page.locator('form').filter({ has: input }).locator('.verdict')).toContainText(right ? 'Đúng rồi' : 'Chưa phải');
+    await expect(page.locator('form').filter({ has: input }).locator('.verdict')).toContainText(right ? 'Chính xác' : 'Chưa chính xác');
   }
 }

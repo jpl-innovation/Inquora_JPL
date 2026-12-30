@@ -119,7 +119,7 @@ const mission: Mission = {
             { id: 'refs', name: 'References', vi: 'sources used' },
           ],
           cards: [
-            { id: 'about', short: 'The topic', text: 'Social media and sleep quality among high school students.', answer: ['topic'], why: 'It says what the brief is about and who, so it comes first.' },
+            { id: 'about', short: 'The topic', text: 'Social media and sleep quality among high school students.', answer: ['topic'], why: 'It names the topic and the group studied, so it comes first.' },
             { id: 'fa', short: 'Source A’s point', text: 'Students who spend more time on social media before bed tend to rate their sleep quality lower.', answer: ['findings'], why: 'This is something a source found.' },
             { id: 'fc', short: 'Source C’s point', text: 'How strong the link is differs from one person to another.', answer: ['findings'], why: 'A difference is a finding too. Do not drop it to make things tidy.' },
             { id: 'detail', short: 'A supporting detail', text: 'Source B says messages near bedtime may make it harder for students to go to bed at a regular time.', answer: ['evidence'], why: 'A concrete detail with its source, there to hold up a finding.' },
@@ -152,7 +152,7 @@ const mission: Mission = {
           type: 'write',
           id: 'background',
           label: 'Topic & Background',
-          hint: 'Two sentences: what the brief is about, who, and why it is worth reading. No results yet.',
+          hint: 'Two sentences: what the brief is about, which group it looks at, and why it matters. No results yet.',
           tips: ['What must someone who read none of the sources know first?', 'Which students are you talking about?'],
           max: 400,
           rules: [cause, wide, numbers, copied, { rule: 'short', least: 12, say: 'Only {word} words so far. A reader needs the topic, who it is about, and what the brief gathers.' }],
@@ -187,7 +187,7 @@ const mission: Mission = {
         {
           type: 'sort',
           id: 'claims',
-          title: 'Match each idea with what holds it up',
+          title: 'Match each idea with the source that supports it',
           kinds: [
             { id: 'a', name: 'Source A', vi: '' },
             { id: 'b', name: 'Source B', vi: '' },
@@ -200,7 +200,7 @@ const mission: Mission = {
             { id: 'ping', short: 'Upset routine', text: 'Late messages may leave bedtime less regular.', answer: ['b'], why: 'This is the finding of Source B.' },
             { id: 'differ', short: 'People differ', text: 'The link between social media use and sleep can vary from student to student.', answer: ['c'], why: 'Source C says the link differs from person to person.' },
             { id: 'night', short: 'Close to sleep', text: 'What happens close to bedtime is worth paying attention to when we talk about sleep.', answer: ['ab'], why: 'This idea is wider than either source and stands on both. That is where synthesis makes something new.' },
-            { id: 'hours', short: 'Two-hour line', text: 'More than two hours every evening is sure to ruin sleep.', answer: ['nobody'], why: 'No card has a number or the word “sure”. An idea with no source comes out of the brief.' },
+            { id: 'hours', short: 'Two-hour line', text: 'More than two hours every evening is sure to ruin sleep.', answer: ['nobody'], why: 'No card has a number or the word “sure”. Leave out any idea that no source supports.' },
           ],
         },
         {

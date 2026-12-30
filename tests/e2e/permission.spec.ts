@@ -50,16 +50,16 @@ test('the question does not cover what already has the focus when it arrives', a
 
 test('nothing is kept before an answer, and yes keeps what was already written', async ({ page }) => {
   await page.goto(`${LESSON}?step=simulation`);
-  await page.getByLabel('Population').fill('Grade 10 students');
+  await page.getByLabel('Đối tượng nghiên cứu').fill('Grade 10 students');
   await expect.poll(() => page.evaluate(() => Object.keys(sessionStorage).some((k) => k.startsWith('inquora:draft')))).toBe(true);
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
   await page.locator('.permission .btn').first().click();
   await expect(page.locator('.permission')).toHaveCount(0);
-  await page.getByLabel('Context').fill('at my school'); // the page goes on writing, now in the other place
+  await page.getByLabel('Bối cảnh nghiên cứu').fill('at my school'); // the page goes on writing, now in the other place
   await expect.poll(() => page.evaluate(() => Object.entries(localStorage).some(([k, v]) => k.startsWith('inquora:draft') && v.includes('Grade 10 students') && v.includes('at my school')))).toBe(true);
   expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('inquora:')))).toEqual([]);
   await page.reload();
-  await expect(page.getByLabel('Population')).toHaveValue('Grade 10 students');
+  await expect(page.getByLabel('Đối tượng nghiên cứu')).toHaveValue('Grade 10 students');
   await expect(page.locator('.permission')).toHaveCount(0);
 });
 

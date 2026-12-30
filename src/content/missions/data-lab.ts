@@ -316,7 +316,7 @@ const mission: Mission = {
             head: ['Nhóm', 'Số bạn', 'Số bạn ngủ kém', 'Tỷ lệ ngủ kém', 'Phút trung bình'],
             rows: [['Dưới 60 phút', '6', '1', '16,7%', '36,7'], ['Từ 60 phút', '6', '3', '50%', '118,3']],
           },
-          noScatter: 'Scatter plot cần hai con số đo trên từng người. Ở đây chỉ còn một số cho mỗi nhóm.',
+          noScatter: 'Biểu đồ phân tán ở bài này cần hai số đo cho mỗi người. Ở đây chỉ còn một số cho mỗi nhóm.',
           fields: [
             {
               id: 'type',
@@ -336,7 +336,7 @@ const mission: Mission = {
                 {
                   id: 'scatter',
                   text: 'Biểu đồ phân tán (Scatter plot)',
-                  why: 'Scatter plot cần hai con số đo trên từng người. Ở đây chỉ còn một số cho mỗi nhóm.',
+                  why: 'Biểu đồ phân tán ở bài này cần hai số đo cho mỗi người. Ở đây chỉ còn một số cho mỗi nhóm.',
                 },
               ],
             },

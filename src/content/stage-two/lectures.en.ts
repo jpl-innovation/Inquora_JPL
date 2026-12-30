@@ -92,7 +92,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       },
     ],
     practice: {
-      lead: 'Choose one of the sample reports in this lesson. You can also choose an open access study on a topic that interests you if you assessed it using the CRAAP Test in Stage 1. Complete the Report Analysis Sheet:',
+      lead: 'Read the sample report below, or choose an open access study on a topic that interests you if you assessed it using the CRAAP Test in Stage 1. Complete the Report Analysis Sheet:',
       steps: [
         'Summarise each part of the report in 1 to 2 sentences and write down its role.',
         'Answer these questions: What is the research question? What method did the researchers use? Do the data support the conclusion? Why or why not?',
@@ -111,6 +111,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
     code: 'A2',
     title: 'Develop Your Research Question',
     vi: 'From a broad topic to a clear question',
+    sheet: 'Research Question Sheet',
     goals: [
       'Explain the difference between a topic, a research problem and a research question.',
       'Narrow a broad topic down to something specific you can study.',
@@ -172,7 +173,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               [
                 'Why are students in Vietnam bad at English?',
                 'It assumes the conclusion is true and covers too large a group.',
-                'What difficulties do Grade 11 students at one high school face when they practise speaking English?',
+                'What difficulties do Grade 10 students at one high school face when they practise speaking English?',
               ],
             ],
           },
@@ -183,7 +184,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Read an overview of the topic to learn how others have studied it.' },
               { text: 'Narrow down your topic by choosing the group, setting, aspect and variable.' },
               { text: 'Write at least 3 versions of your question.' },
-              { text: 'Assess each version using the five criteria in Section 2 and choose the best one.' },
+              { text: 'Assess each version using the five criteria above and choose the best one.' },
               { text: 'Identify the key concepts in your question that you need to define clearly.' },
             ],
           },
@@ -210,6 +211,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
     code: 'A3',
     title: 'Build Your Literature Review',
     vi: 'How to bring earlier research together',
+    sheet: 'Literature Matrix',
     goals: [
       'Explain the purpose of a Literature Review and how it differs from a list of summaries of individual sources.',
       'Follow a clear process to find, select and take notes on sources.',
@@ -285,6 +287,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
     code: 'A4',
     title: 'Design Your Methodology',
     vi: 'A plan for collecting and analysing your data',
+    sheet: 'Methodology Plan',
     goals: [
       'Explain the differences between quantitative, qualitative and mixed methods research.',
       'Choose methods and tools for collecting data that suit your research question.',
@@ -297,7 +300,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
           { p: 'Your Methodology is a detailed plan for how you will collect and analyse data to answer your research question. This part must be clear enough for someone else to understand what you did and repeat your study.' },
           {
             table: [
-              ['Approach', 'Type of data', 'When to use it', 'Common tools'],
+              ['Approach', 'Type of data', 'When to use it', 'Common ways to collect it'],
               [
                 'Quantitative',
                 'Numbers you can measure',
@@ -356,7 +359,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             list: [
               { term: 'Voluntary participation', text: 'Participants have the right to say no or stop at any time without any negative consequences.' },
               { term: 'Informed consent', text: 'Before participants agree to take part, clearly explain the purpose of the study, what they will do and how you will use their data.' },
-              { term: 'Participants under 18', text: 'You must follow school rules and get permission from a parent or guardian when required.' },
+              { term: 'Participants under 18', text: 'You must follow school rules and get written permission from a parent or legal guardian, as the rules require.' },
               { term: 'Confidentiality and anonymity', text: 'Only collect names or other details that could identify people if you need them. Use codes (P01, P02…) and store the data securely.' },
               { term: 'Do no harm', text: 'Without proper guidance, avoid questions that put pressure on participants or touch on sensitive topics (such as serious mental health problems or violence).' },
               { term: 'Collect only what you need', text: 'Every question you ask must help you answer your research question.' },
@@ -378,6 +381,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
     code: 'A5',
     title: 'Collect & Analyse Data',
     vi: 'How to collect and analyse your data',
+    sheet: 'Data Analysis Sheet',
     goals: [
       'Collect, record and organise your data according to your plan.',
       'Carry out basic analysis using descriptive statistics for quantitative data (numbers) and thematic analysis for qualitative data (words).',
@@ -411,7 +415,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
                 'COUNTIF',
               ],
               ['Mean', 'The sum of all the values divided by the number of values. Extreme values can easily affect the mean.', 'AVERAGE'],
-              ['Median', 'The middle value when you put the data in order. Extreme values have less effect on the median.', 'MEDIAN'],
+              ['Median', 'The middle value when you put the data in order (with an even number of values, the average of the two middle ones). Extreme values have less effect on the median.', 'MEDIAN'],
               ['Mode', 'The value that appears most often', 'MODE'],
               ['Spread', 'How close the values are to the mean or how far they spread out around it (standard deviation)', 'STDEV'],
               ['Correlation', 'How strongly two variables change together. The correlation coefficient r ranges from −1 to +1.', 'CORREL'],
@@ -472,7 +476,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             table: [
               ['Section', 'What to use', 'Suggested length'],
               ['Introduction', 'Research Question Sheet', '300 to 400 words'],
-              ['Literature Review', 'Literature Matrix and your draft from A3', '500 to 800 words'],
+              ['Literature Review', 'Literature Matrix and your draft from A3', '400 to 600 words'],
               ['Methodology', 'Methodology Plan (use the past tense and update the plan to reflect what you actually did)', '300 to 500 words'],
               ['Results', 'Data Analysis Sheet', '400 to 600 words'],
               ['Discussion', 'Your results, Literature Review and the section on limitations', '500 to 700 words'],
@@ -480,7 +484,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Abstract', 'The whole report', '150 to 250 words'],
             ],
           },
-          { p: 'These lengths are only a guide. Follow the requirements set by your teacher or the competition first.' },
+          { p: 'These lengths are only a guide. Follow the requirements set by your teacher or the competition first. On this page, the question and objectives, and the limitations, have their own boxes, so you do not need to write them again in the Introduction and Discussion.' },
           { key: 'You can write the sections in a different order from the one in your report. One order that works well is Methodology, Results, Introduction and Literature Review, Discussion, Conclusion, then finally Abstract and Title.' },
         ],
       },
@@ -521,7 +525,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
         ],
       },
     ],
-    practice: { lead: 'Write your full report from Introduction to Conclusion, then add the Abstract and References. Set your draft aside for at least one day. Read each section aloud, then revise it using the checklist in Section 3.', steps: [], product: ['Your Research Report, a complete research report with a clear structure.'] },
+    practice: { lead: 'Write your full report from Introduction to Conclusion, then add the Abstract and References. Set your draft aside for at least one day. Read each section aloud, then revise it using the checklist above.', steps: [], product: ['Research Report: a complete research report with a clear structure.'] },
     takeaways: [
       { term: 'Build from what you have', text: 'Put your report together using the work you completed in earlier lessons.' },
       { term: 'Stay honest and precise', text: 'Match your claims to the strength of your evidence and state the limitations clearly.' },
@@ -532,7 +536,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
   'read-poster': {
     code: 'B1',
     title: 'Explore a Real Research Poster',
-    vi: 'A closer look at a real research poster',
+    vi: 'How a sample research poster is built',
     goals: [
       'Explain what a research poster is for and how it differs from a report.',
       'Identify the layout of a poster and the purpose of each part.',
@@ -599,7 +603,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       },
     ],
     practice: {
-      lead: 'Choose 1 to 2 sample posters from this lesson and complete the Poster Analysis Sheet.',
+      lead: 'Read the sample poster below and complete the Poster Analysis Sheet:',
       steps: [
         'State the poster’s main message.',
         'List its parts and assess how each one is presented.',
@@ -619,6 +623,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
     code: 'B2',
     title: 'Select Key Findings',
     vi: 'How to choose your most important findings',
+    sheet: 'Key Findings Sheet',
     goals: [
       'Identify the key message of your study.',
       'Choose your 3 to 5 most important findings and leave out unnecessary information.',
@@ -670,15 +675,16 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       },
     ],
     practice: {
-      lead: 'Complete your Key Findings Sheet with these parts:',
+      lead: 'Complete your **Key Findings Sheet** with these parts:',
       steps: [
-        'Your key message in one sentence.',
+        'Your **key message** in one sentence.',
         '3 to 5 findings in order of importance, each with evidence (figures or quotes).',
         'A Keep / Shorten / Leave out table.',
         'A short draft for each section of your poster, with a word limit for each section.',
       ],
       product: ['Key Findings Sheet.'],
     },
+    bold: 'key message',
     takeaways: [
       { term: 'Start with the message', text: 'Decide on one key message before you choose what to include.' },
       { term: 'Less but clearer', text: 'Keep 3 to 5 findings and leave out anything that does not help you get your message across.' },
@@ -690,6 +696,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
     code: 'B3',
     title: 'Visualise Your Data',
     vi: 'Ways to show your data',
+    sheet: 'Visual Set',
     goals: [
       'Choose the right chart or image for the message you want to share.',
       'Design clear, accurate and honest charts.',
@@ -755,7 +762,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
         ],
       },
     ],
-    practice: { lead: 'Create a Visual Set of 2 to 4 visuals for your poster. Give each visual a title that states its message. Include axis labels and units, the sample size and the data source. Test your visuals with at least 2 people, write down what they understood and make changes if needed.', steps: [], product: ['Visual Set.'] },
+    practice: { lead: 'Create a **Visual Set** of **2 to 4 visuals** for your poster. Give each visual a title that states its message. Include axis labels and units (if it has any), the sample size and the data source. Test your visuals with at least 2 people, write down what they understood and make changes if needed.', steps: [], product: ['Visual Set.'] },
     takeaways: [
       { term: 'Message first, chart second', text: 'Choose a visual based on what you want to say.' },
       { term: 'Clarity and honesty', text: 'Your charts must be clear, include all labels and never mislead people.' },
@@ -930,13 +937,12 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       lead: '',
       steps: [
         'Write an outline for a talk that fits the required time limit.',
-        'Practise, record your talk and assess it using the table in Section 2.',
-        'Prepare answers to at least 6 questions you expect people to ask. Cover at least 4 types of question from Section 3.',
+        'Practise, record your talk and assess it using the table above.',
+        'Prepare answers to at least 6 questions you expect people to ask. Cover at least 4 types of question from the table above.',
         'Practise answering questions with someone acting as a judge. Then make changes based on their feedback.',
       ],
       product: [
-        'Presentation Outline, Q&A Preparation Sheet and one recording of a practice talk.',
-        'Your Research Poster & Presentation, a complete poster and a confident presentation of your research.',
+        'Research Poster and presentation: a complete poster, a Presentation Outline, a Q&A Preparation Sheet and one recording of a practice talk.',
       ],
     },
     takeaways: [

@@ -27,8 +27,8 @@ test('APA 7: names', () => {
   assert.match(line(by('A, b', 'C, d', 'E, f')), /^A, B\., C, D\., & E, F\. \(2024\)/);
   assert.match(line(by(...Array.from({ length: 22 }, (_, i) => `N${i + 1}, X`))), /N19, X\., \. \. \. N22, X\. \(2024\)/);
   assert.deepEqual(inText(by('Smith, J')), { parenthetical: '(Smith, 2024)', narrative: 'Smith (2024)' });
-  assert.deepEqual(inText(article), { parenthetical: '(Nguyễn & Trần, 2024)', narrative: 'Nguyễn and Trần (2024)' });
-  assert.equal(inText(by('A, b', 'C, d', 'E, f')).parenthetical, '(A et al., 2024)');
+  assert.deepEqual(inText(article), { parenthetical: '(Nguyễn & Trần, 2024)', narrative: 'Nguyễn và Trần (2024)' });
+  assert.equal(inText(by('A, b', 'C, d', 'E, f')).parenthetical, '(A và cộng sự, 2024)');
   assert.deepEqual(sortRefs([by('Vũ, A'), by('Đỗ, A'), by('An, A')]).map((r) => authorsOf(r)[0]!.family), ['An', 'Đỗ', 'Vũ']);
 });
 

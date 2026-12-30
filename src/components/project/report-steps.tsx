@@ -17,7 +17,7 @@ import { goToPart } from '@/lib/focus';
 import { missions } from '@/lib/missions';
 import { focusName, topicName } from '@/lib/missions/tree';
 import { reportRemarks } from '@/lib/report-check';
-import { columnNames, firstVersion, projectTitle, rowsOf, sections, setRows, studyFields, type Section } from '@/lib/project';
+import { columnNames, firstVersion, methodName, projectTitle, rowsOf, sections, setRows, studyFields, type Section } from '@/lib/project';
 import { listSaved } from '@/lib/storage';
 import type { Fields, Lang, SourceId } from '@/lib/types';
 import type { ToolProps } from './path-frame';
@@ -123,8 +123,9 @@ export function Literature(props: ToolProps) {
   const { draft, update } = props;
   const rows = rowsOf(draft, 'study');
   const set = (next: Fields[]) => update(setRows(draft, 'study', next));
+  const made = (['journal', 'report', 'book'] as SourceId[]).map((id) => ({ id, source: plain(reference(findings[id].ref)) }));
   const sample = () =>
-    set((['journal', 'report', 'book'] as SourceId[]).map((id) => ({ source: plain(reference(findings[id].ref)), aim: '', method: findings[id].data, result: findings[id].found, limit: sources[id].limit, link: '' })));
+    set(made.map(({ id, source }) => ({ source, aim: '', method: findings[id].data, result: findings[id].found, limit: sources[id].limit, link: '' })));
   return (
     <>
       {rows.length === 0 && <p className="mb-4">{p.studiesEmpty}</p>}
@@ -175,6 +176,8 @@ export function Literature(props: ToolProps) {
           </button>
         )}
       </div>
+      {rows.length > 0 && <p role="status" className="mt-4">{p.studiesSoFar(rows.length)}</p>}
+      {rows.some((row) => made.some(({ source }) => source === row.source)) && <Note>{p.sampleStudies}</Note>}
       <Part id="columns" title={p.readColumns} text={p.readColumnsText}>
         <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-3 lg:items-end">
           {(['same', 'differ', 'gap'] as const).map((key) => (
@@ -197,15 +200,13 @@ export function Method(props: ToolProps) {
         <legend>
           <h2 className="section-title">{p.method.label}</h2>
         </legend>
+        <p className="mt-3 max-w-[66ch]">{p.method.hint}</p>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           {methods.map(({ id, name, vi, meaning, fits }) => (
             <label key={id} className="tile">
               <input type="radio" name="method" checked={draft.picks.method === id} onChange={() => update({ picks: { ...draft.picks, method: id } })} />
               <span>
-                <span lang="en" className="voice-3 font-head text-2xl leading-none">
-                  {name}
-                </span>{' '}
-                {vi}
+                <span className="voice-3 block font-head text-2xl leading-none">{methodName({ name, vi })}</span>
                 <span className="mt-1.5 block">{meaning}</span>
                 <span className="mt-1.5 block text-base">{fits}</span>
               </span>

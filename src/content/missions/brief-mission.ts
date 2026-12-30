@@ -10,7 +10,7 @@ const cards = [
 const copied: Rule = { rule: 'copied', from: cards, say: '“{word}” giống hệt chữ trên thẻ nguồn. Che thẻ lại và diễn đạt ý đó theo cách của bạn.' };
 const cause: Rule = { rule: 'cause', say: 'Chữ “{word}” nói rằng điều này gây ra điều kia. Không nguồn nào cho thấy [[quan hệ nhân quả|causation]], chỉ thấy hai điều đi cùng nhau hoặc có thể liên quan.' };
 const wide: Rule = { rule: 'like', re: 'luôn luôn|tất cả (học sinh|mọi)|mọi (học sinh|người|bạn)|ai cũng|chứng minh (?!được)', say: '“{word}” mạnh hơn điều ba nguồn nói. Các nguồn dùng những chữ dè dặt: “thường”, “có thể”, “tùy người”.' };
-const numbers: Rule = { rule: 'like', re: '\\d+([.,]\\d+)?\\s*(%|phần trăm|giờ|tiếng|phút|học sinh)', say: '“{word}” ở đâu ra? Ba thẻ nguồn không có con số nào, nên brief cũng không được thêm.' };
+const numbers: Rule = { rule: 'like', re: '\\d+([.,]\\d+)?\\s*(%|phần trăm|giờ|tiếng|phút|học sinh)', say: '“{word}” ở đâu ra? Ba thẻ nguồn không có con số nào, nên bản tổng hợp cũng không được thêm.' };
 
 const none = 'Nguồn giả định, viết để luyện tập';
 
@@ -80,12 +80,12 @@ const mission: Mission = {
             { id: 'nobody', name: 'Không nguồn nào nói', vi: '' },
           ],
           cards: [
-            { id: 'topic', short: 'Cùng bàn về giấc ngủ', text: 'Cả ba đều bàn về chuyện lên mạng và giấc ngủ của học sinh.', answer: ['same'], why: 'Đây là sợi dây nối ba nguồn, nên brief có thể bắt đầu từ đó.' },
+            { id: 'topic', short: 'Cùng bàn về giấc ngủ', text: 'Cả ba đều bàn về chuyện lên mạng và giấc ngủ của học sinh.', answer: ['same'], why: 'Đây là sợi dây nối ba nguồn, nên bản tổng hợp có thể bắt đầu từ đó.' },
             { id: 'bed', short: 'Sát giờ ngủ', text: 'Nguồn A và B đều nhìn vào khoảng thời gian sát giờ ngủ.', answer: ['same'], why: 'A nói “trước giờ ngủ”, B nói “sát giờ ngủ”. Một điểm chung mà không nguồn nào tự nói ra.' },
             { id: 'focus', short: 'Nhìn hai thứ', text: 'A xem thời gian dùng, còn B xem thông báo và tin nhắn.', answer: ['diff'], why: 'Cùng là buổi tối, nhưng hai nguồn nhìn vào hai thứ khác nhau.' },
             { id: 'person', short: 'Chung hay riêng', text: 'A nói điều thường thấy ở nhiều bạn, C nói mỗi người một khác.', answer: ['diff'], why: 'Khác nhau chưa phải là trái nhau: một xu hướng chung vẫn có thể mạnh yếu khác nhau ở từng người.' },
             { id: 'habit', short: 'Thói quen, lối sống', text: 'Thói quen riêng và lối sống cũng có thể ảnh hưởng tới giấc ngủ.', answer: ['extra'], why: 'Đây là điều Nguồn C thêm vào: ngoài mạng xã hội còn những thứ khác.' },
-            { id: 'fix', short: 'Cấm điện thoại', text: 'Cấm điện thoại buổi tối thì học sinh sẽ ngủ ngon hơn.', answer: ['nobody'], why: 'Không nguồn nào thử cấm điện thoại. Đây là lời đoán, không được đưa vào brief như một phát hiện.' },
+            { id: 'fix', short: 'Cấm điện thoại', text: 'Cấm điện thoại buổi tối thì học sinh sẽ ngủ ngon hơn.', answer: ['nobody'], why: 'Không nguồn nào thử cấm điện thoại. Đây là lời đoán, không được đưa vào bản tổng hợp như một phát hiện.' },
           ],
         },
         {
@@ -105,21 +105,21 @@ const mission: Mission = {
       id: 'outline',
       name: 'Dàn ý',
       title: 'Ý nào nằm ở phần nào?',
-      say: { who: 'an', text: 'Bản brief đã được chia sẵn thành năm phần. Bạn đặt từng mảnh vào đúng chỗ rồi thử sắp xếp các câu thành một đoạn dễ theo dõi.' },
+      say: { who: 'an', text: 'Bản tổng hợp đã được chia sẵn thành năm phần. Bạn đặt từng mảnh vào đúng chỗ rồi thử sắp xếp các câu thành một đoạn dễ theo dõi.' },
       blocks: [
         {
           type: 'sort',
           id: 'parts',
           title: 'Xếp từng mảnh vào phần của brief',
           kinds: [
-            { id: 'topic', name: 'Topic & Background', vi: 'chủ đề và bối cảnh' },
-            { id: 'findings', name: 'Key Findings', vi: 'phát hiện chính' },
-            { id: 'evidence', name: 'Supporting Evidence', vi: 'bằng chứng' },
-            { id: 'takeaways', name: 'Key Takeaways', vi: 'điều rút ra' },
-            { id: 'refs', name: 'References', vi: 'tài liệu tham khảo' },
+            { id: 'topic', name: 'Chủ đề và bối cảnh', vi: 'Topic & Background' },
+            { id: 'findings', name: 'Phát hiện chính', vi: 'Key Findings' },
+            { id: 'evidence', name: 'Bằng chứng hỗ trợ', vi: 'Supporting Evidence' },
+            { id: 'takeaways', name: 'Điều rút ra', vi: 'Key Takeaways' },
+            { id: 'refs', name: 'Tài liệu tham khảo', vi: 'References' },
           ],
           cards: [
-            { id: 'about', short: 'Chủ đề', text: 'Mạng xã hội và chất lượng giấc ngủ ở học sinh THPT.', answer: ['topic'], why: 'Câu này nói brief bàn về điều gì, với ai, nên đứng đầu.' },
+            { id: 'about', short: 'Chủ đề', text: 'Mạng xã hội và chất lượng giấc ngủ ở học sinh THPT.', answer: ['topic'], why: 'Câu này nêu vấn đề và nhóm người được nghiên cứu nên đứng đầu.' },
             { id: 'fa', short: 'Ý của Nguồn A', text: 'Học sinh dùng mạng xã hội lâu hơn trước giờ ngủ thường tự đánh giá chất lượng giấc ngủ của mình thấp hơn.', answer: ['findings'], why: 'Đây là điều một nguồn tìm thấy.' },
             { id: 'fc', short: 'Ý của Nguồn C', text: 'Mức độ liên quan khác nhau giữa người này và người khác.', answer: ['findings'], why: 'Điểm khác biệt cũng là một phát hiện, không nên bỏ đi cho gọn.' },
             { id: 'detail', short: 'Chi tiết đỡ ý', text: 'Theo Nguồn B, nhận tin nhắn sát giờ ngủ có thể khiến học sinh khó đi ngủ đúng giờ mỗi ngày.', answer: ['evidence'], why: 'Đây là chi tiết cụ thể, có ghi nguồn, để đỡ cho một phát hiện.' },
@@ -151,17 +151,17 @@ const mission: Mission = {
         {
           type: 'write',
           id: 'background',
-          label: 'Topic & Background (chủ đề và bối cảnh)',
-          hint: 'Hai câu: brief bàn về điều gì, với ai, và vì sao đáng đọc. Chưa cần kể kết quả.',
+          label: 'Chủ đề và bối cảnh (Topic & Background)',
+          hint: 'Hai câu: bản tổng hợp bàn về vấn đề gì, ở nhóm người nào, và vì sao đáng quan tâm. Chưa cần kể kết quả.',
           tips: ['Người chưa đọc nguồn nào cần biết gì trước?', 'Bạn đang nói về học sinh nào?'],
           max: 400,
-          rules: [cause, wide, numbers, copied, { rule: 'short', least: 12, say: 'Mới có {word} chữ. Người đọc cần biết chủ đề, nói về ai, và brief gom những gì.' }],
-          sample: { text: 'Với nhiều học sinh THPT, mạng xã hội là một phần của buổi tối. Bản tóm tắt này đặt ba nguồn cạnh nhau để xem thói quen đó liên quan ra sao đến giấc ngủ.', why: 'Câu đầu cho bối cảnh, câu sau nói brief sẽ làm gì. Chưa có kết quả nào bị kể sớm.' },
+          rules: [cause, wide, numbers, copied, { rule: 'short', least: 12, say: 'Mới có {word} chữ. Người đọc cần biết chủ đề, nói về ai, và bản tổng hợp gom những gì.' }],
+          sample: { text: 'Với nhiều học sinh THPT, mạng xã hội là một phần của buổi tối. Bản tổng hợp này đặt ba nguồn cạnh nhau để xem thói quen đó liên quan ra sao đến giấc ngủ.', why: 'Câu đầu cho bối cảnh, câu sau nói bản tổng hợp sẽ làm gì. Chưa có kết quả nào bị kể sớm.' },
         },
         {
           type: 'write',
           id: 'joint',
-          label: 'Key Findings (phát hiện chính)',
+          label: 'Phát hiện chính (Key Findings)',
           hint: 'Ba hoặc bốn câu: ba nguồn cùng cho thấy gì, và khác nhau ở đâu. Ghi (Nguồn A), (Nguồn B), (Nguồn C) sau ý của nó.',
           tips: ['Câu đầu của bạn nói về một ý chung, hay về một nguồn?', 'Hai nguồn nào gặp nhau ở cùng một chỗ?', 'Nguồn nào làm câu chuyện bớt đơn giản?'],
           rows: 5,
@@ -182,12 +182,12 @@ const mission: Mission = {
       id: 'support',
       name: 'Bằng chứng',
       title: 'Nguồn nào đỡ cho ý nào?',
-      say: { who: 'an', text: 'Ý nào trong brief cũng phải có chỗ đứng. Trước khi viết, mình kiểm tra: ý này dựa vào nguồn nào, hay chẳng dựa vào đâu cả?' },
+      say: { who: 'an', text: 'Ý nào trong bản tổng hợp cũng phải có chỗ đứng. Trước khi viết, mình kiểm tra: ý này dựa vào nguồn nào, hay chẳng dựa vào đâu cả?' },
       blocks: [
         {
           type: 'sort',
           id: 'claims',
-          title: 'Ghép mỗi ý với nguồn đỡ nó',
+          title: 'Ghép mỗi ý với nguồn làm căn cứ cho ý đó',
           kinds: [
             { id: 'a', name: 'Nguồn A', vi: '' },
             { id: 'b', name: 'Nguồn B', vi: '' },
@@ -200,13 +200,13 @@ const mission: Mission = {
             { id: 'ping', short: 'Giờ giấc bị xáo', text: 'Tin nhắn đến muộn có thể làm giờ đi ngủ kém đều đặn.', answer: ['b'], why: 'Đây là phát hiện của Nguồn B.' },
             { id: 'differ', short: 'Mỗi người một khác', text: 'Mức độ liên hệ giữa việc dùng mạng xã hội và giấc ngủ có thể khác nhau ở từng học sinh.', answer: ['c'], why: 'Nguồn C nói mối liên hệ khác nhau tùy người.' },
             { id: 'night', short: 'Lúc sát giờ ngủ', text: 'Điều diễn ra sát giờ ngủ đáng để ý khi nói về giấc ngủ.', answer: ['ab'], why: 'Ý này rộng hơn từng nguồn, và đứng được nhờ cả hai. Đó là chỗ tổng hợp tạo ra điều mới.' },
-            { id: 'hours', short: 'Mốc hai giờ', text: 'Dùng quá hai giờ mỗi tối thì chắc chắn ngủ kém.', answer: ['nobody'], why: 'Không thẻ nào có con số hay chữ “chắc chắn”. Ý không có nguồn đỡ thì bỏ ra khỏi brief.' },
+            { id: 'hours', short: 'Mốc hai giờ', text: 'Dùng quá hai giờ mỗi tối thì chắc chắn ngủ kém.', answer: ['nobody'], why: 'Không thẻ nào có con số hay chữ “chắc chắn”. Hãy bỏ những ý không có nguồn nào làm căn cứ.' },
           ],
         },
         {
           type: 'write',
           id: 'proof',
-          label: 'Supporting Evidence (bằng chứng)',
+          label: 'Bằng chứng hỗ trợ (Supporting Evidence)',
           hint: 'Chọn một ý chính rồi nêu hai chi tiết làm bằng chứng cho ý đó. Ghi rõ nguồn của từng chi tiết.',
           tips: ['Ý bạn muốn đỡ là gì?', 'Chi tiết nào cụ thể hơn chính ý đó?', 'Người đọc tìm lại được chi tiết này ở nguồn nào?'],
           rows: 4,
@@ -221,7 +221,7 @@ const mission: Mission = {
       id: 'finish',
       name: 'Hoàn thiện',
       title: 'Người đọc nên nhớ gì?',
-      say: { who: 'linh', text: 'Còn danh sách nguồn và điều rút ra. Một brief tốt nói cả điều mình chưa biết, để người đọc không tin quá mức.' },
+      say: { who: 'linh', text: 'Còn danh mục tài liệu tham khảo và điều rút ra. Một bản tổng hợp tốt nói cả điều mình chưa biết, để người đọc không tin quá mức.' },
       blocks: [
         {
           type: 'ask',
@@ -229,7 +229,7 @@ const mission: Mission = {
           question: 'Phần References nào ghi đúng những gì ta có?',
           text: '“n.d.” nghĩa là nguồn không ghi năm. Ba tên dưới đây là tên tài liệu giả định, không phải bài nghiên cứu thật.',
           options: [
-            { id: 'invented', text: 'Nguyễn, A. (2024). Mạng xã hội và giấc ngủ. Trần, B. (2023). Thông báo ban đêm. Lê, C. (2022). Khác biệt cá nhân.', why: 'Thẻ nguồn không có tác giả hay năm. Tự thêm vào là bịa trích dẫn, lỗi nặng nhất của một brief.' },
+            { id: 'invented', text: 'Nguyễn, A. (2024). Mạng xã hội và giấc ngủ. Trần, B. (2023). Thông báo ban đêm. Lê, C. (2022). Khác biệt cá nhân.', why: 'Thẻ nguồn không có tác giả hay năm. Tự thêm vào là bịa trích dẫn, lỗi nặng nhất của một bản tổng hợp.' },
             { id: 'honest', text: 'Nguồn A. (n.d.). Dùng mạng xã hội và chất lượng giấc ngủ. Nguồn B. (n.d.). Tương tác trên mạng và nếp đi ngủ. Nguồn C. (n.d.). Khác biệt giữa mỗi người.', right: true, why: 'Đủ cả ba nguồn đã dùng, ghi đúng điều mình biết, và nói rõ là không có năm.', then: 'Không thêm gì không có. Giờ tới câu cuối cùng.' },
             { id: 'two', text: 'Nguồn A. (n.d.). Dùng mạng xã hội và chất lượng giấc ngủ. Nguồn B. (n.d.). Tương tác trên mạng và nếp đi ngủ.', why: 'Brief có dùng Nguồn C cho điểm khác biệt, nên C cũng phải có trong danh sách.' },
           ],
@@ -237,8 +237,8 @@ const mission: Mission = {
         {
           type: 'write',
           id: 'takeaway',
-          label: 'Key Takeaways (điều rút ra)',
-          hint: 'Hai hoặc ba câu: người đọc nên nhớ gì, và ba nguồn còn chưa cho biết điều gì. Đừng chép lại Key Findings.',
+          label: 'Điều rút ra (Key Takeaways)',
+          hint: 'Hai hoặc ba câu: người đọc nên nhớ gì, và ba nguồn còn chưa cho biết điều gì. Đừng chép lại phần phát hiện chính.',
           tips: ['Nếu người đọc chỉ nhớ một câu, đó là câu nào?', 'Ta có biết đã hỏi bao nhiêu học sinh không?', 'Ta có biết điều nào xảy ra trước không?'],
           rows: 4,
           max: 600,
@@ -259,11 +259,11 @@ const mission: Mission = {
     title: 'Knowledge Brief của mình',
     name: { text: 'Mạng xã hội và giấc ngủ' },
     rows: [
-      { label: 'Topic & Background', of: ['background'] },
-      { label: 'Key Findings', of: ['joint'] },
-      { label: 'Supporting Evidence', of: ['proof'] },
-      { label: 'Key Takeaways', of: ['takeaway'] },
-      { label: 'References', of: ['refs'] },
+      { label: 'Chủ đề và bối cảnh', of: ['background'] },
+      { label: 'Phát hiện chính', of: ['joint'] },
+      { label: 'Bằng chứng hỗ trợ', of: ['proof'] },
+      { label: 'Điều rút ra', of: ['takeaway'] },
+      { label: 'Tài liệu tham khảo', of: ['refs'] },
       { label: 'Phát hiện của từng nguồn', of: ['find-a', 'find-b', 'find-c'] },
       { label: 'Điểm giống', of: ['link/same'] },
       { label: 'Điểm khác', of: ['link/diff'] },

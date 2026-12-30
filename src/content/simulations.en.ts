@@ -12,7 +12,7 @@ const texts: Partial<Record<StepId, string>> = {
   data: 'Enter your numbers and look for trends in the charts.',
   write: 'Write a report from the work you have done.',
   'read-poster': 'See what each area of a sample poster does.',
-  findings: 'Choose and order up to three key points.',
+  findings: 'Choose and order the three to five most important findings.',
   chart: 'Turn your numbers into a chart that is easy to read.',
   design: 'Drag and drop blocks into a poster, then print it.',
   present: 'Practise answering common questions from the audience.',

@@ -37,7 +37,7 @@ const topics: Topic[] = [
     {
       id: 'sleep',
       name: 'Social media and sleep',
-      factors: [{ id: 'sleep-f0', name: 'social media use before bedtime' }, { id: 'sleep-f1', name: 'time spent on social media during the day' }, { id: 'sleep-f2', name: 'social media notifications during sleep' }, { id: 'sleep-f3', name: 'social media use and sleeping habits' }],
+      factors: [{ id: 'sleep-f0', name: 'social media use before bedtime' }, { id: 'sleep-f1', name: 'time spent on social media during the day' }, { id: 'sleep-f2', name: 'social media notifications during sleep' }],
       issues: [{ id: 'sleep-i0', name: 'sleep quality' }, { id: 'sleep-i1', name: 'sleep duration' }, { id: 'sleep-i2', name: 'bedtime routines' }, { id: 'sleep-i3', name: 'students’ views on using social media before sleep' }],
       when: ['Before bedtime', 'During school hours', 'Throughout the day', 'At weekends'],
     },

@@ -63,7 +63,7 @@ const mission: Mission = {
               name: 'Methods',
               vi: 'How it was done',
               text: [
-                'Participants: the study started with 2,708 students at six secondary schools. One school withdrew and some students missed the follow-up survey. The final analysis included responses from 2,021 students aged 11 to 17.',
+                'Participants: the study started with 2,708 students at six secondary schools. One school withdrew, leaving 2,030 students, of whom 608 did not answer the second time. The researchers analysed data from 2,021 students aged 11 to 17, including those who only answered the first time.',
                 'Procedure: a questionnaire on a computer during school hours, in February 2017 and February 2018.',
                 'Measures: 6 questions on how often they used social media, 9 on problematic use, 6 on sleep quality, 1 on bedtime, 2 on parents’ rules. All of it is [[self-report]].',
               ],
@@ -160,7 +160,7 @@ const mission: Mission = {
               name: 'References',
               vi: 'Sources used',
               text: [
-                'The original lists 65 sources, numbered in square brackets in the order they appear. Two examples from the list:',
+                'The original lists 65 sources, numbered in square brackets in the order they appear. Two examples, rewritten by INQUORA in APA 7:',
                 '[12] Cain, N., & Gradisar, M. (2010). Electronic media use and sleep in school-aged children and adolescents: A review. Sleep Medicine, 11, 735–742.',
                 '[28] Van der Schuur, W. A., Baumgartner, S. E., & Sumter, S. R. (2018). Social media use, social media stress, and sleep: Examining cross-sectional and longitudinal relationships in adolescents. Health Communication, 34, 552–559.',
               ],

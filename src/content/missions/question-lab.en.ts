@@ -11,7 +11,7 @@ const mission: Mission = {
     {
       id: 'intro',
       name: 'Read it',
-      title: 'What are the authors worried about?',
+      title: 'What problem do the authors raise?',
       say: { who: 'linh', text: 'Let’s practise writing research questions. Read the Introduction of a real study to see how the authors framed their question, then try writing your own.' },
       blocks: [
         {
@@ -32,8 +32,8 @@ const mission: Mission = {
           title: 'Take notes: which kind is each line?',
           text: 'A good reader marks things while reading: the general topic, what is already known, and what is missing.',
           kinds: [
-            { id: 'topic', name: 'General topic', vi: 'Topic' },
-            { id: 'known', name: 'Already known', vi: 'Known' },
+            { id: 'topic', name: 'General topic', vi: '' },
+            { id: 'known', name: 'Already known', vi: '' },
             { id: 'missing', name: 'Still missing', vi: 'Gap' },
           ],
           cards: [
@@ -127,7 +127,7 @@ const mission: Mission = {
         {
           type: 'sort',
           id: 'roles',
-          title: 'What role does each thing play?',
+          title: 'The role of each variable',
           text: 'In this study, researchers use an independent variable to predict an outcome called the dependent variable. They also check whether the link between the two is stronger or weaker depending on a third variable, called a moderator.',
           kinds: [
             { id: 'iv', name: 'Independent variable', vi: 'Independent' },
@@ -279,7 +279,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'Only {word} words. Are the group, the variables and the link all there?' },
           ],
           good: 'This is your question. Read it aloud once.',
-          sample: { text: 'Do students aged 11 to 17 who use social media before sleep more often rate their own sleep as worse?', why: 'Smaller than the authors’ question, but the group is clear and it can be measured, which suits a school project.' },
+          sample: { text: 'Among students aged 11 to 17, how is the frequency of social media use before bedtime related to self-rated sleep quality?', why: 'Smaller than the authors’ question, but the group is clear and it can be measured, which suits a school project.' },
         },
       ],
     },

@@ -45,6 +45,7 @@ export function SimulationLibrary() {
   const stageOf = (id: (typeof MISSIONS)[number]) => MISSIONS.indexOf(id) + 1;
   const [first, second] = [real.filter((id) => stageOf(id) <= 5), real.filter((id) => stageOf(id) > 5)];
   const tools = projectTools.filter((tool) => fits(tool.skills, tool.name, tool.text));
+  const filtering = Boolean(skill || text);
   const found = real.length + lessons.length + tools.length;
 
   return (
@@ -71,7 +72,7 @@ export function SimulationLibrary() {
       <p role="status" className="mt-5">
         {found ? s.found(found) : s.none}
       </p>
-      {(skill || text) && (
+      {filtering && (
         <button type="button" className="link" onClick={() => (setSkill(null), setText(''))}>
           {s.clear}
         </button>
@@ -110,6 +111,10 @@ export function SimulationLibrary() {
           )}
         </section>
       )}
+      {lessons.length + tools.length > 0 && (
+        <details key={String(filtering)} open={filtering} className="more-tools">
+          <summary className="link text-lg">{s.more(lessons.length + tools.length)}</summary>
+          <div className="pt-10">
       {lessons.length > 0 && (
         <section aria-labelledby="practice">
           <h2 id="practice" className="section-title">
@@ -141,6 +146,9 @@ export function SimulationLibrary() {
             ))}
           </ul>
         </section>
+      )}
+          </div>
+        </details>
       )}
     </div>
   );

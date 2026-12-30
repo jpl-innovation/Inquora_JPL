@@ -29,7 +29,7 @@ test('Research Report: from a sample to a saved project', async ({ page }) => {
   await next(page);
   await fill(page, 'topic', 'problem', 'population', 'context');
   await page.locator('#v2').fill(texts.question!);
-  await page.getByRole('group', { name: 'Phiên bản 2' }).getByRole('checkbox', { name: 'Tập trung' }).check();
+  await page.getByRole('group', { name: 'Phương án 2' }).getByRole('checkbox', { name: 'Tập trung' }).check();
   await page.getByRole('button', { name: /^Chọn làm câu hỏi của dự án/ }).click();
   await expect(page.locator('#question')).toHaveValue(texts.question!);
   await next(page);
@@ -45,16 +45,16 @@ test('Research Report: from a sample to a saved project', async ({ page }) => {
   await next(page);
 
   // the method and the score of the method are two choices, and both stay
-  await page.getByRole('radio', { name: /^Survey/ }).check();
-  await page.getByRole('group', { name: 'Methodology' }).getByRole('radio').nth(2).check();
-  await expect(page.getByRole('radio', { name: /^Survey/ })).toBeChecked();
+  await page.getByRole('radio', { name: /^Khảo sát bằng bảng hỏi/ }).check();
+  await page.getByRole('group', { name: 'Phương pháp nghiên cứu' }).getByRole('radio').nth(2).check();
+  await expect(page.getByRole('radio', { name: /^Khảo sát bằng bảng hỏi/ })).toBeChecked();
   await fill(page, 'who', 'measure', 'tool', 'steps', 'ethics');
   await next(page);
 
   await paste(page, '#cell-0-x', 'Số phút\tĐiểm ngủ\n10\t9\n20\t8\n40\t7\n60\t6,5\n90\t5\n120\t4');
   await expect(page.locator('#yName')).toHaveValue('Điểm ngủ');
   await expect(page.locator('#cell-3-y')).toHaveValue('6,5');
-  await expect(page.getByText('Các chấm đi xuống khá rõ')).toBeVisible();
+  await expect(page.getByText('Xu hướng giảm khá rõ')).toBeVisible();
   await page.locator('#cell-5-y').fill('bốn');
   await expect(page.getByText('1 hàng có cột thứ hai không phải là số')).toBeVisible();
   await page.locator('#cell-5-y').fill('4');
@@ -66,13 +66,13 @@ test('Research Report: from a sample to a saved project', async ({ page }) => {
   await next(page);
 
   await page.getByRole('button', { name: 'Đưa mọi phần đã làm vào những ô còn trống' }).click();
-  await expect(page.locator('[id="r:methodology"]')).toHaveValue(/Survey[^]*24 học sinh/);
+  await expect(page.locator('[id="r:methodology"]')).toHaveValue(/Khảo sát bằng bảng hỏi[^]*24 học sinh/);
   await expect(page.locator('[id="r:results"]')).toHaveValue(/Điểm ngủ/);
   await expect(page.locator('[id="r:limitations"]')).toHaveValue('Chỉ có 24 bạn.');
   await fill(page, 'r:title', 'r:discussion', 'r:conclusion');
   await next(page);
 
-  await expect(page.getByText('6/6 bước đã có bài')).toBeVisible();
+  await expect(page.getByText('Đã hoàn thành 6/6 bài học')).toBeVisible();
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu Research Project.')).toBeVisible();
   await page.getByRole('link', { name: 'Xem Research Project' }).click();
@@ -94,30 +94,30 @@ test('Research Poster: findings, chart, blocks that move, questions, save', asyn
   for (const i of [0, 1, 2, 3, 4]) await from.nth(i).check();
   await expect(from.nth(5)).toBeDisabled();
   const second = await page.locator('#finding-1').inputValue();
-  await page.getByRole('button', { name: /^Lên\s?: Ý 2/ }).click();
+  await page.getByRole('button', { name: /^Lên\s?: Phát hiện 2/ }).click();
   await expect(page.locator('#finding-0')).toHaveValue(second);
   await from.nth(2).uncheck();
-  await expect(page.getByText('Ý chính cho poster: 4/5')).toBeVisible();
+  await expect(page.getByText('Phát hiện chính cho poster: 4/5')).toBeVisible();
   await next(page);
 
   await page.getByRole('radio', { name: /^Biểu đồ cột/ }).check();
-  await page.getByRole('group', { name: 'Data Visualisation' }).getByRole('radio').nth(3).check();
+  await page.getByRole('group', { name: 'Trực quan hóa dữ liệu' }).getByRole('radio').nth(3).check();
   await expect(page.getByRole('radio', { name: /^Biểu đồ cột/ })).toBeChecked();
   await fill(page, 'chart:title');
   await next(page);
 
-  expect(await columns(page)).toEqual([['Research question', 'Method'], ['Biểu đồ', 'Key findings'], ['Conclusion', 'References']]);
-  const right = page.getByRole('button', { name: 'Sang phải: Research question' });
+  expect(await columns(page)).toEqual([['Câu hỏi nghiên cứu', 'Phương pháp'], ['Biểu đồ', 'Phát hiện chính'], ['Kết luận', 'Tài liệu tham khảo']]);
+  const right = page.getByRole('button', { name: 'Sang phải: Câu hỏi nghiên cứu' });
   await right.focus();
   await page.keyboard.press('Enter');
-  expect(await columns(page)).toEqual([['Method'], ['Research question', 'Biểu đồ', 'Key findings'], ['Conclusion', 'References']]);
+  expect(await columns(page)).toEqual([['Phương pháp'], ['Câu hỏi nghiên cứu', 'Biểu đồ', 'Phát hiện chính'], ['Kết luận', 'Tài liệu tham khảo']]);
   await expect(right).toBeFocused(); // so it can be pressed again
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter'); // there is no fourth column
-  expect(await columns(page)).toEqual([['Method'], ['Biểu đồ', 'Key findings'], ['Research question', 'Conclusion', 'References']]);
+  expect(await columns(page)).toEqual([['Phương pháp'], ['Biểu đồ', 'Phát hiện chính'], ['Câu hỏi nghiên cứu', 'Kết luận', 'Tài liệu tham khảo']]);
   await choose(page, 'columns', 'Hai cột, dọc');
   expect((await columns(page)).map((c) => c.length)).toEqual([1, 5]);
-  await choose(page, 'colour', 'Mực');
+  await choose(page, 'colour', 'Đen');
   await expect(page.locator('.poster')).toHaveClass(/tone-ink/);
   await page.locator('[id="p:title"]').fill('Lướt lâu, ngủ kém');
   await expect(page.locator('.poster-title')).toHaveText('Lướt lâu, ngủ kém');
@@ -146,9 +146,9 @@ test('poster blocks can be dragged', async ({ page }, info) => {
   await page.mouse.down();
   await page.mouse.move(target!.x + 40, target!.y + 20, { steps: 8 });
   await page.mouse.up();
-  expect(await columns(page)).toEqual([['Research question'], ['Biểu đồ', 'Key findings'], ['Conclusion', 'Method', 'References']]);
+  expect(await columns(page)).toEqual([['Câu hỏi nghiên cứu'], ['Biểu đồ', 'Phát hiện chính'], ['Kết luận', 'Phương pháp', 'Tài liệu tham khảo']]);
   await page.reload();
-  expect((await columns(page))[2]).toEqual(['Conclusion', 'Method', 'References']);
+  expect((await columns(page))[2]).toEqual(['Kết luận', 'Phương pháp', 'Tài liệu tham khảo']);
 });
 
 test('the one-minute clock runs and can be stopped', async ({ page }) => {

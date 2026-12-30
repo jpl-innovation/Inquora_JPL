@@ -11,7 +11,7 @@ const mission: Mission = {
     {
       id: 'design-stage',
       name: 'Design',
-      title: 'Which way should this study go?',
+      title: 'Choose the approach and the design',
       say: { who: 'linh', text: 'We have a research question. Next comes Methods: how we are going to answer it. You decide, and the rest of us carry it out.' },
       blocks: [
         {
@@ -33,7 +33,7 @@ const mission: Mission = {
           options: [
             { id: 'qual', text: 'Qualitative: long interviews with a few students about their evenings.', why: 'Interviews show what people think and why, which suits “what is it like” questions. A few students are not enough to see whether two numbers go together.' },
             { id: 'quant', text: 'Quantitative: collect numerical data on social media use and sleep quality from many students, then compare the results.', right: true, why: 'The question asks whether two things go together. To see that, we need numbers from many people.', then: 'Good, we will work with numbers. Khoi is asking: ask once, or more than once?' },
-            { id: 'mixed', text: 'Mixed Methods: a questionnaire for many students and long interviews too.', why: 'This is useful when you also want to understand reasons. Our question does not ask for reasons yet, and doing both is twice the work for a student team.' },
+            { id: 'mixed', text: 'Mixed Methods: a questionnaire for many students and long interviews too.', why: 'This is useful when you also want to understand reasons. Our question does not ask for reasons yet, and doing both takes much more time to collect and analyse the data.' },
           ],
         },
         {
@@ -64,7 +64,7 @@ const mission: Mission = {
     {
       id: 'people-stage',
       name: 'Participants',
-      title: 'Who takes part, and how are they chosen?',
+      title: 'Define the participants and the sampling method',
       say: { who: 'khoi', text: 'The school will let us use class lists. Grades 10, 11 and 12 each have about 300 students. We need to know who can join, then pick a [[sample|sample]].' },
       blocks: [
         {
@@ -86,7 +86,7 @@ const mission: Mission = {
           question: 'Which way of choosing makes the sample most like the whole school?',
           options: [
             { id: 'friends', text: 'Convenience: give the form to classes our team knows.', why: 'This is [[convenience|convenience]] sampling: quick and doable, but friends tend to be alike, so they may not be like the whole school.', then: 'This works if we cannot get the lists. But we have to be honest about it, so pick the sentence below.' },
-            { id: 'random', text: 'Random: draw 40 names from each grade’s list.', right: true, why: 'A [[random|random]] draw gives every student the same chance, and drawing by grade leaves no grade out. 120 students is a number a student team can handle; more would give steadier results.', then: 'We will ask for the lists and draw names. If someone says no, we record how many did.' },
+            { id: 'random', text: 'Random: draw 40 names from each grade’s list.', right: true, why: 'A [[random|random]] draw gives students in the same grade the same chance, and drawing by grade leaves no grade out. 120 students is a number a student team can handle; more would give steadier results.', then: 'We will ask for the lists and draw names. If someone says no, we record how many did.' },
             { id: 'online', text: 'Volunteer: post a link online and let anyone answer.', why: 'Students who spend a lot of time online may be more likely to see the link and respond. That could bias the sample towards heavy users.' },
           ],
         },
@@ -107,7 +107,7 @@ const mission: Mission = {
     {
       id: 'measure-stage',
       name: 'Variables',
-      title: 'What do we measure, and how?',
+      title: 'Define and measure the variables',
       say: { who: 'an', text: 'I’ve listed a few things we could ask about. Each one is a [[variable|variable]]. Can you help me sort them? Which is the independent variable (what we use to group students for comparison) and which is the dependent variable (the outcome we compare)?' },
       blocks: [
         {
@@ -145,7 +145,7 @@ const mission: Mission = {
     {
       id: 'tool-stage',
       name: 'Tool',
-      title: 'What do we collect data with?',
+      title: 'Choose a data collection tool',
       say: { who: 'linh', text: 'We have 120 students and one homeroom period. Pick a tool, then we’ll write the questions together.' },
       blocks: [
         {
@@ -175,30 +175,15 @@ const mission: Mission = {
     },
     {
       id: 'steps-stage',
-      name: 'Procedure',
-      title: 'In what order, and how do we stay ethical?',
-      say: { who: 'khoi', text: 'I mixed up the steps. Put them back for me, then look at how consent has to work.' },
+      name: 'Research ethics',
+      title: 'Which ethical principles must the team follow?',
+      say: { who: 'khoi', text: 'Before the survey goes out, whose permission do we need, and how do we protect participants?' },
       blocks: [
-        {
-          type: 'order',
-          id: 'steps',
-          title: 'Put the steps in order',
-          items: [
-            { id: 'consent', text: 'Get consent from parents and students' },
-            { id: 'analyse', text: 'Analyse the results' },
-            { id: 'who', text: 'Define the group to study and how to choose' },
-            { id: 'run', text: 'Hand out the survey' },
-            { id: 'tidy', text: 'Enter and organise the data' },
-            { id: 'form', text: 'Write the form and try it with a few people' },
-          ],
-          answer: ['who', 'form', 'consent', 'run', 'tidy', 'analyse'],
-          why: 'You must know who you are asking before you can write the form. You need the form so parents and students know what they are agreeing to. The survey only goes out after consent.',
-        },
         {
           type: 'ask',
           id: 'ethics',
           who: 'khoi',
-          question: 'Which rules must our team keep?',
+          question: 'Which principles must our team follow?',
           many: true,
           options: [
             { id: 'both', text: 'A parent or guardian agrees, and the student agrees too.', right: true, why: 'People under 18 need both. That is [[informed consent|consent]]: understand first, then agree.' },
@@ -228,7 +213,6 @@ const mission: Mission = {
             { name: 'Design', of: 'design' },
             { name: 'Sampling', of: 'sampling' },
             { name: 'Tool', of: 'tool' },
-            { name: 'Order of steps', of: 'steps' },
             { name: 'Ethics', of: 'ethics' },
           ],
           rules: [
@@ -255,9 +239,8 @@ const mission: Mission = {
       { label: 'Participants and sampling', of: ['criteria', 'sampling'] },
       { label: 'Independent variable', of: ['vars/iv'] },
       { label: 'Dependent variable', of: ['vars/dv'] },
-      { label: 'Also recorded', of: ['vars/cv'] },
+      { label: 'Control variables', of: ['vars/cv'] },
       { label: 'Measures and tool', of: ['sleep-measure', 'tool', 'items'] },
-      { label: 'Steps', of: ['steps'] },
       { label: 'Ethics', of: ['ethics'] },
     ],
   },

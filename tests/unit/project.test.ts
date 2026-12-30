@@ -73,14 +73,14 @@ test('a poster layout is put right, whatever was kept', () => {
 test('a report section starts from the earlier steps, and only from them', () => {
   assert.equal(firstVersion(emptyWork(), 'introduction') + firstVersion(emptyWork(), 'results') + firstVersion(emptyWork(), 'methodology'), '');
   assert.match(firstVersion(project, 'introduction'), /tiết đầu\.\n\nNghiên cứu này trả lời câu hỏi: Thời gian/);
-  for (const part of ['Survey', '24 học sinh', 'Số phút dùng', 'Phiếu hỏi 6 câu', 'Xin phép thầy cô', 'Không ghi tên']) assert.ok(firstVersion(project, 'methodology').includes(part), part);
+  for (const part of ['Khảo sát bằng bảng hỏi', '24 học sinh', 'Số phút dùng', 'Phiếu hỏi 6 câu', 'Xin phép thầy cô', 'Không ghi tên']) assert.ok(firstVersion(project, 'methodology').includes(part), part);
   assert.match(firstVersion(project, 'results'), /7,7; .*6,3; .*4,8\./);
   assert.equal(firstVersion(project, 'references').split('\n').length, 2);
 });
 
 test('the report has the eleven sections of the team, and one finished before them stays finished', () => {
   assert.equal(sections.length, 11);
-  assert.match(firstVersion(project, 'objectives'), /^Research question: Thời gian.*\?$/);
+  assert.match(firstVersion(project, 'objectives'), /^Câu hỏi nghiên cứu: Thời gian.*\?$/);
   assert.ok(firstVersion(project, 'abstract').includes('24 học sinh'));
   assert.equal(firstVersion(emptyWork(), 'abstract') + firstVersion(emptyWork(), 'objectives'), '');
   assert.ok(!project.texts['r:abstract']);

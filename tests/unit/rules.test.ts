@@ -95,7 +95,7 @@ test('a draft comes back as it was, and older or broken ones do not crash', () =
   assert.deepEqual(storage.readDraft('lesson'), { value: finished(), blocked: false });
   assert.deepEqual(storage.readDraft('exercise').value, storage.emptyDraft(), 'the exercise has its own draft');
   box.set('inquora:draft:question:lesson', JSON.stringify({ v: 1, data: { question: 'Cũ', path: [{ id: 1 }], scores: { researchability: 9 } } }));
-  assert.deepEqual(storage.readDraft('lesson').value, { ...storage.emptyDraft(), question: 'Cũ' });
+  assert.deepEqual(storage.readDraft('lesson').value, { ...storage.emptyDraft(), lang: 'en', question: 'Cũ' });
   box.set('inquora:draft:question:lesson', '{broken');
   assert.deepEqual(storage.readDraft('lesson').value, storage.emptyDraft());
   assert.equal(box.get('inquora:damaged:draft:question:lesson'), '{broken', 'a copy is put aside');
@@ -139,7 +139,7 @@ test('the lesson asks for scores and a reflection, the exercise does not', () =>
 
 test('the copied texts hold the latest work and the whole rubric', () => {
   const prompt = aiPrompt(finished());
-  for (const part of ['use before bedtime', 'high school students', 'at my school', 'How is it?', 'Topic Specificity', 'Researchability', 'Question Clarity']) assert.ok(prompt.includes(part), part);
+  for (const part of ['use before bedtime', 'high school students', 'at my school', 'How is it?', 'Độ cụ thể của chủ đề', 'Khả năng nghiên cứu', 'Độ rõ ràng của câu hỏi']) assert.ok(prompt.includes(part), part);
   assert.equal(prompt.match(/ {2}[1-4] (Needs Improvement|Developing|Proficient|Excellent): ./g)?.length, 12);
-  assert.ok(profileText(toProfile(finished(), 'lesson', null)).includes('Topic Specificity: 3/4'));
+  assert.ok(profileText(toProfile(finished(), 'lesson', null)).includes('Độ cụ thể của chủ đề: 3/4'));
 });

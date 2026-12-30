@@ -25,6 +25,7 @@ export const opening = {
     'This is the starting point of a research problem: something that is not clear yet, is worth knowing about, and needs more investigation.',
     'From that problem, you can develop a specific research question: How is social media use before bedtime related to sleep quality among high school students?',
     'Unlike a broad topic or a problem you have only just spotted, a research question says exactly what you want to find out, and guides how you collect and analyse data to answer it.',
+    'This question asks how two things are related, not whether one causes the other. A survey can show that two things change together. It cannot show which one causes which. A good research question is specific, clear and answerable in the time you have. A question that only needs “yes” or “no” is usually not enough.',
   ],
   points: [
     'A research topic is broad. A research problem is something you still need to understand. A research question is something you can answer with data.',

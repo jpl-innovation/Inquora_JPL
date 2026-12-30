@@ -5,24 +5,24 @@ import { Peek } from '@/components/ui/logo';
 import { Shelf } from '@/components/ui/shelf';
 import { AccountLink } from '@/components/ui/site-nav';
 import { milestones } from '#content/milestones';
-import { example, rubric } from '#content/question-builder/lesson';
+import { concepts, rubric } from '#content/question-builder/lesson';
 import { t } from '#words';
 
 const LESSON = '/milestones/question-builder/';
 
 /** The same label four times, a little further along each time. */
 const slips = [
-  <p key="learn" lang="en" className="voice-0 font-head text-4xl leading-tight">
-    {example.topic}
+  <p key="learn" className="voice-0 font-head text-4xl leading-tight">
+    {concepts[0]!.example}
   </p>,
-  <ol key="practise" lang="en" className="font-head text-2xl leading-tight">
-    {['social media', 'sleep', 'use before bedtime', 'sleep quality'].map((step, i) => (
+  <ol key="practise" className="font-head text-2xl leading-tight">
+    {t.landing.narrowing.map((step, i) => (
       <li key={step} className={`voice-${i} py-1.5`}>
         {step}
       </li>
     ))}
   </ol>,
-  <ul key="check" lang="en" className="grid gap-4">
+  <ul key="check" className="grid gap-4">
     {Object.values(rubric).map(({ name }) => (
       <li key={name}>
         <span className="font-semibold">{name}</span>
@@ -34,8 +34,8 @@ const slips = [
       </li>
     ))}
   </ul>,
-  <p key="save" lang="en" className="voice-3 font-head text-[1.7rem] leading-[1.16]">
-    <span className="mark">{example.question}</span>
+  <p key="save" className="voice-3 font-head text-[1.7rem] leading-[1.16]">
+    <span className="mark">{concepts[2]!.example}</span>
   </p>,
 ];
 const jobTones = ['tone-sky', 'tone-coral', 'tone-green', 'tone-ink'];
@@ -96,7 +96,7 @@ export default function Landing() {
           {l.loop.map(({ name, text }, i) => (
             <li key={name} className={jobTones[i]}>
               <div>
-                <h3 lang="en" className="voice-3 text-5xl leading-none">
+                <h3 className="voice-3 text-5xl leading-none">
                   {name}
                 </h3>
                 <p className="mt-3 text-xl">{text}</p>

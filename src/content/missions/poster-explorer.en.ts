@@ -85,7 +85,7 @@ const mission: Mission = {
               id: 'methods',
               name: 'Methods',
               vi: 'How it was done',
-              text: ['2,021 Dutch adolescents aged 11 to 17. A questionnaire on a computer at school, twice: February 2017 and February 2018. The students [[answered questions about their own habits|self-report]].'],
+              text: ['2,021 Dutch adolescents aged 11 to 17, at secondary schools (six schools started and one withdrew). A questionnaire on a computer at school, twice: February 2017 and February 2018. The students [[answered questions about their own habits|self-report]].'],
               role: 'Says how the data were collected.',
               well: 'Say who took part, how many people there were, how they were chosen, what the researchers used and when they collected the data.',
               mistake: 'Leaving out how the sample was chosen.',
@@ -138,7 +138,7 @@ const mission: Mission = {
               id: 'conclusion',
               name: 'Conclusion',
               vi: 'The last word',
-              text: ['More frequent social media use goes with a later bedtime. Rules before bedtime go with better sleep, mainly for those who use it less.'],
+              text: ['More frequent social media use goes with a later bedtime. There is not enough evidence to say that frequency of use predicts sleep quality.'],
               role: 'The main message visitors should remember.',
               well: 'One to three short points.',
               mistake: 'Adding new information.',
@@ -153,7 +153,7 @@ const mission: Mission = {
               id: 'references',
               name: 'References',
               vi: 'Sources used',
-              text: ['Van den Eijnden et al. (2021). Int. J. Environ. Res. Public Health, 18(3), 1346.', 'Van der Schuur, Baumgartner and Sumter (2018). Health Communication, 34, 552–559.'],
+              text: ['Van den Eijnden, R. J. J. M., Geurts, S. M., ter Bogt, T. F. M., van der Rijst, V. G., & Koning, I. M. (2021). Social media use and adolescents’ sleep: A longitudinal study on the protective role of parental rules regarding Internet use before sleep. International Journal of Environmental Research and Public Health, 18(3), Article 1346. https://doi.org/10.3390/ijerph18031346', 'Van der Schuur, W. A., Baumgartner, S. E., & Sumter, S. R. (2019). Social media use, social media stress, and sleep: Examining cross-sectional and longitudinal relationships in adolescents. Health Communication, 34(5), 552–559. https://doi.org/10.1080/10410236.2017.1422101'],
               role: 'Gives credit to the sources used.',
               well: 'Only a few key sources, in one citation style.',
               mistake: 'Missing sources, or a mix of styles.',
@@ -195,8 +195,8 @@ const mission: Mission = {
     },
     {
       id: 'message',
-      name: 'Message',
-      title: 'What do you take home from the poster?',
+      name: 'Main message',
+      title: 'What is the main message of the poster?',
       say: { who: 'an', text: 'A friend who missed the conference asks: “What did that poster say?” Answer in one or two sentences.' },
       blocks: [
         {

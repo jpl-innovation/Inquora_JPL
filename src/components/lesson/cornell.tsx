@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Readable } from '@/components/ui/readable';
+import { named } from '@/lib/named';
 
 export type Cue = { id: string; ask: string; term?: string | undefined; vi?: string | undefined; letter?: string; text: string[] };
 
@@ -19,10 +20,8 @@ export function Cornell({ notes, children }: { notes: Cue[]; children?: ReactNod
               <h3 className="voice-3 text-2xl leading-tight">{ask}</h3>
               {term && (
                 <p className="mt-1.5">
-                  <span lang="en" className="font-semibold">
-                    {term}
-                  </span>
-                  {vi && `: ${vi}`}
+                  <span className="font-semibold">{named(term, vi ?? '')[0]}</span>
+                  {vi && ` (${named(term, vi)[1]})`}
                 </p>
               )}
             </div>

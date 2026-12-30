@@ -10,6 +10,7 @@ import { RefLine } from '@/components/worksheet/ref-line';
 import { Part, WriteArea } from '@/components/worksheet/write-area';
 import { findOriginal, mistakes, original, samples, sourcesVi } from '#content/citation-clinic/lesson';
 import { t } from '#words';
+import { named } from '@/lib/named';
 import { authorsOf, cites, fieldsOf, inText, plain, refGaps, reference, refTypes, sortRefs, typeOf, type Ref } from '@/lib/citation';
 import { goToPart } from '@/lib/focus';
 import { copiedRuns } from '@/lib/hints';
@@ -111,10 +112,8 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
                   <label key={id} className="tile">
                     <input type="radio" name="ref-type" checked={type === id} onChange={() => update({ picks: { ...draft.picks, [`${FORM}type`]: id } })} />
                     <span>
-                      <span lang="en" className="block font-semibold">
-                        {c.types[id].name}
-                      </span>
-                      <span className="text-base">{c.types[id].vi}</span>
+                      <span className="block font-semibold">{named(c.types[id].name, c.types[id].vi)[0]}</span>
+                      <span className="text-base">{named(c.types[id].name, c.types[id].vi)[1]}</span>
                     </span>
                   </label>
                 ))}

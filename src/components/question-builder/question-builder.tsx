@@ -39,7 +39,7 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
     <div className="frame">
       <fieldset className="flex flex-wrap items-center gap-x-5">
         <legend className="leading-[44px] sm:float-left sm:mr-5">{b.langLabel}</legend>
-        {(['en', 'vi'] as Lang[]).map((lang) => (
+        {(['vi', 'en'] as Lang[]).map((lang) => (
           <label key={lang} className="flex min-h-11 items-center gap-2.5 font-semibold">
             <input type="radio" name={`${uid}-lang`} checked={draft.lang === lang} onChange={() => update({ lang })} />
             {b.langs[lang]}
@@ -65,7 +65,7 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
       </div>
 
       <section className="panel cut tone-mint mt-12" aria-labelledby={`${uid}-focus`}>
-        <h2 id={`${uid}-focus`} lang="en" className="voice-3 text-3xl">
+        <h2 id={`${uid}-focus`} className="voice-3 text-3xl">
           {b.focusTitle}
         </h2>
         <p className="mt-1">{b.focusText}</p>
@@ -169,7 +169,7 @@ function Focus({ draft, update, id, issue }: FocusProps) {
   const help = useTips(id, tips, true);
   return (
     <div>
-      <label htmlFor={id} lang="en" className="block font-semibold">
+      <label htmlFor={id} className="block font-semibold">
         {label}
       </label>
       <p id={`${id}-hint`} className="text-base text-soft">

@@ -3,7 +3,7 @@ import { t } from '#words';
 
 type Props = { id: string; label: string; items: Item[]; kinds: Kind[]; picked: (id: string) => string | undefined; onPick: (id: string, kind: string) => void; lang?: 'en'; one?: boolean };
 
-/** Reads a line, says what kind it is, and answers at once with INQUORA's reading and why. */
+/** Reads a line, says what kind it is, and answers at once with the right kind and why. */
 export function Judge({ id, label, items, kinds, picked, onPick, lang, one }: Props) {
   return (
     <div id={id} tabIndex={-1} role="group" aria-label={label} className={`mt-6 grid gap-4 ${one ? '' : 'md:grid-cols-2'}`}>
@@ -16,13 +16,12 @@ export function Judge({ id, label, items, kinds, picked, onPick, lang, one }: Pr
             <p aria-hidden="true" lang={lang} className="text-lg leading-snug font-semibold">
               {item.text}
             </p>
+            {item.vi && <p className="mt-1.5 text-base text-soft">{item.vi}</p>}
             <div className="choices">
               {kinds.map((kind) => (
                 <label key={kind.id} className="choice">
                   <input type="radio" className="sr-only" name={`${id}-${item.id}`} checked={mine === kind.id} onChange={() => onPick(item.id, kind.id)} />
-                  <span lang={kind.vi ? 'en' : undefined} className="voice-3 font-head text-xl leading-none">
-                    {kind.name}
-                  </span>
+                  <span className="voice-3 font-head text-xl leading-none">{kind.name}</span>
                   {kind.vi && <span className="text-base leading-tight">{kind.vi}</span>}
                 </label>
               ))}

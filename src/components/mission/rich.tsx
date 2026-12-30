@@ -2,9 +2,10 @@
 
 import { Fragment, useState } from 'react';
 import { terms } from '#content/paper';
+import { named } from '@/lib/named';
 
 /** A hard word. Pressing it writes its meaning right after it, so nothing covers the sentence and a screen reader reads on. */
-function HardWord({ shown, term, meaning }: { shown: string; term: string; meaning: string }) {
+function HardWord({ shown, term, vi, meaning }: { shown: string; term: string; vi: string; meaning: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -14,7 +15,8 @@ function HardWord({ shown, term, meaning }: { shown: string; term: string; meani
       <span role="status" className="contents">
         {open && (
           <span className="meaning">
-            <strong lang="en">{term}</strong>: {meaning}.
+            <strong>{named(term, vi)[0]}</strong>
+            {vi && ` (${term})`}: {meaning}.
           </span>
         )}
       </span>

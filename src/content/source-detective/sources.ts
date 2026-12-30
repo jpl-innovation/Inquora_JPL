@@ -18,9 +18,9 @@ export const craap: Record<Craap, { name: string; vi: string; ask: string }> = {
 export const CRAAP = Object.keys(craap) as Craap[];
 
 export const groups: Record<SourceGroup, string> = {
-  academic: 'Academic Sources (nguồn học thuật)',
-  institutional: 'Institutional Sources (nguồn từ tổ chức)',
-  general: 'General Sources (nguồn phổ thông)',
+  academic: 'Nguồn học thuật (Academic)',
+  institutional: 'Nguồn từ tổ chức (Institutional)',
+  general: 'Nguồn phổ thông (General)',
 };
 
 export const sources: Record<SourceId, Source> = {

@@ -4,15 +4,15 @@ const WORKED = 'How is social media use before bedtime related to sleep quality 
 
 test('landing: one choice makes the question more focused, and nothing is stored', async ({ page }) => {
   await page.goto('/');
-  await expect(question(page)).toHaveText('Is social media bad for us?');
+  await expect(question(page)).toHaveText('Mạng xã hội có hại cho chúng mình không?');
   await pick(page, 1, 'sleep');
   await pick(page, 2, 'use before bedtime');
-  await expect(question(page)).toHaveText(/^How is social media use before bedtime related to sleep quality among Grade.10 students/);
+  await expect(question(page)).toHaveText(/dùng mạng xã hội trước khi ngủ.*chất lượng giấc ngủ/i);
   await expect(page.getByText('Cả 40 bạn đã sẵn sàng.')).toBeVisible();
   await page.getByRole('button', { name: 'Hỏi lớp khác' }).click();
   await expect(page.getByText('không thấy quy luật rõ ràng').first()).toBeVisible();
   await pick(page, 0, 'Food waste');
-  await expect(question(page)).not.toHaveText(/social media/);
+  await expect(question(page)).not.toHaveText(/mạng xã hội/i);
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['inquora:keep']);
 });
 
@@ -27,9 +27,9 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await page.getByLabel('Bạn đang tò mò về điều gì?').fill('Mạng xã hội có hại không?');
   await next(page);
   await expect(page.getByRole('heading', { level: 2, name: 'Chủ đề, vấn đề và câu hỏi' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vấn đề nghiên cứu (Research Problem)' })).toBeVisible();
   await expect(question(page)).toHaveAttribute('data-level', '0');
-  for (const part of ['Specific issue', 'Population', 'Context']) await page.getByRole('checkbox', { name: part }).check();
+  for (const part of ['Khía cạnh cụ thể', 'Đối tượng nghiên cứu', 'Bối cảnh nghiên cứu']) await page.getByRole('checkbox', { name: part }).check();
   await expect(question(page)).toHaveAttribute('data-level', '3');
   await next(page);
 
@@ -37,8 +37,8 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await focus(page);
   await expect(question(page)).toHaveText(WORKED);
   await page.getByRole('button', { name: 'Bắt đầu từ câu gợi ý' }).click();
-  await expect(page.getByLabel('Research question của bạn')).toHaveValue(WORKED);
-  for (const check of ['Specific', 'Clear', 'Researchable']) await page.getByRole('checkbox', { name: new RegExp(`^${check}`) }).check();
+  await expect(page.getByLabel('Câu hỏi nghiên cứu của bạn')).toHaveValue(WORKED);
+  for (const check of ['Cụ thể', 'Rõ ràng', 'Có thể nghiên cứu']) await page.getByRole('checkbox', { name: new RegExp(`^${check}`) }).check();
   await next(page);
   await score(page);
   await next(page);
@@ -52,11 +52,11 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await page.getByRole('link', { name: 'Xem Inquiry Profile' }).click();
   await expect(page.getByRole('article')).toContainText(WORKED);
   await expect(page.getByRole('article')).toContainText('Mạng xã hội có hại không?');
-  await expect(page.getByRole('article')).toContainText('Topic Specificity: 3/4');
+  await expect(page.getByRole('article')).toContainText('Độ cụ thể của chủ đề: 3/4');
 
   // edit the same record
   await page.getByRole('button', { name: 'Sửa', exact: true }).click();
-  await page.getByLabel('Research question của bạn').fill('How is phone use after 10 pm related to sleep quality among Grade 10 students?');
+  await page.getByLabel('Câu hỏi nghiên cứu của bạn').fill('How is phone use after 10 pm related to sleep quality among Grade 10 students?');
   await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await expect(page.getByRole('article')).toContainText('after 10 pm');
   await page.reload();
@@ -81,14 +81,15 @@ test('a new student goes from the landing page to a saved profile, then edits an
 
 test('a student can type a topic of their own, leave halfway and carry on', async ({ page }) => {
   await page.goto(`${LESSON}?step=simulation`);
+  await page.getByRole('radio', { name: 'English' }).check();
   await type(page, 0, 'online games');
   await type(page, 1, 'games and schoolwork');
   await page.reload();
   await expect(page.locator('[data-level="1"]')).toContainText('games and schoolwork');
   await type(page, 2, 'hours of gaming each evening');
   await type(page, 3, 'maths scores');
-  await page.getByLabel('Population').fill('Grade 11 students');
-  await page.getByLabel('Context').fill('in Term 1');
+  await page.getByLabel('Đối tượng nghiên cứu').fill('Grade 11 students');
+  await page.getByLabel('Bối cảnh nghiên cứu').fill('in Term 1');
   await expect(question(page)).toHaveText(/hours of gaming each evening related to maths scores among Grade.11 students in Term.1/);
 
   await page.goto('/home/');
@@ -101,7 +102,7 @@ test('going back to an earlier branch keeps what fits and the written question',
   await page.goto(`${LESSON}?step=simulation`);
   await briefPath(page);
   await focus(page);
-  const own = page.getByLabel('Research question của bạn');
+  const own = page.getByLabel('Câu hỏi nghiên cứu của bạn');
   await own.fill('My own question?');
 
   await pick(page, 2, 'notifications at night');
@@ -147,6 +148,7 @@ test('the browser back button and step links move through the lesson', async ({ 
 
 test('the exercise works on its own and stays out of the lesson', async ({ page }) => {
   await page.goto('/simulation/');
+  await page.getByText(/^Xem thêm \d+ công cụ/).click(); // the missions come first
   await page.getByRole('link', { name: /Topic Narrowing Tree/ }).click();
   await briefPath(page);
   await focus(page);
@@ -158,6 +160,7 @@ test('the exercise works on its own and stays out of the lesson', async ({ page 
   await page.goto('/my-research/');
   await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/simulation/');
+  await page.getByText(/^Xem thêm \d+ công cụ/).click();
   await expect(page.getByText('Bạn đã làm xong bài này.')).toBeVisible();
 });
 
@@ -179,13 +182,13 @@ test('the AI guide copies the latest work and the whole rubric', async ({ page, 
   await page.goto(`${LESSON}?step=simulation`);
   await briefPath(page);
   await focus(page);
-  await page.getByLabel('Research question của bạn').fill('First try?');
-  await page.getByLabel('Research question của bạn').fill('My latest question?');
+  await page.getByLabel('Câu hỏi nghiên cứu của bạn').fill('First try?');
+  await page.getByLabel('Câu hỏi nghiên cứu của bạn').fill('My latest question?');
   await next(page);
   await page.getByRole('button', { name: 'Sao chép câu lệnh' }).click();
   await expect(page.getByText('Đã sao chép.')).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  for (const part of ['My latest question?', 'sleep quality', 'high school students', 'at my school', 'Topic Specificity', 'Researchability', 'Question Clarity', 'Excellent']) expect(copied).toContain(part);
+  for (const part of ['My latest question?', 'sleep quality', 'high school students', 'at my school', 'Độ cụ thể của chủ đề', 'Khả năng nghiên cứu', 'Độ rõ ràng của câu hỏi', 'Excellent']) expect(copied).toContain(part);
   expect(copied).not.toContain('First try?');
 
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('no')) } }));
@@ -197,11 +200,11 @@ test('leaving an edit halfway asks first', async ({ page }) => {
   await finish(page);
   await page.getByRole('link', { name: 'Xem Inquiry Profile' }).click();
   await page.getByRole('button', { name: 'Sửa', exact: true }).click();
-  await page.getByLabel('Research question của bạn').fill('Half an edit');
+  await page.getByLabel('Câu hỏi nghiên cứu của bạn').fill('Half an edit');
   const home = page.locator('header').getByRole('link', { name: 'Home', exact: true });
   page.once('dialog', (dialog) => dialog.dismiss());
   await home.click();
-  await expect(page.getByLabel('Research question của bạn')).toHaveValue('Half an edit');
+  await expect(page.getByLabel('Câu hỏi nghiên cứu của bạn')).toHaveValue('Half an edit');
   page.once('dialog', (dialog) => dialog.accept());
   await home.click();
   await expect(page).toHaveURL(/home/);

@@ -113,12 +113,10 @@ type Props = {
   axes: [string, string];
   /** What to do next, said while someone is still asking. */
   hint: string;
-  /** The same question in the other language. */
-  under?: string;
 };
 
 /** The question, and a made-up class that keeps asking until every part of it is clear. */
-export function AskTheClass({ pieces, lang, asks, axes, hint, under }: Props) {
+export function AskTheClass({ pieces, lang, asks, axes, hint }: Props) {
   const say = t.practiceClass;
   const ready = readyCount(asks);
   const question = plain(pieces);
@@ -131,13 +129,8 @@ export function AskTheClass({ pieces, lang, asks, axes, hint, under }: Props) {
 
   return (
     <>
-      <div className={`ask ${under ? 'two' : ''}`}>
+      <div className="ask">
         <QuestionLine pieces={pieces} level={levelOf(ready)} lang={lang} />
-        {under && (
-          <p className="under" lang={lang === 'en' ? 'vi' : 'en'}>
-            {under}
-          </p>
-        )}
       </div>
       <div className="board">
         <Room asks={asks} axes={axes} turn={turn} live={live} onAnother={() => setAsked({ question, turn: turn + 1 })} />

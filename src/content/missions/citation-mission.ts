@@ -13,7 +13,7 @@ const mission: Mission = {
   art: 'citation',
   minutes: '10-15',
   real: false,
-  note: 'Mọi nguồn trong nhiệm vụ này đều là giả định: tác giả, tên bài, tạp chí, số trang, câu trích và số liệu được viết ra để luyện tập. Đừng trích chúng trong bài thật. Linh, Khôi và An cũng là nhân vật giả định.',
+  note: 'Mọi nguồn trong nhiệm vụ này đều là giả định: tác giả, nhan đề, tạp chí, số trang, câu trích và số liệu được viết ra để luyện tập. Đừng trích chúng trong bài thật. Linh, Khôi và An cũng là nhân vật giả định.',
   stages: [
     {
       id: 'find',
@@ -29,8 +29,8 @@ const mission: Mission = {
           rows: [
             ['Tác giả', 'Nguyễn, M. T. và Trần, H. P.'],
             ['Năm', '2023'],
-            ['Tên bài', 'Dùng mạng xã hội trước giờ ngủ và chất lượng giấc ngủ của học sinh trung học'],
-            ['Tạp chí', 'Tạp chí Tuổi trẻ và Học tập, quyển 8, số 2, trang 34–46'],
+            ['Nhan đề', 'Dùng mạng xã hội trước giờ ngủ và chất lượng giấc ngủ của học sinh trung học'],
+            ['Tạp chí', 'Tạp chí Tuổi trẻ và Học tập, tập 8, số 2, trang 34–46'],
             ['Đoạn ở trang 38', `“${quoteA}.”`],
           ],
         },
@@ -42,8 +42,8 @@ const mission: Mission = {
           rows: [
             ['Tác giả', 'Lê, A. Q. và Phạm, N. D.'],
             ['Năm', '2024'],
-            ['Tên bài', 'Nếp sinh hoạt số của thanh thiếu niên thành thị: Kết quả khảo sát tại trường học'],
-            ['Tạp chí', 'Tạp chí Nghiên cứu Vị thành niên Việt Nam, quyển 5, số 1, trang 12–25'],
+            ['Nhan đề', 'Nếp sinh hoạt số của thanh thiếu niên thành thị: Kết quả khảo sát tại trường học'],
+            ['Tạp chí', 'Tạp chí Nghiên cứu Vị thành niên Việt Nam, tập 5, số 1, trang 12–25'],
             ['Đoạn ở trang 17', `“${findingB}”`],
           ],
         },
@@ -70,7 +70,7 @@ const mission: Mission = {
       id: 'use',
       name: 'Dùng nguồn',
       title: 'Trích nguyên văn hay diễn giải?',
-      say: { who: 'khoi', text: 'Bạn có thể trích nguyên văn (chép đúng từng chữ) hoặc Paraphrase (diễn giải bằng lời của bạn). Cả hai cách đều cần ghi nguồn. Bạn thử cả hai nhé.' },
+      say: { who: 'khoi', text: 'Bạn có thể trích nguyên văn (chép đúng từng chữ) hoặc diễn giải bằng lời của bạn (Paraphrase). Cả hai cách đều cần ghi nguồn. Bạn thử cả hai nhé.' },
       blocks: [
         {
           type: 'ask',
@@ -87,17 +87,17 @@ const mission: Mission = {
           id: 'quote',
           label: 'Trích nguyên văn câu này của nguồn A, kèm ngoặc kép và nguồn',
           hint: `Câu gốc, trang 38 (tài liệu giả định): ${quoteA}.`,
-          tips: ['Chữ trong ngoặc kép có giống bản gốc từng chữ không?', 'Ngoặc nguồn có đủ họ tác giả, năm và số trang không?', 'Dấu chấm câu đặt ở đâu?'],
+          tips: ['Chữ trong ngoặc kép có giống bản gốc từng chữ không?', 'Phần trích dẫn trong ngoặc có đủ họ tác giả, năm và số trang không?', 'Dấu chấm câu đặt ở đâu?'],
           max: 400,
           rules: [
             { rule: 'unlike', re: '[“"][^”"]+[”"]', say: 'Chưa thấy cặp ngoặc kép. Không có nó, người đọc tưởng đây là lời của bạn.' },
             { rule: 'unlike', re: quoteA, say: 'Câu chép chưa giống bản gốc từng chữ. Hãy so lại từng từ.' },
             { rule: 'unlike', re: 'Nguyễn\\s*&\\s*Trần,\\s*2023|Nguyễn và Trần\\s*\\(2023', say: 'Chưa thấy đúng tác giả và năm. Trong ngoặc viết (Nguyễn & Trần, 2023, ...).' },
-            { rule: 'unlike', re: '(p|tr)\\.\\s*38', say: 'Trích nguyên văn cần số trang, viết là p. 38.' },
-            { rule: 'like', re: '\\.\\s*[”"]\\s*\\(', say: 'Bỏ dấu chấm trước ngoặc kép đóng. Dấu chấm đặt sau ngoặc nguồn.' },
+            { rule: 'unlike', re: '(p|tr)\\.\\s*38', say: 'Trích nguyên văn cần số trang, viết là tr. 38.' },
+            { rule: 'like', re: '\\.\\s*[”"]\\s*\\(', say: 'Bỏ dấu chấm trước ngoặc kép đóng. Dấu chấm đặt sau phần trích dẫn.' },
           ],
           good: 'Đủ ngoặc kép, tác giả, năm và số trang.',
-          sample: { text: `“${quoteA}” (Nguyễn & Trần, 2023, p. 38).`, why: 'Lời của tác giả nằm trong ngoặc kép, ngoặc nguồn đi liền sau, dấu chấm đứng cuối cùng.' },
+          sample: { text: `“${quoteA}” (Nguyễn & Trần, 2023, tr. 38).`, why: 'Lời của tác giả nằm trong ngoặc kép, phần trích dẫn đi liền sau, dấu chấm đứng cuối cùng.' },
         },
         { type: 'read', id: 'patch-read', board: true, title: 'Bản nháp của An (nguồn B, giả định)', text: ['62% học sinh tham gia cho hay các em sử dụng mạng xã hội trong vòng 30 phút trước khi đi ngủ tối thiểu bốn đêm hằng tuần (Lê & Phạm, 2024).'] },
         {
@@ -138,7 +138,7 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'paren',
-          question: 'Bạn diễn giải nguồn A (2023). Ngoặc nguồn nào đúng?',
+          question: 'Bạn diễn giải nguồn A (2023). Trích dẫn trong ngoặc nào đúng?',
           options: [
             { id: 'va', text: '(Nguyễn và Trần, 2023)', why: 'Trong ngoặc, APA nối hai tác giả bằng dấu &. Chữ “và” dành cho câu văn.' },
             { id: 'amp', text: '(Nguyễn & Trần, 2023)', right: true, why: 'Hai họ nối bằng &, dấu phẩy rồi tới năm. Diễn giải không bắt buộc có số trang.' },
@@ -148,11 +148,11 @@ const mission: Mission = {
         {
           type: 'ask',
           id: 'page',
-          question: 'Bạn chép nguyên văn một câu ở trang 38 của nguồn A. Ngoặc nguồn nào đúng?',
+          question: 'Bạn chép nguyên văn một câu ở trang 38 của nguồn A. Trích dẫn trong ngoặc nào đúng?',
           options: [
-            { id: 'full', text: '(Nguyễn & Trần, 2023, p. 38)', right: true, why: 'Trích nguyên văn cần tác giả, năm và số trang, để người đọc tìm đúng câu đó.' },
+            { id: 'full', text: '(Nguyễn & Trần, 2023, tr. 38)', right: true, why: 'Trích nguyên văn cần tác giả, năm và số trang, để người đọc tìm đúng câu đó.' },
             { id: 'nopage', text: '(Nguyễn & Trần, 2023)', why: 'Cách này đủ cho diễn giải. Chép nguyên văn thì phải thêm số trang.' },
-            { id: 'noyear', text: '(Nguyễn & Trần, p. 38)', why: 'Có số trang nhưng mất năm. APA luôn ghi năm.' },
+            { id: 'noyear', text: '(Nguyễn & Trần, tr. 38)', why: 'Có số trang nhưng mất năm. Khi trích dẫn trong ngoặc, APA cần cả năm.' },
           ],
         },
         {
@@ -171,8 +171,8 @@ const mission: Mission = {
           id: 'three',
           question: 'Trích bài ba tác giả này trong ngoặc thế nào?',
           options: [
-            { id: 'all', text: '(Bùi, Đặng, & Hồ, 2022)', why: 'APA 7 không liệt kê cả ba trong bài. Từ ba tác giả trở lên chỉ ghi người đầu và “et al.”.' },
-            { id: 'etal', text: '(Bùi et al., 2022)', right: true, why: '“et al.” nghĩa là “và những người khác”, dùng ngay từ lần đầu khi có từ ba tác giả. Danh sách cuối bài thì vẫn ghi đủ.' },
+            { id: 'all', text: '(Bùi, Đặng, & Hồ, 2022)', why: 'APA 7 không liệt kê cả ba trong bài. Từ ba tác giả trở lên chỉ ghi người đầu và “và cộng sự” (tiếng Anh là “et al.”).' },
+            { id: 'etal', text: '(Bùi và cộng sự, 2022)', right: true, why: '“và cộng sự” (tiếng Anh là “et al.”) được dùng ngay từ lần đầu khi có từ ba tác giả. Danh mục cuối bài thì vẫn ghi đủ.' },
             { id: 'two', text: '(Bùi & Đặng, 2022)', why: 'Cách này làm người đọc tưởng bài chỉ có hai tác giả, và bỏ mất người thứ ba.' },
           ],
         },
@@ -180,9 +180,9 @@ const mission: Mission = {
     },
     {
       id: 'list',
-      name: 'Danh sách',
-      title: 'Lập danh sách tài liệu',
-      say: { who: 'khoi', text: 'Mỗi trích dẫn trong bài cần một dòng đầy đủ ở cuối bài. Thứ tự là: tác giả, năm, tên bài, rồi nơi đăng.' },
+      name: 'Danh mục',
+      title: 'Lập danh mục tài liệu tham khảo',
+      say: { who: 'khoi', text: 'Mỗi nguồn được trích dẫn trong bài cần một mục đầy đủ trong danh mục tài liệu tham khảo. Thứ tự là: tác giả, năm, nhan đề, rồi nơi đăng.' },
       blocks: [
         {
           type: 'order',
@@ -199,36 +199,36 @@ const mission: Mission = {
             { id: 'volume', text: '8' },
           ],
           answer: ['author', 'year', 'title', 'journal', 'volume', 'issue', 'pages'],
-          why: 'Tác giả, năm, tên bài, tạp chí, quyển, số, trang. Tên bài chỉ viết hoa chữ đầu và tên riêng. Khi đánh máy, in nghiêng tên tạp chí và số quyển; số (2) đứng sát sau quyển, không in nghiêng.',
+          why: 'Tác giả, năm, nhan đề, tạp chí, tập, số, trang. Nhan đề chỉ viết hoa chữ đầu, chữ đầu sau dấu hai chấm và tên riêng. Khi đánh máy, in nghiêng tên tạp chí và số tập; số (2) đứng sát sau số tập, không in nghiêng.',
         },
         {
           type: 'ask',
           id: 'entry-b',
           question: 'Dòng nào đúng cho nguồn B?',
           options: [
-            { id: 'caps', text: 'Lê, A. Q., & Phạm, N. D. (2024). Nếp Sinh Hoạt Số Của Thanh Thiếu Niên Thành Thị: Kết Quả Khảo Sát Tại Trường Học. Tạp chí Nghiên cứu Vị thành niên Việt Nam, 5(1), 12–25.', why: 'Tên bài viết hoa mọi chữ. APA dùng sentence case: chỉ viết hoa chữ đầu, chữ đầu sau dấu hai chấm và tên riêng.' },
-            { id: 'good', text: refB, right: true, why: 'Đủ bốn phần theo thứ tự, tên viết tắt, có dấu &, tên bài viết hoa đúng kiểu.' },
+            { id: 'caps', text: 'Lê, A. Q., & Phạm, N. D. (2024). Nếp Sinh Hoạt Số Của Thanh Thiếu Niên Thành Thị: Kết Quả Khảo Sát Tại Trường Học. Tạp chí Nghiên cứu Vị thành niên Việt Nam, 5(1), 12–25.', why: 'Nhan đề viết hoa mọi chữ. APA viết hoa như trong một câu (sentence case): chỉ viết hoa chữ đầu, chữ đầu sau dấu hai chấm và tên riêng.' },
+            { id: 'good', text: refB, right: true, why: 'Đủ bốn phần theo thứ tự, tên viết tắt, có dấu &, nhan đề viết hoa đúng kiểu.' },
             { id: 'late', text: 'Lê, A. Q., & Phạm, N. D. Nếp sinh hoạt số của thanh thiếu niên thành thị: Kết quả khảo sát tại trường học. Tạp chí Nghiên cứu Vị thành niên Việt Nam, 5(1), 12–25. (2024).', why: 'Năm phải đứng ngay sau tác giả, không phải cuối dòng.' },
           ],
         },
         {
           type: 'order',
           id: 'alphabet',
-          title: 'Xếp danh sách theo chữ cái',
+          title: 'Xếp danh mục theo chữ cái',
           text: 'Xếp theo họ của tác giả đứng đầu. Hai nguồn này đều giả định.',
           items: [
             { id: 'a', text: refA },
             { id: 'b', text: refB },
           ],
           answer: ['b', 'a'],
-          why: 'L đứng trước N, nên Lê đứng trước Nguyễn, dù nguồn A ra năm sớm hơn. Trong bài trích nguồn nào thì danh sách có nguồn đó, không thừa, không thiếu.',
+          why: 'L đứng trước N, nên Lê đứng trước Nguyễn, dù nguồn A ra năm sớm hơn. Trong bài trích nguồn nào thì danh mục có nguồn đó, không thừa, không thiếu.',
         },
       ],
     },
     {
       id: 'check',
       name: 'Soát lỗi',
-      title: 'Đoạn nháp có qua được không?',
+      title: 'Đoạn nháp có lỗi gì?',
       say: { who: 'linh', text: 'Mình viết nháp bốn câu, dựa trên hai nguồn giả định của nhóm. Đọc kỹ giúp mình nhé, mình nghĩ có vài chỗ không ổn.' },
       blocks: [
         {
@@ -245,7 +245,7 @@ const mission: Mission = {
           cards: [
             { id: 'one', short: 'Câu 1', text: 'Nhiều học sinh có thói quen cầm điện thoại trước khi ngủ, và bài này xem xét thói quen đó.', answer: ['fine'], why: 'Đây là câu giới thiệu đề tài, chưa mượn kết quả của ai.' },
             { id: 'two', short: 'Câu 2', text: 'Gần hai phần ba học sinh được khảo sát lướt mạng sát giờ ngủ từ bốn tối một tuần.', answer: ['cite'], why: 'Lời đã khác, nhưng con số là của Lê và Phạm. Cần thêm (Lê & Phạm, 2024).' },
-            { id: 'three', short: 'Câu 3', text: `${quoteA}.`, answer: ['quotes', 'cite'], why: 'Câu chép từng chữ từ nguồn A. Cần cả ngoặc kép lẫn (Nguyễn & Trần, 2023, p. 38).' },
+            { id: 'three', short: 'Câu 3', text: `${quoteA}.`, answer: ['quotes', 'cite'], why: 'Câu chép từng chữ từ nguồn A. Cần cả ngoặc kép lẫn (Nguyễn & Trần, 2023, tr. 38).' },
             { id: 'four', short: 'Câu 4', text: 'Vì vậy, dùng mạng xã hội trước khi ngủ làm học sinh ngủ kém (Nguyễn & Trần, 2023).', answer: ['claim'], why: 'Có nguồn, nhưng nguồn A chỉ nói hai điều đi cùng nhau, không nói điều này gây ra điều kia.' },
           ],
         },
@@ -272,7 +272,7 @@ const mission: Mission = {
       title: 'Hoàn thành đoạn văn của nhóm',
       say: { who: 'an', text: 'Giờ ghép lại thôi. Viết một đoạn ngắn về việc dùng mạng xã hội buổi tối và giấc ngủ của học sinh: một câu trích nguyên văn, một ý diễn giải, đủ nguồn. Các nút dưới ô giúp bạn chèn phần đã làm.' },
       blocks: [
-        { type: 'read', id: 'refs', title: 'Danh sách tài liệu của nhóm', source: 'Cả hai nguồn đều giả định', text: [refB, refA] },
+        { type: 'read', id: 'refs', title: 'Danh mục tài liệu tham khảo của nhóm', source: 'Cả hai nguồn đều giả định', text: [refB, refA] },
         {
           type: 'write',
           id: 'paragraph',
@@ -289,31 +289,31 @@ const mission: Mission = {
           ],
           rules: [
             { rule: 'unlike', re: '[“"][^”"]{20,}[”"]', say: 'Đoạn văn chưa có câu trích nguyên văn trong ngoặc kép.' },
-            { rule: 'unlike', re: '(p|tr)\\.\\s*\\d', say: 'Câu trích cần số trang, ví dụ p. 38.' },
-            { rule: 'unlike', re: 'Nguyễn (&|và) Trần', say: 'Chưa thấy nguồn A (Nguyễn và Trần), mà danh sách cuối bài có nguồn này.' },
-            { rule: 'unlike', re: 'Lê (&|và) Phạm', say: 'Chưa thấy nguồn B (Lê và Phạm), mà danh sách cuối bài có nguồn này.' },
+            { rule: 'unlike', re: '(p|tr)\\.\\s*\\d', say: 'Câu trích cần số trang, ví dụ tr. 38.' },
+            { rule: 'unlike', re: 'Nguyễn (&|và) Trần', say: 'Chưa thấy nguồn A (Nguyễn và Trần), mà danh mục cuối bài có nguồn này.' },
+            { rule: 'unlike', re: 'Lê (&|và) Phạm', say: 'Chưa thấy nguồn B (Lê và Phạm), mà danh mục cuối bài có nguồn này.' },
             { rule: 'like', re: '\\([^()]*(Nguyễn và Trần|Lê và Phạm)', say: 'Trong ngoặc dùng &, không dùng “và”.' },
             { rule: 'like', re: '(Nguyễn & Trần|Lê & Phạm)\\s*\\(', say: 'Khi tên nằm trong câu văn, viết “và” thay cho &.' },
-            { rule: 'like', re: '\\.\\s*[”"]\\s*\\(', say: 'Dấu chấm đặt sau ngoặc nguồn, không đặt trước ngoặc kép đóng.' },
+            { rule: 'like', re: '\\.\\s*[”"]\\s*\\(', say: 'Dấu chấm đặt sau phần trích dẫn, không đặt trước ngoặc kép đóng.' },
             { rule: 'cause', say: 'Chữ “{word}” nói về nguyên nhân. Hai nguồn này không chứng minh điều đó.' },
             { rule: 'short', least: 40, say: 'Đoạn mới có {word} chữ. Thêm câu giới thiệu hoặc câu nối của bạn.' },
           ],
           good: 'Không phát hiện lỗi nào trong số các lỗi đã kiểm tra. Bước này chỉ kiểm tra vài lỗi định sẵn, không thể phát hiện đạo văn.',
           sample: {
-            text: `Cầm điện thoại trước khi ngủ là chuyện quen với nhiều học sinh. Lê và Phạm (2024) thấy 62% bạn được khảo sát lướt mạng trong nửa tiếng trước lúc ngủ, từ bốn tối một tuần trở lên. Một nghiên cứu khác ghi nhận: “${quoteA}” (Nguyễn & Trần, 2023, p. 38). Hai kết quả này chưa cho biết điều nào gây ra điều nào.`,
+            text: `Cầm điện thoại trước khi ngủ là chuyện quen với nhiều học sinh. Lê và Phạm (2024) thấy 62% bạn được khảo sát lướt mạng trong nửa tiếng trước lúc ngủ, từ bốn tối một tuần trở lên. Một nghiên cứu khác ghi nhận: “${quoteA}” (Nguyễn & Trần, 2023, tr. 38). Hai kết quả này chưa cho biết điều nào gây ra điều nào.`,
             why: 'Có lời mở của người viết, một ý diễn giải, một câu trích, và câu kết không đi xa hơn bằng chứng.',
           },
-          self: ['Mỗi nguồn trong đoạn đều có một dòng trong danh sách.', 'Mình đã so câu trích với bản gốc từng chữ.', 'Danh sách xếp theo chữ cái: Lê trước Nguyễn.'],
+          self: ['Mỗi nguồn trong đoạn đều có một dòng trong danh mục.', 'Mình đã so câu trích với bản gốc từng chữ.', 'Danh mục xếp theo chữ cái: Lê trước Nguyễn.'],
         },
       ],
     },
   ],
   piece: {
-    title: 'Đoạn văn có trích dẫn và danh sách tài liệu',
+    title: 'Đoạn văn có trích dẫn và danh mục tài liệu tham khảo',
     name: { text: 'Đoạn văn có nguồn' },
     rows: [
       { label: 'Đoạn văn của mình (dựa trên hai nguồn giả định)', of: ['paragraph'] },
-      { label: 'Danh sách tài liệu (nguồn giả định)', of: ['alphabet'] },
+      { label: 'Danh mục tài liệu tham khảo (nguồn giả định)', of: ['alphabet'] },
       { label: 'Câu trích nguyên văn', of: ['quote'] },
       { label: 'Câu diễn giải', of: ['say'] },
       { label: 'Trích dẫn trong bài', of: ['paren', 'page', 'narr', 'three'] },

@@ -11,7 +11,7 @@ import { judgeQuestions, methods } from '#content/stage-two/guide';
 import { t } from '#words';
 import { toPoints } from '@/lib/data';
 import { goToPart } from '@/lib/focus';
-import { candidates, layoutOf, move, rowsOf, setRows, type Block } from '@/lib/project';
+import { candidates, layoutOf, methodName, move, rowsOf, setRows, type Block } from '@/lib/project';
 import type { Fields } from '@/lib/types';
 import type { ToolProps } from './path-frame';
 import { PosterSheet } from './poster-sheet';
@@ -103,6 +103,7 @@ export function Findings(props: ToolProps) {
             <WriteArea key={id} {...props} id={id} ask={p[id]} rows={5} max={1500} />
           ))}
         </div>
+        <WriteArea {...props} id="short" ask={p.short} rows={7} max={6000} className="mt-10 max-w-[50rem]" />
       </Part>
     </>
   );
@@ -216,6 +217,8 @@ export function Design(props: ToolProps) {
 
   return (
     <div className="poster-editor">
+      <p className="no-print panel cut tone-yellow mb-6 text-lg font-semibold">{p.onlyPractice}</p>
+      <p className="no-print mb-10 max-w-[66ch]">{p.fromProject}</p>
       <div className="no-print grid grid-cols-1 gap-x-12 gap-y-7 md:grid-cols-2">
         <WriteArea {...props} id="p:title" ask={p.posterTitle} rows={2} max={160} />
         <WriteArea {...props} id="p:by" ask={p.posterBy} rows={2} max={160} />
@@ -263,7 +266,7 @@ export function Design(props: ToolProps) {
 }
 
 const words: Record<string, string> = {
-  problem: p.problem.label, question: 'Research question', gap: 'Research gap', who: p.who.label, tool: p.tool.label, ethics: p.ethics.label,
+  problem: p.problem.label, question: p.rq, gap: p.gap.label, who: p.who.label, tool: p.tool.label, ethics: p.ethics.label,
   reading: p.reading.label, 'r:discussion': 'Discussion', 'r:conclusion': 'Conclusion',
 };
 /** One question at a time: say it, write the main point, then hold it against what a good answer has. */
@@ -278,7 +281,8 @@ export function Present(props: ToolProps) {
     const tick = setTimeout(() => setLeft((n) => (n === null ? null : n - 1)), 1000);
     return () => clearTimeout(tick);
   }, [running, left]);
-  const { id, part, en, vi, good, from } = judgeQuestions[at]!;
+  const asked = judgeQuestions[at]!;
+  const { id, part, good, from } = asked;
   const own = from.flatMap((key) => (draft.texts[key]?.trim() ? [{ label: words[key]!, text: draft.texts[key].trim() }] : []));
   const method = methods.find((m) => m.id === draft.picks.method);
   const open = (i: number) => {
@@ -303,10 +307,7 @@ export function Present(props: ToolProps) {
                 {p.arena(at + 1, judgeQuestions.length)}, {part.toLocaleLowerCase('vi')}
               </p>
               <h2 key={id} className="swap">
-                <span lang="en" className="voice-3 mt-1 block text-[clamp(1.7rem,1.3rem+1.8vw,2.9rem)] leading-[1.12]">
-                  {en}
-                </span>
-                {t.lang === 'vi' && <span className="mt-3 block font-body text-lg font-normal">{vi}</span>}
+                <span className="voice-3 mt-1 block text-[clamp(1.7rem,1.3rem+1.8vw,2.9rem)] leading-[1.16]">{asked[t.lang]}</span>
               </h2>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-6">
@@ -336,7 +337,7 @@ export function Present(props: ToolProps) {
                   <h3 className="text-lg">{p.yours}</h3>
                   {id === 'method' && method && (
                     <p>
-                      {p.method.label}: <span lang="en">{method.name}</span>
+                      {p.method.label}: {methodName(method)}
                     </p>
                   )}
                   {own.length ? (

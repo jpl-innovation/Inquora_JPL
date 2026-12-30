@@ -85,14 +85,14 @@ const mission: Mission = {
               id: 'methods',
               name: 'Methods',
               vi: 'Phương pháp',
-              text: ['2.021 thanh thiếu niên 11 đến 17 tuổi ở Hà Lan. Phiếu hỏi trên máy tính tại trường, hai lần: tháng 2 năm 2017 và tháng 2 năm 2018. Học sinh [[tự trả lời|self-report]].'],
+              text: ['2.021 thanh thiếu niên 11 đến 17 tuổi ở Hà Lan. Ban đầu có sáu trường trung học tham gia, sau đó một trường rút lui. Phiếu hỏi trên máy tính tại trường, hai lần: tháng 2 năm 2017 và tháng 2 năm 2018. Học sinh [[tự trả lời|self-report]].'],
               role: 'Cho biết dữ liệu được thu thập thế nào.',
               well: 'Nêu đối tượng, cỡ mẫu, cách chọn, công cụ và thời gian.',
               mistake: 'Thiếu cách chọn mẫu.',
               question: 'Thông tin nào thuộc Methods?',
               options: [
                 { id: 'most', text: 'Nhóm nào đi ngủ muộn nhất.', why: 'Đó là điều tìm thấy, thuộc Results.' },
-                { id: 'school', text: 'Đề xuất cho nhà trường.', why: 'Đề xuất nằm ở phần bàn luận hoặc kết luận.' },
+                { id: 'school', text: 'Đề xuất cho nhà trường.', why: 'Đề xuất nằm ở phần thảo luận hoặc kết luận.' },
                 { id: 'twice', text: 'Khảo sát cùng một nhóm học sinh hai lần, cách nhau một năm.', right: true, why: 'Methods mô tả cách làm. Hỏi hai lần là điểm quan trọng nhất trong thiết kế này.' },
               ],
             },
@@ -122,10 +122,10 @@ const mission: Mission = {
             {
               id: 'discussion',
               name: 'Discussion',
-              vi: 'Bàn luận',
+              vi: 'Thảo luận',
               text: ['Những bạn dùng mạng xã hội thường xuyên hơn có xu hướng đi ngủ muộn hơn. Chưa thể kết luận mạng xã hội là nguyên nhân. Học sinh tự cung cấp thông tin, và nhóm bỏ dở khảo sát có những đặc điểm khác với nhóm tham gia đến cuối.'],
-              role: 'Giải thích ý nghĩa của kết quả và nêu hạn chế.',
-              well: 'Nối về câu hỏi nghiên cứu, nói đúng mức, có hạn chế.',
+              role: 'Giải thích ý nghĩa của kết quả và nêu giới hạn.',
+              well: 'Nối về câu hỏi nghiên cứu, nói đúng mức, có giới hạn.',
               mistake: 'Lặp lại Results, hoặc khẳng định quá mức.',
               question: 'Câu nào diễn giải đúng mức?',
               options: [
@@ -138,7 +138,7 @@ const mission: Mission = {
               id: 'conclusion',
               name: 'Conclusion',
               vi: 'Kết luận',
-              text: ['Những bạn dùng mạng xã hội thường xuyên hơn có xu hướng đi ngủ muộn hơn. Mối liên hệ giữa các quy định trước giờ ngủ và giấc ngủ tốt hơn chủ yếu xuất hiện ở nhóm ít dùng mạng xã hội.'],
+              text: ['Những bạn dùng mạng xã hội thường xuyên hơn có xu hướng đi ngủ muộn hơn. Chưa có đủ bằng chứng để nói tần suất dùng dự đoán được chất lượng giấc ngủ.'],
               role: 'Thông điệp chính người xem cần nhớ.',
               well: 'Một tới ba ý ngắn.',
               mistake: 'Thêm thông tin mới.',
@@ -153,7 +153,7 @@ const mission: Mission = {
               id: 'references',
               name: 'References',
               vi: 'Tài liệu tham khảo',
-              text: ['Van den Eijnden và cộng sự (2021). Int. J. Environ. Res. Public Health, 18(3), 1346.', 'Van der Schuur, Baumgartner và Sumter (2018). Health Communication, 34, 552–559.'],
+              text: ['Van den Eijnden, R. J. J. M., Geurts, S. M., ter Bogt, T. F. M., van der Rijst, V. G., & Koning, I. M. (2021). Social media use and adolescents’ sleep: A longitudinal study on the protective role of parental rules regarding Internet use before sleep. International Journal of Environmental Research and Public Health, 18(3), Article 1346. https://doi.org/10.3390/ijerph18031346', 'Van der Schuur, W. A., Baumgartner, S. E., & Sumter, S. R. (2019). Social media use, social media stress, and sleep: Examining cross-sectional and longitudinal relationships in adolescents. Health Communication, 34(5), 552–559. https://doi.org/10.1080/10410236.2017.1422101'],
               role: 'Ghi nhận các nguồn đã dùng.',
               well: 'Chỉ vài nguồn quan trọng, theo một chuẩn trích dẫn thống nhất.',
               mistake: 'Thiếu nguồn, hoặc trộn lẫn nhiều chuẩn.',
@@ -182,7 +182,7 @@ const mission: Mission = {
             { id: 'introduction', name: 'Introduction', vi: 'Giới thiệu' },
             { id: 'methods', name: 'Methods', vi: 'Phương pháp' },
             { id: 'results', name: 'Results', vi: 'Kết quả' },
-            { id: 'discussion', name: 'Discussion', vi: 'Bàn luận' },
+            { id: 'discussion', name: 'Discussion', vi: 'Thảo luận' },
           ],
           cards: [
             { id: 'gap', short: 'Ít nghiên cứu theo thời gian', text: 'Ít nghiên cứu theo dõi mạng xã hội và giấc ngủ theo thời gian.', answer: ['introduction'], why: 'Đây là lý do để làm nghiên cứu.' },
@@ -195,8 +195,8 @@ const mission: Mission = {
     },
     {
       id: 'message',
-      name: 'Lời nhắn',
-      title: 'Bạn mang gì về từ tấm poster?',
+      name: 'Thông điệp chính',
+      title: 'Thông điệp chính của poster là gì?',
       say: { who: 'an', text: 'Một bạn không đi hội nghị hỏi: “Cái poster đó nói gì?” Bạn trả lời giúp mình bằng một, hai câu nhé.' },
       blocks: [
         {

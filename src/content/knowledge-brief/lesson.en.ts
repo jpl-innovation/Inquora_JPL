@@ -37,7 +37,7 @@ export const lesson: LessonContent = {
     { term: 'Key information', vi: 'what matters most', text: 'When reading a source, researchers should identify its research purpose, central argument, methodology, key findings, and limitations.', more: 'These elements help determine what information is useful for the research question. Not every detail in a source needs to be included in the final brief.', ask: 'What should be extracted?', note: 'Purpose, argument, methodology, findings, limitations.' },
     { term: 'Patterns', vi: 'same and different', text: 'After extracting information, researchers should organise findings into common themes. They can compare whether sources support the same conclusion, provide different explanations, or present conflicting results.', more: 'Differences should not automatically be treated as errors because studies may use different populations, methods, or contexts.', ask: 'What patterns appear across sources?', note: 'Similarities, differences, and contradictions.' },
     { term: 'Academic coherence', vi: 'ideas that connect', text: 'Academic coherence refers to how logically ideas connect throughout a piece of writing. Each paragraph should contribute to the overall purpose, and transitions should make relationships between ideas clear.', more: 'A coherent brief does not simply list unrelated findings; it guides readers through a connected explanation.', ask: 'Do ideas connect logically?', note: 'Each section should support the overall discussion.' },
-    { term: 'Brief structure', vi: 'the five parts', text: 'A knowledge brief organises research findings into a concise and accessible document with five parts.', more: 'Topic & Background introduces the subject and context. Key Findings presents the main findings from the sources. Supporting Evidence provides data, examples, and citations. Key Takeaways summarises the overall insights. References lists the sources used.', ask: 'What are the five main sections?', note: 'Background, findings, evidence, takeaways, references.' },
+    { term: 'Brief structure', vi: 'the five parts', text: 'A knowledge brief organises research findings into a concise and accessible document with five parts.', more: 'Topic & Background introduces the subject and context. Key Findings presents what the sources agree on and where they differ. Supporting Evidence provides data, examples, and citations. Key Takeaways summarises the overall insights. References lists the sources used.', ask: 'What are the five main sections?', note: 'Background, findings, evidence, takeaways, references.' },
     { term: 'Review', vi: 'reading it again', text: 'A completed brief should be reviewed for content accuracy, logical organisation, quality of synthesis, and citation consistency.', more: 'Researchers should check whether every claim is supported, whether sources are connected rather than merely listed, and whether the conclusion accurately reflects the evidence.', ask: 'How can a brief be evaluated?', note: 'Content, logic, synthesis, and citations.' },
   ],
   words: [
@@ -60,7 +60,7 @@ export const findings: Record<SourceId, { found: string; data: string; ref: Ref 
   journal: {
     found: 'Students who used social media more in the hour before bed often rated their sleep quality lower. This link was weaker for those who went to bed on time.',
     data: '412 students at three schools filled in a questionnaire themselves.',
-    ref: { type: 'article', authors: 'Nguyễn, Minh An\nTrần, Thu Hà', year: '2024', title: 'Social media use before bedtime and sleep quality among high school students', place: 'Journal of School Sleep' },
+    ref: { type: 'article', authors: 'Nguyễn, Minh An\nTrần, Thu Hà', year: '2024', title: 'Social media use before bedtime and sleep quality among high school students', place: 'Journal of School Sleep', volume: '12', issue: '2', pages: '45-60' },
   },
   report: {
     found: '46% of respondents said that messages and notifications had kept them up later than planned.',
@@ -75,17 +75,17 @@ export const findings: Record<SourceId, { found: string; data: string; ref: Ref 
   news: {
     found: 'Three students tell why they doze off: late extra classes, gaming, and scrolling before bed.',
     data: 'Three stories, plus comments from two parents and a doctor.',
-    ref: { type: 'web', authors: 'Phạm, Hải Yến', year: '2025', title: 'Why is your child dozing off in class?', place: 'School Beat News' },
+    ref: { type: 'web', authors: 'Phạm, Hải Yến', year: '2025', title: 'Why is your child dozing off in class?', place: 'School Beat News', link: 'https://news.example/dozing-off' },
   },
   website: {
     found: 'The writer quit social media for seven days and felt they slept better.',
     data: 'One person, aged 27, keeping their own notes.',
-    ref: { type: 'web', authors: 'Sao Đêm', year: '2026', title: 'I quit social media for 7 days and slept so much better!', place: 'saodem.example' },
+    ref: { type: 'web', authors: 'Sao Đêm', year: '2026', title: 'I quit social media for 7 days and slept so much better!', place: 'saodem.example', link: 'https://saodem.example/7-days' },
   },
 };
 
 export const themes: Kind[] = [
-  { id: 'link', name: 'Social media use is linked to poorer sleep', vi: '', meaning: 'This source links social media use to poorer sleep.' },
+  { id: 'link', name: 'Social media use is linked to sleep', vi: '', meaning: 'This source links social media use to sleep.' },
   { id: 'other', name: 'Other factors', vi: '', meaning: 'This source mentions other reasons.' },
   { id: 'both', name: 'Both', vi: '', meaning: 'This source says both things.' },
 ];
@@ -97,10 +97,10 @@ export const roles: Kind[] = [
 ];
 export const three: Item[] = [
   { id: 'A', text: 'Source A: Students who scroll a lot before bed often sleep worse.', answer: 'alike', why: 'This source links social media to poorer sleep. Source B points the same way.' },
-  { id: 'B', text: 'Source B: Social media notifications and messages can disturb bedtime.', answer: 'alike', why: 'Like source A, this source shows that social media may affect sleep.' },
+  { id: 'B', text: 'Source B: Social media notifications and messages can disturb bedtime.', answer: 'alike', why: 'Like source A, this source shows that social media use is linked to sleep.' },
   { id: 'C', text: 'Source C: The strength of the link varies with each person’s habits.', answer: 'unlike', why: 'Only this source says that the link is not the same for everyone.' },
 ];
 export const joined = [
-  'Studies suggest that social media use, especially before bedtime, may be linked to lower sleep quality among students.',
-  'However, this link is not the same for everyone, because personal habits and lifestyle may also play a part.',
+  'Students who scroll a lot before bed often sleep worse (Source A), and notifications or messages can disturb bedtime (Source B).',
+  'However, the strength of this link varies with each person’s habits (Source C).',
 ];

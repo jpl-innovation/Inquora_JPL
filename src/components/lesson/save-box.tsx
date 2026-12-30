@@ -20,6 +20,7 @@ type Props<D, R extends SavedOutput, G extends string> = {
   madeIn: Slot;
   savedId: string | null;
   words?: Record<string, string>; // names of the missing parts, when they are not in the site's own words
+  missing?: string; // the line above them, when the usual one does not say where they are
   onSaved: (record: R) => void;
   onFix: (part: G) => void;
   onNew: () => void;
@@ -28,7 +29,7 @@ type Props<D, R extends SavedOutput, G extends string> = {
 export const recordUrl = (id: string) => `/my-research/view/?id=${encodeURIComponent(id)}`;
 
 /** Lists what is still missing, saves, and says so only once the write has worked. */
-export function SaveBox<D, R extends SavedOutput, G extends string>({ work, draft, label, tone, madeIn, savedId, words, onSaved, onFix, onNew }: Props<D, R, G>) {
+export function SaveBox<D, R extends SavedOutput, G extends string>({ work, draft, label, tone, madeIn, savedId, words, missing, onSaved, onFix, onNew }: Props<D, R, G>) {
   const s = t.save;
   const w = t.works[work.kind];
   const [record, setRecord] = useState(() => findSaved(work, savedId));
@@ -49,7 +50,7 @@ export function SaveBox<D, R extends SavedOutput, G extends string>({ work, draf
   return (
     <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 md:grid-cols-[280px_minmax(0,1fr)]">
       <div>
-        {gaps.length > 0 && <Gaps ref={list} title={s.missingTitle} gaps={gaps} words={(words ?? w.missing) as Record<G, string>} onFix={onFix} className="mb-6" />}
+        {gaps.length > 0 && <Gaps ref={list} title={missing ?? s.missingTitle} gaps={gaps} words={(words ?? w.missing) as Record<G, string>} onFix={onFix} className="mb-6" />}
         <div role="status">
           {saved && (
             <p className="voice-3 font-head text-4xl leading-tight">

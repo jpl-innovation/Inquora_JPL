@@ -5,10 +5,10 @@ import type { Item, Kind, LessonContent } from '../lesson-type.ts';
 export const lesson: LessonContent = {
   titles: {
     intro: 'Nhiều nguồn, một câu chuyện', concepts: 'Tóm tắt và tổng hợp',
-    simulation: 'Knowledge Brief Editor', 'self-assessment': 'Tự chấm Knowledge Brief', reflection: 'Nhìn lại Knowledge Brief', save: 'Lưu Knowledge Brief',
+    simulation: 'Knowledge Brief Editor', 'self-assessment': 'Tự đánh giá Knowledge Brief', reflection: 'Nhìn lại Knowledge Brief', save: 'Lưu Knowledge Brief',
   },
   tryIt: 'Từ 3 câu rời đến 1 đoạn mạch lạc',
-  lead: 'Knowledge Brief (Bản tóm tắt kiến thức) là một bài viết ngắn, tổng hợp thông tin từ nhiều nguồn để người đọc nắm ý nhanh mà vẫn chính xác.',
+  lead: 'Knowledge Brief (bản tổng hợp kiến thức) là một bài viết ngắn, tổng hợp thông tin từ nhiều nguồn để người đọc nắm ý nhanh mà vẫn chính xác.',
   goalsTitle: 'Sau bài này, bạn sẽ biết cách:',
   goals: ['Phân biệt tóm tắt (summarising) và tổng hợp (synthesising)', 'Rút ra ý chính và số liệu quan trọng từ từng nguồn', 'Nhận diện điểm giống và khác nhau giữa các nguồn', 'Viết một Knowledge Brief mạch lạc và có trích dẫn đầy đủ'],
   parts: [
@@ -23,22 +23,22 @@ export const lesson: LessonContent = {
     title: 'Tóm tắt khác tổng hợp thế nào?',
     text: [
       'Bạn đã biết chọn nguồn, xem bằng chứng và ghi trích dẫn. Giờ ta gom tất cả lại.',
-      'Summarising là rút gọn một nguồn thành vài ý chính. Synthesising là nối nhiều nguồn với nhau để thấy một bức tranh rộng hơn.',
+      'Tóm tắt (summarising) là rút gọn một nguồn thành vài ý chính. Tổng hợp (synthesising) là nối nhiều nguồn với nhau để thấy một bức tranh rộng hơn.',
       'Nếu bạn viết “nguồn A nói thế này, nguồn B nói thế kia”, đó mới là tóm tắt. Hãy hỏi: các nguồn giống nhau ở đâu, khác nhau ở đâu, và vì sao?',
       'Hai nghiên cứu cho kết quả khác nhau chưa chắc vì có bên làm sai. Có thể mỗi nghiên cứu khảo sát một nhóm người khác nhau hoặc dùng phương pháp khác nhau.',
-      'Một Knowledge Brief có năm phần: Topic & Background, Key Findings, Supporting Evidence, Key Takeaways và References.',
+      'Một Knowledge Brief có năm phần: chủ đề và bối cảnh, phát hiện chính, bằng chứng hỗ trợ, điều rút ra và tài liệu tham khảo.',
     ],
     points: ['Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.', 'Tìm cả điểm giống lẫn điểm khác.', 'Mỗi ý trong Knowledge Brief đều cần có nguồn làm căn cứ.'],
   },
   concepts: [
-    { term: 'Summarising', vi: 'tóm tắt', text: 'Summarising là trình bày các ý chính của một nguồn dưới dạng ngắn hơn mà vẫn giữ ý nghĩa cốt lõi. Bản tóm tắt bỏ những chi tiết không cần thiết và tập trung vào thông tin quan trọng nhất.', more: 'Ví dụ, một bài báo nghiên cứu dài 10 trang có thể được tóm tắt thành vài câu nêu mục đích, phương pháp và các phát hiện chính.', ask: 'Tóm tắt làm gì?', note: 'Rút gọn một nguồn thành các ý chính.' },
-    { term: 'Synthesising', vi: 'tổng hợp', text: 'Synthesising là kết hợp thông tin từ nhiều nguồn để hiểu chủ đề một cách rộng hơn. Thay vì mô tả riêng từng nguồn, người nghiên cứu tìm mối liên hệ giữa các phát hiện: điểm giống, điểm khác và chỗ mâu thuẫn.', more: 'Ví dụ, ba nghiên cứu về mạng xã hội và giấc ngủ có thể cùng cho thấy một xu hướng, nhưng khác nhau ở mức độ mạnh yếu của mối liên hệ.', ask: 'Tổng hợp làm gì?', note: 'Nối các phát hiện từ nhiều nguồn với nhau.' },
-    { term: 'Summarising vs. Synthesising', vi: 'cần cả hai', text: 'Summarising tập trung vào điều mà từng nguồn nói. Synthesising tập trung vào việc các nguồn liên hệ với nhau thế nào.', more: 'Một bài nghiên cứu tốt cần cả hai: tóm tắt giúp bạn hiểu từng nghiên cứu, còn tổng hợp giúp bạn xây dựng cách hiểu chung.', ask: 'Tóm tắt khác tổng hợp ở đâu?', note: 'Tóm tắt: một nguồn. Tổng hợp: mối liên hệ giữa các nguồn.' },
-    { term: 'Key information', vi: 'thông tin chính', text: 'Khi đọc một nguồn, bạn cần xác định mục đích nghiên cứu, lập luận trung tâm, phương pháp, các phát hiện chính và hạn chế.', more: 'Những yếu tố này giúp bạn biết thông tin nào có ích cho câu hỏi nghiên cứu. Không phải chi tiết nào trong nguồn cũng cần đưa vào bản brief cuối cùng.', ask: 'Cần rút ra những gì từ một nguồn?', note: 'Mục đích, lập luận, phương pháp, phát hiện, hạn chế.' },
+    { term: 'Summarising', vi: 'tóm tắt', text: 'Tóm tắt (summarising) là trình bày các ý chính của một nguồn dưới dạng ngắn hơn mà vẫn giữ ý nghĩa cốt lõi. Bản tóm tắt bỏ những chi tiết không cần thiết và tập trung vào thông tin quan trọng nhất.', more: 'Ví dụ, một bài báo nghiên cứu dài 10 trang có thể được tóm tắt thành vài câu nêu mục đích, phương pháp và các phát hiện chính.', ask: 'Tóm tắt làm gì?', note: 'Rút gọn một nguồn thành các ý chính.' },
+    { term: 'Synthesising', vi: 'tổng hợp', text: 'Tổng hợp (synthesising) là kết hợp thông tin từ nhiều nguồn để hiểu chủ đề một cách rộng hơn. Thay vì mô tả riêng từng nguồn, người nghiên cứu tìm mối liên hệ giữa các phát hiện: điểm giống, điểm khác và chỗ mâu thuẫn.', more: 'Ví dụ, ba nghiên cứu về mạng xã hội và giấc ngủ có thể cùng cho thấy một xu hướng, nhưng khác nhau ở mức độ mạnh yếu của mối liên hệ.', ask: 'Tổng hợp làm gì?', note: 'Nối các phát hiện từ nhiều nguồn với nhau.' },
+    { term: 'Summarising vs. Synthesising', vi: 'tóm tắt và tổng hợp', text: 'Tóm tắt tập trung vào điều mà từng nguồn nói. Tổng hợp tập trung vào việc các nguồn liên hệ với nhau thế nào.', more: 'Một bài nghiên cứu tốt cần cả hai: tóm tắt giúp bạn hiểu từng nghiên cứu, còn tổng hợp giúp bạn xây dựng cách hiểu chung.', ask: 'Tóm tắt khác tổng hợp ở đâu?', note: 'Tóm tắt: một nguồn. Tổng hợp: mối liên hệ giữa các nguồn.' },
+    { term: 'Key information', vi: 'thông tin chính', text: 'Khi đọc một nguồn, bạn cần xác định mục đích nghiên cứu, lập luận trung tâm, phương pháp, các phát hiện chính và giới hạn.', more: 'Những yếu tố này giúp bạn biết thông tin nào có ích cho câu hỏi nghiên cứu. Không phải chi tiết nào trong nguồn cũng cần đưa vào Knowledge Brief cuối cùng.', ask: 'Cần rút ra những gì từ một nguồn?', note: 'Mục đích, lập luận, phương pháp, phát hiện, giới hạn.' },
     { term: 'Patterns', vi: 'điểm chung và điểm khác', text: 'Sau khi rút ra thông tin, bạn sắp xếp các phát hiện theo những chủ đề chung. Hãy so sánh xem các nguồn cùng ủng hộ một kết luận, giải thích khác nhau hay cho kết quả mâu thuẫn.', more: 'Khác nhau không có nghĩa là có bên sai, vì các nghiên cứu có thể khảo sát những nhóm người khác nhau, dùng phương pháp khác nhau hoặc diễn ra trong bối cảnh khác nhau.', ask: 'Cần tìm gì khi so các nguồn với nhau?', note: 'Điểm giống, điểm khác và chỗ mâu thuẫn.' },
-    { term: 'Academic coherence', vi: 'tính mạch lạc', text: 'Academic coherence là mức độ các ý nối với nhau một cách logic trong suốt bài viết. Mỗi đoạn cần góp phần vào mục đích chung, và các câu chuyển ý phải làm rõ mối quan hệ giữa các ý.', more: 'Một bản brief mạch lạc không chỉ liệt kê những phát hiện rời rạc mà dẫn người đọc qua một phần giải thích liền mạch.', ask: 'Các ý có nối với nhau một cách logic không?', note: 'Mỗi phần cần phục vụ nội dung chung của bài.' },
-    { term: 'Brief structure', vi: 'cấu trúc', text: 'Knowledge Brief sắp xếp các phát hiện nghiên cứu thành một tài liệu ngắn gọn, dễ đọc, gồm năm phần.', more: 'Topic & Background giới thiệu chủ đề và bối cảnh. Key Findings trình bày các phát hiện chính từ các nguồn. Supporting Evidence đưa ra số liệu, ví dụ và trích dẫn. Key Takeaways tóm lại những điều rút ra. References liệt kê các nguồn đã dùng.', ask: 'Năm phần chính của bản brief là gì?', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, tài liệu tham khảo.' },
-    { term: 'Review', vi: 'đọc lại', text: 'Viết xong, bạn đọc lại bản brief để kiểm tra độ chính xác của nội dung, bố cục logic, chất lượng tổng hợp và sự thống nhất của trích dẫn.', more: 'Hãy xem mỗi nhận định đã có bằng chứng chưa, các nguồn đã được nối với nhau hay chỉ được liệt kê, và kết luận có phản ánh đúng bằng chứng không.', ask: 'Đánh giá một bản brief dựa vào đâu?', note: 'Nội dung, logic, cách tổng hợp và trích dẫn.' },
+    { term: 'Academic coherence', vi: 'tính mạch lạc', text: 'Tính mạch lạc (academic coherence) là mức độ các ý nối với nhau một cách logic trong suốt bài viết. Mỗi đoạn cần góp phần vào mục đích chung, và các câu chuyển ý phải làm rõ mối quan hệ giữa các ý.', more: 'Một Knowledge Brief mạch lạc không chỉ liệt kê những phát hiện rời rạc mà dẫn người đọc qua một phần giải thích liền mạch.', ask: 'Các ý có nối với nhau một cách logic không?', note: 'Mỗi phần cần phục vụ nội dung chung của bài.' },
+    { term: 'Brief structure', vi: 'cấu trúc của Knowledge Brief', text: 'Knowledge Brief sắp xếp các phát hiện nghiên cứu thành một tài liệu ngắn gọn, dễ đọc, gồm năm phần.', more: 'Chủ đề và bối cảnh (Topic & Background) giới thiệu vấn đề. Phát hiện chính (Key Findings) trình bày điều các nguồn cùng cho thấy và chỗ các nguồn khác nhau. Bằng chứng hỗ trợ (Supporting Evidence) đưa ra số liệu, ví dụ và trích dẫn. Điều rút ra (Key Takeaways) nêu những gì người đọc cần nhớ. Tài liệu tham khảo (References) liệt kê các nguồn đã dùng.', ask: 'Năm phần chính của Knowledge Brief là gì?', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, tài liệu tham khảo.' },
+    { term: 'Review', vi: 'đọc lại và chỉnh sửa', text: 'Viết xong, bạn đọc lại Knowledge Brief để kiểm tra độ chính xác của nội dung, bố cục logic, chất lượng tổng hợp và sự thống nhất của trích dẫn.', more: 'Hãy xem mỗi nhận định đã có bằng chứng chưa, các nguồn đã được nối với nhau hay chỉ được liệt kê, và kết luận có phản ánh đúng bằng chứng không.', ask: 'Đánh giá một Knowledge Brief dựa vào đâu?', note: 'Nội dung, logic, cách tổng hợp và trích dẫn.' },
   ],
   words: [
     { term: 'Theme', vi: 'nhóm ý', meaning: 'Một ý chung mà nhiều nguồn cùng nói tới.' },
@@ -47,10 +47,10 @@ export const lesson: LessonContent = {
     { term: 'Takeaway', vi: 'điều rút ra', meaning: 'Điều người đọc nên nhớ sau khi đọc xong.' },
   ],
   rubric: {
-    content: { name: 'Content Accuracy', meaning: 'Nội dung có đúng với nguồn không', levels: { 1: 'Có ý mình viết mà không nguồn nào nói.', 2: 'Phần lớn đúng, nhưng có chỗ nói quá so với nguồn.', 3: 'Mọi ý đều đúng với điều nguồn nói.', 4: 'Mọi ý đều đúng, và mình nói rõ điều các nguồn chưa trả lời được.' } },
-    logic: { name: 'Logical Organisation', meaning: 'Các ý có mạch lạc không', levels: { 1: 'Các câu đứng rời nhau.', 2: 'Có thứ tự, nhưng vài chỗ nhảy ý.', 3: 'Các phần nối với nhau và dễ theo dõi.', 4: 'Các phần nối với nhau, và mỗi câu đều phục vụ chủ đề.' } },
-    synthesis: { name: 'Synthesis', meaning: 'Các nguồn có được nối với nhau không', levels: { 1: 'Mình kể lần lượt từng nguồn.', 2: 'Mình nêu được điểm giống, nhưng chưa nói điểm khác.', 3: 'Mình nêu cả điểm giống lẫn điểm khác.', 4: 'Mình nêu điểm giống, điểm khác, và giải thích vì sao khác.' } },
-    citation: { name: 'Citation', meaning: 'Trích dẫn có đủ và khớp không', levels: { 1: 'Mình chưa ghi nguồn trong bài.', 2: 'Có ghi nguồn, nhưng thiếu vài chỗ.', 3: 'Cả ba nguồn đều được trích trong bài.', 4: 'Cả ba nguồn được trích đúng chỗ, và khớp với phần References.' } },
+    content: { name: 'Độ chính xác của nội dung', meaning: 'Nội dung có đúng với nguồn không?', levels: { 1: 'Có ý không xuất hiện trong nguồn nào.', 2: 'Phần lớn chính xác, nhưng có chỗ khẳng định nhiều hơn nguồn.', 3: 'Mọi ý đều đúng với nội dung của nguồn.', 4: 'Mọi ý đều chính xác và nêu rõ điều các nguồn chưa trả lời được.' } },
+    logic: { name: 'Bố cục logic', meaning: 'Các ý có mạch lạc không?', levels: { 1: 'Các câu rời rạc, chưa liên kết với nhau.', 2: 'Có trình tự, nhưng một số chỗ chuyển ý đột ngột.', 3: 'Các phần liên kết với nhau và dễ theo dõi.', 4: 'Các phần liên kết chặt chẽ và mỗi câu đều phục vụ chủ đề.' } },
+    synthesis: { name: 'Khả năng tổng hợp', meaning: 'Các nguồn có được nối với nhau không?', levels: { 1: 'Trình bày lần lượt từng nguồn.', 2: 'Nêu được điểm giống nhưng chưa nêu điểm khác.', 3: 'Nêu được cả điểm giống và điểm khác.', 4: 'Nêu được điểm giống, điểm khác và giải thích lý do khác nhau.' } },
+    citation: { name: 'Trích dẫn', meaning: 'Trích dẫn có đầy đủ và thống nhất không?', levels: { 1: 'Chưa ghi nguồn trong bài.', 2: 'Có ghi nguồn nhưng còn bỏ sót vài chỗ.', 3: 'Cả ba nguồn đều được trích trong bài.', 4: 'Cả ba nguồn được trích đúng chỗ và khớp với danh mục tài liệu tham khảo.' } },
   },
   reflection: { label: 'Khi phải đọc nhiều nguồn, lần tới bạn sẽ bắt đầu từ đâu?', hint: 'So với cách bạn viết ở đầu bài, bạn sẽ đổi điều gì?' },
 };
@@ -60,7 +60,7 @@ export const findings: Record<SourceId, { found: string; data: string; ref: Ref 
   journal: {
     found: 'Học sinh dùng mạng xã hội nhiều hơn trong một giờ trước khi ngủ thường chấm chất lượng giấc ngủ của mình thấp hơn. Mối liên hệ này yếu hơn ở những bạn đi ngủ đúng giờ.',
     data: '412 học sinh ở ba trường tự điền phiếu hỏi.',
-    ref: { type: 'article', authors: 'Nguyễn, Minh An\nTrần, Thu Hà', year: '2024', title: 'Dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ của học sinh THPT', place: 'Tạp chí Giấc ngủ Học đường' },
+    ref: { type: 'article', authors: 'Nguyễn, Minh An\nTrần, Thu Hà', year: '2024', title: 'Dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ của học sinh THPT', place: 'Tạp chí Giấc ngủ Học đường', volume: '12', issue: '2', pages: '45-60' },
   },
   report: {
     found: '46% người trả lời nói rằng tin nhắn và thông báo từng làm họ ngủ muộn hơn dự định.',
@@ -75,17 +75,17 @@ export const findings: Record<SourceId, { found: string; data: string; ref: Ref 
   news: {
     found: 'Ba học sinh kể vì sao mình ngủ gật: học thêm đến khuya, chơi game, và lướt mạng trước khi ngủ.',
     data: 'Ba câu chuyện, cùng lời của hai phụ huynh và một bác sĩ.',
-    ref: { type: 'web', authors: 'Phạm, Hải Yến', year: '2025', title: 'Vì sao con bạn ngủ gật trong lớp?', place: 'Báo Nhịp Trường' },
+    ref: { type: 'web', authors: 'Phạm, Hải Yến', year: '2025', title: 'Vì sao con bạn ngủ gật trong lớp?', place: 'Báo Nhịp Trường', link: 'https://bao.example/ngu-gat-trong-lop' },
   },
   website: {
     found: 'Người viết bỏ mạng xã hội bảy ngày và thấy mình ngủ ngon hơn.',
     data: 'Một người, 27 tuổi, tự ghi lại.',
-    ref: { type: 'web', authors: 'Sao Đêm', year: '2026', title: 'Bỏ mạng xã hội 7 ngày, mình ngủ ngon hẳn!', place: 'saodem.example' },
+    ref: { type: 'web', authors: 'Sao Đêm', year: '2026', title: 'Bỏ mạng xã hội 7 ngày, mình ngủ ngon hẳn!', place: 'saodem.example', link: 'https://saodem.example/7-ngay-bo-mang' },
   },
 };
 
 export const themes: Kind[] = [
-  { id: 'link', name: 'Dùng mạng xã hội có liên quan đến chất lượng giấc ngủ kém hơn', vi: '', meaning: 'Nguồn này cho thấy mối liên hệ giữa việc dùng mạng xã hội và chất lượng giấc ngủ kém hơn.' },
+  { id: 'link', name: 'Dùng mạng xã hội có liên quan đến giấc ngủ', vi: '', meaning: 'Nguồn này cho thấy mối liên hệ giữa việc dùng mạng xã hội và giấc ngủ.' },
   { id: 'other', name: 'Còn yếu tố khác', vi: '', meaning: 'Nguồn này nhắc tới những lý do khác.' },
   { id: 'both', name: 'Cả hai', vi: '', meaning: 'Nguồn này nói cả hai điều.' },
 ];
@@ -97,10 +97,10 @@ export const roles: Kind[] = [
 ];
 export const three: Item[] = [
   { id: 'A', text: 'Nguồn A: Học sinh lướt mạng nhiều trước khi ngủ thường ngủ kém hơn.', answer: 'alike', why: 'Nguồn này cho thấy mạng xã hội có liên quan đến giấc ngủ kém hơn. Nguồn B cũng nói theo hướng đó.' },
-  { id: 'B', text: 'Nguồn B: Thông báo và tin nhắn trên mạng xã hội có thể làm gián đoạn giờ ngủ.', answer: 'alike', why: 'Giống nguồn A, nguồn này cho thấy mạng xã hội có thể ảnh hưởng đến giấc ngủ.' },
+  { id: 'B', text: 'Nguồn B: Thông báo và tin nhắn trên mạng xã hội có thể làm gián đoạn giờ ngủ.', answer: 'alike', why: 'Giống nguồn A, nguồn này cho thấy việc dùng mạng xã hội có liên quan đến giấc ngủ.' },
   { id: 'C', text: 'Nguồn C: Mối liên hệ này mạnh hay yếu còn tùy vào thói quen của từng người.', answer: 'unlike', why: 'Chỉ nguồn này nói rằng mối liên hệ không giống nhau ở mọi người.' },
 ];
 export const joined = [
-  'Một số nghiên cứu cho thấy việc dùng mạng xã hội, nhất là trước giờ ngủ, có thể liên quan đến chất lượng giấc ngủ kém hơn ở học sinh.',
-  'Tuy vậy, mối liên hệ này không giống nhau ở mọi người, vì thói quen riêng và lối sống cũng có thể ảnh hưởng.',
+  'Học sinh dùng mạng xã hội nhiều trước khi ngủ thường ngủ kém hơn (Nguồn A), và thông báo hay tin nhắn có thể làm gián đoạn giờ ngủ (Nguồn B).',
+  'Tuy vậy, mối liên hệ này mạnh hay yếu còn tùy vào thói quen của từng người (Nguồn C).',
 ];

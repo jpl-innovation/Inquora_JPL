@@ -59,14 +59,15 @@ export async function briefPath(page: Page) {
   await pick(page, 1, 'sleep');
   await pick(page, 2, 'use before bedtime');
   await pick(page, 3, 'sleep quality');
+  await page.locator('.choice, label').filter({ hasText: /^English$/ }).first().click(); // these tests write in English
 }
 export async function focus(page: Page) {
-  await page.getByLabel('Population').fill('high school students');
-  await page.getByLabel('Context').fill('at my school');
+  await page.getByLabel('Đối tượng nghiên cứu').fill('high school students');
+  await page.getByLabel('Bối cảnh nghiên cứu').fill('at my school');
   await page.getByRole('button', { name: /^Dùng:/ }).click();
 }
 export async function score(page: Page, level = 3) {
-  for (const group of ['Topic Specificity', 'Researchability', 'Question Clarity']) {
+  for (const group of ['Độ cụ thể của chủ đề', 'Khả năng nghiên cứu', 'Độ rõ ràng của câu hỏi']) {
     await page.getByRole('group', { name: group }).getByRole('radio').nth(level - 1).check();
   }
 }

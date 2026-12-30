@@ -12,15 +12,15 @@ const mendStorage = (page: Page) => page.evaluate(() => (window as unknown as { 
 test('work that cannot be stored stays on the page and can be tried again', async ({ page }) => {
   await page.goto(`${LESSON}?step=simulation`);
   await breakStorage(page);
-  await page.getByLabel('Population').fill('Grade 10 students');
+  await page.getByLabel('Đối tượng nghiên cứu').fill('Grade 10 students');
   const alert = page.locator('main').getByRole('alert');
   await expect(alert).toBeVisible();
-  await expect(page.getByLabel('Population')).toHaveValue('Grade 10 students');
+  await expect(page.getByLabel('Đối tượng nghiên cứu')).toHaveValue('Grade 10 students');
   await mendStorage(page);
   await alert.getByRole('button').click();
   await expect(alert).toBeHidden();
   await page.reload();
-  await expect(page.getByLabel('Population')).toHaveValue('Grade 10 students');
+  await expect(page.getByLabel('Đối tượng nghiên cứu')).toHaveValue('Grade 10 students');
 });
 
 test('a failed save never says it worked', async ({ page }) => {
@@ -68,12 +68,12 @@ test('very long or strange text cannot break the page', async ({ page }) => {
   await type(page, 1, 'W'.repeat(60));
   await type(page, 2, 'Nghiêng ngả '.repeat(5).trim());
   await type(page, 3, 'M'.repeat(60));
-  await page.getByLabel('Population').fill('x'.repeat(120));
-  await page.getByLabel('Context').fill('học sinh '.repeat(13));
+  await page.getByLabel('Đối tượng nghiên cứu').fill('x'.repeat(120));
+  await page.getByLabel('Bối cảnh nghiên cứu').fill('học sinh '.repeat(13));
   await expect(question(page)).toHaveText(/x{120}/);
   await expect(page.locator('main img')).toHaveCount(0);
   expect(await sideways(page)).toBe(0);
-  await page.getByLabel('Research question của bạn').fill('Q'.repeat(300));
+  await page.getByLabel('Câu hỏi nghiên cứu của bạn').fill('Q'.repeat(300));
   await page.goto(`${LESSON}?step=reflection`);
   expect(await sideways(page)).toBe(0);
 });
@@ -81,10 +81,10 @@ test('very long or strange text cannot break the page', async ({ page }) => {
 test('switching language changes the suggested question, not the student’s own', async ({ page }) => {
   await page.goto(`${LESSON}?step=simulation`);
   await briefPath(page);
-  await page.getByLabel('Research question của bạn').fill('Mine?');
+  await page.getByLabel('Câu hỏi nghiên cứu của bạn').fill('Mine?');
   await page.getByRole('radio', { name: 'Tiếng Việt' }).check();
   await expect(question(page)).toHaveText(/liên quan/);
-  await expect(page.getByLabel('Research question của bạn')).toHaveValue('Mine?');
+  await expect(page.getByLabel('Câu hỏi nghiên cứu của bạn')).toHaveValue('Mine?');
   await page.locator('nav a[href="?step=self-assessment"]').click();
   await score(page, 4);
   await page.reload();

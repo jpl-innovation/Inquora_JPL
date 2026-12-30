@@ -21,8 +21,7 @@ export function SelfCheck<C extends string>({ rubric, scores, onChange }: Props<
                 <input type="radio" name={`score-${c}`} checked={scores[c] === n} onChange={() => onChange({ ...scores, [c]: n })} />
                 <span>
                   <span className="block font-semibold">
-                    {n}. <span lang="en">{scoreNames[n].en}</span>{' '}
-                    {t.lang === 'vi' && <span className="block text-base font-normal text-soft">{scoreNames[n].vi}</span>}
+                    {n}. {scoreNames[n][t.lang]}
                   </span>
                   <span className="mt-1 block text-base">{rubric[c].levels[n]}</span>
                 </span>

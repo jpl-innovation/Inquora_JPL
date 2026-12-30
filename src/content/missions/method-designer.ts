@@ -6,13 +6,13 @@ const mission: Mission = {
   art: 'report',
   minutes: '10-15',
   real: false,
-  note: 'Research Question (câu hỏi nghiên cứu) và kế hoạch trong bài này chỉ dùng để luyện tập. Nhóm chưa khảo sát ai nên chưa có số liệu. Linh, Khôi và An là nhân vật hư cấu.',
+  note: 'Câu hỏi nghiên cứu (Research Question) và kế hoạch trong bài này chỉ dùng để luyện tập. Nhóm chưa khảo sát ai nên chưa có số liệu. Linh, Khôi và An là nhân vật hư cấu.',
   stages: [
     {
       id: 'design-stage',
       name: 'Thiết kế',
-      title: 'Nghiên cứu này nên đi theo hướng nào?',
-      say: { who: 'linh', text: 'Nhóm mình đã có Research Question (câu hỏi nghiên cứu). Giờ đến phần Methods (phương pháp). Nhóm sẽ làm gì để trả lời câu hỏi đó? Bạn quyết định, cả nhóm sẽ làm theo.' },
+      title: 'Chọn phương pháp và thiết kế nghiên cứu',
+      say: { who: 'linh', text: 'Nhóm mình đã có câu hỏi nghiên cứu (Research Question). Giờ đến phần phương pháp (Methods). Nhóm sẽ làm gì để trả lời câu hỏi đó? Bạn quyết định, cả nhóm sẽ làm theo.' },
       blocks: [
         {
           type: 'read',
@@ -21,7 +21,7 @@ const mission: Mission = {
           rows: [
             ['Câu hỏi nghiên cứu', 'Thời gian dùng mạng xã hội trước khi ngủ liên hệ thế nào với chất lượng giấc ngủ của học sinh THPT?'],
             ['Mục tiêu', 'Tìm hiểu xem hiện nay thời gian dùng mạng xã hội trước khi ngủ có liên hệ với chất lượng giấc ngủ không'],
-            ['Nhóm muốn nói tới', 'Học sinh THPT từ 15 đến 18 tuổi ở trường mình'],
+            ['Đối tượng nghiên cứu', 'Học sinh THPT từ 15 đến 18 tuổi ở trường mình'],
             ['Hai biến số chính', 'Thời gian dùng mạng xã hội trước khi ngủ, chất lượng giấc ngủ'],
             ['Kiểu quan hệ', 'Một mối [[liên hệ|association]], chưa hỏi nguyên nhân'],
           ],
@@ -31,20 +31,20 @@ const mission: Mission = {
           id: 'approach',
           question: 'Với câu hỏi này, hướng nghiên cứu nào hợp nhất?',
           options: [
-            { id: 'qual', text: 'Qualitative (định tính): phỏng vấn sâu vài bạn về buổi tối của họ.', why: 'Phỏng vấn cho biết các bạn nghĩ gì và vì sao, hợp với câu hỏi “trải nghiệm thế nào”. Vài bạn thì chưa đủ để xem hai con số có đi cùng nhau không.' },
-            { id: 'quant', text: 'Quantitative (định lượng): đo bằng con số ở nhiều bạn rồi so sánh.', right: true, why: 'Câu hỏi muốn biết hai điều có đi cùng nhau không. Muốn thấy điều đó, mình cần con số từ nhiều người.', then: 'Được, mình sẽ tính bằng con số. Khôi đang hỏi: hỏi một lần hay nhiều lần?' },
-            { id: 'mixed', text: 'Mixed Methods (hỗn hợp): vừa phát phiếu cho nhiều bạn, vừa phỏng vấn sâu.', why: 'Cách này hay khi bạn còn muốn hiểu lý do. Câu hỏi hiện tại chưa hỏi lý do, mà làm cả hai tốn gấp đôi công sức của một nhóm học sinh.' },
+            { id: 'qual', text: 'Định tính (qualitative): phỏng vấn sâu vài bạn về buổi tối của họ.', why: 'Phỏng vấn cho biết các bạn nghĩ gì và vì sao, hợp với câu hỏi “trải nghiệm thế nào”. Vài bạn thì chưa đủ để xem hai con số có đi cùng nhau không.' },
+            { id: 'quant', text: 'Định lượng (quantitative): đo bằng con số ở nhiều bạn rồi so sánh.', right: true, why: 'Câu hỏi muốn biết hai điều có đi cùng nhau không. Muốn thấy điều đó, mình cần con số từ nhiều người.', then: 'Được, mình sẽ tính bằng con số. Khôi đang hỏi: hỏi một lần hay nhiều lần?' },
+            { id: 'mixed', text: 'Hỗn hợp (mixed methods): vừa phát phiếu cho nhiều bạn, vừa phỏng vấn sâu.', why: 'Cách này hay khi bạn còn muốn hiểu lý do. Câu hỏi hiện tại chưa hỏi lý do, mà làm cả hai sẽ tốn thêm nhiều thời gian thu thập và phân tích dữ liệu.' },
           ],
         },
         {
           type: 'ask',
           id: 'design',
-          question: 'Thiết kế nào trả lời được câu hỏi này với sức của nhóm mình?',
+          question: 'Thiết kế nào phù hợp với câu hỏi và nguồn lực của nhóm?',
           options: [
-            { id: 'longit', text: 'Longitudinal: hỏi cùng các bạn đó nhiều lần trong một năm.', why: 'Thiết kế này xem được điều gì thay đổi theo thời gian. Câu hỏi của mình chỉ hỏi về hiện tại, và một năm là quá dài cho nhóm.' },
-            { id: 'experiment', text: 'Experimental: cấm một nửa số bạn dùng điện thoại buổi tối rồi so sánh.', why: 'Thử nghiệm phù hợp khi bạn muốn tìm hiểu nguyên nhân. Câu hỏi này chỉ xét mối liên hệ. Muốn đề nghị học sinh thay đổi thói quen ngủ, nhóm phải giải thích rõ và xin sự đồng ý trước.' },
-            { id: 'cross', text: 'Cross-sectional: hỏi nhiều bạn một lần, trong cùng khoảng thời gian.', right: true, why: 'Một lần hỏi nhiều bạn đủ để xem hai điều có đi cùng nhau lúc này không. Đổi lại, [[cross-sectional|cross-sectional]] không nói được điều nào có trước.', then: 'Mình ghi vào bản thiết kế. An có thêm một câu hỏi cho bạn.' },
-            { id: 'case', text: 'Case study: theo dõi thật kỹ một bạn hay dùng điện thoại về khuya.', why: 'Theo một người thì hiểu rất sâu về người đó, nhưng không cho biết các bạn khác ra sao.' },
+            { id: 'longit', text: 'Nghiên cứu theo chiều dọc (longitudinal): hỏi cùng các bạn đó nhiều lần trong một năm.', why: 'Thiết kế này xem được điều gì thay đổi theo thời gian. Câu hỏi của mình chỉ hỏi về hiện tại, và một năm là quá dài cho nhóm.' },
+            { id: 'experiment', text: 'Thực nghiệm (experimental): cấm một nửa số bạn dùng điện thoại buổi tối rồi so sánh.', why: 'Thử nghiệm phù hợp khi bạn muốn tìm hiểu nguyên nhân. Câu hỏi này chỉ xét mối liên hệ. Muốn đề nghị học sinh thay đổi thói quen ngủ, nhóm phải giải thích rõ và xin sự đồng ý trước.' },
+            { id: 'cross', text: 'Nghiên cứu cắt ngang (cross-sectional): hỏi nhiều bạn một lần, trong cùng khoảng thời gian.', right: true, why: 'Một lần hỏi nhiều bạn đủ để xem hai điều có đi cùng nhau lúc này không. Đổi lại, [[nghiên cứu cắt ngang|cross-sectional]] không nói được điều nào có trước.', then: 'Mình ghi vào bản thiết kế. An có thêm một câu hỏi cho bạn.' },
+            { id: 'case', text: 'Nghiên cứu trường hợp (case study): theo dõi thật kỹ một bạn hay dùng điện thoại về khuya.', why: 'Theo một người thì hiểu rất sâu về người đó, nhưng không cho biết các bạn khác ra sao.' },
           ],
         },
         {
@@ -54,7 +54,7 @@ const mission: Mission = {
           if: { of: 'design', is: ['cross'] },
           question: 'Nếu câu hỏi đổi thành “giấc ngủ thay đổi thế nào trong một năm”, thiết kế nào hợp?',
           options: [
-            { id: 'again', text: 'Longitudinal: hỏi lại chính các bạn đó sau một thời gian.', right: true, why: 'Muốn thấy thay đổi thì phải hỏi cùng những người đó ít nhất hai lần. Đây là [[longitudinal|longitudinal]].' },
+            { id: 'again', text: 'Nghiên cứu theo chiều dọc (longitudinal): hỏi lại chính các bạn đó sau một thời gian.', right: true, why: 'Muốn thấy thay đổi thì phải hỏi cùng những người đó ít nhất hai lần. Đây là [[nghiên cứu theo chiều dọc|longitudinal]].' },
             { id: 'bigger', text: 'Vẫn hỏi một lần, nhưng hỏi thật nhiều bạn hơn.', why: 'Hỏi một lần thì chỉ thấy được một thời điểm. Thêm người không tạo ra thêm thời điểm nào để so.' },
             { id: 'ages', text: 'Hỏi một lần, rồi nhờ các bạn nhớ lại năm ngoái ngủ ra sao.', why: 'Trí nhớ về giấc ngủ một năm trước rất dễ sai, nên khó tin được con số đó.' },
           ],
@@ -63,8 +63,8 @@ const mission: Mission = {
     },
     {
       id: 'people-stage',
-      name: 'Người tham gia',
-      title: 'Ai tham gia, và chọn họ thế nào?',
+      name: 'Đối tượng và chọn mẫu',
+      title: 'Xác định đối tượng và cách chọn mẫu',
       say: { who: 'khoi', text: 'Trường đồng ý cho nhóm xin danh sách lớp. Mỗi khối 10, 11, 12 có khoảng 300 bạn. Mình cần biết ai được vào, rồi chọn ra một [[mẫu|sample]].' },
       blocks: [
         {
@@ -85,9 +85,9 @@ const mission: Mission = {
           who: 'khoi',
           question: 'Cách chọn nào làm cho mẫu giống cả trường nhất?',
           options: [
-            { id: 'friends', text: 'Convenience: phát phiếu cho các lớp mà nhóm mình quen.', why: 'Đây là [[convenience|convenience]]: nhanh và làm được, nhưng bạn quen thường giống nhau, nên có thể không giống cả trường.', then: 'Cách này dùng được khi không xin được danh sách. Nhưng mình phải nói thật về nó, bạn chọn giúp câu dưới.' },
-            { id: 'random', text: 'Random: bốc thăm 40 bạn trong danh sách của mỗi khối.', right: true, why: '[[Bốc thăm|random]] trong từng khối giúp các bạn cùng khối có cơ hội được chọn như nhau và đảm bảo khối nào cũng có người tham gia. Nhóm có thể khảo sát 120 bạn. Với cùng cách chọn mẫu, khảo sát thêm người thường giúp kết quả ổn định hơn.', then: 'Mình xin danh sách và bốc thăm. Ai từ chối thì mình ghi lại là có bao nhiêu người.' },
-            { id: 'online', text: 'Volunteer: đăng link lên mạng, ai thích thì trả lời.', why: 'Người chịu trả lời một link thường là người hay lên mạng, đúng điều mình đang đo. Mẫu sẽ lệch ngay từ đầu.' },
+            { id: 'friends', text: 'Chọn mẫu thuận tiện (convenience sampling): phát phiếu cho các lớp mà nhóm mình quen.', why: 'Đây là [[chọn mẫu thuận tiện|convenience]]: nhanh và làm được, nhưng bạn quen thường giống nhau, nên có thể không giống cả trường.', then: 'Cách này dùng được khi không xin được danh sách. Nhưng mình phải nói thật về nó, bạn chọn giúp câu dưới.' },
+            { id: 'random', text: 'Chọn mẫu ngẫu nhiên theo từng khối (stratified random sampling): bốc thăm 40 bạn trong danh sách của mỗi khối.', right: true, why: '[[Bốc thăm|random]] trong từng khối giúp các bạn cùng khối có cơ hội được chọn như nhau và bảo đảm khối nào cũng có người được chọn. Nhóm có thể khảo sát 120 bạn. Với cùng cách chọn mẫu, khảo sát thêm người thường giúp kết quả ổn định hơn.', then: 'Mình xin danh sách và bốc thăm. Ai từ chối thì mình ghi lại là có bao nhiêu người.' },
+            { id: 'online', text: 'Chọn mẫu tình nguyện (volunteer sampling): đăng link lên mạng, ai thích thì trả lời.', why: 'Người chịu trả lời một link thường là người hay lên mạng, đúng điều mình đang đo. Mẫu dễ có quá nhiều bạn dùng mạng thường xuyên so với toàn trường.' },
           ],
         },
         {
@@ -95,7 +95,7 @@ const mission: Mission = {
           id: 'honest',
           who: 'khoi',
           if: { of: 'sampling', is: ['friends'] },
-          question: 'Nếu dùng convenience, bản kế hoạch phải ghi điều gì?',
+          question: 'Nếu chọn mẫu thuận tiện, bản kế hoạch phải ghi điều gì?',
           options: [
             { id: 'all', text: 'Kết quả vẫn đúng cho mọi học sinh, vì số người đủ lớn.', why: 'Đông mà lệch thì vẫn lệch. Số người không sửa được cách chọn.' },
             { id: 'limit', text: 'Mẫu này có thể khác cả trường, nên chỉ nói về nhóm được hỏi.', right: true, why: 'Ghi giới hạn cho người đọc biết kết quả đi được tới đâu.' },
@@ -107,18 +107,18 @@ const mission: Mission = {
     {
       id: 'measure-stage',
       name: 'Biến số',
-      title: 'Đo cái gì, và đo thế nào?',
+      title: 'Xác định và đo lường các biến số',
       say: { who: 'an', text: 'Mình đã liệt kê vài điều có thể hỏi. Mỗi điều là một [[biến số|variable]]. Bạn giúp mình phân loại nhé. Đâu là biến độc lập (yếu tố dùng để so sánh các nhóm), đâu là biến phụ thuộc (kết quả cần so sánh)?' },
       blocks: [
         {
           type: 'sort',
           id: 'vars',
-          title: 'Xếp các biến',
-          text: 'Control variable (biến kiểm soát) là yếu tố khác có thể ảnh hưởng đến giấc ngủ. Nhóm cần [[ghi lại|control]] yếu tố này để tính đến khi so sánh.',
+          title: 'Phân loại biến số',
+          text: 'Biến kiểm soát (control variable) là yếu tố khác có thể ảnh hưởng đến giấc ngủ. Nhóm cần [[ghi lại|control]] yếu tố này để tính đến khi so sánh.',
           kinds: [
-            { id: 'iv', name: 'Independent variable', vi: 'biến độc lập' },
-            { id: 'dv', name: 'Dependent variable', vi: 'biến phụ thuộc' },
-            { id: 'cv', name: 'Control variable', vi: 'biến cần ghi lại' },
+            { id: 'iv', name: 'Biến độc lập', vi: 'Independent variable' },
+            { id: 'dv', name: 'Biến phụ thuộc', vi: 'Dependent variable' },
+            { id: 'cv', name: 'Biến kiểm soát', vi: 'Control variable' },
             { id: 'skip', name: 'Không đo', vi: '' },
           ],
           cards: [
@@ -145,7 +145,7 @@ const mission: Mission = {
     {
       id: 'tool-stage',
       name: 'Công cụ',
-      title: 'Thu dữ liệu bằng gì?',
+      title: 'Chọn công cụ thu thập dữ liệu',
       say: { who: 'linh', text: 'Mình có 120 bạn và một tiết sinh hoạt. Chọn công cụ, rồi mình cùng soạn câu hỏi.' },
       blocks: [
         {
@@ -153,10 +153,10 @@ const mission: Mission = {
           id: 'tool',
           question: 'Công cụ nào hợp với câu hỏi và mẫu này?',
           options: [
-            { id: 'interview', text: 'Interview: phỏng vấn từng bạn, mỗi người 20 phút.', why: 'Tốn khoảng 40 giờ cho 120 bạn, và câu trả lời dài khó đổi thành con số để so.' },
-            { id: 'survey', text: 'Survey: phiếu hỏi ẩn danh, ai cũng trả lời cùng một bộ câu hỏi.', right: true, why: 'Cùng câu hỏi cho mọi người thì so được, và 120 phiếu làm xong trong một tiết.', then: 'Vậy mình làm phiếu. Đừng hỏi thứ không cần.' },
-            { id: 'observe', text: 'Observation: quan sát các bạn dùng điện thoại lúc ra chơi.', why: 'Câu hỏi nói về trước khi ngủ, lúc đó mình không ở cạnh ai để quan sát.' },
-            { id: 'secondary', text: 'Secondary data: lấy số liệu có sẵn trên mạng.', why: 'Số liệu có sẵn hợp khi nó đúng nhóm và đúng biến. Ở đây mình cần học sinh trường mình.' },
+            { id: 'interview', text: 'Phỏng vấn (interview): phỏng vấn từng bạn, mỗi người 20 phút.', why: 'Tốn khoảng 40 giờ cho 120 bạn, và câu trả lời dài khó đổi thành con số để so.' },
+            { id: 'survey', text: 'Khảo sát (survey): phiếu hỏi ẩn danh, ai cũng trả lời cùng một bộ câu hỏi.', right: true, why: 'Cùng câu hỏi cho mọi người thì so được, và 120 phiếu làm xong trong một tiết.', then: 'Vậy mình làm phiếu. Đừng hỏi thứ không cần.' },
+            { id: 'observe', text: 'Quan sát (observation): quan sát các bạn dùng điện thoại lúc ra chơi.', why: 'Câu hỏi nói về trước khi ngủ, lúc đó mình không ở cạnh ai để quan sát.' },
+            { id: 'secondary', text: 'Dữ liệu thứ cấp (secondary data): lấy số liệu có sẵn trên mạng.', why: 'Số liệu có sẵn hợp khi nó đúng nhóm và đúng biến. Ở đây mình cần học sinh trường mình.' },
           ],
         },
         {
@@ -175,33 +175,18 @@ const mission: Mission = {
     },
     {
       id: 'steps-stage',
-      name: 'Quy trình',
-      title: 'Làm theo thứ tự nào, và giữ đạo đức ra sao?',
-      say: { who: 'khoi', text: 'Mình xáo mất các bước rồi. Xếp lại giúp mình, rồi xem chỗ xin đồng ý phải làm thế nào.' },
+      name: 'Đạo đức nghiên cứu',
+      title: 'Nhóm cần tuân thủ những nguyên tắc đạo đức nào?',
+      say: { who: 'khoi', text: 'Trước khi phát phiếu, nhóm cần xin phép ai và bảo vệ người tham gia thế nào?' },
       blocks: [
-        {
-          type: 'order',
-          id: 'steps',
-          title: 'Xếp các bước',
-          items: [
-            { id: 'consent', text: 'Xin cha mẹ và học sinh đồng ý' },
-            { id: 'analyse', text: 'Phân tích kết quả' },
-            { id: 'who', text: 'Xác định nhóm muốn nghiên cứu và cách chọn' },
-            { id: 'run', text: 'Phát phiếu khảo sát' },
-            { id: 'tidy', text: 'Nhập và sắp xếp dữ liệu' },
-            { id: 'form', text: 'Soạn phiếu hỏi và thử với vài bạn' },
-          ],
-          answer: ['who', 'form', 'consent', 'run', 'tidy', 'analyse'],
-          why: 'Phải biết hỏi ai thì mới soạn được phiếu. Phải có phiếu thì cha mẹ và học sinh mới biết mình đồng ý với điều gì. Chỉ phát phiếu sau khi đã đồng ý.',
-        },
         {
           type: 'ask',
           id: 'ethics',
           who: 'khoi',
-          question: 'Quy định nào nhóm mình phải giữ?',
+          question: 'Nhóm cần tuân thủ những nguyên tắc nào?',
           many: true,
           options: [
-            { id: 'both', text: 'Cha mẹ hoặc người giám hộ đồng ý, và chính học sinh cũng đồng ý.', right: true, why: 'Người dưới 18 tuổi cần cả hai. Đó là [[informed consent|consent]]: hiểu rồi mới đồng ý.' },
+            { id: 'both', text: 'Cha mẹ hoặc người giám hộ đồng ý, và chính học sinh cũng đồng ý.', right: true, why: 'Người dưới 18 tuổi cần cả hai. Đó là [[đồng thuận sau khi được giải thích|consent]]: hiểu rồi mới đồng ý.' },
             { id: 'teacher', text: 'Giáo viên chủ nhiệm đồng ý thay cho cả lớp là đủ.', why: 'Giáo viên cho phép làm ở lớp, nhưng không đồng ý thay cho gia đình và học sinh.' },
             { id: 'stop', text: 'Học sinh được bỏ qua câu hỏi hoặc dừng lại bất cứ lúc nào.', right: true, why: 'Đồng ý lúc đầu không phải là lời hứa làm tới cùng, và dừng lại không bị phạt.' },
             { id: 'finish', text: 'Ai đã nhận phiếu thì phải làm hết để khỏi thiếu dữ liệu.', why: 'Ép làm cho đủ là không tôn trọng người tham gia, và câu trả lời bị ép cũng khó tin.' },
@@ -228,7 +213,6 @@ const mission: Mission = {
             { name: 'Thiết kế', of: 'design' },
             { name: 'Cách chọn mẫu', of: 'sampling' },
             { name: 'Công cụ', of: 'tool' },
-            { name: 'Thứ tự các bước', of: 'steps' },
             { name: 'Đạo đức', of: 'ethics' },
           ],
           rules: [
@@ -252,12 +236,11 @@ const mission: Mission = {
     rows: [
       { label: 'Kế hoạch bằng lời của mình', of: ['plan'] },
       { label: 'Hướng và thiết kế', of: ['approach', 'design'] },
-      { label: 'Người tham gia và cách chọn', of: ['criteria', 'sampling'] },
+      { label: 'Đối tượng và cách chọn mẫu', of: ['criteria', 'sampling'] },
       { label: 'Biến độc lập', of: ['vars/iv'] },
       { label: 'Biến phụ thuộc', of: ['vars/dv'] },
-      { label: 'Biến cần ghi lại', of: ['vars/cv'] },
+      { label: 'Biến kiểm soát', of: ['vars/cv'] },
       { label: 'Cách đo và công cụ', of: ['sleep-measure', 'tool', 'items'] },
-      { label: 'Các bước', of: ['steps'] },
       { label: 'Đạo đức', of: ['ethics'] },
     ],
   },

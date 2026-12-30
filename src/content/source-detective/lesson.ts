@@ -4,7 +4,7 @@ import type { Word } from '../lesson-type.ts';
 // From the team's lesson "Finding and evaluating research sources", in shorter sentences.
 
 export const goals = [
-  'Phân biệt ba nhóm nguồn: academic, institutional và general',
+  'Phân biệt ba nhóm nguồn: nguồn học thuật, nguồn từ tổ chức và nguồn phổ thông',
   'Nhận ra điều gì làm một nguồn đáng tin',
   'Dùng CRAAP Test để so sánh hai nguồn và chọn một nguồn phù hợp với câu hỏi nghiên cứu',
 ];
@@ -27,34 +27,7 @@ export const words: Word[] = [
 ];
 
 export const rubric: Rubric<SourceCriterion> = {
-  inspection: {
-    name: 'Source Inspection',
-    meaning: 'Soi kỹ từng nguồn',
-    levels: {
-      1: 'Mình chấm theo cảm giác hoặc theo vẻ ngoài của nguồn.',
-      2: 'Mình có xem vài manh mối, nhưng bỏ qua một số tiêu chí.',
-      3: 'Mình soi đủ năm tiêu chí ở cả hai nguồn.',
-      4: 'Mình soi đủ năm tiêu chí, và thấy được cả điểm yếu của nguồn mình chọn.',
-    },
-  },
-  'use-of-evidence': {
-    name: 'Use of Evidence',
-    meaning: 'Dùng chi tiết để giải thích',
-    levels: {
-      1: 'Lời giải thích chỉ nói “đáng tin” hoặc “không đáng tin”.',
-      2: 'Lời giải thích nêu một tiêu chí, nhưng chưa chỉ ra chi tiết nào trong nguồn.',
-      3: 'Lời giải thích dùng một chi tiết thật từ mỗi nguồn.',
-      4: 'Lời giải thích dùng chi tiết từ mỗi nguồn và nói vì sao chi tiết đó quan trọng.',
-    },
-  },
-  'justified-choice': {
-    name: 'Justified Choice',
-    meaning: 'Lựa chọn có lý do',
-    levels: {
-      1: 'Mình chọn một nguồn nhưng chưa nói được lý do.',
-      2: 'Mình có lý do chọn nguồn này, nhưng chưa giải thích được nguồn này giúp trả lời Research Question thế nào.',
-      3: 'Mình giải thích được vì sao nguồn này phù hợp với Research Question hơn.',
-      4: 'Mình giải thích được vì sao mình chọn nguồn này, nguồn còn thiếu thông tin gì và mình sẽ tìm thông tin đó ở đâu.',
-    },
-  },
+  inspection: { name: 'Đánh giá từng nguồn', meaning: 'Bạn đã xem đủ các tiêu chí chưa?', levels: { 1: 'Đánh giá theo cảm giác hoặc theo hình thức của nguồn.', 2: 'Có xem xét một số chi tiết nhưng bỏ qua vài tiêu chí.', 3: 'Đánh giá đủ năm tiêu chí ở cả hai nguồn.', 4: 'Đánh giá đủ năm tiêu chí và chỉ ra được cả điểm yếu của nguồn đã chọn.' } },
+  'use-of-evidence': { name: 'Sử dụng chi tiết làm bằng chứng', meaning: 'Lời giải thích có dựa vào chi tiết trong nguồn không?', levels: { 1: 'Lời giải thích chỉ nói “đáng tin” hoặc “không đáng tin”.', 2: 'Lời giải thích nêu một tiêu chí, nhưng chưa chỉ ra chi tiết nào trong nguồn.', 3: 'Lời giải thích dùng một chi tiết cụ thể từ mỗi nguồn.', 4: 'Lời giải thích dùng chi tiết từ mỗi nguồn và nêu vì sao chi tiết đó quan trọng.' } },
+  'justified-choice': { name: 'Lý do lựa chọn', meaning: 'Lựa chọn có được giải thích rõ không?', levels: { 1: 'Đã chọn một nguồn nhưng chưa nêu được lý do.', 2: 'Có lý do lựa chọn nhưng chưa giải thích nguồn này giúp trả lời câu hỏi nghiên cứu như thế nào.', 3: 'Giải thích được vì sao nguồn này phù hợp với câu hỏi nghiên cứu hơn.', 4: 'Giải thích rõ lý do lựa chọn, nêu thông tin còn thiếu và nơi sẽ tìm thông tin đó.' } },
 };

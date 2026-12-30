@@ -256,7 +256,6 @@ function Desk() {
       <p className="mt-8 max-w-[70ch]">{p.privacy}</p>
     </section>
   );
-  const wanted = asked.has('work');
   return (
     <>
       <Band tone="coral" art={<Agora />}>
@@ -264,13 +263,10 @@ function Desk() {
         <p className="band-lead">{c.lead}</p>
       </Band>
       <div className="page pt-12 pb-20">
-        {wanted && friend}
+        {friend}
         {readLink()?.signedIn && <Queue />}
-        <div className="mb-16">
-          <Explore />
-        </div>
         {posts}
-        {!wanted && friend}
+        <Explore />
       </div>
     </>
   );

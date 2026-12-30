@@ -21,7 +21,7 @@ export type LessonContent = {
 export type Suggestion = { parts: { term: string; text: string }[]; why: string[] };
 export type Word = { term: string; vi: string; meaning: string };
 /** Things to sort, with the answer INQUORA would give and why. */
-export type Item = { id: string; text: string; answer: string; why: string };
+export type Item = { id: string; text: string; vi?: string; answer: string; why: string }; // vi: what an English sentence means, for a Vietnamese page
 export type Kind = { id: string; name: string; vi: string; meaning: string };
 
 /** The explanation that opens the reading, before the ideas one by one. */

@@ -43,10 +43,7 @@ export function EvaluationTable({ draft, update }: DraftOf<SourceDraft>) {
     <>
       <div className="board mb-12">
         <h2 className="font-body text-base font-normal">{s.board}</h2>
-        <p lang="en" className="voice-3 mt-1 font-head text-[clamp(1.6rem,1.2rem+1.8vw,2.7rem)] leading-[1.14] text-balance">
-          {question.en}
-        </p>
-        {t.lang === 'vi' && <p className="mt-2 max-w-[70ch]">{question.vi}</p>}
+        <p className="voice-3 mt-1 font-head text-[clamp(1.6rem,1.2rem+1.8vw,2.7rem)] leading-[1.16] text-balance">{question[t.lang]}</p>
       </div>
       <Pick draft={draft} update={update} />
       {picked.length === 2 && (

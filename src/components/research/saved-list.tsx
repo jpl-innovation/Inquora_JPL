@@ -94,7 +94,7 @@ export function SavedList() {
                     </span>
                   ) : (
                     <Link href={`/milestones/${lesson}/`} className="link -mt-2.5 py-2.5">
-                      {m.make(t.works[kind].name)}
+                      {kind === 'paper-detective' ? m.makeCheck : m.make(t.works[kind].name)}
                     </Link>
                   )}
                 </div>

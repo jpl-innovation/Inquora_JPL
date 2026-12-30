@@ -10,13 +10,10 @@ const same = (a: Choice | undefined, b: Choice) => a !== undefined && a.id === b
 
 function Name({ choice, level }: { choice: Choice; level: number }) {
   const { en, vi } = choice.name;
-  const typedByStudent = choice.id === null;
   return (
     <span className="min-w-0">
-      <b className={`voice-${level}`} lang={typedByStudent ? undefined : 'en'}>
-        {en}
-      </b>
-      {t.lang === 'vi' && en !== vi && <small>{vi}</small>}
+      <b className={`voice-${level}`}>{choice.name[t.lang]}</b>
+      {t.lang === 'vi' && en !== vi && <small lang="en">{en}</small>}
     </span>
   );
 }
@@ -146,8 +143,7 @@ export function TopicTree({ path, levels, names, own = false, onPick }: Props) {
               <li>
                 <span className="node">
                   <span>
-                    {t.concepts.example(example?.en ?? t.builder.ownPlaceholder[level]!)}
-                    {example && <small>{example[t.lang]}</small>}
+                    {t.concepts.example(example?.[t.lang] ?? t.builder.ownPlaceholder[level]!)}
                   </span>
                 </span>
               </li>

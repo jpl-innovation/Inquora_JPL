@@ -79,6 +79,7 @@ export const sections: Section[] = [
         text: [
           'The CRAAP Test is a way to judge a source on five criteria. CRAAP stands for Currency, Relevance, Authority, Accuracy and Purpose. It was created by Sarah Blakeslee at the Meriam Library, California State University, Chico.',
           'The CRAAP Test is not a formula that tells you whether a source is right or wrong. It helps you explain why you use a source, and where you need to be careful.',
+          'The four things in the last part all belong to the CRAAP Test: the author and the publisher are part of Authority, evidence is part of Accuracy, and bias is part of Purpose. The CRAAP Test adds two questions: is the information still current, and is it relevant to your question?',
         ],
       },
       {

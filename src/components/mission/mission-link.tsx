@@ -10,7 +10,9 @@ export function MissionLink({ id, className = 'mt-14' }: { id: MissionId; classN
       <h2 className="voice-3 text-3xl leading-tight">
         {m.practise}: <span lang="en">{t.works[id].name}</span>
       </h2>
-      <p className="mt-2 max-w-[66ch]">{t.works[id].lead}</p>
+      <p className="mt-2 max-w-[66ch]">
+        {t.works[id].lead} {m.optional}
+      </p>
       <Link href={`/simulation/${id}/`} className="btn mt-5 max-sm:w-full">
         {m.start}
       </Link>

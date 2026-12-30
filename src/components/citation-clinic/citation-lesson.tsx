@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { Judge } from '@/components/worksheet/judge';
 import { RefLine } from '@/components/worksheet/ref-line';
 import { WorkExercise, WorkLesson } from '@/components/worksheet/work-lesson';
-import { cases, caseSource, compare, judgements, lesson, sourcesVi } from '#content/citation-clinic/lesson';
+import { cases, caseSource, caseSourceVi, compare, judgements, lesson, sourcesVi } from '#content/citation-clinic/lesson';
 import { t } from '#words';
+import { named } from '@/lib/named';
 import { CitationBuilder } from './citation-builder';
 
 const c = t.citation;
@@ -13,8 +14,8 @@ const c = t.citation;
 /** One sentence of a source, quoted, paraphrased, and paraphrased the wrong way. */
 const Compare = (
   <section aria-labelledby="compare" className="reading-part">
-    <h2 id="compare" lang="en" className="section-title">
-      Quotation vs. Paraphrasing
+    <h2 id="compare" className="section-title">
+      {c.compareTitle}
     </h2>
     <p className="mt-3 max-w-[66ch]">{c.compareLead}</p>
     <div className="cornell">
@@ -24,6 +25,7 @@ const Compare = (
           <blockquote lang="en" className="mt-1 max-w-[60ch] text-xl font-semibold">
             {compare.source}
           </blockquote>
+          {compare.sourceVi && <p className="mt-1 text-soft">{compare.sourceVi}</p>}
         </figure>
         <table className="versus">
           <thead>
@@ -36,13 +38,16 @@ const Compare = (
             </tr>
           </thead>
           <tbody>
-            {compare.rows.map(({ term, vi, text, why }) => (
+            {compare.rows.map(({ term, vi, text, textVi, why }) => (
               <tr key={term}>
                 <th scope="row">
-                  <span lang="en">{term}</span>
-                  <span className="block text-base font-normal text-soft">{vi}</span>
+                  {named(term, vi)[0]}
+                  <span className="block text-base font-normal text-soft">{named(term, vi)[1]}</span>
                 </th>
-                <td lang="en">{text}</td>
+                <td>
+                  <span lang="en">{text}</span>
+                  {textVi && <span className="mt-1.5 block text-base text-soft">{textVi}</span>}
+                </td>
                 <td>{why}</td>
               </tr>
             ))}
@@ -65,6 +70,7 @@ function CitationCase() {
         <blockquote lang="en" className="voice-1 mt-2 font-head text-[clamp(1.5rem,1.2rem+1.4vw,2.4rem)] leading-tight">
           {caseSource}
         </blockquote>
+        {caseSourceVi && <p className="mt-2 text-lg">{caseSourceVi}</p>}
         <div lang="en" className="mt-4 text-base wrap-anywhere">
           <RefLine item={sourcesVi.quiz} />
         </div>

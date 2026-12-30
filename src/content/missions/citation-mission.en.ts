@@ -152,7 +152,7 @@ const mission: Mission = {
           options: [
             { id: 'full', text: '(Nguyen & Tran, 2023, p. 38)', right: true, why: 'A direct quotation needs authors, year and page, so the reader can find that very sentence.' },
             { id: 'nopage', text: '(Nguyen & Tran, 2023)', why: 'This is enough for a paraphrase. A quotation also needs the page.' },
-            { id: 'noyear', text: '(Nguyen & Tran, p. 38)', why: 'The page is there but the year is gone. APA always gives the year.' },
+            { id: 'noyear', text: '(Nguyen & Tran, p. 38)', why: 'The page is there but the year is gone. A citation in brackets needs the year too.' },
           ],
         },
         {
@@ -182,7 +182,7 @@ const mission: Mission = {
       id: 'list',
       name: 'The list',
       title: 'Build the reference list',
-      say: { who: 'khoi', text: 'Every citation in the text needs a full entry at the end. The order is: authors, year, title, then where it was published.' },
+      say: { who: 'khoi', text: 'Every source you cite in the text needs a full entry in the reference list. The order is: authors, year, title, then where it was published.' },
       blocks: [
         {
           type: 'order',
@@ -199,7 +199,7 @@ const mission: Mission = {
             { id: 'volume', text: '8' },
           ],
           answer: ['author', 'year', 'title', 'journal', 'volume', 'issue', 'pages'],
-          why: 'Authors, year, article title, journal, volume, issue, pages. The article title has a capital only at the start and on names. When you type it, put the journal name and volume in italics; the issue (2) comes straight after the volume with no space and is not in italics.',
+          why: 'Authors, year, article title, journal, volume, issue, pages. The article title has a capital only at the start, after a colon, and on names. When you type it, put the journal name and volume in italics; the issue (2) comes straight after the volume with no space and is not in italics.',
         },
         {
           type: 'ask',
@@ -228,7 +228,7 @@ const mission: Mission = {
     {
       id: 'check',
       name: 'Check it',
-      title: 'Does the draft pass?',
+      title: 'What is wrong with the draft?',
       say: { who: 'linh', text: 'I drafted four sentences from our two made-up sources. Read them closely for me. I think something is off.' },
       blocks: [
         {

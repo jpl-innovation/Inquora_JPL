@@ -67,7 +67,7 @@ export const sections: Section[] = [
       },
       {
         id: 'publication', ask: 'Ai xuất bản?', term: 'Publisher', vi: 'đơn vị xuất bản',
-        text: ['Ai công bố tài liệu này: một tạp chí khoa học, một cơ quan nhà nước, một tờ báo hay một cửa hàng? Nơi đó có uy tín không? Nhiều tạp chí khoa học nhờ các chuyên gia cùng ngành đọc và nhận xét trước khi đăng. Bước này gọi là peer review (bình duyệt).'],
+        text: ['Ai công bố tài liệu này: một tạp chí khoa học, một cơ quan nhà nước, một tờ báo hay một cửa hàng? Nơi đó có uy tín không? Nhiều tạp chí khoa học nhờ các chuyên gia cùng ngành đọc và nhận xét trước khi đăng. Bước này gọi là bình duyệt (peer review).'],
       },
       {
         id: 'bias', ask: 'Người viết có được lợi gì không?', term: 'Bias', vi: 'thiên kiến',
@@ -84,6 +84,7 @@ export const sections: Section[] = [
         text: [
           'CRAAP Test là một cách đánh giá nguồn theo năm tiêu chí. Tên CRAAP ghép từ chữ cái đầu của năm tiêu chí đó: Currency, Relevance, Authority, Accuracy và Purpose. Cách này do Sarah Blakeslee ở Meriam Library, California State University, Chico, tạo ra.',
           'CRAAP Test không phải công thức cho biết một nguồn đúng hay sai. Nó giúp bạn nói rõ vì sao mình dùng một nguồn, và cần cẩn thận ở chỗ nào.',
+          'Bốn điều ở phần trước đều nằm trong CRAAP Test: tác giả và đơn vị xuất bản thuộc Authority, bằng chứng thuộc Accuracy, thiên kiến thuộc Purpose. CRAAP Test hỏi thêm hai điều: thông tin còn mới không, và có liên quan đến câu hỏi của bạn không.',
         ],
       },
       {

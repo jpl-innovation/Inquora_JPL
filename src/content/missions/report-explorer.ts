@@ -45,7 +45,7 @@ const mission: Mission = {
               vi: 'Giới thiệu',
               text: [
                 'Thanh thiếu niên dùng mạng xã hội ngày càng nhiều, mà giấc ngủ rất quan trọng cho việc học và cảm xúc. Nhiều nghiên cứu trước chỉ hỏi một lần, nên không biết điều gì có trước. Đó là [[Research Gap|gap]] (khoảng trống nghiên cứu) mà nhóm tác giả muốn tìm hiểu thêm.',
-                'Research Question (câu hỏi nghiên cứu): [[tần suất dùng|frequency]] mạng xã hội và tình trạng [[dùng có vấn đề|problematic]] liên quan thế nào đến giờ đi ngủ và chất lượng giấc ngủ? Quy định của cha mẹ trước giờ ngủ có làm mối liên hệ đó thay đổi không?',
+                'Câu hỏi nghiên cứu (Research Question): [[tần suất dùng|frequency]] mạng xã hội và tình trạng [[dùng có vấn đề|problematic]] liên quan thế nào đến giờ đi ngủ và chất lượng giấc ngủ? Quy định của cha mẹ trước giờ ngủ có làm mối liên hệ đó thay đổi không?',
               ],
               quote: 'However, longitudinal research on sleep and social media use among adolescents is limited.',
               role: 'Đưa người đọc từ bối cảnh tới chỗ còn chưa biết, rồi tới câu hỏi của nghiên cứu.',
@@ -63,7 +63,7 @@ const mission: Mission = {
               name: 'Methods',
               vi: 'Phương pháp',
               text: [
-                'Participants (người tham gia): bắt đầu với 2.708 học sinh ở sáu trường trung học. Một trường rút lui và một số học sinh không trả lời lần sau. Cuối cùng, nhóm nghiên cứu phân tích dữ liệu của 2.021 học sinh từ 11 đến 17 tuổi.',
+                'Participants (người tham gia): bắt đầu với 2.708 học sinh ở sáu trường trung học. Một trường rút lui, còn 2.030 học sinh, trong đó 608 em không trả lời lần hai. Nhóm nghiên cứu phân tích dữ liệu của 2.021 học sinh từ 11 đến 17 tuổi, gồm cả những em chỉ trả lời lần đầu.',
                 'Procedure (cách tiến hành): làm phiếu hỏi trên máy tính trong giờ học, vào tháng 2 năm 2017 và tháng 2 năm 2018.',
                 'Measures (cách đo): 6 câu về tần suất dùng, 9 câu về dùng có vấn đề, 6 câu về chất lượng giấc ngủ, 1 câu về giờ đi ngủ, 2 câu về quy định của cha mẹ. Tất cả là [[tự trả lời|self-report]].',
               ],
@@ -101,7 +101,7 @@ const mission: Mission = {
             {
               id: 'discussion',
               name: 'Discussion',
-              vi: 'Bàn luận',
+              vi: 'Thảo luận',
               text: [
                 'Các tác giả giải thích ý nghĩa của kết quả và so sánh với những nghiên cứu trước. Vì sao ở nhóm dùng mạng xã hội nhiều, không thấy mối liên hệ giữa quy định và giấc ngủ tốt hơn? Họ nêu vài khả năng: khi bị hạn chế, học sinh lo bỏ lỡ tin mới, sợ bạn bè trách vì trả lời chậm hoặc tranh cãi với cha mẹ về quy định.',
                 'Đây là những cách giải thích có thể đúng, nghiên cứu này chưa đo chúng.',
@@ -123,7 +123,7 @@ const mission: Mission = {
               vi: 'Điểm mạnh và giới hạn',
               text: [
                 'Điểm mạnh: theo dõi một năm, và đã tính tới giờ ngủ lúc đầu cùng tuổi, giới tính, bậc học.',
-                'Hạn chế: học sinh tự cung cấp thông tin. Nhóm bỏ dở khảo sát có đặc điểm khác với nhóm tham gia đến cuối. Một số kết quả chỉ gần đạt ngưỡng ý nghĩa thống kê. Chưa hỏi về sức khỏe tinh thần, caffeine và nicotine.',
+                'Giới hạn: học sinh tự cung cấp thông tin. Nhóm bỏ dở khảo sát có đặc điểm khác với nhóm tham gia đến cuối. Một số kết quả chỉ gần đạt ngưỡng ý nghĩa thống kê. Chưa hỏi về sức khỏe tinh thần, caffeine và nicotine.',
               ],
               quote: 'First, data were based on adolescents’ self-reports.',
               role: 'Cho người đọc biết nên tin kết quả tới đâu.',
@@ -160,7 +160,7 @@ const mission: Mission = {
               name: 'References',
               vi: 'Tài liệu tham khảo',
               text: [
-                'Bài gốc ghi 65 nguồn, đánh số trong ngoặc vuông theo thứ tự xuất hiện. Hai ví dụ lấy từ danh sách:',
+                'Bài gốc ghi 65 nguồn, đánh số trong ngoặc vuông theo thứ tự xuất hiện. Hai ví dụ, INQUORA viết lại theo APA 7:',
                 '[12] Cain, N., & Gradisar, M. (2010). Electronic media use and sleep in school-aged children and adolescents: A review. Sleep Medicine, 11, 735–742.',
                 '[28] Van der Schuur, W. A., Baumgartner, S. E., & Sumter, S. R. (2018). Social media use, social media stress, and sleep: Examining cross-sectional and longitudinal relationships in adolescents. Health Communication, 34, 552–559.',
               ],
@@ -218,7 +218,7 @@ const mission: Mission = {
             { id: 'introduction', name: 'Introduction', vi: 'Giới thiệu' },
             { id: 'methods', name: 'Methods', vi: 'Phương pháp' },
             { id: 'results', name: 'Results', vi: 'Kết quả' },
-            { id: 'discussion', name: 'Discussion', vi: 'Bàn luận' },
+            { id: 'discussion', name: 'Discussion', vi: 'Thảo luận' },
           ],
           cards: [
             { id: 'few', short: 'Còn ít nghiên cứu theo thời gian', text: 'Còn rất ít nghiên cứu theo dõi mạng xã hội và giấc ngủ qua thời gian.', answer: ['introduction'], why: 'Nói về điều còn thiếu để mở đường cho câu hỏi: đó là Introduction.' },
@@ -228,7 +228,7 @@ const mission: Mission = {
             { id: 'quality', short: 'Không dự đoán được chất lượng', text: 'Tần suất dùng không dự đoán được chất lượng giấc ngủ.', answer: ['results'], why: 'Điều không tìm thấy cũng là kết quả.' },
             { id: 'asked', short: 'Câu hỏi về quy định', text: 'Quy định của cha mẹ có làm mối liên hệ này thay đổi không?', answer: ['introduction'], why: 'Research Question được nêu ở cuối Introduction.' },
             { id: 'measure', short: 'Đo giờ đi ngủ', text: 'Giờ đi ngủ được đo bằng một câu hỏi có 10 mức trả lời.', answer: ['methods'], why: 'Đây là Measures, một phần của Methods.' },
-            { id: 'overlap', short: 'Hai quy định chồng nhau', text: 'Quy định về Internet có vẻ có ích hơn, có lẽ vì nó đã bao gồm luôn quy định về điện thoại trong phòng ngủ.', answer: ['discussion'], why: 'Tác giả đang so sánh và đoán lý do, tức là bàn luận.' },
+            { id: 'overlap', short: 'Hai quy định chồng nhau', text: 'Quy định về Internet có vẻ có ích hơn, có lẽ vì nó đã bao gồm luôn quy định về điện thoại trong phòng ngủ.', answer: ['discussion'], why: 'Tác giả đang so sánh và đoán lý do, tức là thảo luận.' },
           ],
         },
       ],

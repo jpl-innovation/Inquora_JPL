@@ -101,7 +101,7 @@ test('old saved work opens in both languages', async ({ page }) => {
 
 test('a highlight belongs to the language it was made in', async ({ page }) => {
   await page.goto('/milestones/evidence-challenge/?step=concepts');
-  await page.getByRole('button', { name: 'Highlighter' }).click();
+  await page.getByRole('button', { name: 'Tô sáng' }).click();
   await page.locator('.sentence').first().click();
   await button(page, 'English').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

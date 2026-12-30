@@ -99,7 +99,7 @@ const mission: Mission = {
           id: 'verdict-read',
           title: 'What we know so far',
           rows: [
-            ['Size', '2,021 young people surveyed twice, one year apart'],
+            ['Size', '2,021 young people, of whom 1,422 answered both surveys, one year apart'],
             ['Data', 'Students answered a questionnaire about themselves'],
             ['Found', 'Using social media more often goes together with a later bedtime'],
             ['Does not tell us', 'Whether one causes the other'],
@@ -111,7 +111,7 @@ const mission: Mission = {
           question: 'Which verdict is the fairest?',
           options: [
             { id: 'proves', text: 'The study proves that social media causes sleep problems in all teenagers.', why: 'Two words go too far: “causes” and “all”. The study found a relationship, in one group of Dutch students.' },
-            { id: 'useless', text: 'The study cannot be trusted, because it only used a questionnaire.', why: 'Questionnaires have weak points, but that does not make them worthless. Asking more than two thousand students, twice, still tells us a lot.' },
+            { id: 'useless', text: 'The study cannot be trusted, because it only used a questionnaire.', why: 'Questionnaires have weak points, but that does not make them worthless. A survey of more than two thousand students, 1,422 of whom answered twice, still tells us a lot.' },
             { id: 'careful', text: 'The study gives us useful evidence, but we need to consider the limits of how the researchers collected it.', right: true, why: 'A study with limits is still useful. A good reader can say both: what it shows, and what it does not show.', then: 'I’ll send this to the newspaper right away. Can you add a sentence in your own words?' },
           ],
         },

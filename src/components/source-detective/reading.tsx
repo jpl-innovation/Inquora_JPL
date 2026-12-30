@@ -7,6 +7,7 @@ import { credibility, goals, words } from '#content/source-detective/lesson';
 import { example, how, lead, sections, summary, type Note } from '#content/source-detective/reading';
 import { craap } from '#content/source-detective/sources';
 import { t } from '#words';
+import { named } from '@/lib/named';
 import type { WorkDraft } from '@/lib/types';
 
 const cue = (note: Note): Cue => {
@@ -63,10 +64,7 @@ function TwoPages() {
               {credibility.map((x) => (
                 <div key={x.id}>
                   <dt>
-                    <span lang="en" className="font-semibold">
-                      {x.name}
-                    </span>
-                    : {x.vi}
+                    <span className="font-semibold">{named(x.name, x.vi)[0]}</span> ({named(x.name, x.vi)[1]})
                   </dt>
                   <dd>{x[page]}</dd>
                 </div>
@@ -98,8 +96,9 @@ function TwoSources() {
         <tbody>
           {example.rows.map((row) => (
             <tr key={row.id}>
-              <th scope="row" lang="en">
-                {craap[row.id].name}
+              <th scope="row">
+                {named(craap[row.id].name, craap[row.id].vi)[0]}
+                {t.lang === 'vi' && ` (${craap[row.id].name})`}
               </th>
               {([[a, row.a], [b, row.b]] as const).map(([source, text]) => (
                 <td key={source}>

@@ -20,7 +20,7 @@ const mission: Mission = {
           id: 'about',
           question: 'Nghiên cứu này chủ yếu tìm hiểu điều gì?',
           options: [
-            { id: 'timetable', text: 'Thời khóa biểu ở trường ảnh hưởng thế nào tới kết quả học tập.', why: 'Bài này không nói về thời khóa biểu hay điểm số. Hãy đọc lại phần Research Question (câu hỏi nghiên cứu): hai điều được đặt cạnh nhau là gì?' },
+            { id: 'timetable', text: 'Thời khóa biểu ở trường ảnh hưởng thế nào tới kết quả học tập.', why: 'Bài này không nói về thời khóa biểu hay điểm số. Hãy đọc lại phần câu hỏi nghiên cứu (Research Question): hai điều được đặt cạnh nhau là gì?' },
             { id: 'sleep', text: 'Việc dùng mạng xã hội liên hệ thế nào với giấc ngủ của thanh thiếu niên.', right: true, why: 'Nghiên cứu xem việc dùng mạng xã hội liên hệ thế nào với giờ đi ngủ và chất lượng giấc ngủ do học sinh tự đánh giá. Nhóm nghiên cứu cũng xem quy định của cha mẹ có làm thay đổi những mối liên hệ này không.', then: 'Vậy là đúng bài mà tin kia nhắc tới. Giờ xem họ làm thế nào.' },
             { id: 'income', text: 'Thu nhập của cha mẹ liên hệ thế nào với việc học của con.', why: 'Cha mẹ có xuất hiện trong bài, nhưng qua các quy định trước giờ ngủ, không phải qua thu nhập.' },
           ],
@@ -38,10 +38,10 @@ const mission: Mission = {
           id: 'inspect-read',
           title: 'Phiếu thông tin nghiên cứu',
           rows: [
-            ['Người tham gia', '2.021 thanh thiếu niên'],
+            ['Đối tượng', '2.021 thanh thiếu niên'],
             ['Tuổi', '11 đến 17'],
             ['Nơi thực hiện', 'Hà Lan'],
-            ['Thiết kế', '[[Longitudinal|longitudinal]], hỏi hai lần cách nhau một năm'],
+            ['Thiết kế', '[[Nghiên cứu theo chiều dọc|longitudinal]], hỏi hai lần cách nhau một năm'],
             ['Cách thu thập', 'Phiếu hỏi, học sinh [[tự trả lời|self-report]]'],
           ],
           source: 'Rút gọn từ phần Methods của bài gốc',
@@ -99,9 +99,9 @@ const mission: Mission = {
           id: 'verdict-read',
           title: 'Những gì nhóm mình đã biết',
           rows: [
-            ['Quy mô', '2.021 thanh thiếu niên, hai lần khảo sát cách nhau một năm'],
+            ['Quy mô', '2.021 thanh thiếu niên, trong đó 1.422 em trả lời cả hai lần khảo sát cách nhau một năm'],
             ['Dữ liệu', 'Học sinh tự trả lời phiếu hỏi'],
-            ['Tìm thấy', 'Học sinh dùng mạng xã hội thường xuyên hơn có xu hướng đi ngủ muộn hơn'],
+            ['Kết quả chính', 'Học sinh dùng mạng xã hội thường xuyên hơn có xu hướng đi ngủ muộn hơn'],
             ['Chưa cho biết', 'Điều này có gây ra điều kia hay không'],
           ],
         },
@@ -111,8 +111,8 @@ const mission: Mission = {
           question: 'Nhận xét nào công bằng nhất?',
           options: [
             { id: 'proves', text: 'Nghiên cứu chứng minh mạng xã hội gây ra vấn đề giấc ngủ ở mọi thanh thiếu niên.', why: 'Có hai chỗ đi quá xa: “gây ra” và “mọi”. Nghiên cứu thấy một mối liên hệ, ở một nhóm học sinh Hà Lan.' },
-            { id: 'useless', text: 'Nghiên cứu không đáng tin, vì chỉ dùng phiếu hỏi.', why: 'Phiếu hỏi có điểm yếu, nhưng không vì thế mà mất hết giá trị. Hỏi hơn hai nghìn em, hai lần, vẫn cho biết nhiều điều.' },
-            { id: 'careful', text: 'Nghiên cứu cung cấp bằng chứng hữu ích, nhưng khi đọc kết quả, cần lưu ý những hạn chế của phương pháp.', right: true, why: 'Một nghiên cứu có giới hạn vẫn có ích. Người đọc giỏi nói được cả hai: nó cho thấy điều gì, và nó chưa cho thấy điều gì.', then: 'Mình gửi nhận xét này cho câu lạc bộ ngay. Bạn viết thêm một câu bằng lời của mình nhé.' },
+            { id: 'useless', text: 'Nghiên cứu không đáng tin, vì chỉ dùng phiếu hỏi.', why: 'Phiếu hỏi có điểm yếu, nhưng không vì thế mà mất hết giá trị. Khảo sát hơn hai nghìn học sinh, trong đó 1.422 em trả lời cả hai lần, vẫn cho biết nhiều điều.' },
+            { id: 'careful', text: 'Nghiên cứu cung cấp bằng chứng hữu ích, nhưng khi đọc kết quả, cần lưu ý những giới hạn của phương pháp.', right: true, why: 'Một nghiên cứu có giới hạn vẫn có ích. Người đọc giỏi nói được cả hai: nó cho thấy điều gì, và nó chưa cho thấy điều gì.', then: 'Mình gửi nhận xét này cho câu lạc bộ ngay. Bạn viết thêm một câu bằng lời của mình nhé.' },
           ],
         },
         {

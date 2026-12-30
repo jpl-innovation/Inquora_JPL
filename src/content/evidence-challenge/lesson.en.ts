@@ -28,7 +28,7 @@ export const lesson: LessonContent = {
     title: 'Claim, Evidence, Reasoning',
     text: [
       'You have a question, and you have sources. Now it is time to ask: is what I read enough to reach a conclusion?',
-      'A fact is something you can check. An opinion is a personal view. A claim is something you say is true and must defend with evidence.',
+      'A fact is something that reliable evidence has confirmed. An opinion is a personal view. A claim is something you say is true and must defend with evidence.',
       'A good argument has three parts. Claim: what you want to say. Evidence: what supports it. Reasoning: why that evidence supports the claim.',
       'Evidence must be relevant: the right group of people and the right topic. And it must be enough: one number or one story is often not enough.',
       'Be careful with the easiest mistake. Two things that go together are called correlation. One thing making another happen is called causation. Correlation does not mean causation.',
@@ -42,7 +42,7 @@ export const lesson: LessonContent = {
     { term: 'Reasoning', vi: 'why the evidence fits', text: 'Reasoning explains how and why the evidence supports the claim. Without reasoning, evidence may appear disconnected from the argument.', more: 'For example, if research shows that students who use social media before bedtime tend to report lower sleep quality, reasoning should explain why this finding is relevant to the relationship being investigated.', ask: 'How does the evidence support the claim?', note: 'The explanation that joins the evidence to the claim.' },
     { term: 'Relevance', vi: 'how well it matches', text: 'Evidence is relevant when it directly relates to the claim being investigated. Researchers should examine whether the data concerns the correct population, variables, and context.', more: 'Evidence about adults may not directly represent teenagers, even if the subject is similar.', ask: 'Does the evidence actually address the claim?', note: 'The right population, variables and context.' },
     { term: 'Sufficiency', vi: 'whether it is enough', text: 'Evidence is sufficient when there is enough appropriate support to justify a conclusion. One statistic or one study may not be enough to establish a broad claim.', more: 'Researchers should consider the amount of evidence, the quality of the research, and whether other findings support or challenge the argument.', ask: 'Is there enough reliable evidence to support the conclusion?', note: 'Check the amount, the quality and other findings.' },
-    { term: 'Correlation, Causation', vi: 'a link or a cause', text: 'Correlation describes a relationship between two variables, meaning that they change or appear together in some way. Causation means that a change in one variable directly produces a change in another.', more: 'A correlation does not automatically prove causation. For example, students who sleep longer may also achieve higher grades. However, this does not prove that longer sleep directly causes better academic performance. Other factors, such as study habits, stress, or learning environments, may influence both variables.', ask: 'How is a correlation different from a cause?', note: 'Correlation does not prove causation.' },
+    { term: 'Correlation, Causation', vi: 'a link or a cause', text: 'Correlation describes a relationship between two variables, meaning that they change or appear together in some way. Causation means that a change in one variable produces a change in another.', more: 'A correlation does not automatically prove causation. For example, students who sleep longer may also achieve higher grades. However, this does not prove that longer sleep causes better academic performance. Other factors, such as study habits, stress, or learning environments, may influence both variables.', ask: 'How is a correlation different from a cause?', note: 'Correlation does not prove causation.' },
     { term: 'Evidence-based Argument', vi: 'an argument backed by evidence', text: 'A strong academic argument connects three elements: the claim is what you argue, the evidence is what supports your argument, and the reasoning is why that evidence supports it.', more: 'All three must work together. Evidence without reasoning is difficult to interpret, while a claim without evidence is merely an unsupported assertion.', ask: 'What makes an evidence-based argument?', note: 'Claim + Evidence + Reasoning' },
   ],
   words: [
@@ -60,7 +60,7 @@ export const lesson: LessonContent = {
 };
 
 export const statementKinds: Kind[] = [
-  { id: 'fact', name: 'Fact', vi: 'can be checked', meaning: 'You can check it with data.' },
+  { id: 'fact', name: 'Fact', vi: 'can be checked', meaning: 'Confirmed by reliable evidence.' },
   { id: 'opinion', name: 'Opinion', vi: 'a personal view', meaning: 'One person’s own judgement.' },
   { id: 'claim', name: 'Claim', vi: 'the point you argue', meaning: 'Needs evidence to defend it.' },
 ];
@@ -82,7 +82,7 @@ export const trays: Kind[] = [
 ];
 export const evidence: EvidenceItem[] = [
   { id: 'table', short: 'Marks table', show: 'table', text: 'Table: hours of sleep and average marks of 120 students.', answer: 'support', why: 'The right group and the two things in the claim. The groups that sleep longer have higher average marks.' },
-  { id: 'chart', short: 'Chart', show: 'chart', text: 'Chart: each dot is one student.', answer: 'support', why: 'The dots generally rise from left to right, so students who slept longer tended to get higher marks. However, many dots are spread out, so the pattern does not hold for everyone.' },
+  { id: 'chart', short: 'Chart', show: 'chart', text: 'Chart: 24 of the students surveyed, one dot each.', answer: 'support', why: 'The dots generally rise from left to right, so students who slept longer tended to get higher marks. However, many dots are spread out, so the pattern does not hold for everyone.' },
   { id: 'factors', short: 'Other factors', text: 'Extract: “In this survey, students who slept longer also had fewer evening classes and less stress.”', answer: 'careful', why: 'Students who feel less stressed may both sleep longer and get higher marks.' },
   { id: 'adults', short: 'Working adults', text: 'A survey of 900 working adults: those who slept enough felt they worked better.', answer: 'off', why: 'Working adults are not students, and work performance is not school results.' },
   { id: 'phones', short: 'Phone hours', text: 'Students in the survey use their phones for 3 hours a day on average.', answer: 'off', why: 'This number is about phones. The claim is about sleep and school results.' },
@@ -102,9 +102,9 @@ export const reasonings: Item[] = [
 const monthNames = ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov'];
 export const months = viMonths.map((month, i) => ({ ...month, name: monthNames[i]! }));
 export const guesses: Kind[] = [
-  { id: 'ice', name: 'Ice cream causes sunburn', vi: '', meaning: 'So eating ice cream in an air-conditioned room burns you too? Something seems to be missing.' },
-  { id: 'burn', name: 'Sunburn makes people eat ice cream', vi: '', meaning: 'Some people might eat ice cream because they got sunburnt. But why do people who haven’t been sunburnt eat ice cream too?' },
-  { id: 'third', name: 'A third thing is behind both', vi: '', meaning: 'Yes. In hot, sunny months, people eat more ice cream and also burn more easily.' },
+  { id: 'ice', name: 'Ice cream causes sunburn', vi: '', meaning: 'Not quite. Two numbers rising together do not show that ice cream is the cause. Sunlight burns skin.' },
+  { id: 'burn', name: 'Sunburn makes people eat ice cream', vi: '', meaning: 'Not quite. These numbers do not tell us whether sunburnt people went on to eat more ice cream.' },
+  { id: 'third', name: 'A third factor affects both', vi: '', meaning: 'That’s right. In hot, sunny months, people eat more ice cream and also burn more easily.' },
 ];
 /** For the three boxes of the workspace, with the numbers of its own table. shortcut: written by INQUORA, the team replaces it with its own. */
 export const suggested: Suggestion = {

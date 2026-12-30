@@ -77,9 +77,9 @@ const mission: Mission = {
       id: 'more',
       name: 'Read more',
       title: 'Three more studies',
-      say: { who: 'an', text: 'Three more studies. Which one follows people over time? Which one looks at parents? For which one have we yet to read the abstract?' },
+      say: { who: 'an', text: 'Three more studies. Which one follows people over time? Which one looks at parents? Which one have we not read the abstract of yet? A source we have not read is a source we cannot cite yet.' },
       blocks: [
-        { type: 'read', id: 'schuur', title: 'Van der Schuur, Baumgartner and Sumter (2018): Social Media Use, Social Media Stress, and Sleep', rows: schuur, source: 'Retold from the abstract' },
+        { type: 'read', id: 'schuur', title: 'Van der Schuur, Baumgartner and Sumter (2019): Social Media Use, Social Media Stress, and Sleep', rows: schuur, source: 'Retold from the abstract' },
         { type: 'read', id: 'pieters', title: 'Pieters and colleagues (2014): Effects of pre-sleep media use on sleep/wake patterns and daytime functioning', rows: pieters, source: 'Retold from the abstract' },
         { type: 'read', id: 'scott', title: 'Scott and Woods (2019)', rows: scott, source: 'From sections 1 and 1.3 of van den Eijnden and colleagues (2021)' },
         {
@@ -97,8 +97,8 @@ const mission: Mission = {
     },
     {
       id: 'matrix',
-      name: 'Matrix',
-      title: 'Put the studies side by side',
+      name: 'Literature Matrix',
+      title: 'Compare the studies in one table',
       say: { who: 'khoi', text: 'Now let’s build the literature matrix. First, we’ll group the studies by how they were done. That tells us what conclusions we can draw from each one.' },
       blocks: [
         {
@@ -114,14 +114,14 @@ const mission: Mission = {
             { id: 'c', short: 'Cain and Gradisar', text: 'Cain and Gradisar (2010)', answer: ['review'], why: 'They gathered 36 published papers.' },
             { id: 'w', short: 'Woods and Scott', text: 'Woods and Scott (2016)', answer: ['cross'], why: 'Asked once. You cannot tell what came first.' },
             { id: 'p', short: 'Pieters', text: 'Pieters and colleagues (2014)', answer: ['cross'], why: 'The abstract says it is cross-sectional.' },
-            { id: 's', short: 'Van der Schuur', text: 'Van der Schuur and colleagues (2018)', answer: ['time'], why: 'There were three survey rounds, so it could look over time (as well as at one moment).' },
+            { id: 's', short: 'Van der Schuur', text: 'Van der Schuur and colleagues (2019)', answer: ['time'], why: 'There were three survey rounds, so it could look over time (as well as at one moment).' },
             { id: 'e', short: 'Dutch study 2021', text: 'Van den Eijnden and colleagues (2021), the Dutch study', answer: ['time'], why: 'Asked twice, one year apart.' },
           ],
         },
         {
           type: 'read',
           id: 'table',
-          title: 'Our table',
+          title: 'Our Literature Matrix',
           source: 'The column “Does not tell” is our team’s reading of the design and scope, not the authors’ words.',
           table: {
             caption: 'The four studies whose abstracts we read',
@@ -130,7 +130,7 @@ const mission: Mission = {
               ['Cain and Gradisar 2010', 'Gather what is known on devices and sleep', 'Review of 36 papers', 'Later bedtime, less sleep', 'Social media alone; what comes first'],
               ['Woods and Scott 2016', 'Social media, sleep and mood', 'Cross-sectional, 467', 'More use, especially at night, was linked to poorer sleep', 'What comes first; bedtime'],
               ['Van der Schuur et al. 2018', 'Use, stress and sleep', '3 rounds, 1,441', 'Stress predicted trouble falling asleep and daytime sleepiness in girls', 'Bedtime, sleep quality'],
-              ['Pieters et al. 2014', 'Media before bed and parents', 'Cross-sectional, 1,926', 'Goes with later bedtime; parents may change the link', 'What comes first; social media alone'],
+              ['Pieters et al. 2014', 'Media before bed and parents', 'Cross-sectional, 1,926', 'Linked with a later bedtime; the link differs with how much parents control media use', 'What comes first; social media alone'],
             ],
           },
         },
@@ -162,9 +162,9 @@ const mission: Mission = {
           id: 'topics',
           title: 'Which theme does each finding belong to?',
           kinds: [
-            { id: 'bed', name: 'Bedtime', vi: 'When' },
-            { id: 'sleep', name: 'How sleep feels', vi: 'Quality, tiredness' },
-            { id: 'parents', name: 'Parents', vi: 'Parental control' },
+            { id: 'bed', name: 'Bedtime', vi: '' },
+            { id: 'sleep', name: 'Sleep quality', vi: '' },
+            { id: 'parents', name: 'The role of parents', vi: '' },
           ],
           cards: [
             { id: 'cain', short: 'Cain: late bedtime', text: 'Cain and Gradisar: device use is most consistently tied to late bedtime and less sleep.', answer: ['bed'], why: 'This is about timing, not how the sleep feels.' },
@@ -272,11 +272,11 @@ const mission: Mission = {
         {
           type: 'read',
           id: 'summary',
-          title: 'Summary table to reuse',
+          title: 'Short Literature Matrix',
           text: [
             'Cain and Gradisar 2010, review of 36 papers: devices are tied to later bedtime and less sleep.',
             'Woods and Scott 2016, cross-sectional, 467: more frequent social media use, especially at night, was linked to poorer sleep.',
-            'Van der Schuur and colleagues 2018, three rounds, 1,441: stress from social media predicted trouble falling asleep and daytime sleepiness at later surveys only among girls.',
+            'Van der Schuur and colleagues 2019, three rounds, 1,441: stress from social media predicted trouble falling asleep and daytime sleepiness at later surveys only among girls.',
             'Pieters and colleagues 2014, cross-sectional, 1,926: parental control changes the link.',
             'Scott and Woods 2019: abstract not read, read it before citing it.',
             'Van den Eijnden and colleagues 2021, two rounds, 2,021: frequency of use predicted later bedtime, not sleep quality.',
@@ -286,13 +286,13 @@ const mission: Mission = {
     },
   ],
   piece: {
-    title: 'Literature matrix and gap',
+    title: 'Literature Matrix and research gap',
     name: { text: 'Sleep literature' },
     rows: [
       { label: 'My gap statement', of: ['statement'] },
-      { label: 'The cell I wrote', of: ['cell'] },
+      { label: 'The cell I wrote in the Literature Matrix', of: ['cell'] },
       { label: 'The gap', of: ['missing'] },
-      { label: 'Summary table', of: ['summary'] },
+      { label: 'Short Literature Matrix', of: ['summary'] },
     ],
   },
   close: 'Do not retell studies one by one. Put them side by side, find what they share and where they differ, then what is missing.',

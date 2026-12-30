@@ -40,9 +40,7 @@ export function BriefEditor(props: DraftOf<WorkDraft>) {
 
   return (
     <>
-      <Board label={b.board} note={t.lang === 'vi' ? question.vi : undefined}>
-        {question.en}
-      </Board>
+      <Board label={b.board}>{question[t.lang]}</Board>
 
       <Part id="sources-part" title={b.sourcesTitle} text={b.sourcesText} first>
         <fieldset id="sources" tabIndex={-1} className="mt-6">
@@ -149,9 +147,7 @@ export function BriefEditor(props: DraftOf<WorkDraft>) {
                 <p className="flex gap-2 text-base text-soft">{b.preview}</p>
                 {parts.map((key) => (
                   <section key={key} className="mt-5">
-                    <h3 lang="en" className="voice-3 text-2xl">
-                      {b[key].label}
-                    </h3>
+                    <h3 className="voice-3 text-2xl">{b[key].label}</h3>
                     <p className="mt-1 whitespace-pre-line wrap-anywhere">
                       {text(key) || (
                         <span className="flex gap-2.5 text-soft">
@@ -163,9 +159,7 @@ export function BriefEditor(props: DraftOf<WorkDraft>) {
                   </section>
                 ))}
                 <section className="mt-5">
-                  <h3 lang="en" className="voice-3 text-2xl">
-                    References
-                  </h3>
+                  <h3 className="voice-3 text-2xl">{b.refs}</h3>
                   {refs.map((ref) => (
                     <RefLine key={ref.title} item={ref} />
                   ))}

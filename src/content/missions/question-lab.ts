@@ -11,8 +11,8 @@ const mission: Mission = {
     {
       id: 'intro',
       name: 'Đọc bài',
-      title: 'Các tác giả đang lo điều gì?',
-      say: { who: 'linh', text: 'Chào bạn. Hôm nay bạn sẽ tập đặt Research Question (câu hỏi nghiên cứu). Hãy đọc phần Introduction (phần mở đầu) của một bài nghiên cứu có thật để xem các tác giả đặt câu hỏi thế nào, rồi thử viết câu hỏi của bạn nhé.' },
+      title: 'Các tác giả nêu ra vấn đề gì?',
+      say: { who: 'linh', text: 'Chào bạn. Hôm nay bạn sẽ tập đặt câu hỏi nghiên cứu (Research Question). Hãy đọc phần mở đầu (Introduction) của một bài nghiên cứu có thật để xem các tác giả đặt câu hỏi thế nào, rồi thử viết câu hỏi của bạn nhé.' },
       blocks: [
         {
           type: 'read',
@@ -32,9 +32,9 @@ const mission: Mission = {
           title: 'Ghi chú lại: câu nào thuộc loại nào?',
           text: 'Người đọc giỏi đánh dấu khi đọc: đâu là chủ đề chung, đâu là điều đã biết, đâu là điều còn thiếu.',
           kinds: [
-            { id: 'topic', name: 'Chủ đề chung', vi: 'Topic' },
-            { id: 'known', name: 'Điều đã biết', vi: 'Known' },
-            { id: 'missing', name: 'Điều còn thiếu', vi: 'Gap' },
+            { id: 'topic', name: 'Chủ đề chung', vi: '' },
+            { id: 'known', name: 'Điều đã biết', vi: '' },
+            { id: 'missing', name: 'Điều còn thiếu', vi: 'Research Gap' },
           ],
           cards: [
             { id: 'area', short: 'Mạng xã hội và giấc ngủ', text: 'Mạng xã hội và giấc ngủ của thanh thiếu niên.', answer: ['topic'], why: 'Đây mới chỉ là vùng bạn muốn tìm hiểu. Nó chưa nói điều gì đã biết hay chưa biết.' },
@@ -88,14 +88,14 @@ const mission: Mission = {
           question: 'Khoảng trống chính mà các tác giả nêu là gì?',
           options: [
             { id: 'none', text: 'Trước đây chưa có ai nghiên cứu việc thanh thiếu niên dùng mạng xã hội.', why: 'Đã có rất nhiều nghiên cứu, bạn vừa đọc ở trên. “Chưa có ai” hiếm khi đúng.' },
-            { id: 'long', text: 'Còn ít nghiên cứu theo thời gian về mạng xã hội với giờ đi ngủ và chất lượng giấc ngủ tự đánh giá.', right: true, why: 'Khoảng trống hẹp và rõ: thiếu dữ liệu [[theo thời gian|longitudinal]] về hai phần cụ thể của giấc ngủ.', then: 'Đúng chỗ rồi. Giờ bạn hãy diễn đạt lại khoảng trống ấy bằng lời của bạn.' },
+            { id: 'long', text: 'Còn ít nghiên cứu theo chiều dọc về mối liên hệ giữa mạng xã hội với giờ đi ngủ và chất lượng giấc ngủ tự đánh giá.', right: true, why: 'Khoảng trống hẹp và rõ: thiếu [[nghiên cứu theo chiều dọc|longitudinal]] về hai phần cụ thể của giấc ngủ.', then: 'Đúng chỗ rồi. Giờ bạn hãy diễn đạt lại khoảng trống ấy bằng lời của bạn.' },
             { id: 'phone', text: 'Chưa có bằng chứng là thanh thiếu niên có dùng điện thoại thông minh.', why: 'Bài nói ngược lại: rất nhiều em có điện thoại. Điều còn thiếu nằm ở mối liên hệ với giấc ngủ.' },
           ],
         },
         {
           type: 'write',
           id: 'gap-own',
-          label: 'Diễn đạt Research Gap bằng lời của bạn',
+          label: 'Diễn đạt khoảng trống nghiên cứu (Research Gap) bằng lời của bạn',
           tips: ['Trước đó đã làm gì, và làm theo cách nào?', 'Phần nào chưa được theo dõi?'],
           max: 400,
           rules: [
@@ -127,7 +127,7 @@ const mission: Mission = {
         {
           type: 'sort',
           id: 'roles',
-          title: 'Mỗi thứ đóng vai gì trong nghiên cứu?',
+          title: 'Vai trò của từng biến số',
           text: 'Trong nghiên cứu này, nhóm tác giả dùng biến độc lập (independent variable) để dự đoán kết quả, tức là biến phụ thuộc (dependent variable). Họ cũng xem mối liên hệ giữa hai biến số mạnh hay yếu tùy theo một yếu tố khác gọi là biến điều tiết (moderator).',
           kinds: [
             { id: 'iv', name: 'Biến độc lập', vi: 'Independent' },
@@ -230,7 +230,7 @@ const mission: Mission = {
             { rule: 'cause', say: 'Bạn dùng chữ “{word}”. Chữ này nói trước là có nguyên nhân, mà phiếu hỏi khó cho biết điều đó.' },
             { rule: 'short', least: 12, say: 'Mới có {word} chữ. Một câu hỏi đủ thường nói ai, biến nào và quan hệ gì.' },
           ],
-          good: 'Máy không thấy chỗ thiếu nào. Giờ bạn tự đánh dấu bốn điều bên dưới.',
+          good: 'Không phát hiện thiếu sót nào. Hãy tự đánh dấu bốn điều bên dưới.',
           sample: { text: 'Ở thanh thiếu niên 11 đến 17 tuổi, tần suất dùng mạng xã hội và việc dùng khó kiểm soát liên hệ thế nào với giờ đi ngủ và chất lượng giấc ngủ tự đánh giá một năm sau?', why: 'Có đối tượng, hai biến đoán, hai kết quả và khoảng thời gian.' },
         },
       ],
@@ -279,7 +279,7 @@ const mission: Mission = {
             { rule: 'short', least: 10, say: 'Mới có {word} chữ. Đã đủ đối tượng, biến và quan hệ chưa?' },
           ],
           good: 'Đây là câu hỏi của bạn. Hãy đọc to một lần.',
-          sample: { text: 'Học sinh 11 đến 17 tuổi dùng mạng xã hội trước khi ngủ thường xuyên hơn có tự đánh giá giấc ngủ kém hơn không?', why: 'Nhỏ hơn câu của tác giả, nhưng rõ đối tượng và đo được, hợp với một dự án ở trường.' },
+          sample: { text: 'Ở học sinh 11 đến 17 tuổi, tần suất dùng mạng xã hội trước khi ngủ liên hệ như thế nào với chất lượng giấc ngủ tự đánh giá?', why: 'Nhỏ hơn câu của tác giả, nhưng rõ đối tượng và đo được, hợp với một dự án ở trường.' },
         },
       ],
     },

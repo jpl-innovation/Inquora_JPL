@@ -48,6 +48,9 @@ const criteria: Partial<Record<WorkingStep, keyof typeof pathRubric>> = {
   ask: 'question', literature: 'literature', method: 'method', data: 'data', write: 'report', findings: 'findings', chart: 'chart', design: 'design', present: 'present',
 };
 
+/** **Words** between two stars on each side are bold. */
+const strong = (text: string) => text.split('**').map((piece, i) => (i % 2 ? <strong key={i}>{piece}</strong> : piece));
+
 function theoryOf(slug: PathSlug): Theory {
   const steps = lessonsOf(slug);
   const parts = slug === 'research-report' ? report.parts : poster.areas;
@@ -169,10 +172,10 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
     );
 
   const now = step as WorkingStep;
-  const { vi, lead, goals, keep: points = [], parts, practice } = lectures[now];
+  const { vi, lead, sheet, goals, keep: points = [], parts, practice } = lectures[now];
   const criterion = criteria[now];
   const Tool = tools[now]!;
-  const inside = [...parts.map(({ title }, i) => ({ id: `part-${i}`, title })), { id: 'practice', title: l.practice }, { id: 'takeaways', title: 'Key takeaways' }];
+  const inside = [...parts.map(({ title }, i) => ({ id: `part-${i}`, title })), { id: 'practice', title: l.practice }, { id: 'takeaways', title: l.takeaways }];
   return (
     <>
       <LessonShell lesson={lesson} tone={tone} done={done} theory={theories[slug]}>
@@ -220,10 +223,10 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
             <h2 id="practice" tabIndex={-1} className="section-title">
               {l.practice}
             </h2>
-            {practice.lead && <p className="mt-4 text-lg">{practice.lead}</p>}
+            {practice.lead && <p className="mt-4 text-lg">{strong(practice.lead)}</p>}
             <ol className="mt-3 grid list-decimal gap-1.5 pl-6 text-lg marker:text-current empty:hidden">
               {practice.steps.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line}>{strong(line)}</li>
               ))}
             </ol>
             {practice.product.map((line) => (
@@ -234,7 +237,7 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
             {!elsewhere.includes(now) &&
               (question ? (
                 <div className="mt-6">
-                  <p className="text-base text-soft">Research question</p>
+                  <p className="text-base text-soft">{p.rq}</p>
                   <p className="voice-3 font-head text-[clamp(1.4rem,1.15rem+1vw,2rem)] leading-[1.18] wrap-anywhere">{question}</p>
                 </div>
               ) : (
@@ -255,12 +258,13 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
           </section>
         </div>
         <div className="mt-10">
+          {sheet && <h2 className="no-print section-title mb-6">{sheet}</h2>}
           <Tool draft={draft} update={update} />
         </div>
         {criterion && (
           <section aria-labelledby="self-check" className="no-print mt-16">
             <h2 id="self-check" className="section-title mb-6">
-              {p.check}
+              {p.check[criterion]}
             </h2>
             <SelfCheck rubric={{ [criterion]: pathRubric[criterion] }} scores={draft.scores} onChange={(scores) => update({ scores: { ...draft.scores, ...scores } })} />
           </section>

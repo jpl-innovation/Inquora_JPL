@@ -217,6 +217,20 @@ export function Mission({ id }: { id: MissionId }) {
         <Turn id={now}>
           {stage ? (
             <>
+              {index === 0 && (
+                <section aria-labelledby="about" className="mb-9 max-w-[70ch]">
+                  <h2 id="about" lang="en" className="section-title">
+                    {name}
+                  </h2>
+                  <p className="mt-3 text-lg">
+                    {t.works[id].lead} {m.minutes(mission.minutes)}.
+                  </p>
+                  <p className="mt-2 text-lg">
+                    <span className="font-semibold">{m.makes}:</span> {mission.piece.title}.
+                  </p>
+                  <p className="mt-2 text-base text-soft">{mission.note}</p>
+                </section>
+              )}
               <MateSays who={stage.say.who}>
                 <p className="text-lg">
                   <Rich text={stage.say.text} />
@@ -227,12 +241,10 @@ export function Mission({ id }: { id: MissionId }) {
                   <Task key={block.id} block={block} mission={mission} draft={draft} update={update} />
                 ))}
               </div>
-              {mission.real ? (
+              {mission.real && (
                 <div className="mt-12">
                   <PaperAtHand />
                 </div>
-              ) : (
-                <p className="mt-10 text-base text-soft">{mission.note}</p>
               )}
             </>
           ) : (

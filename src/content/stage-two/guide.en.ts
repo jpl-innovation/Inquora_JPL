@@ -12,11 +12,11 @@ export const words: Record<PathSlug, Word[]> = {
     { term: 'Results', vi: 'what you found', meaning: 'What the data shows, without explaining yet.' },
     { term: 'Discussion', vi: 'what it means', meaning: 'What the results mean and which groups they might apply to.' },
     { term: 'Consent', vi: 'agreeing to join', meaning: 'People know the aim, agree, and can stop at any time.' },
-    { term: 'Limitation', vi: 'weak point', meaning: 'What the study could not do, or could not answer.' },
+    { term: 'Limitation', vi: 'weak point', meaning: 'A weak point or a boundary of the study, such as a small sample, that means the results need care.' },
   ],
   'research-poster': [
     { term: 'Key finding', vi: 'main result', meaning: 'The most important thing you found, in one sentence.' },
-    { term: 'Scatter plot', vi: 'dot chart', meaning: 'Each dot shows two measurements for the same person. Use it to see whether two variables are related.' },
+    { term: 'Scatter plot', vi: 'dot chart', meaning: 'Each dot shows two values for the same person (or the same measurement). Use it to see whether two variables are related.' },
     { term: 'Bar chart', vi: 'column graph', meaning: 'Each bar is one group. Use it to compare groups.' },
     { term: 'Axis', vi: 'side line', meaning: 'The horizontal and vertical lines on a chart. Label both to show what they measure.' },
     { term: 'Layout', vi: 'arrangement', meaning: 'How the parts are placed on a poster.' },
@@ -27,22 +27,22 @@ export const words: Record<PathSlug, Word[]> = {
 export const methods: (Kind & { fits: string })[] = [
   { id: 'survey', name: 'Survey', vi: 'asking many people', meaning: 'Ask many people the same set of questions.', fits: 'Good when you want to know how common something is, or whether two things go together.' },
   { id: 'interview', name: 'Interview', vi: 'a deep talk', meaning: 'Talk to a few people in depth.', fits: 'Good when you want to understand why people think or act that way.' },
-  { id: 'experiment', name: 'Experiment', vi: 'a controlled test', meaning: 'Change one thing and keep everything else the same.', fits: 'Good when you want to know whether one thing causes another.' },
+  { id: 'experiment', name: 'Experiment', vi: 'a controlled test', meaning: 'Change one thing, keep everything else the same, and compare the results.', fits: 'Good when you want to know whether one thing causes another.' },
   { id: 'observation', name: 'Observation', vi: 'watching and noting', meaning: 'Watch and write down what happens.', fits: 'Good when you want to know what people do, not what they say they do.' },
 ];
 
 // Only the words that differ: the question in both languages and `from` stay as they are.
 const said: Record<string, [part: string, good: string[]]> = {
-  why: ['Question', ['Say who needs the answer', 'Describe a real event that made you curious']],
-  new: ['Literature', ['Mention a source you read', 'Describe the gap in existing research accurately']],
+  why: ['Meaning', ['Say who needs the answer', 'Describe a real event that made you curious']],
+  new: ['Meaning', ['Mention a source you read', 'Describe the gap in existing research accurately']],
   method: ['Method', ['Link the method to your question', 'Compare it with another one you considered']],
   who: ['Method', ['Say how many people and how you chose them', 'Say which group has not been asked']],
   ethics: ['Method', ['They knew the aim and agreed', 'No one can be recognised in your work']],
-  surprise: ['Data', ['Point to one spot on your chart', 'Say why you think it is different']],
-  cause: ['Conclusion', ['Tell correlation apart from causation', 'Give another possible explanation']],
-  limits: ['Conclusion', ['Name a real limitation, not “there are none”', 'Say how it affects your conclusion']],
-  next: ['Conclusion', ['One specific change', 'What that change helps you answer better']],
-  use: ['Conclusion', ['One specific person or group', 'One thing they can do right away']],
+  surprise: ['Results and interpretation', ['Point to one spot on your chart', 'Say why you think it is different']],
+  cause: ['Results and interpretation', ['Tell correlation apart from causation', 'Give another possible explanation']],
+  limits: ['Limitations and next steps', ['Name a real limitation, not “there are none”', 'Say how it affects your conclusion']],
+  next: ['Limitations and next steps', ['One specific change', 'What that change helps you answer better']],
+  use: ['Meaning', ['One specific person or group', 'One thing they can do right away']],
 };
 
 /** What listeners and judges often ask. INQUORA's own list; the team can add the ones their judges really asked. */

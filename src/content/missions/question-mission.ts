@@ -37,7 +37,7 @@ const topics: Topic[] = [
     {
       id: 'sleep',
       name: 'Mạng xã hội và giấc ngủ',
-      factors: [{ id: 'sleep-f0', name: 'việc dùng mạng xã hội trước khi ngủ' }, { id: 'sleep-f1', name: 'thời gian dùng mạng xã hội trong cả ngày' }, { id: 'sleep-f2', name: 'thông báo mạng xã hội khi đang ngủ' }, { id: 'sleep-f3', name: 'việc dùng mạng xã hội và thói quen ngủ' }],
+      factors: [{ id: 'sleep-f0', name: 'việc dùng mạng xã hội trước khi ngủ' }, { id: 'sleep-f1', name: 'thời gian dùng mạng xã hội trong cả ngày' }, { id: 'sleep-f2', name: 'thông báo mạng xã hội khi đang ngủ' }],
       issues: [{ id: 'sleep-i0', name: 'chất lượng giấc ngủ' }, { id: 'sleep-i1', name: 'số giờ ngủ' }, { id: 'sleep-i2', name: 'thói quen trước khi ngủ' }, { id: 'sleep-i3', name: 'suy nghĩ của học sinh về việc dùng mạng xã hội trước khi ngủ' }],
       when: ['Trước khi ngủ', 'Trong giờ học', 'Trong cả ngày', 'Vào cuối tuần'],
     },
@@ -239,7 +239,7 @@ const mission: Mission = {
     {
       id: 'write',
       name: 'Câu hỏi',
-      title: 'Research Question (câu hỏi nghiên cứu) của bạn là gì?',
+      title: 'Câu hỏi nghiên cứu (Research Question) của bạn là gì?',
       say: { who: 'linh', text: 'Hãy tưởng tượng bạn kể ý tưởng cho một người khác. Nếu chỉ chọn một câu hỏi để tìm câu trả lời qua nghiên cứu này, bạn sẽ hỏi gì? Cứ viết bản nháp trước rồi sửa sau.' },
       blocks: [
         {

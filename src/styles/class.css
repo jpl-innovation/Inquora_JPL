@@ -39,9 +39,6 @@
   overflow-x: clip; /* a line is wider for a moment while it squeezes in */
   overflow-clip-margin: 8px;
 }
-.ask.two .qbox {
-  min-height: 236px;
-}
 .q {
   width: 100%;
   font-family: var(--font-head);
@@ -85,11 +82,6 @@
 .q.still .ln {
   transition: none;
   animation: none;
-}
-.under {
-  margin-top: 10px;
-  color: var(--color-soft);
-  max-width: 38em;
 }
 .say {
   position: sticky;
@@ -309,12 +301,8 @@
   .stage {
     display: block;
   }
-  .qbox,
-  .ask.two .qbox {
+  .qbox {
     min-height: 186px;
-  }
-  .ask.two .qbox {
-    min-height: 166px;
   }
   .say {
     min-height: 76px;

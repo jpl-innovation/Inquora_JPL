@@ -33,7 +33,7 @@ const mission: Mission = {
           question: 'Which chart is best for comparing average hours of sleep across the three groups?',
           options: [
             { id: 'bar', text: 'Bar chart', right: true, why: 'Comparing values across separate groups: bars do this most clearly.' },
-            { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
+            { id: 'line', text: 'Line graph', why: 'A line graph shows how something changes over time. Here each number belongs to a different group, so a bar chart fits better.' },
             { id: 'pie', text: 'Pie chart', why: 'Each average describes a separate group. The three averages aren’t parts of a single total.' },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
@@ -54,7 +54,7 @@ const mission: Mission = {
           question: 'Which chart best shows the percentage of students who chose each activity as their main one?',
           options: [
             { id: 'bar', text: 'Bar chart', why: 'Bars compare the four numbers but do not show them as parts of one whole.' },
-            { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
+            { id: 'line', text: 'Line graph', why: 'A line graph shows how something changes over time. Here each number belongs to a different group, so a bar chart fits better.' },
             { id: 'pie', text: 'Pie chart', right: true, why: 'The four parts add up to all 120 students, or 100%.' },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
@@ -84,7 +84,7 @@ const mission: Mission = {
     },
     {
       id: 'harder',
-      name: 'Harder',
+      name: 'Advanced',
       title: 'Three harder data sets',
       say: { who: 'khoi', text: 'The other three are easier to get wrong. Check the units, and whether the numbers add up to one whole.' },
       blocks: [
@@ -138,7 +138,7 @@ const mission: Mission = {
           question: 'What would you use so readers can look up the exact value of each of the three measures for every group?',
           options: [
             { id: 'bar', text: 'Bar chart', why: 'Bars need a common scale. You can’t use the same scale for numbers of people, hours and percentages.' },
-            { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
+            { id: 'line', text: 'Line graph', why: 'A line graph shows how something changes over time. Here each number belongs to a different group, and the three measures use three different units, so a table fits better.' },
             {
               id: 'table',
               text: 'Table',
@@ -169,7 +169,7 @@ const mission: Mission = {
               right: true,
               why: 'Each percentage is calculated within a different group. Use bars to compare them because they aren’t parts of a single whole adding up to 100%.',
             },
-            { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
+            { id: 'line', text: 'Line graph', why: 'A line graph shows how something changes over time. Here each number belongs to a different group, so a bar chart fits better.' },
             { id: 'pie', text: 'Pie chart', why: '20%, 35.7% and 62.5% add up to over 100%: each is a percentage of its own group.' },
             { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers measured on each person.' },
           ],
@@ -203,7 +203,7 @@ const mission: Mission = {
               label: 'Chart type',
               options: [
                 { id: 'bar', text: 'Bar chart', right: true, why: 'Three separate groups: compare the bar heights.' },
-                { id: 'line', text: 'Line graph', why: 'A connecting line suggests order or continuity. Do these data have that?' },
+                { id: 'line', text: 'Line graph', why: 'A line graph shows how something changes over time. Here each number belongs to a different group, so a bar chart fits better.' },
                 { id: 'pie', text: 'Pie chart', why: 'A pie chart only works when the parts add up to one whole.' },
                 { id: 'scatter', text: 'Scatter plot', why: 'A scatter plot needs two numbers for each student. Here there are only group numbers.' },
               ],

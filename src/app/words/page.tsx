@@ -19,11 +19,17 @@ const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(
 const NOT_WORDS = ['Citation vs. Referencing', 'Summarising vs. Synthesising', 'Key information', 'Brief structure', 'Review']; // ideas of a lesson, but nothing to look up
 const both = ({ concepts, words }: LessonContent): Word[] => [...concepts.filter(({ term }) => !NOT_WORDS.includes(term)).map(({ term, vi, text }) => ({ term, vi, meaning: text })), ...words];
 
+/** The lesson says “Câu hỏi nghiên cứu (Research Question)”; this list goes by the English word. */
+const englishFirst = ({ term, meaning }: { term: string; meaning: string }) => {
+  const [, own, english] = /^(.+) \((.+)\)$/.exec(term) ?? [];
+  return english ? { term: english, vi: own!.toLowerCase(), meaning } : { term, meaning };
+};
+
 /** Every word the lessons explain, in the lessons' own words, so that nothing is explained twice in two ways. */
 function all(): Entry[] {
   type Known = { term: string; vi?: string; meaning: string };
   const places: [href: string, words: Known[]][] = [
-    ...([[...concepts, ...question], source, both(evidence), both(citation), both(brief)] as Known[][]).map((words, i) => [`/milestones/${milestones[i]!.slug}/`, words] as [string, Known[]]),
+    ...([[...concepts.map(englishFirst), ...question], source, both(evidence), both(citation), both(brief)] as Known[][]).map((words, i) => [`/milestones/${milestones[i]!.slug}/`, words] as [string, Known[]]),
     ['/milestones/research-report/', [...project['research-report'], ...methods.map(({ name, ...rest }) => ({ ...rest, term: name }))]],
     ['/milestones/research-poster/', project['research-poster']],
     ['/simulation/', Object.values(terms)],

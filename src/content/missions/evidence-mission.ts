@@ -12,7 +12,7 @@ const mission: Mission = {
   art: 'evidence',
   minutes: '10-15',
   real: true,
-  note: 'Bài này dùng bản rút gọn của một nghiên cứu có thật, số liệu giữ đúng như bài gốc. Vài câu trong chặng đầu do nhóm INQUORA viết thêm để bạn tập phân loại, và được ghi rõ. Linh, Khôi và An là nhân vật giả định.',
+  note: 'Bài này dùng bản rút gọn của một nghiên cứu có thật, số liệu giữ đúng như bài gốc. Vài câu trong bước đầu do nhóm INQUORA viết thêm để bạn tập phân loại, và được ghi rõ. Linh, Khôi và An là nhân vật giả định.',
   stages: [
     {
       id: 'detective',
@@ -25,10 +25,10 @@ const mission: Mission = {
           id: 'brief',
           title: 'Phiếu tóm tắt nghiên cứu',
           rows: [
-            ['Hỏi điều gì', '[[Tần suất dùng|frequency]] mạng xã hội và [[dùng có vấn đề|problematic]] liên hệ thế nào với giờ đi ngủ và chất lượng giấc ngủ? Quy định của cha mẹ có [[làm thay đổi|moderate]] điều đó không?'],
-            ['Ai tham gia', '2.021 thanh thiếu niên ở Hà Lan, 11 đến 17 tuổi'],
-            ['Cách làm', '[[Longitudinal|longitudinal]]: hỏi bằng phiếu trên máy tính, tháng 2 năm 2017 và tháng 2 năm 2018'],
-            ['Ba loại câu', 'Fact (sự thật): kiểm tra được. Claim (nhận định): cần bằng chứng đỡ. Opinion (ý kiến): đánh giá hoặc mong muốn của người nói'],
+            ['Câu hỏi nghiên cứu', '[[Tần suất dùng|frequency]] mạng xã hội và [[dùng có vấn đề|problematic]] liên hệ thế nào với giờ đi ngủ và chất lượng giấc ngủ? Quy định của cha mẹ có [[làm thay đổi|moderate]] điều đó không?'],
+            ['Đối tượng', '2.021 thanh thiếu niên ở Hà Lan, 11 đến 17 tuổi'],
+            ['Phương pháp', '[[Nghiên cứu theo chiều dọc|longitudinal]]: hỏi bằng phiếu trên máy tính, tháng 2 năm 2017 và tháng 2 năm 2018'],
+            ['Ba loại câu', 'Sự thật (fact): kiểm tra được. Nhận định (claim): cần bằng chứng hỗ trợ. Ý kiến (opinion): đánh giá hoặc mong muốn của người nói'],
           ],
           source: 'Van den Eijnden và cộng sự, 2021',
         },
@@ -38,12 +38,12 @@ const mission: Mission = {
           title: 'Xếp sáu câu vào đúng nhóm',
           text: 'Có câu nằm ở ranh giới. Hãy chọn nhóm bạn thấy hợp lý nhất rồi đọc lời giải thích.',
           kinds: [
-            { id: 'fact', name: 'Fact', vi: 'Sự thật' },
-            { id: 'claim', name: 'Claim', vi: 'Nhận định' },
-            { id: 'opinion', name: 'Opinion', vi: 'Ý kiến' },
+            { id: 'fact', name: 'Sự thật', vi: 'Fact' },
+            { id: 'claim', name: 'Nhận định', vi: 'Claim' },
+            { id: 'opinion', name: 'Ý kiến', vi: 'Opinion' },
           ],
           cards: [
-            { id: 's1', short: 'Câu về người tham gia', text: 'Nghiên cứu phân tích 2.021 thanh thiếu niên 11 đến 17 tuổi ở Hà Lan.', source: 'Methods', answer: ['fact'], why: 'Con số và độ tuổi được ghi trong phần Methods (phương pháp). Ai mở bài gốc cũng kiểm tra được.' },
+            { id: 's1', short: 'Câu về người tham gia', text: 'Nghiên cứu phân tích 2.021 thanh thiếu niên 11 đến 17 tuổi ở Hà Lan.', source: 'Methods', answer: ['fact'], why: 'Con số và độ tuổi được ghi trong phần phương pháp (Methods). Ai mở bài gốc cũng kiểm tra được.' },
             { id: 's2', short: 'Câu về giờ đi ngủ', text: 'Thanh thiếu niên dùng mạng xã hội thường xuyên hơn có xu hướng đi ngủ muộn hơn một năm sau.', source: 'Results', answer: ['fact', 'claim'], why: 'Cả hai cách đọc đều có lý. Là Fact nếu bạn hiểu “bài báo đã báo cáo kết quả này”, mở phần Results là thấy. Là Claim nếu bạn hiểu đây là nhận định về mối liên hệ giữa hai điều, và nó cần số liệu đỡ.' },
             { id: 's3', short: 'Câu “có hại nhất”', text: 'Mạng xã hội chắc chắn là một trong những phát minh có hại nhất cho tuổi teen.', source: 'Câu được viết thêm để bạn phân tích', answer: ['opinion'], why: '“Có hại nhất” là một đánh giá của người nói. Nghiên cứu không so sánh mạng xã hội với phát minh nào khác.' },
             { id: 's4', short: 'Câu về phiếu hỏi', text: 'Các nhà nghiên cứu dùng phiếu hỏi để thu thông tin từ thanh thiếu niên ở hai thời điểm.', source: 'Methods', answer: ['fact'], why: 'Đây là mô tả việc nhóm tác giả đã làm, ghi trong phần Methods.' },
@@ -81,20 +81,20 @@ const mission: Mission = {
     },
     {
       id: 'strength',
-      name: 'Độ chắc',
+      name: 'Độ tin cậy',
       title: 'Bằng chứng này chắc tới đâu?',
       say: { who: 'an', text: 'Thẻ B nghe ổn. Nhưng một con số chỉ chắc bằng cách người ta lấy ra nó. Bạn soi nghiên cứu cùng mình nhé.' },
       blocks: [
         {
           type: 'read',
           id: 'snapshot',
-          title: 'Ảnh chụp nhanh nghiên cứu',
+          title: 'Thông tin chính của nghiên cứu',
           rows: [
             ['Người được phân tích', '2.021 thanh thiếu niên, 11 đến 17 tuổi'],
             ['Nơi', 'Hà Lan, nghiên cứu bắt đầu ở sáu trường trung học, sau đó một trường rút lui'],
             ['Thiết kế', 'Hỏi hai lần cách nhau một năm'],
             ['Cách thu thập', 'Học sinh [[tự trả lời|self-report]] phiếu hỏi'],
-            ['Bỏ giữa chừng', 'Trong số 2.030 học sinh còn lại sau khi trường đó rút lui, 608 học sinh [[không trả lời lần hai|dropout]]'],
+            ['Bỏ giữa chừng', 'Trong số 2.030 học sinh còn lại sau khi trường đó rút lui, 608 học sinh [[không trả lời lần hai|dropout]]. Nhóm nghiên cứu phân tích dữ liệu của 2.021 học sinh, gồm cả những em chỉ trả lời lần đầu'],
           ],
           source: 'Methods và Table 1',
         },
@@ -138,7 +138,7 @@ const mission: Mission = {
           many: true,
           question: 'Các tác giả nói họ chưa đo những yếu tố nào có thể ảnh hưởng tới giấc ngủ?',
           options: [
-            { id: 'mental', text: 'Vấn đề sức khỏe, gồm cả sức khỏe tinh thần', right: true, why: 'Có trong phần Strengths and Limitations (điểm mạnh và giới hạn).' },
+            { id: 'mental', text: 'Vấn đề sức khỏe, gồm cả sức khỏe tinh thần', right: true, why: 'Có trong phần điểm mạnh và giới hạn (Strengths and Limitations).' },
             { id: 'bedtime-before', text: 'Giờ đi ngủ ở lần hỏi đầu', why: 'Cái này có đo, và còn được tính tới khi phân tích giờ đi ngủ một năm sau.' },
             { id: 'caffeine', text: 'Uống đồ có caffeine', right: true, why: 'Tác giả nêu rõ caffeine là điều chưa được đo.' },
             { id: 'nicotine', text: 'Dùng nicotine', right: true, why: 'Nicotine cũng nằm trong câu về những điều chưa được đo.' },
@@ -157,9 +157,9 @@ const mission: Mission = {
           id: 'three',
           title: 'Ba kết quả',
           rows: [
-            ['Finding A', 'Tần suất dùng ở lần đầu dự đoán giờ đi ngủ muộn hơn một năm sau. [[β|beta]] = 0,14, [[p|p-value]] < 0,001'],
-            ['Finding B', 'Tần suất dùng ở lần đầu không dự đoán đáng kể chất lượng giấc ngủ một năm sau. β = −0,04, không có ý nghĩa thống kê'],
-            ['Finding C', 'Xét cùng lúc tần suất dùng và dùng có vấn đề, chỉ tần suất dùng còn dự đoán đáng kể giờ đi ngủ muộn hơn. β = 0,13, p < 0,001'],
+            ['Kết quả A', 'Tần suất dùng ở lần đầu dự đoán giờ đi ngủ muộn hơn một năm sau. [[β|beta]] = 0,14, [[p|p-value]] < 0,001'],
+            ['Kết quả B', 'Tần suất dùng ở lần đầu không dự đoán đáng kể chất lượng giấc ngủ một năm sau. β = −0,04, không có ý nghĩa thống kê'],
+            ['Kết quả C', 'Xét cùng lúc tần suất dùng và dùng có vấn đề, chỉ tần suất dùng còn dự đoán đáng kể giờ đi ngủ muộn hơn. β = 0,13, p < 0,001'],
           ],
           source: 'Results 3.3, Table 2',
         },
@@ -168,14 +168,14 @@ const mission: Mission = {
           id: 'kinds',
           title: 'Mỗi kết quả là bằng chứng cho điều gì?',
           kinds: [
-            { id: 'assoc', name: 'Dự đoán', vi: 'Association: đi cùng nhau' },
-            { id: 'causal', name: 'Gây ra', vi: 'Causation: nhân quả' },
-            { id: 'none', name: 'Không có ý nghĩa thống kê', vi: 'Không dự đoán được' },
+            { id: 'assoc', name: 'Mối liên hệ', vi: 'Association' },
+            { id: 'causal', name: 'Quan hệ nhân quả', vi: 'Causation' },
+            { id: 'none', name: 'Không có ý nghĩa thống kê', vi: 'Not significant' },
           ],
           cards: [
-            { id: 'fa', short: 'Finding A', text: 'Finding A: tần suất dùng và giờ đi ngủ', answer: ['assoc'], why: 'Có mối quan hệ dự đoán có ý nghĩa thống kê. Nhưng không ai thay đổi việc dùng mạng xã hội của các em để thử, nên chưa nói được nguyên nhân.' },
-            { id: 'fb', short: 'Finding B', text: 'Finding B: tần suất dùng và chất lượng giấc ngủ', answer: ['none'], why: 'Chưa đủ bằng chứng thống kê để nói tần suất dùng dự đoán được chất lượng giấc ngủ trong mô hình này.' },
-            { id: 'fc', short: 'Finding C', text: 'Finding C: hai kiểu dùng được xét cùng lúc', answer: ['assoc'], why: 'Tần suất dùng vẫn dự đoán giờ đi ngủ khi đã tính cả việc dùng có vấn đề. Mạnh hơn một chút về lý lẽ, nhưng vẫn là dự đoán, chưa phải nhân quả.' },
+            { id: 'fa', short: 'Kết quả A', text: 'Kết quả A: tần suất dùng và giờ đi ngủ', answer: ['assoc'], why: 'Có mối quan hệ dự đoán có ý nghĩa thống kê. Nhưng không ai thay đổi việc dùng mạng xã hội của các em để thử, nên chưa nói được nguyên nhân.' },
+            { id: 'fb', short: 'Kết quả B', text: 'Kết quả B: tần suất dùng và chất lượng giấc ngủ', answer: ['none'], why: 'Chưa đủ bằng chứng thống kê để nói tần suất dùng dự đoán được chất lượng giấc ngủ trong mô hình này.' },
+            { id: 'fc', short: 'Kết quả C', text: 'Kết quả C: hai kiểu dùng được xét cùng lúc', answer: ['assoc'], why: 'Tần suất dùng vẫn dự đoán giờ đi ngủ khi đã tính cả việc dùng có vấn đề. Tuy vậy, đây vẫn là dự đoán, chưa phải nhân quả.' },
           ],
         },
         {
@@ -185,7 +185,7 @@ const mission: Mission = {
           text: '[[Overclaim|overclaim]] là kết luận đi xa hơn bằng chứng.',
           kinds: [
             { id: 'ok', name: 'Dữ liệu đỡ được', vi: 'Giữ đúng phạm vi kết quả' },
-            { id: 'over', name: 'Nói quá', vi: 'Overclaim' },
+            { id: 'over', name: 'Kết luận quá mức', vi: 'Overclaim' },
           ],
           cards: [
             { id: 'a-over', short: 'Cách hiểu 1 của A', text: 'A: Dùng mạng xã hội trực tiếp làm thanh thiếu niên đi ngủ muộn.', answer: ['over'], why: '“Trực tiếp làm” là nhân quả. Một điều khác, chưa được đo, vẫn có thể đứng phía sau cả hai.' },
@@ -211,7 +211,7 @@ const mission: Mission = {
     },
     {
       id: 'build',
-      name: 'Dựng ý',
+      name: 'Xây dựng lập luận',
       title: 'Dựng lập luận của bạn',
       say: { who: 'linh', text: 'Câu hỏi của nhóm: tần suất dùng mạng xã hội liên hệ thế nào với giờ đi ngủ và chất lượng giấc ngủ? Mình dựng câu trả lời từng mảnh: Claim, Evidence, Reasoning, Limitation.' },
       blocks: [
@@ -245,7 +245,7 @@ const mission: Mission = {
             { id: 'b', text: 'B. Tần suất dùng dự đoán giờ đi ngủ muộn hơn (β = 0,14, p < 0,001).', right: true, why: 'Đỡ trực tiếp nửa về giờ đi ngủ.' },
             { id: 'c', text: 'C. Tần suất dùng không dự đoán đáng kể chất lượng giấc ngủ (β = −0,04).', right: true, why: 'Trả lời nửa về chất lượng giấc ngủ. Kết quả không đáng kể cũng là một câu trả lời.' },
             { id: 'd', text: 'D. Trong mô hình chung, tần suất vẫn dự đoán giờ ngủ muộn (β = 0,13, p < 0,001), dùng có vấn đề thì không đáng kể.', right: true, why: 'Cho thấy kết quả về giờ đi ngủ vẫn còn khi tính thêm việc dùng có vấn đề.' },
-            { id: 'e', text: 'E. Học sinh tự cung cấp số liệu. Nhóm nghiên cứu chưa đánh giá các vấn đề sức khỏe, kể cả sức khỏe tinh thần, hay lượng caffeine học sinh tiêu thụ.', why: 'Thẻ này rất cần, nhưng cho phần Limitation (giới hạn). Nó không đỡ nhận định.' },
+            { id: 'e', text: 'E. Học sinh tự cung cấp số liệu. Nhóm nghiên cứu chưa đánh giá các vấn đề sức khỏe, kể cả sức khỏe tinh thần, hay lượng caffeine học sinh tiêu thụ.', why: 'Thẻ này rất cần, nhưng cho phần giới hạn (Limitation). Nó không đỡ nhận định.' },
           ],
         },
         {
@@ -269,7 +269,7 @@ const mission: Mission = {
         {
           type: 'write',
           id: 'reasoning',
-          title: 'Reasoning: lý lẽ nối',
+          title: 'Reasoning: lập luận',
           label: 'Vì sao bằng chứng này đỡ được Claim của bạn?',
           hint: 'Giải thích ý nghĩa, đừng đọc lại con số.',
           tips: ['Hỏi hai lần cách nhau một năm giúp biết điều gì?', 'Vì sao không được gộp hai kết quả làm một?'],
@@ -364,6 +364,6 @@ const mission: Mission = {
       { label: 'Thẻ bằng chứng đã chọn', of: ['cards'] },
     ],
   },
-  close: 'Hãy nêu rõ nghiên cứu đã đo gì, tìm thấy gì và còn hạn chế nào. Đừng biến “dự đoán” thành “gây ra”.',
+  close: 'Hãy nêu rõ nghiên cứu đã đo gì, tìm thấy gì và còn giới hạn nào. Đừng biến “dự đoán” thành “gây ra”.',
 };
 export default mission;

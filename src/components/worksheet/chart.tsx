@@ -99,7 +99,7 @@ export function Chart({ x, y, points, bars, plain }: Props) {
               <thead>
                 <tr>
                   <th scope="col">{x}</th>
-                  <th scope="col">{bars ? `${y}, ${c.average}` : y}</th>
+                  <th scope="col">{bars?.some((bar) => bar.n > 1) ? `${y}, ${c.average}` : y}</th>
                 </tr>
               </thead>
               <tbody>
