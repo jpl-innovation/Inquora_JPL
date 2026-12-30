@@ -1,4 +1,4 @@
-import { mistakes, original, samples, lesson as citation } from '#content/citation-clinic/lesson';
+import { mistakes, oldOriginal, original, samples, lesson as citation } from '#content/citation-clinic/lesson';
 import { evidence, lesson as argument, reasonings, statements, trays } from '#content/evidence-challenge/lesson';
 import { findings, lesson as brief, themes } from '#content/knowledge-brief/lesson';
 import { sources } from '#content/source-detective/sources';
@@ -47,6 +47,7 @@ const lessonSpecs: Record<LessonWork, Spec> = {
       ...trays.map((tray) => ({ label: tray.id === 'off' ? tray.name : `${tray.name} ${tray.vi}`, text: evidence.filter((e) => d.picks[`e:${e.id}`] === tray.id).map((e) => e.text).join('\n') })),
     ],
   },
+  // Work from before 2026-12-30 names Nguyễn & Trần, the made-up authors of the old passage.
   'citation-record': {
     rubric: citation.rubric,
     title: (d) => (d.list.length ? t.citation.recordTitle(d.list.length) : ''),
@@ -56,7 +57,7 @@ const lessonSpecs: Record<LessonWork, Spec> = {
       return [
         { label: 'Reference list', text: refs.map((ref) => plain(reference(ref))).join('\n') },
         { label: 'In-text citations', text: refs.map((ref) => `${inText(ref).parenthetical}   ${inText(ref).narrative}`).join('\n') },
-        { label: t.citation.originalRow, text: d.texts.paraphrase?.trim() ? original : '' },
+        { label: t.citation.originalRow, text: d.texts.paraphrase?.trim() ? (/Trần/.test(d.texts.paraphrase.normalize('NFC')) ? oldOriginal : original) : '' },
         { label: 'Paraphrasing', text: get(d, 'paraphrase') },
         { label: t.citation.mistakesRow, text: samples.filter((s) => d.picks[`m:${s.id}`] === s.answer).map((s) => `${nameOf(mistakes, s.answer)}: ${s.text}`).join('\n') },
       ];

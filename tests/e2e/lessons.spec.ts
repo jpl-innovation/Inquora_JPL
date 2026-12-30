@@ -74,18 +74,18 @@ test('evidence can be dragged onto the scale, and off it again', async ({ page }
 test('The Citation Clinic: cite, list, rewrite, find mistakes, save', async ({ page }) => {
   await page.goto('/milestones/citation-clinic/?step=simulation');
   const form = page.locator('#source-form');
-  await page.getByRole('button', { name: 'Thêm vào danh sách' }).click();
-  await expect(page.getByText('Điền tên bài trước khi thêm.')).toBeVisible();
+  await page.getByRole('button', { name: 'Thêm vào danh mục' }).click();
+  await expect(page.getByText('Nhập nhan đề trước khi thêm.')).toBeVisible();
   const fill = async (all: Record<string, string>) => {
     for (const [label, text] of Object.entries(all)) await form.getByLabel(label, { exact: true }).fill(text);
   };
-  await fill({ 'Tác giả': 'Phạm, Thu', 'Năm xuất bản': '2021', 'Tên bài hoặc tên sách': 'Học và ngủ', 'Nơi đăng': 'Tạp chí Học đường', 'Số quyển (volume)': '4', Trang: '10-19' });
+  await fill({ 'Tác giả': 'Phạm, Thu', 'Năm xuất bản': '2021', 'Nhan đề': 'Học và ngủ', 'Nguồn xuất bản': 'Tạp chí Học đường', 'Tập (Volume)': '4', 'Số trang (Pages)': '10-19' });
   await expect(page.getByText('Phạm, T. (2021). Học và ngủ. Tạp chí Học đường, 4, 10–19.').first()).toBeVisible();
   await expect(page.getByText('(Phạm, 2021)').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Thêm vào danh sách' }).click();
-  await expect(page.getByText('Đã thêm vào danh sách.')).toBeVisible();
-  await page.getByRole('button', { name: 'Điền thử bằng một nguồn mẫu' }).click();
-  await page.getByRole('button', { name: 'Thêm vào danh sách' }).click();
+  await page.getByRole('button', { name: 'Thêm vào danh mục' }).click();
+  await expect(page.getByText('Đã thêm vào danh mục.')).toBeVisible();
+  await page.getByRole('button', { name: 'Điền nhanh bằng dữ liệu mẫu' }).click();
+  await page.getByRole('button', { name: 'Thêm vào danh mục' }).click();
   const list = page.locator('#list').getByRole('listitem');
   await expect(list).toHaveCount(2);
   await expect(list.first()).toContainText('Nguyễn'); // in order of name, not of typing
@@ -100,7 +100,7 @@ test('The Citation Clinic: cite, list, rewrite, find mistakes, save', async ({ p
 
   await page.locator('#paraphrase').fill('Bạn nào ngủ ngon thì học vào hơn.');
   await expect(page.getByText('Chưa thấy nguồn.')).toBeVisible();
-  await page.locator('#paraphrase').fill('Bạn nào ngủ ngon thì học vào hơn (Nguyễn & Trần, 2024).');
+  await page.locator('#paraphrase').fill('Bạn nào ngủ ngon thì học vào hơn (Nguyễn và cộng sự, 2024).');
   await expect(page.getByText('Đã có nguồn.')).toBeVisible();
   for (const { id, answer } of samples) await choose(page, `mistakes-${id}`, named(mistakes, answer));
   await wrapUp(page, 'Citation & Ethics Record', 'Nguyễn');
@@ -225,7 +225,7 @@ test('a saved piece keeps how it read before it was changed', async ({ page }) =
 
 for (const [lang, right, notes] of [['', 'Chính xác!', 'Ghi nhớ'], ['en/', 'Correct!', 'Key notes']] as const) {
   test(`the quiz of a lesson sits under its key notes and knows the right answers (${lang || 'vi/'})`, async ({ page }) => {
-    for (const [slug, names] of [['knowledge-brief', lang ? ['Common ground', 'Common ground', 'A different angle'] : ['Điểm chung', 'Điểm chung', 'Góc nhìn riêng']], ['citation-clinic', lang ? ['Not quite right', 'Correct', 'Correct'] : ['Chưa đúng', 'Đúng', 'Đúng']]] as const) {
+    for (const [slug, names] of [['knowledge-brief', lang ? ['Common ground', 'Common ground', 'A different angle'] : ['Điểm chung', 'Điểm chung', 'Góc nhìn riêng']], ['citation-clinic', lang ? ['Acceptable', 'Acceptable', 'Not acceptable yet'] : ['Hợp lệ', 'Hợp lệ', 'Chưa hợp lệ']]] as const) {
       await page.goto(`/${lang}milestones/${slug}/?step=concepts`);
       await expect(page.getByRole('heading', { name: 'Knowledge & Key Notes' })).toBeVisible();
       await expect(page.locator('.keyed-head').getByText(notes)).toBeVisible({ visible: page.viewportSize()!.width > 900 });

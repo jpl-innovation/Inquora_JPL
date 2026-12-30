@@ -169,7 +169,7 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
     );
 
   const now = step as WorkingStep;
-  const { vi, goals, parts, practice } = lectures[now];
+  const { vi, lead, goals, keep: points = [], parts, practice } = lectures[now];
   const criterion = criteria[now];
   const Tool = tools[now]!;
   const inside = [...parts.map(({ title }, i) => ({ id: `part-${i}`, title })), { id: 'practice', title: l.practice }, { id: 'takeaways', title: 'Key takeaways' }];
@@ -180,6 +180,15 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
           <div className="mb-14 grid grid-cols-1 items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_28rem]">
             <div>
               {vi !== lectures[now].title && <p className="voice-3 font-head text-[clamp(1.5rem,1.2rem+1.3vw,2.3rem)] leading-[1.16]">{vi}</p>}
+              {lead && <p className="mt-4 max-w-[60ch] text-lg">{lead}</p>}
+              {practise[now] && (
+                <div className="panel cut tone-yellow mt-6">
+                  <p className="font-semibold">{l.should}</p>
+                  <Link href={`/simulation/${practise[now]}/`} className="link mt-1 text-xl font-bold">
+                    {t.mission.practiseFirst(t.works[practise[now]].name)}
+                  </Link>
+                </div>
+              )}
               <nav aria-label={l.inside} className="mt-6">
                 <h2 className="font-body text-base font-semibold">{l.inside}</h2>
                 <ul>
@@ -193,13 +202,17 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
                 </ul>
               </nav>
             </div>
-            <div className="panel cut tone-mint">
-              <h2 className="voice-3 text-2xl">{l.goals}</h2>
-              <ul className="mt-2 grid list-disc gap-1.5 pl-5 marker:text-ink">
-                {goals.map((goal) => (
-                  <li key={goal}>{goal}</li>
-                ))}
-              </ul>
+            <div className="grid gap-6">
+              {([[l.goals, goals], [l.keep, points]] as const).map(([title, lines]) => lines.length > 0 && (
+                <div key={title} className={`panel cut ${title === l.keep ? 'tone-green' : 'tone-mint'}`}>
+                  <h2 className="voice-3 text-2xl">{title}</h2>
+                  <ul className="mt-2 grid list-disc gap-1.5 pl-5 marker:text-current">
+                    {lines.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
           <LectureParts step={now} />
@@ -218,11 +231,6 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
                 <strong className="font-semibold">{l.product}:</strong> {line}
               </p>
             ))}
-            {practise[now] && (
-              <Link href={`/simulation/${practise[now]}/`} className="link mt-3">
-                {t.mission.practiseFirst(t.works[practise[now]].name)}
-              </Link>
-            )}
             {!elsewhere.includes(now) &&
               (question ? (
                 <div className="mt-6">

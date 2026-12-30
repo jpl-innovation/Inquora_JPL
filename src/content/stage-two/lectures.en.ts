@@ -5,7 +5,13 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
   'read-report': {
     code: 'A1',
     title: 'Explore a Real Research Report',
-    vi: 'A closer look at a real research report',
+    vi: 'How a sample research report is built',
+    lead: 'Before you start writing a research report, learn the standard structure of a scientific report and what each part does.',
+    keep: [
+      'A standard research report has several parts, and each part answers its own question.',
+      'Results presents the findings objectively, while Discussion analyses them and explains what they mean.',
+      'A good scientific report always states the limitations of the study clearly.',
+    ],
     goals: [
       'Explain what a research report is and why it needs a clear structure.',
       'Identify the role of each part of a research report.',

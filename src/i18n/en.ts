@@ -125,7 +125,7 @@ export const t: Same<typeof vi> = {
   tips: { show: 'Show tips', hide: 'Hide tips' },
   highlighter: {
     name: 'Highlighter',
-    hint: 'Turn highlighting on, then tap a sentence you want to save. Tap it again to remove the highlight. Saved sentences are kept under Theory, so you can look back at them while you practise.',
+    hint: 'Turn highlighting on, then choose the important sentences you want to remember (tap again to undo). Everything you mark is saved under Theory, so you can look it up while you practise.',
     failed: { blocked: 'Your browser is blocking saving, so this sentence was not highlighted.', full: 'Your browser storage is full, so this sentence was not highlighted.' },
   },
   book: {

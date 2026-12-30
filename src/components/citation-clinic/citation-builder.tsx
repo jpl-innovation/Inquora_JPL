@@ -8,7 +8,7 @@ import { Note } from '@/components/worksheet/note';
 import { choose } from '@/components/worksheet/reading';
 import { RefLine } from '@/components/worksheet/ref-line';
 import { Part, WriteArea } from '@/components/worksheet/write-area';
-import { mistakes, original, originalRef, samples } from '#content/citation-clinic/lesson';
+import { findOriginal, mistakes, original, samples, sourcesVi } from '#content/citation-clinic/lesson';
 import { t } from '#words';
 import { authorsOf, cites, fieldsOf, inText, plain, refGaps, reference, refTypes, sortRefs, typeOf, type Ref } from '@/lib/citation';
 import { goToPart } from '@/lib/focus';
@@ -26,7 +26,7 @@ const withForm = ({ texts, picks }: WorkDraft, { type, ...ref }: Ref) => ({
   picks: { ...without(picks), [`${FORM}type`]: type ?? 'article' },
 });
 
-/** Build a reference in APA 7, keep a list, put a passage in other words, and find what is wrong in five samples. */
+/** Put a sentence of a real paper in other words, find what is wrong in five samples, then build references in APA 7 and keep a list. */
 export function CitationBuilder(props: DraftOf<WorkDraft>) {
   const { draft, update } = props;
   const c = t.citation;
@@ -34,7 +34,8 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
   const type = typeOf(form);
   const shown = Object.fromEntries(Object.entries(form).filter(([key]) => key === 'type' || fieldsOf[type].includes(key as never)));
   const started = fieldsOf[type].some((field) => form[field]?.trim());
-  const cite = inText(shown);
+  const preview = { ...shown, title: shown.title?.trim() ? shown.title : c.noTitle };
+  const cite = inText(preview);
   const gaps = started ? refGaps(shown) : [];
   const alone = authorsOf(shown).find(({ family, given }) => !given && family.split(' ').length > 1 && family.split(' ').length < 5);
   const list = sortRefs(draft.list);
@@ -66,7 +67,41 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
 
   return (
     <>
-      <Part id="info" title={c.infoTitle} text={c.infoText} first>
+      <Part id="rewrite" title={c.paraphraseTitle} text={c.paraphraseText} first>
+        <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+          <figure className="panel cut tone-mint">
+            <p>{c.originalNote}</p>
+            <blockquote className="mt-2 text-xl leading-normal">“{original}”</blockquote>
+            <figcaption lang="vi" className="mt-4 text-base wrap-anywhere">
+              <RefLine item={sourcesVi.rewrite} />
+            </figcaption>
+          </figure>
+          <WriteArea {...props} id="paraphrase" ask={c.paraphrase} rows={5}>
+            <div role="status">
+              {rewritten && (
+                <>
+                  {copied.length ? copied.map((run) => <Note key={run}>{c.copiedRuns(run)}</Note>) : <Note done>{c.noCopy}</Note>}
+                  {cites(rewritten, sourcesVi.rewrite) ? <Note done>{c.cites}</Note> : <Note>{c.noCites}</Note>}
+                </>
+              )}
+            </div>
+            {rewritten && <p className="mt-3 text-base">{c.meaning}</p>}
+          </WriteArea>
+        </div>
+      </Part>
+
+      <Part id="find" title={c.mistakesTitle} text={c.mistakesText}>
+        <figure className="panel cut tone-mint mt-6">
+          <p>{c.findNote}</p>
+          <blockquote className="mt-2 text-xl leading-normal">“{findOriginal}”</blockquote>
+          <figcaption lang="vi" className="mt-4 text-base wrap-anywhere">
+            <RefLine item={sourcesVi.find} />
+          </figcaption>
+        </figure>
+        <Judge id="mistakes" label={c.mistakesTitle} items={samples} kinds={mistakes} picked={(id) => draft.picks[`m:${id}`]} onPick={choose(props, 'm')} one />
+      </Part>
+
+      <Part id="info" title={c.infoTitle} text={c.infoText}>
         <div className="mt-6 grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_26rem]">
           <div id="source-form" tabIndex={-1} role="group" aria-labelledby="info-title">
             <fieldset>
@@ -86,7 +121,7 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
               </div>
             </fieldset>
             {!started && (
-              <button type="button" className="link mt-2" onClick={() => update(withForm(draft, originalRef))}>
+              <button type="button" className="link mt-2" onClick={() => update(withForm(draft, sourcesVi.rewrite))}>
                 {c.try}
               </button>
             )}
@@ -127,7 +162,7 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
             <h3 className="voice-3 text-3xl leading-none">{c.previewTitle}</h3>
             {([
               [c.inText, [[c.parenthetical, cite.parenthetical, cite.parenthetical], [c.narrative, cite.narrative, cite.narrative]]],
-              [c.reference, [['', <RefLine key="ref" item={shown} />, plain(reference(shown))]]],
+              [c.reference, [['', <RefLine key="ref" item={preview} />, plain(reference(preview))]]],
             ] as [string, [string, ReactNode, string][]][]).map(([place, lines]) => (
               <section key={place} aria-label={place} className="mt-5">
                 <h4 className="font-body text-xl font-bold">{place}</h4>
@@ -142,7 +177,7 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
                 ))}
               </section>
             ))}
-            {gaps.length > 0 && <Note>{c.gaps(gaps.map((field) => c.fields[field].label.toLocaleLowerCase('vi')).join(', '))}</Note>}
+            {gaps.length > 0 && <Note>{c.gaps(gaps.map((field) => c.fields[field].label.replace(/^\p{Lu}(?=\p{Ll})/u, (first) => first.toLocaleLowerCase('vi'))).join(', '))}</Note>}
             <p className="mt-4 text-base">{c.inVietnamese}</p>
           </div>
         </div>
@@ -178,30 +213,6 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
             </>
           )}
         </div>
-      </Part>
-
-      <Part id="rewrite" title={c.paraphraseTitle} text={c.paraphraseText}>
-        <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-          <figure className="panel cut tone-mint">
-            <blockquote className="text-xl leading-normal">“{original}”</blockquote>
-            <figcaption className="mt-4 text-base">{c.originalNote}</figcaption>
-          </figure>
-          <WriteArea {...props} id="paraphrase" ask={c.paraphrase} rows={5}>
-            <div role="status">
-              {rewritten && (
-                <>
-                  {copied.length ? copied.map((run) => <Note key={run}>{c.copiedRuns(run)}</Note>) : <Note done>{c.noCopy}</Note>}
-                  {cites(rewritten, originalRef) ? <Note done>{c.cites}</Note> : <Note>{c.noCites}</Note>}
-                </>
-              )}
-            </div>
-            {rewritten && <p className="mt-3 text-base">{c.meaning}</p>}
-          </WriteArea>
-        </div>
-      </Part>
-
-      <Part id="find" title={c.mistakesTitle} text={c.mistakesText}>
-        <Judge id="mistakes" label={c.mistakesTitle} items={samples} kinds={mistakes} picked={(id) => draft.picks[`m:${id}`]} onPick={choose(props, 'm')} one />
       </Part>
     </>
   );

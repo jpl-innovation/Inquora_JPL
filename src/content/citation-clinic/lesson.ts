@@ -1,11 +1,31 @@
 import type { Item, Kind, LessonContent } from '../lesson-type.ts';
 
-/** Made up for practice. The same article as in The Source Detective. */
-export const original = 'Khi ngủ đủ giấc, học sinh tập trung tốt hơn trong lớp và ghi nhớ bài lâu hơn. Ngược lại, thiếu ngủ nhiều ngày liền khiến các em dễ mệt và khó theo kịp bài giảng.';
-export const originalRef = {
+/** Made up. The same article as in The Source Detective. */
+export const exampleRef = {
   type: 'article', authors: 'Nguyễn, Minh An\nTrần, Thu Hà', year: '2024', title: 'Dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ của học sinh THPT',
   place: 'Tạp chí Giấc ngủ Học đường', volume: '12', issue: '2', pages: '45-60', link: '',
 };
+/** Three real papers, chosen by the team. Every quoted sentence was compared with the paper itself on 2026-12-30. */
+export const sourcesVi = {
+  quiz: {
+    type: 'article', authors: 'Buckhalt, Joseph A.', year: '2011', title: 'Insufficient sleep and the socioeconomic status achievement gap',
+    place: 'Child Development Perspectives', volume: '5', issue: '1', pages: '59-65', link: 'https://doi.org/10.1111/j.1750-8606.2010.00151.x',
+  },
+  rewrite: {
+    type: 'article', authors: 'Nguyễn, Tuấn Anh\nDương, Quý Sỹ\nĐào, Xuân Vinh', year: '2024', title: 'Đặc điểm chất lượng giấc ngủ ở sinh viên Trường Cao đẳng Y tế Lâm Đồng trong năm học 2023 - 2024',
+    place: 'Tạp chí Nghiên cứu Y học', volume: '178', issue: '5', pages: '276-285', link: 'https://doi.org/10.52852/tcncyh.v178i5.2351',
+  },
+  find: {
+    type: 'article', authors: 'Trần, Ngọc Trúc Quỳnh\nKim, Xuân Loan\nMai, Thị Thanh Thúy', year: '2016', title: 'Chất lượng giấc ngủ và các yếu tố liên quan ở sinh viên ngành Y học dự phòng, Đại học Y Dược Thành phố Hồ Chí Minh',
+    place: 'Tạp chí Y học Thành phố Hồ Chí Minh', volume: '20', issue: 'Phụ bản 1', pages: '261-267', link: 'https://tapchiyhoctphcm.vn/upload/2016/20%201y%20te%20cong%20cong/261.pdf',
+  },
+};
+/** Word for word from the discussion of the paper `sourcesVi.rewrite`. */
+export const original = 'Nhiều nghiên cứu cho thấy rằng tình trạng thiếu ngủ ở sinh viên y khoa dẫn đến buồn ngủ vào ban ngày và đã góp phần gây ra sai sót y khoa, tai nạn giao thông đường bộ và giảm kết quả học tập.';
+/** What work saved before 2026-12-30 was rewritten from. */
+export const oldOriginal = 'Khi ngủ đủ giấc, học sinh tập trung tốt hơn trong lớp và ghi nhớ bài lâu hơn. Ngược lại, thiếu ngủ nhiều ngày liền khiến các em dễ mệt và khó theo kịp bài giảng.';
+/** Word for word from page 262 of the paper `sourcesVi.find`. */
+export const findOriginal = 'Đối với sinh viên, giấc ngủ đóng vai trò quan trọng trong việc củng cố trí nhớ và học tập.';
 
 export const lesson: LessonContent = {
   titles: {
@@ -26,7 +46,7 @@ export const lesson: LessonContent = {
       { name: 'Parenthetical', text: 'Ngủ đủ giúp học sinh nhớ bài lâu hơn (Nguyễn & Trần, 2024).' },
       { name: 'Narrative', text: 'Theo Nguyễn và Trần (2024), ngủ đủ giúp học sinh nhớ bài lâu hơn.' },
     ] },
-    { term: 'Reference list', vi: 'Danh mục ở cuối bài', text: 'Đặt ở cuối bài, ghi đầy đủ để ai cũng tìm lại được nguồn. Mỗi nguồn đã trích trong bài có một mục:', tone: 'green', samples: [{ name: 'Nguyễn & Trần, 2024', text: originalRef }] },
+    { term: 'Reference list', vi: 'Danh mục ở cuối bài', text: 'Đặt ở cuối bài, ghi đầy đủ để ai cũng tìm lại được nguồn. Mỗi nguồn đã trích trong bài có một mục:', tone: 'green', samples: [{ name: 'Nguyễn & Trần, 2024', text: exampleRef }] },
   ],
   first: { label: 'Lần gần nhất làm bài, bạn ghi nguồn thế nào?', hint: 'Ghi lại cách làm thực tế của bạn để đối chiếu ở cuối bài (tùy chọn).', placeholder: 'Ví dụ: Mình dán đường link ở cuối bài.', tips: ['Bạn ghi gì: đường dẫn, tên bài, hay không ghi?'] },
   opening: {
@@ -64,16 +84,16 @@ export const lesson: LessonContent = {
     { term: 'n.d.', vi: 'không rõ năm', meaning: 'Viết tắt của “no date”, dùng khi nguồn không ghi năm.' },
   ],
   rubric: {
-    completeness: { name: 'Source Details', meaning: 'Thông tin nguồn có đủ không', levels: { 1: 'Mình ghi thiếu nhiều thông tin nên người khác khó tìm lại nguồn.', 2: 'Thông tin nguồn thiếu một phần quan trọng, như năm hoặc nơi đăng.', 3: 'Mình đã ghi đủ thông tin để người khác tìm lại nguồn.', 4: 'Mình đã ghi đầy đủ thông tin về nguồn và đối chiếu từng mục với bản gốc.' } },
-    paraphrase: { name: 'Paraphrasing', meaning: 'Diễn giải bằng lời của mình', levels: { 1: 'Mình chép gần như nguyên văn.', 2: 'Mình đổi vài chữ, cấu trúc câu vẫn như cũ.', 3: 'Mình viết bằng từ và cấu trúc câu của mình, giữ đúng nghĩa.', 4: 'Mình viết lại đúng nghĩa, có ghi nguồn, và câu văn hợp với bài của mình.' } },
-    integrity: { name: 'Academic Integrity', meaning: 'Trung thực với nguồn', levels: { 1: 'Người đọc không biết ý nào là của mình.', 2: 'Mình có ghi nguồn, nhưng bỏ sót vài chỗ.', 3: 'Mọi ý mượn đều có in-text citation.', 4: 'Mọi ý mượn đều có nguồn, và trong bài khớp với danh sách cuối bài.' } },
+    completeness: { name: 'Source Details', meaning: 'Mức độ đầy đủ của thông tin nguồn', levels: { 1: 'Thiếu nhiều thông tin xuất bản quan trọng, khiến người đọc không thể tra cứu lại tài liệu gốc.', 2: 'Thông tin nguồn còn thiếu một số yếu tố thiết yếu (như năm xuất bản hoặc tên tạp chí, nhà xuất bản).', 3: 'Cung cấp đầy đủ các thông tin cơ bản theo đúng định dạng, giúp người đọc dễ dàng tìm lại tài liệu.', 4: 'Cung cấp đầy đủ, chính xác mọi thông tin xuất bản, tuân thủ chuẩn APA 7 và đã đối chiếu kỹ lưỡng với bản gốc.' } },
+    paraphrase: { name: 'Paraphrasing', meaning: 'Kỹ năng diễn giải', levels: { 1: 'Sao chép gần như nguyên văn từ ngữ của nguồn gốc mà không có dấu ngoặc kép.', 2: 'Chỉ thay thế một vài từ đồng nghĩa trong khi vẫn giữ nguyên cấu trúc câu của văn bản gốc.', 3: 'Diễn đạt lại ý tưởng bằng từ vựng và cấu trúc câu của bản thân nhưng vẫn bảo toàn ý nghĩa gốc.', 4: 'Diễn giải chuẩn xác ý nghĩa gốc, câu văn tự nhiên, mạch lạc với bài viết và ghi nhận nguồn đầy đủ.' } },
+    integrity: { name: 'Academic Integrity', meaning: 'Tính liêm chính học thuật', levels: { 1: 'Không phân định rõ ràng giữa lập luận của người viết và ý tưởng trích dẫn từ nguồn khác.', 2: 'Có trích dẫn nguồn nhưng vẫn còn bỏ sót ở một số vị trí sử dụng tài liệu tham khảo.', 3: 'Mọi ý tưởng tham khảo từ nguồn khác đều được gắn trích dẫn trong bài (in-text citation) đầy đủ.', 4: 'Mọi ý tưởng tham khảo đều có trích dẫn trong bài và khớp hoàn toàn với danh mục tài liệu tham khảo ở cuối bài.' } },
   },
   reflection: { label: 'Từ bài tập tới, bạn sẽ cải thiện cách ghi nguồn thế nào?', hint: 'Ghi một hành động cụ thể bạn có thể áp dụng ngay khi đọc tài liệu.' },
 };
 
 export const judgements: Kind[] = [
-  { id: 'ok', name: 'Đúng', vi: 'dùng được', meaning: 'Người đọc biết rõ ý và lời là của ai.' },
-  { id: 'no', name: 'Chưa đúng', vi: 'cần sửa', meaning: 'Người đọc có thể hiểu nhầm ý hoặc lời là của bạn.' },
+  { id: 'ok', name: 'Hợp lệ', vi: 'đúng quy chuẩn', meaning: 'Người đọc biết rõ ý và lời là của ai.' },
+  { id: 'no', name: 'Chưa hợp lệ', vi: 'cần điều chỉnh', meaning: 'Người đọc có thể hiểu nhầm ý hoặc lời là của bạn.' },
 ];
 /** The same sentence used in three ways, from the team's lecture. */
 export const compare = {
@@ -84,12 +104,12 @@ export const compare = {
     { term: 'Incorrect paraphrasing', vi: 'diễn giải chưa đúng', text: 'Sleep is important for students’ thinking and school results.', why: 'Không có trích dẫn, dù câu này dùng ý của tác giả gốc.' },
   ],
 };
-/** Another sentence, so that the quiz does not repeat the table right above it. */
-export const caseSource = '“Regular exercise helps teenagers manage stress and improves their mood.”';
+/** Word for word from the abstract of the paper `sourcesVi.quiz`, page 59. The sentence goes on after this. */
+export const caseSource = '“Research with adults and children has shown that sleep plays a vital and complex role in multiple physiological systems…”';
 export const cases: Item[] = [
-  { id: 'bare', text: 'Being active makes teenagers less stressed and happier.', answer: 'no', why: 'Câu đã được viết lại, nhưng ý vẫn là của Lee mà không ghi nguồn.' },
-  { id: 'quote', text: '“Regular exercise helps teenagers manage stress and improves their mood” (Lee, 2021, p. 12).', answer: 'ok', why: 'Đây là trích dẫn trực tiếp: đúng từng chữ, có dấu ngoặc kép, có nguồn.' },
-  { id: 'own', text: 'Teenagers who stay active often cope better with pressure and feel more positive (Lee, 2021).', answer: 'ok', why: 'Đây là diễn giải: từ ngữ và cấu trúc câu đều mới, giữ đúng nghĩa, có nguồn.' },
+  { id: 'quote', text: '“Research with adults and children has shown that sleep plays a vital and complex role in multiple physiological systems” (Buckhalt, 2011, p. 59).', answer: 'ok', why: 'Đây là trích dẫn trực tiếp (direct quotation): nội dung giữ nguyên văn từ nguồn gốc, đặt trong dấu ngoặc kép và ghi rõ thông tin trích dẫn.' },
+  { id: 'own', text: 'Adequate sleep is essential for maintaining various physiological functions in both young people and adults (Buckhalt, 2011).', answer: 'ok', why: 'Đây là diễn giải (paraphrasing): người viết đã viết lại ý tưởng bằng ngôn từ và cấu trúc câu mới, giữ nguyên ý nghĩa cốt lõi và ghi nhận nguồn đầy đủ.' },
+  { id: 'bare', text: 'Sleep is essential for maintaining various physiological functions in both young people and adults.', answer: 'no', why: 'Dù câu văn đã được diễn đạt lại bằng từ ngữ mới, việc thiếu thông tin trích dẫn khiến người đọc hiểu nhầm đây là phát hiện của người viết, dẫn đến lỗi đạo văn (plagiarism).' },
 ];
 
 export const mistakes: Kind[] = [
@@ -100,9 +120,9 @@ export const mistakes: Kind[] = [
   { id: 'fine', name: 'Không có lỗi', vi: '', meaning: 'Lời của người viết, ý có nguồn rõ ràng.' },
 ];
 export const samples: Item[] = [
-  { id: 'a', text: 'Khi ngủ đủ giấc, học sinh tập trung tốt hơn trong lớp và ghi nhớ bài lâu hơn (Nguyễn & Trần, 2024).', answer: 'quotes', why: 'Câu này chép nguyên văn bản gốc. Dù đã ghi nguồn, bạn vẫn cần đặt trong dấu ngoặc kép hoặc tự diễn đạt lại.' },
-  { id: 'b', text: 'Bạn nào ngủ đủ thì dễ chú ý nghe giảng và nhớ bài được lâu.', answer: 'source', why: 'Dù đã viết lại bằng lời của mình, ý tưởng vẫn thuộc về Nguyễn và Trần nên bạn vẫn phải ghi nguồn.' },
-  { id: 'c', text: 'Khi ngủ đủ, học sinh chú ý tốt hơn trong lớp và nhớ bài lâu hơn (Nguyễn & Trần, 2024).', answer: 'few', why: 'Người viết chỉ bỏ từ “giấc”, thay “tập trung” bằng “chú ý” và rút gọn “ghi nhớ” thành “nhớ”, nhưng vẫn giữ nguyên cấu trúc câu gốc.' },
-  { id: 'd', text: 'Nguyễn, M. A., & Trần, T. H. Giấc ngủ của học sinh. Tạp chí Giấc ngủ Học đường.', answer: 'info', why: 'Tài liệu tham khảo này đang thiếu các thông tin cần thiết (như năm xuất bản, số tập/kỳ, số trang hoặc đường dẫn/DOI).' },
-  { id: 'e', text: 'Theo Nguyễn và Trần (2024), chuyện nhớ bài và theo kịp lớp học bắt đầu từ những đêm ngủ đủ.', answer: 'fine', why: 'Câu đã được diễn đạt lại hoàn toàn, giữ đúng ý gốc và có ghi nguồn lồng ghép trong câu (narrative citation).' },
+  { id: 'a', text: 'Đối với sinh viên, giấc ngủ đóng vai trò quan trọng trong việc củng cố trí nhớ và học tập (Trần và cộng sự, 2016).', answer: 'quotes', why: 'Câu này chép nguyên văn bản gốc. Dù đã ghi nguồn, bạn vẫn cần đặt trong dấu ngoặc kép kèm số trang (tr. 262), hoặc tự diễn đạt lại.' },
+  { id: 'b', text: 'Ở bậc đại học, giấc ngủ là yếu tố thiết yếu giúp sinh viên tăng cường khả năng lưu giữ kiến thức và nâng cao hiệu quả học tập.', answer: 'source', why: 'Dù đã viết lại bằng lời của mình, ý tưởng vẫn thuộc về nhóm tác giả của bài báo nên bạn vẫn phải ghi nguồn.' },
+  { id: 'c', text: 'Đối với sinh viên, giấc ngủ giữ vị trí quan trọng trong việc tăng cường trí nhớ và học hành (Trần và cộng sự, 2016).', answer: 'few', why: 'Người viết chỉ thay “đóng vai trò” bằng “giữ vị trí”, “củng cố” bằng “tăng cường” và “học tập” bằng “học hành”, nhưng vẫn giữ nguyên cấu trúc câu gốc.' },
+  { id: 'd', text: 'Trần, N. T. Q., Kim, X. L., & Mai, T. T. T. Chất lượng giấc ngủ và các yếu tố liên quan ở sinh viên ngành Y học dự phòng, Đại học Y Dược Thành phố Hồ Chí Minh. Tạp chí Y học Thành phố Hồ Chí Minh.', answer: 'info', why: 'Tài liệu tham khảo này còn thiếu năm xuất bản, tập, số và số trang.' },
+  { id: 'e', text: 'Theo Trần và cộng sự (2016), nhờ có giấc ngủ, sinh viên ghi nhớ kiến thức và học tập tốt hơn.', answer: 'fine', why: 'Câu đã được diễn đạt lại hoàn toàn, giữ đúng ý gốc và có ghi nguồn lồng ghép trong câu (narrative citation).' },
 ];

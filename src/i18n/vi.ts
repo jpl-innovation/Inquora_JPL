@@ -124,7 +124,7 @@ export const t = {
   tips: { show: 'Xem gợi ý', hide: 'Ẩn gợi ý' },
   highlighter: {
     name: 'Highlighter',
-    hint: 'Bật chế độ tô sáng (highlight), rồi chạm vào câu bạn muốn lưu. Chạm lại lần nữa để bỏ tô. Các câu đã lưu sẽ nằm trong mục Lý thuyết để bạn xem lại khi thực hành.',
+    hint: 'Kích hoạt chế độ tô sáng, sau đó chọn những câu quan trọng cần ghi nhớ (chạm lại lần nữa để bỏ chọn). Toàn bộ nội dung đã đánh dấu sẽ được lưu trong mục Lý thuyết để bạn tra cứu trong quá trình thực hành.',
     failed: { blocked: 'Trình duyệt đang chặn việc lưu, nên câu này chưa được tô.', full: 'Bộ nhớ của trình duyệt đã đầy, nên câu này chưa được tô.' },
   },
   book: {

@@ -8,7 +8,9 @@ export type Lecture = {
   code: string;
   title: string;
   vi: string; // the title in the language of the page
+  lead?: string; // what the lesson is for, under its title
   goals: string[];
+  keep?: string[]; // what to keep in mind while reading
   parts: { title: string; blocks: Piece[] }[];
   practice: { lead: string; steps: string[]; product: string[] };
   takeaways: Item[];
@@ -19,7 +21,13 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
   'read-report': {
     code: 'A1',
     title: 'Explore a Real Research Report',
-    vi: 'Khám phá một báo cáo nghiên cứu thực tế',
+    vi: 'Phân tích cấu trúc báo cáo nghiên cứu mẫu',
+    lead: 'Trước khi bắt đầu viết báo cáo nghiên cứu, hãy tìm hiểu cấu trúc tiêu chuẩn của một bài báo cáo khoa học và chức năng của từng thành phần.',
+    keep: [
+      'Một báo cáo nghiên cứu tiêu chuẩn gồm nhiều phần, mỗi phần trả lời một câu hỏi riêng.',
+      'Phần Results (Kết quả) trình bày khách quan các phát hiện thu được, trong khi phần Discussion (Thảo luận) phân tích và lý giải ý nghĩa của những kết quả đó.',
+      'Một báo cáo khoa học chuẩn mực luôn chỉ ra rõ ràng những giới hạn (limitations) của nghiên cứu.',
+    ],
     goals: [
       'Giải thích báo cáo nghiên cứu là gì và vì sao cần có cấu trúc rõ ràng.',
       'Nhận diện vai trò của từng phần trong một báo cáo nghiên cứu.',

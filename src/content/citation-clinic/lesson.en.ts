@@ -1,15 +1,17 @@
 import type { Item, Kind, LessonContent } from '../lesson-type.ts';
-import { compare as viCompare, originalRef as viRef } from './lesson.ts';
+import { compare as viCompare, exampleRef as viRef } from './lesson.ts';
 
-export { caseSource } from './lesson.ts';
+export { caseSource, sourcesVi } from './lesson.ts';
 
-/** Made up for practice. The same article as in The Source Detective. */
-export const original = 'When students get enough sleep, they concentrate better in class and remember lessons for longer. By contrast, too little sleep for several days in a row leaves them tired and makes it hard to keep up with lessons.';
-export const originalRef = {
+/** Made up. The same article as in The Source Detective. */
+export const exampleRef = {
   ...viRef,
   title: 'Social media use before bedtime and sleep quality among high school students',
   place: 'Journal of School Sleep',
 };
+export const original = 'Many studies show that a lack of sleep among medical students leads to daytime sleepiness and has contributed to medical errors, road accidents and lower academic results.';
+export const oldOriginal = 'When students get enough sleep, they concentrate better in class and remember lessons for longer. By contrast, too little sleep for several days in a row leaves them tired and makes it hard to keep up with lessons.';
+export const findOriginal = 'For university students, sleep plays an important role in strengthening memory and learning.';
 
 export const lesson: LessonContent = {
   titles: {
@@ -30,7 +32,7 @@ export const lesson: LessonContent = {
       { name: 'Parenthetical', text: 'Enough sleep helps students remember lessons for longer (Nguyễn & Trần, 2024).' },
       { name: 'Narrative', text: 'According to Nguyễn and Trần (2024), enough sleep helps students remember lessons for longer.' },
     ] },
-    { term: 'Reference list', vi: 'List at the end', text: 'Put it at the end of your work, with enough detail for anyone to find the source. Every source cited in the text has one entry:', tone: 'green', samples: [{ name: 'Nguyễn & Trần, 2024', text: originalRef }] },
+    { term: 'Reference list', vi: 'List at the end', text: 'Put it at the end of your work, with enough detail for anyone to find the source. Every source cited in the text has one entry:', tone: 'green', samples: [{ name: 'Nguyễn & Trần, 2024', text: exampleRef }] },
   ],
   first: { label: 'Last time you wrote an assignment, how did you cite your sources?', hint: 'Write down what you really do, so you can compare at the end of the lesson (optional).', placeholder: 'For example: I pasted the link at the end of my work.', tips: ['What did you write: a link, a title, or nothing?'] },
   opening: {
@@ -68,16 +70,16 @@ export const lesson: LessonContent = {
     { term: 'n.d.', vi: 'year not known', meaning: 'Short for “no date”, used when a source does not give a year.' },
   ],
   rubric: {
-    completeness: { name: 'Source Details', meaning: 'Are the source details complete', levels: { 1: 'My reference is missing several details, making the source hard to find.', 2: 'My source is missing an important part, such as the year or the publisher.', 3: 'My source has enough details for others to find it.', 4: 'My source has all the details, and I checked each part against the original.' } },
-    paraphrase: { name: 'Paraphrasing', meaning: 'Saying it in your own words', levels: { 1: 'I copied almost word for word.', 2: 'I changed a few words, but the sentence structure is the same.', 3: 'I wrote with my own words and sentence structure, and kept the meaning.', 4: 'I kept the meaning, cited the source, and the sentence fits my work.' } },
-    integrity: { name: 'Academic Integrity', meaning: 'Being honest with sources', levels: { 1: 'Readers cannot tell which ideas are mine.', 2: 'I cited my sources in some places but missed a few others.', 3: 'Every borrowed idea has an in-text citation.', 4: 'Every borrowed idea is cited, and the in-text citations match the reference list.' } },
+    completeness: { name: 'Source Details', meaning: 'How complete the source details are', levels: { 1: 'Many important publication details are missing, so readers cannot find the original.', 2: 'Some essential details are still missing, such as the year or the name of the journal or publisher.', 3: 'All the basic details are there in the right format, so readers can easily find the source.', 4: 'Every publication detail is complete and accurate, follows APA 7 and has been checked carefully against the original.' } },
+    paraphrase: { name: 'Paraphrasing', meaning: 'Skill in putting ideas in your own words', levels: { 1: 'The words of the source are copied almost exactly, without quotation marks.', 2: 'Only a few words are swapped for synonyms, and the sentence structure of the original stays the same.', 3: 'The idea is expressed in your own words and sentence structure, and the original meaning is kept.', 4: 'The paraphrase keeps the exact meaning, reads naturally, fits your text and cites the source in full.' } },
+    integrity: { name: 'Academic Integrity', meaning: 'Honesty with sources', levels: { 1: 'It is not clear which arguments are yours and which ideas come from other sources.', 2: 'Sources are cited, but some places that use a source have no citation.', 3: 'Every idea from another source has an in-text citation.', 4: 'Every idea from another source has an in-text citation, and all of them match the reference list at the end.' } },
   },
   reflection: { label: 'Starting with your next assignment, how will you improve the way you cite sources?', hint: 'Write one specific action you can take while you are reading.' },
 };
 
 export const judgements: Kind[] = [
-  { id: 'ok', name: 'Correct', vi: 'safe to use', meaning: 'Readers know whose idea and words these are.' },
-  { id: 'no', name: 'Not quite right', vi: 'needs fixing', meaning: 'Readers may think the idea or words are yours.' },
+  { id: 'ok', name: 'Acceptable', vi: 'follows the rules', meaning: 'Readers know whose idea and words these are.' },
+  { id: 'no', name: 'Not acceptable yet', vi: 'needs changes', meaning: 'Readers may think the idea or words are yours.' },
 ];
 export const compare: typeof viCompare = {
   source: viCompare.source,
@@ -88,9 +90,9 @@ export const compare: typeof viCompare = {
   ],
 };
 export const cases: Item[] = [
-  { id: 'bare', text: 'Being active makes teenagers less stressed and happier.', answer: 'no', why: 'The sentence is rewritten, but the idea is still Lee’s and there is no source.' },
-  { id: 'quote', text: '“Regular exercise helps teenagers manage stress and improves their mood” (Lee, 2021, p. 12).', answer: 'ok', why: 'This is a direct quotation: exact words, quotation marks and a source.' },
-  { id: 'own', text: 'Teenagers who stay active often cope better with pressure and feel more positive (Lee, 2021).', answer: 'ok', why: 'This is paraphrasing: new words and sentence structure, the same meaning, and a source.' },
+  { id: 'quote', text: '“Research with adults and children has shown that sleep plays a vital and complex role in multiple physiological systems” (Buckhalt, 2011, p. 59).', answer: 'ok', why: 'This is a direct quotation: the exact words of the source, in quotation marks, with a full citation.' },
+  { id: 'own', text: 'Adequate sleep is essential for maintaining various physiological functions in both young people and adults (Buckhalt, 2011).', answer: 'ok', why: 'This is paraphrasing: the writer uses new words and a new sentence structure, keeps the main meaning and cites the source.' },
+  { id: 'bare', text: 'Sleep is essential for maintaining various physiological functions in both young people and adults.', answer: 'no', why: 'The words are new, but there is no citation. Readers would think the writer discovered this, so it is plagiarism.' },
 ];
 
 export const mistakes: Kind[] = [
@@ -101,9 +103,9 @@ export const mistakes: Kind[] = [
   { id: 'fine', name: 'No mistake', vi: '', meaning: 'The writer’s own words, with a clear source for the idea.' },
 ];
 export const samples: Item[] = [
-  { id: 'a', text: 'When students get enough sleep, they concentrate better in class and remember lessons for longer (Nguyễn & Trần, 2024).', answer: 'quotes', why: 'This sentence copies the original word for word. Even with a citation, you need to put it in quotation marks or write it in your own words.' },
-  { id: 'b', text: 'If you sleep well, it is easier to pay attention to your teacher and to remember what you learned.', answer: 'source', why: 'It is written in the student’s own words, but the idea still belongs to Nguyễn and Trần, so the source must be cited.' },
-  { id: 'c', text: 'When students get enough sleep, they focus better in class and remember lessons longer (Nguyễn & Trần, 2024).', answer: 'few', why: 'The writer only swaps “concentrate” for “focus” and drops “for”, but keeps the structure of the original sentence.' },
-  { id: 'd', text: 'Nguyễn, M. A., & Trần, T. H. Students’ sleep. Journal of School Sleep.', answer: 'info', why: 'This reference is missing necessary details, such as the publication year, volume and issue, page numbers, or a link or DOI.' },
-  { id: 'e', text: 'According to Nguyễn and Trần (2024), memory and keeping pace in class both start with well-rested nights.', answer: 'fine', why: 'The sentence is fully reworded, keeps the original meaning, and names the source within the sentence (narrative citation).' },
+  { id: 'a', text: 'For university students, sleep plays an important role in strengthening memory and learning (Trần et al., 2016).', answer: 'quotes', why: 'This sentence copies the original word for word. Even with a citation, you need to put it in quotation marks and add the page number (p. 262), or write it in your own words.' },
+  { id: 'b', text: 'At university, sleep is essential for holding on to new knowledge and studying well.', answer: 'source', why: 'It is written in the student’s own words, but the idea still belongs to the authors of the paper, so the source must be cited.' },
+  { id: 'c', text: 'For university students, sleep plays a key part in improving memory and studying (Trần et al., 2016).', answer: 'few', why: 'The writer only swaps “an important role” for “a key part”, “strengthening” for “improving” and “learning” for “studying”, but keeps the structure of the original sentence.' },
+  { id: 'd', text: 'Trần, N. T. Q., Kim, X. L., & Mai, T. T. T. Quality of sleep and its related factors among preventive medicine students at University of Medicine and Pharmacy of Ho Chi Minh City. Y Hoc TP. Ho Chi Minh.', answer: 'info', why: 'This reference is missing the publication year, volume, issue and page numbers.' },
+  { id: 'e', text: 'According to Trần et al. (2016), students remember what they learn and study better thanks to sleep.', answer: 'fine', why: 'The sentence is fully reworded, keeps the original meaning, and names the source within the sentence (narrative citation).' },
 ];

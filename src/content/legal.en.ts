@@ -161,6 +161,15 @@ export const legal: Record<LegalId, LegalPage> = {
         ],
       },
       {
+        title: 'Three sentences quoted in The Citation Clinic',
+        lines: [
+          ['Buckhalt (2011), ', 'Child Development Perspectives 5(1), 59-65', 'https://doi.org/10.1111/j.1750-8606.2010.00151.x', ''],
+          ['Nguyễn Tuấn Anh, Dương Quý Sỹ and Đào Xuân Vinh (2024), ', 'TCNCYH 178(5), 276-285', 'https://doi.org/10.52852/tcncyh.v178i5.2351', ''],
+          ['Trần Ngọc Trúc Quỳnh, Kim Xuân Loan and Mai Thị Thanh Thúy (2016), ', 'Y Hoc TP. Ho Chi Minh 20 (Suppl. 1), 261-267', 'https://tapchiyhoctphcm.vn/upload/2016/20%201y%20te%20cong%20cong/261.pdf', ''],
+          'One sentence is quoted from each paper, with its source, to practise citing. The English page shows our own translation of the two Vietnamese ones. The copyright belongs to the authors and journals. The INQUORA team wrote the right and wrong examples around them.',
+        ],
+      },
+      {
         title: 'Methods and tools',
         lines: [
           ['The CRAAP Test was created by Sarah Blakeslee, Meriam Library, California State University, Chico. INQUORA rewrote the five questions, based on the ', 'original handout', 'https://library.csuchico.edu/sites/default/files/craap-test.pdf', '.'],

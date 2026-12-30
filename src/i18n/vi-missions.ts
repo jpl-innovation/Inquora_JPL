@@ -113,7 +113,7 @@ export const mission = {
   nextUp: 'Nhiệm vụ tiếp theo',
   noNext: 'Đây là nhiệm vụ cuối cùng. Giờ hãy dùng những gì bạn học được cho dự án của mình.',
   open: (name: string) => `Mở ${name}`,
-  practiseFirst: (name: string) => `Tập trước trong nhiệm vụ ${name}`,
+  practiseFirst: (name: string) => `Thực hành trước với nhiệm vụ ${name}`,
   practise: 'Nhiệm vụ',
   start: 'Vào nhiệm vụ',
   keepGoing: 'Mở lại để làm tiếp',

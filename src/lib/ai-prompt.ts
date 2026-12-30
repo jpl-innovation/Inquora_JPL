@@ -63,7 +63,7 @@ export function aiSourcePrompt(draft: SourceDraft): string {
 export function aiWorkPrompt(kind: LessonWork, draft: WorkDraft): string {
   return [
     p.who(p.work[kind]),
-    ...(kind === 'research-project' ? [] : [p.madeUpWork]),
+    ...(['research-project', 'citation-record'].includes(kind) ? [] : [p.madeUpWork]),
     [p.mine, ...mainRows(kind, draft).map((row) => `- ${row.label}: ${row.text}`)].join('\n'),
     rubricText(rubricOf(kind)),
     RULES,
