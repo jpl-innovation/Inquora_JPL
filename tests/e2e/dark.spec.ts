@@ -75,8 +75,8 @@ const PLACES: Record<string, string[]> = {
   exercises: ['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor'].map((id) => `/simulation/${id}/`),
   'lessons 1 and 2': [...steps('question-builder'), ...steps('source-detective', ['read', 'practise', 'look-back'])],
   'lessons 3 and 4': [...steps('evidence-challenge'), ...steps('citation-clinic')],
-  'lesson 5 and the report': [...steps('knowledge-brief'), ...steps('research-report', ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'])],
-  poster: steps('research-poster', ['read-poster', 'findings', 'chart', 'design', 'present', 'finish']),
+  'lesson 5 and the report': [...steps('knowledge-brief'), ...steps('research-report', ['lessons', 'read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'])],
+  poster: steps('research-poster', ['lessons', 'read-poster', 'findings', 'chart', 'design', 'present', 'finish']),
 };
 for (const [name, urls] of Object.entries(PLACES)) {
   test(`axe finds nothing in the dark: ${name}`, async ({ page }) => {

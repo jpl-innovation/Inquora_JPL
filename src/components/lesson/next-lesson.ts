@@ -12,10 +12,10 @@ import type { MilestoneSlug } from '@/lib/types';
 const all = [...milestones, ...stageTwo];
 
 function progressOf(slug: MilestoneSlug, ready: boolean) {
-  const steps = stepsOf(slug);
+  const steps = stepsOf(slug).filter((id) => id !== 'lessons');
   const lesson = ready ? readLesson(slug) : emptyLesson(steps);
   const done = ready ? keptSteps(slug, lesson) : [];
-  return { steps, lesson, done, fresh: done.length === 0 && lesson.step === steps[0], finished: lesson.completedAt !== null };
+  return { steps, lesson, done, fresh: done.length === 0 && [steps[0], 'lessons'].includes(lesson.step), finished: lesson.completedAt !== null };
 }
 
 /** How far a student is in one lesson. Shows a new student's version until saved progress can be read. */

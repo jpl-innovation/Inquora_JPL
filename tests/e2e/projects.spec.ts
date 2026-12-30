@@ -17,12 +17,21 @@ const paste = (page: Page, cell: string, text: string) =>
 const columns = (page: Page) => page.locator('.poster-column').evaluateAll((all) => all.map((column) => [...column.querySelectorAll('h3')].map((h) => h.textContent)));
 
 test('Research Report: from a sample to a saved project', async ({ page }) => {
-  await page.goto(REPORT);
+  await page.goto(REPORT); // the list of the lessons first
+  await expect(page.locator('.lesson-list > li')).toHaveCount(6);
+  await expect(page.locator('main .btn:visible')).toHaveCount(1);
+  await page.getByRole('link', { name: /Học bài này\s?: Explore a Real Research Report/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Lesson A1: Explore a Real Research Report' })).toBeVisible();
+  await page.getByRole('button', { name: 'Thực hành', exact: true }).click();
+  await expect(page.locator('#practice')).toBeInViewport();
   for (const { name } of report.parts) await page.locator('.piece').getByRole('button', { name }).click();
   await expect(page.getByText('Đã xem 6/6 phần')).toBeVisible();
   await next(page);
-  await fill(page, 'topic', 'problem', 'population', 'context', 'question');
-  await page.getByRole('checkbox', { name: /Thời gian/ }).check();
+  await fill(page, 'topic', 'problem', 'population', 'context');
+  await page.locator('#v2').fill(texts.question!);
+  await page.getByRole('group', { name: 'Phiên bản 2' }).getByRole('checkbox', { name: 'Tập trung' }).check();
+  await page.getByRole('button', { name: /^Chọn làm câu hỏi của dự án/ }).click();
+  await expect(page.locator('#question')).toHaveValue(texts.question!);
   await next(page);
 
   await page.getByRole('button', { name: 'Thêm một nghiên cứu' }).click();
@@ -31,6 +40,7 @@ test('Research Report: from a sample to a saved project', async ({ page }) => {
     await page.locator(`#study-${i}-source`).fill(`Nguồn ${i + 1} (2023)`);
     await page.locator(`#study-${i}-result`).fill('Ngủ ít hơn.');
   }
+  await page.locator('#study-1-link').fill('Cùng hỏi về giấc ngủ.');
   await fill(page, 'same', 'differ', 'gap');
   await next(page);
 
@@ -52,11 +62,13 @@ test('Research Report: from a sample to a saved project', async ({ page }) => {
   await expect(page.locator('#cell-4-y')).toBeFocused();
   await choose(page, 'view', 'Trung bình từng nhóm');
   await fill(page, 'reading');
+  await page.locator('#dataLimits').fill('Chỉ có 24 bạn.');
   await next(page);
 
   await page.getByRole('button', { name: 'Đưa mọi phần đã làm vào những ô còn trống' }).click();
   await expect(page.locator('[id="r:methodology"]')).toHaveValue(/Survey[^]*24 học sinh/);
   await expect(page.locator('[id="r:results"]')).toHaveValue(/Điểm ngủ/);
+  await expect(page.locator('[id="r:limitations"]')).toHaveValue('Chỉ có 24 bạn.');
   await fill(page, 'r:title', 'r:discussion', 'r:conclusion');
   await next(page);
 
@@ -73,19 +85,19 @@ test('Research Report: from a sample to a saved project', async ({ page }) => {
 
 test('Research Poster: findings, chart, blocks that move, questions, save', async ({ page }) => {
   await seed(page, { 'draft:research-project:exercise': { ...finished['research-project'], list: finished['research-project'].list.filter((row) => row.row !== 'finding'), picks: { method: 'survey' }, texts: { ...texts, 'chart:title': '', 'say:why': '', 'say:who': '' } } });
-  await page.goto(POSTER);
+  await page.goto(`${POSTER}?step=read-poster`);
   for (const { name } of poster.areas) await page.locator('.piece').getByRole('button', { name }).click();
   await expect(page.getByText('Đã xem 6/6 phần')).toBeVisible();
   await next(page);
 
   const from = page.getByRole('region', { name: 'Câu lấy từ báo cáo của bạn' }).getByRole('checkbox');
-  for (const i of [0, 1, 2]) await from.nth(i).check();
-  await expect(from.nth(3)).toBeDisabled();
+  for (const i of [0, 1, 2, 3, 4]) await from.nth(i).check();
+  await expect(from.nth(5)).toBeDisabled();
   const second = await page.locator('#finding-1').inputValue();
   await page.getByRole('button', { name: /^Lên\s?: Ý 2/ }).click();
   await expect(page.locator('#finding-0')).toHaveValue(second);
   await from.nth(2).uncheck();
-  await expect(page.getByText('Ý chính cho poster: 2/3')).toBeVisible();
+  await expect(page.getByText('Ý chính cho poster: 4/5')).toBeVisible();
   await next(page);
 
   await page.getByRole('radio', { name: /^Biểu đồ cột/ }).check();
@@ -205,7 +217,7 @@ test('a question made in The Question Builder mission fills the first step of a 
       picks: { topic: 'social-media', 'path:1': 'sleep', 'path:2': 'sleep-f0', 'path:3': 'sleep-i0', 'focus:who': 'high', 'focus:when': 'w0' },
     },
   });
-  await page.goto(REPORT);
+  await page.goto(`${REPORT}?step=read-report`);
   for (const { name } of report.parts) await page.locator('.piece').getByRole('button', { name }).click();
   await next(page);
   await page.getByText('Lấy câu hỏi đã lưu trong My Research').click();

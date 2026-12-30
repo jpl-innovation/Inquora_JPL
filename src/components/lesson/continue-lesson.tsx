@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Peek } from '@/components/ui/logo';
 import { StillAsking } from '@/components/ui/still-asking';
 import { t } from '#words';
+import { isPath } from '@/lib/storage';
 import type { MilestoneSlug } from '@/lib/types';
 import { useNext, useProgress } from './next-lesson';
 
@@ -12,6 +13,7 @@ export function ContinueLesson({ slug, name }: { slug: MilestoneSlug; name: stri
   const h = t.home;
   const { steps, lesson, done, fresh, finished } = useProgress(slug);
   const isNext = useNext().next?.slug === slug;
+  const lessons = steps.length - 1; // the last step of a pathway saves the work
   return (
     <>
       {!fresh && (
@@ -22,7 +24,7 @@ export function ContinueLesson({ slug, name }: { slug: MilestoneSlug; name: stri
         </div>
       )}
       <p className="flex flex-wrap gap-x-6">
-        <span>{finished ? h.finished : fresh ? h.length(steps.length) : h.progress(done.length, steps.length)}</span>
+        <span>{finished ? h.finished : fresh ? (isPath(slug) ? h.lessons(lessons) : h.length(steps.length)) : h.progress(done.length, steps.length)}</span>
         {!fresh && <span className="text-soft">{h.minutes(Math.floor(lesson.seconds / 60))}</span>}
       </p>
       <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">

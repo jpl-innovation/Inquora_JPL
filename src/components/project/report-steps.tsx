@@ -8,7 +8,7 @@ import { write } from '@/components/worksheet/reading';
 import { Part, WriteArea } from '@/components/worksheet/write-area';
 import { findings } from '#content/knowledge-brief/lesson';
 import { sources } from '#content/source-detective/sources';
-import { feasible, methods } from '#content/stage-two/guide';
+import { methods } from '#content/stage-two/guide';
 import { sampleData, sampleNames } from '#content/stage-two/sample';
 import { t } from '#words';
 import { plain, reference, sortRefs } from '@/lib/citation';
@@ -23,6 +23,7 @@ import type { Fields, Lang, SourceId } from '@/lib/types';
 import type { ToolProps } from './path-frame';
 import { ProjectChart } from './project-chart';
 import { ReportPaper } from './report-paper';
+import { Checklist } from './sheets';
 
 const p = t.project;
 
@@ -72,37 +73,58 @@ export function Ask(props: ToolProps) {
         <WriteArea {...props} id="population" ask={p.population} rows={2} max={300} />
         <WriteArea {...props} id="context" ask={p.context} rows={2} max={300} />
       </div>
-      <div className="panel cut tone-yellow mt-10">
+      <Part id="versions" title={p.versions} text={p.versionsText}>
+        <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-3">
+          {[1, 2, 3].map((n) => {
+            const text = draft.texts[`v${n}`]?.trim();
+            return (
+              <div key={n}>
+                <WriteArea {...props} id={`v${n}`} ask={{ label: p.version(n), tips: p.versionTips }} rows={3} max={400} />
+                <fieldset className="mt-2">
+                  <legend className="sr-only">{p.version(n)}</legend>
+                  {(Object.keys(p.checks) as (keyof typeof p.checks)[]).map((id) => (
+                    <label key={id} className="flex min-h-[44px] cursor-pointer items-center gap-3">
+                      <input type="checkbox" className="size-5 accent-green" checked={Boolean(draft.picks[`v${n}:${id}`])} onChange={(e) => update({ picks: { ...draft.picks, [`v${n}:${id}`]: e.target.checked ? 'yes' : '' } })} />
+                      {p.checks[id]}
+                    </label>
+                  ))}
+                </fieldset>
+                {text && (
+                  <button
+                    type="button"
+                    className="link"
+                    onClick={() => {
+                      write(props, 'question')(text);
+                      goToPart('question');
+                    }}
+                  >
+                    {p.useVersion}
+                    <span className="sr-only">: {p.version(n)}</span>
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </Part>
+      <div className="panel cut tone-yellow mt-12">
         <WriteArea {...props} id="question" ask={p.question} rows={3} max={400} />
       </div>
-      <fieldset className="mt-12">
-        <legend>
-          <h2 className="section-title">{p.feasible}</h2>
-        </legend>
-        <p className="mt-3">{p.feasibleText}</p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {feasible.map(({ id, name, meaning }) => (
-            <label key={id} className="tile">
-              <input type="checkbox" checked={Boolean(draft.picks[`can:${id}`])} onChange={(e) => update({ picks: { ...draft.picks, [`can:${id}`]: e.target.checked ? 'yes' : '' } })} />
-              <span>
-                <span className="block font-semibold">{name}</span>
-                <span className="text-base">{meaning}</span>
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-2 lg:items-end">
+        <WriteArea {...props} id="concepts" ask={p.concepts} rows={4} max={1000} />
+        <WriteArea {...props} id="worth" ask={p.worth} rows={4} max={1000} />
+      </div>
     </>
   );
 }
 
-/** One row for each study, the same five things about all of them. */
+/** One row for each study, the same six things about all of them. */
 export function Literature(props: ToolProps) {
   const { draft, update } = props;
   const rows = rowsOf(draft, 'study');
   const set = (next: Fields[]) => update(setRows(draft, 'study', next));
   const sample = () =>
-    set((['journal', 'report', 'book'] as SourceId[]).map((id) => ({ source: plain(reference(findings[id].ref)), aim: '', method: findings[id].data, result: findings[id].found, limit: sources[id].limit })));
+    set((['journal', 'report', 'book'] as SourceId[]).map((id) => ({ source: plain(reference(findings[id].ref)), aim: '', method: findings[id].data, result: findings[id].found, limit: sources[id].limit, link: '' })));
   return (
     <>
       {rows.length === 0 && <p className="mb-4">{p.studiesEmpty}</p>}
@@ -159,6 +181,7 @@ export function Literature(props: ToolProps) {
             <WriteArea key={key} {...props} id={key} ask={p[key]} rows={4} />
           ))}
         </div>
+        <WriteArea {...props} id="r:literature" ask={p.review} rows={9} max={12_000} className="mt-12 max-w-[50rem]" />
       </Part>
     </>
   );
@@ -192,7 +215,7 @@ export function Method(props: ToolProps) {
       </fieldset>
       <Part id="canvas" title={p.canvas} text={p.canvasText}>
         <div className="canvas mt-6">
-          {(['who', 'measure', 'tool', 'steps', 'ethics'] as const).map((key) => (
+          {(['who', 'measure', 'tool', 'items', 'steps', 'plan', 'ethics'] as const).map((key) => (
             <WriteArea key={key} {...props} id={key} ask={key === 'steps' ? p.stepsField : p[key]} rows={4} max={2000} />
           ))}
         </div>
@@ -369,7 +392,11 @@ export function Data(props: ToolProps) {
           )}
         </section>
       </div>
-      <WriteArea {...props} id="reading" ask={p.reading} rows={4} max={2000} className="mt-12 max-w-[50rem]" />
+      <div className="mt-12 grid max-w-[50rem] gap-9">
+        <WriteArea {...props} id="reading" ask={p.reading} rows={4} max={2000} />
+        <WriteArea {...props} id="mainResults" ask={p.mainResults} rows={6} max={5000} />
+        <WriteArea {...props} id="dataLimits" ask={p.dataLimits} rows={3} max={2000} />
+      </div>
     </>
   );
 }
@@ -454,15 +481,7 @@ export function Write(props: ToolProps) {
             {p.lookTitle}
           </h2>
           <p className="mt-3 max-w-[66ch]">{p.lookText}</p>
-          <div className="answers">
-            {(Object.keys(p.looks) as (keyof typeof p.looks)[]).map((id) => (
-              <label key={id} className="choice answer">
-                <input type="checkbox" className="sr-only" checked={draft.picks[`final:${id}`] === 'yes'} onChange={(e) => update({ picks: { ...draft.picks, [`final:${id}`]: e.target.checked ? 'yes' : '' } })} />
-                <span className="answer-box" aria-hidden="true" />
-                <span>{p.looks[id]}</span>
-              </label>
-            ))}
-          </div>
+          <Checklist {...props} prefix="final" items={p.looks} />
           <h3 className="voice-3 mt-10 text-2xl">{p.remarkTitle}</h3>
           {remarks.length === 0 ? (
             <p className="mt-2">{p.remarkNone}</p>

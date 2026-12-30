@@ -14,7 +14,7 @@ export const setRows = (draft: WorkDraft, kind: RowKind, rows: Fields[]): Pick<W
 const get = (draft: WorkDraft, key: string) => draft.texts[key]?.trim() ?? '';
 const filled = (rows: Fields[], ...keys: string[]) => rows.filter((row) => keys.every((key) => row[key]?.trim()));
 
-export const studyFields = ['source', 'aim', 'method', 'result', 'limit'] as const;
+export const studyFields = ['source', 'aim', 'method', 'result', 'limit', 'link'] as const;
 export const sections = ['title', 'abstract', 'introduction', 'literature', 'objectives', 'methodology', 'results', 'discussion', 'limitations', 'conclusion', 'references'] as const;
 export type Section = (typeof sections)[number];
 /** What a report cannot do without. The other three came later, so a report finished before them stays finished. */
@@ -36,7 +36,7 @@ const say = (label: string, text: string) => (text ? `${label}: ${sentence(text)
 /** A first version of a report section, put together from the earlier steps. Empty where there is nothing to bring over. */
 export function firstVersion(draft: WorkDraft, section: Section): string {
   const p = t.project;
-  if (section === 'introduction') return paragraphs(get(draft, 'problem') && sentence(get(draft, 'problem')), get(draft, 'question') && p.compose.asks(get(draft, 'question')));
+  if (section === 'introduction') return paragraphs(get(draft, 'problem') && sentence(get(draft, 'problem')), get(draft, 'question') && p.compose.asks(get(draft, 'question')), get(draft, 'worth') && sentence(get(draft, 'worth')));
   if (section === 'abstract')
     return [get(draft, 'problem'), get(draft, 'question') && p.compose.asks(get(draft, 'question')), get(draft, 'who') && `${p.who.label}: ${get(draft, 'who')}`, get(draft, 'reading'), get(draft, 'r:conclusion')].filter(Boolean).map(sentence).join(' ');
   if (section === 'objectives') return get(draft, 'question') && `Research question: ${get(draft, 'question')}`;
@@ -47,13 +47,14 @@ export function firstVersion(draft: WorkDraft, section: Section): string {
     );
   if (section === 'methodology') {
     const method = methods.find((m) => m.id === draft.picks.method);
-    return paragraphs(method && `${p.method.label}: ${method.name} (${method.vi}).`, say(p.who.label, get(draft, 'who')), say(p.measure.label, get(draft, 'measure')), say(p.tool.label, get(draft, 'tool')), say(p.stepsField.label, get(draft, 'steps')), say(p.ethics.label, get(draft, 'ethics')));
+    return paragraphs(method && `${p.method.label}: ${method.name} (${method.vi}).`, say(p.who.label, get(draft, 'who')), say(p.measure.label, get(draft, 'measure')), say(p.tool.label, get(draft, 'tool')), say(p.stepsField.label, get(draft, 'steps')), say(p.plan.label, get(draft, 'plan')), say(p.ethics.label, get(draft, 'ethics')));
   }
   if (section === 'results') {
     const names = columnNames(draft);
     const bars = groups(rowsOf(draft, 'data'));
-    return paragraphs(bars.length > 1 && `${names.y}, ${p.compose.average} ${inside(names.x)}: ${bars.map((bar) => `${bar.name}: ${show(bar.value)}`).join('; ')}.`, get(draft, 'reading') && sentence(get(draft, 'reading')));
+    return paragraphs(bars.length > 1 && `${names.y}, ${p.compose.average} ${inside(names.x)}: ${bars.map((bar) => `${bar.name}: ${show(bar.value)}`).join('; ')}.`, get(draft, 'reading') && sentence(get(draft, 'reading')), get(draft, 'mainResults'));
   }
+  if (section === 'limitations') return get(draft, 'dataLimits');
   if (section === 'references') return filled(rowsOf(draft, 'study'), 'source').map((s) => s.source!.trim()).join('\n');
   return '';
 }
@@ -90,7 +91,7 @@ export function posterText(draft: WorkDraft, part: 'title' | 'method' | 'conclus
   if (own) return own;
   if (part === 'title') return get(draft, 'r:title') || get(draft, 'question');
   if (part === 'method') return [methods.find((m) => m.id === draft.picks.method)?.name ?? '', get(draft, 'who'), get(draft, 'tool')].filter(Boolean).join('\n');
-  if (part === 'conclusion') return get(draft, 'r:conclusion');
+  if (part === 'conclusion') return [get(draft, 'message'), get(draft, 'r:conclusion')].filter(Boolean).join('\n');
   return (get(draft, 'r:references') || firstVersion(draft, 'references')).split('\n').slice(0, 3).join('\n');
 }
 export const hasPoster = (draft: WorkDraft) => Boolean(filled(rowsOf(draft, 'finding'), 'text').length || get(draft, 'p:title') || get(draft, 'chart:title'));
@@ -124,6 +125,10 @@ export function donePath(slug: PathSlug, progress: LessonProgress, draft: WorkDr
   return (Object.keys(done) as StepId[]).filter((step) => done[step]);
 }
 
+/** The filled boxes of a sheet, each under its name. */
+const sheet = (draft: WorkDraft, boxes: [key: string, label: string][]) => boxes.flatMap(([key, label]) => (get(draft, key) ? [`${label}: ${get(draft, key)}`] : [])).join('\n');
+const labels = (prefix: string, boxes: Record<string, string | { label: string }>) => Object.entries(boxes).flatMap(([id, box]): [string, string][] => (typeof box === 'string' ? [] : [[`${prefix}:${id}`, box.label]]));
+
 export function projectRows(draft: WorkDraft): Row[] {
   const p = t.project;
   const method = methods.find((m) => m.id === draft.picks.method);
@@ -133,15 +138,26 @@ export function projectRows(draft: WorkDraft): Row[] {
   return [
     { label: 'Research question', text: get(draft, 'question') },
     { label: p.problem.label, text: get(draft, 'problem') },
+    { label: p.concepts.label, text: get(draft, 'concepts') },
+    { label: p.worth.label, text: get(draft, 'worth') },
     ...filled(rowsOf(draft, 'study'), 'source').map((s, i) => ({ label: p.study(i + 1), text: studyFields.filter((f) => s[f]?.trim()).map((f) => (f === 'source' ? s[f] : `${p.fields[f].label}: ${s[f]}`)).join('\n') })),
     { label: p.same.label, text: get(draft, 'same') },
     { label: p.differ.label, text: get(draft, 'differ') },
     { label: 'Research gap', text: get(draft, 'gap') },
-    { label: 'Methodology', text: [method && `${method.name} (${method.vi})`, get(draft, 'who'), get(draft, 'measure'), get(draft, 'tool'), get(draft, 'steps'), get(draft, 'ethics')].filter(Boolean).join('\n') },
+    { label: 'Methodology', text: [method && `${method.name} (${method.vi})`, get(draft, 'who'), get(draft, 'measure'), get(draft, 'tool'), get(draft, 'items'), get(draft, 'steps'), get(draft, 'plan'), get(draft, 'ethics')].filter(Boolean).join('\n') },
     { label: p.dataRow, text: ys ? p.dataLine(ys.n, names.y, show(ys.mean), show(ys.min), show(ys.max)) : '' },
     { label: p.reading.label, text: get(draft, 'reading') },
+    { label: p.mainResults.label, text: get(draft, 'mainResults') },
+    { label: p.dataLimits.label, text: get(draft, 'dataLimits') },
     ...sections.map((id) => ({ label: `Report: ${p.sections[id].name}`, text: get(draft, `r:${id}`) })),
-    { label: 'Poster: Key findings', text: filled(rowsOf(draft, 'finding'), 'text').map((row) => row.text).join('\n') },
+    { label: 'Report Analysis Sheet', text: sheet(draft, [...report.parts.map(({ id, name }): [string, string] => [`sum:${id}`, name]), ...labels('an', p.analysis)]) },
+    { label: 'Poster Analysis Sheet', text: sheet(draft, labels('pa', p.posterAnalysis)) },
+    { label: `Poster: ${p.message.label}`, text: get(draft, 'message') },
+    { label: 'Poster: Key findings', text: filled(rowsOf(draft, 'finding'), 'text').map((row) => [row.text, row.proof?.trim() && `${p.evidence}: ${row.proof}`].filter(Boolean).join('\n')).join('\n') },
+    { label: `Poster: ${p.sorting}`, text: sheet(draft, (['keepIt', 'shorten', 'leaveOut'] as const).map((id) => [id, p[id].label])) },
+    { label: `Poster: ${p.visuals.label}`, text: get(draft, 'visuals') },
+    { label: `Poster: ${p.viewers.label}`, text: get(draft, 'viewers') },
+    { label: 'Presentation Outline', text: sheet(draft, labels('talk', p.talk)) },
     ...answered(draft).map((q) => ({ label: `Q&A: ${q[t.lang]}`, text: get(draft, `say:${q.id}`) })),
   ];
 }

@@ -11,7 +11,7 @@ import { TheoryBook, type Theory } from '@/components/ui/theory-book';
 import { Opens, Turn } from '@/components/ui/turn';
 import { t } from '#words';
 import { goToPart } from '@/lib/focus';
-import { readLesson, stepsOf, writeLesson } from '@/lib/storage';
+import { isPath, PATHS, readLesson, stepsOf, writeLesson } from '@/lib/storage';
 import type { LessonProgress, MilestoneSlug, StepId } from '@/lib/types';
 
 /** Where the student is in a lesson, how to move, and how long the lesson has been open. */
@@ -20,7 +20,7 @@ export function useLesson(slug: MilestoneSlug, name: string, titles: Partial<Rec
   const asked = useSearchParams().get('step');
   const [progress, setProgress] = useState(() => readLesson(slug));
   const latest = useRef(progress);
-  const step = steps.find((id) => id === asked) ?? progress.step;
+  const step = steps.find((id) => id === asked) ?? (isPath(slug) ? 'lessons' : progress.step);
   const shown = useRef(step);
   const goal = useRef<string | null>(null); // a part of the next step to open it at
 
@@ -49,10 +49,10 @@ export function useLesson(slug: MilestoneSlug, name: string, titles: Partial<Rec
 
   // Before the new step is painted, so that it slides in at the top of the page.
   useLayoutEffect(() => {
-    document.title = `${titles[step]} | ${name} | INQUORA`;
+    document.title = titles[step] === name ? `${name} | INQUORA` : `${titles[step]} | ${name} | INQUORA`;
     if (!asked) window.history.replaceState(null, '', `?step=${step}`); // so the Back button can return here
     // Remembers the step to come back to, however the student got here.
-    latest.current = { ...latest.current, step };
+    if (step !== 'lessons') latest.current = { ...latest.current, step };
     writeLesson(slug, latest.current);
     if (shown.current === step) return;
     shown.current = step;
@@ -67,10 +67,13 @@ export function useLesson(slug: MilestoneSlug, name: string, titles: Partial<Rec
   return { slug, title: titles[step]!, step, go, progress, note };
 }
 
+/** Pressed with a key held down: the browser opens a new tab by itself. */
+export const opensElsewhere = (event: MouseEvent) => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
 type Props = { lesson: ReturnType<typeof useLesson>; tone: Tone; done: StepId[]; theory: Theory; children: ReactNode };
 
-const READ: StepId[] = ['read', 'concepts', 'read-report', 'read-poster'];
-const NO_BOOK: StepId[] = ['read', 'practise', 'look-back', 'intro', 'concepts', 'case-study', 'self-assessment', 'reflection', 'save', 'finish']; // every other step is practice
+const READ: StepId[] = ['read', 'concepts', ...Object.values(PATHS).flat().filter((id) => id !== 'lessons' && id !== 'finish')];
+const NO_BOOK: StepId[] = ['lessons', 'read', 'practise', 'look-back', 'intro', 'concepts', 'case-study', 'self-assessment', 'reflection', 'save', 'finish']; // every other step is practice
 
 /** The frame of every lesson: the step tabs, the title, Back and Next. */
 export function LessonShell({ lesson: { slug, title, step, go, progress, note }, tone, done, theory, children }: Props) {
@@ -79,7 +82,7 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
   const index = steps.indexOf(step);
   const next = steps[index + 1];
   function jump(event: MouseEvent, to: StepId) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // let the browser open a new tab
+    if (opensElsewhere(event)) return;
     event.preventDefault();
     go(to);
   }
@@ -89,13 +92,19 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
         <div data-band={tone} className={`band lesson-top tone-${tone}`}>
           <div className="page">
             <nav aria-label={s.tracker}>
-              <p className="mb-2.5 font-semibold lg:hidden">{s.where(index + 1, steps.length, t.steps[step])}</p>
+              <p className="mb-2.5 font-semibold lg:hidden">{isPath(slug) ? t.steps[step] : s.where(index + 1, steps.length, t.steps[step])}</p>
               <div className="tabs glides">
                 <ol className="flex w-full gap-1">
                   {steps.map((id) => (
                     <li key={id}>
                       <a href={`?step=${id}`} onClick={(e) => jump(e, id)} aria-current={id === step ? 'step' : undefined} className="tab">
-                        <StillAsking done={done.includes(id)} />
+                        {id === 'lessons' ? (
+                          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6">
+                            <path d="M2 4h16M2 10h16M2 16h16" />
+                          </svg>
+                        ) : (
+                          <StillAsking done={done.includes(id)} />
+                        )}
                         <span className="max-lg:sr-only">
                           {t.steps[id]}
                           {done.includes(id) && <span className="sr-only">, {s.done}</span>}
@@ -130,7 +139,7 @@ export function LessonShell({ lesson: { slug, title, step, go, progress, note },
           ) : (
             <span />
           )}
-          {next ? (
+          {step === 'lessons' ? null : next ? (
             <button
               type="button"
               className={`btn ${step === 'practise' && !done.includes(step) ? 'btn-quiet' : ''}`} // the practice itself is the one to press

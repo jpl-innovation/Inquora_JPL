@@ -17,13 +17,14 @@ export const SHORT: MilestoneSlug[] = ['source-detective'];
 const SHORT_STEPS: ShortStep[] = ['read', 'practise', 'look-back'];
 /** Where a student who was in the middle of the old steps goes on. A video step was there until 2026-12-29. */
 const NOW: Record<string, ShortStep> = { intro: 'read', video: 'read', concepts: 'read', 'case-study': 'read', simulation: 'practise', 'self-assessment': 'look-back', reflection: 'look-back', save: 'look-back' };
-const PATHS: Record<PathSlug, StepId[]> = {
-  'research-report': ['read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'],
-  'research-poster': ['read-poster', 'findings', 'chart', 'design', 'present', 'finish'],
+export const PATHS: Record<PathSlug, StepId[]> = {
+  'research-report': ['lessons', 'read-report', 'ask', 'literature', 'method', 'data', 'write', 'finish'],
+  'research-poster': ['lessons', 'read-poster', 'findings', 'chart', 'design', 'present', 'finish'],
 };
 export const SLUGS: MilestoneSlug[] = ['question-builder', 'source-detective', 'evidence-challenge', 'citation-clinic', 'knowledge-brief', 'research-report', 'research-poster'];
 const EXERCISES: ExerciseId[] = ['topic-tree', 'evaluation-table', 'evidence-workspace', 'citation-builder', 'brief-editor', 'research-project', ...MISSIONS];
-export const stepsOf = (slug: MilestoneSlug): StepId[] => (slug in PATHS ? PATHS[slug as PathSlug] : SHORT.includes(slug) ? SHORT_STEPS : STEPS);
+export const isPath = (slug: MilestoneSlug): slug is PathSlug => slug in PATHS;
+export const stepsOf = (slug: MilestoneSlug): StepId[] => (isPath(slug) ? PATHS[slug] : SHORT.includes(slug) ? SHORT_STEPS : STEPS);
 
 export const emptyDraft = (): QuestionDraft => ({
   lang: 'en', firstQuestion: '', path: [], population: '', context: '', issue: '', question: '', reviewAgain: false,

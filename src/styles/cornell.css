@@ -9,6 +9,40 @@
 .said p { max-width: 64ch; }
 .worked { padding: 28px 20px; }
 .note + .worked { border-top: 1.5px solid var(--color-line); }
+.lecture { padding: 24px 20px 28px; }
+.lecture > div { display: grid; gap: 18px; font-size: 1.125rem; line-height: 1.65; }
+.lecture :is(p, .lecture-list) { max-width: 68ch; }
+.lecture-list { display: grid; gap: 10px; padding-left: 1.4em; }
+.lecture h3:not(:first-child) { margin-top: 10px; }
+.lecture-note { padding: 18px 20px; border-radius: 4px; background: var(--color-mint); }
+.lecture-note.is-key { background: var(--color-note); }
+.lecture-note p { margin-top: 4px; }
+.lecture .versus { margin-top: 4px; font-size: 1.0625rem; }
+.book-lesson { padding-block: 6px; border-bottom: 1.5px solid var(--color-line); }
+.book-lesson > summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
+.book-lesson .reading-part { margin: 20px 0 32px; }
+/* the lessons of a pathway: the whole row opens the lesson */
+.lesson-list { display: grid; gap: 14px; margin-top: 32px; }
+.lesson-list > li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px 18px; padding: 18px; border-radius: 6px; background: var(--color-sheet); box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.lesson-code { display: grid; place-items: center; width: 64px; height: 72px; border-radius: 3px; background: var(--tone); color: var(--on); font: 800 2.25rem / 1 var(--font-head); font-stretch: 75%; }
+.lesson-go { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+@media (min-width: 800px) {
+  .lesson-list > li { grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 22px 26px; }
+  .lesson-code { width: 84px; height: 94px; font-size: 3rem; }
+  .lesson-go { grid-column: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-list > li, .lesson-code { transition: translate 0.34s var(--ease-spring), rotate 0.34s var(--ease-spring), background-color 0.2s; }
+  .lesson-list > li:has(a:focus-visible) .lesson-code { translate: 0 -8px; rotate: -4deg; }
+  .lesson-list > li:active { translate: 0 2px; }
+}
+@media (hover: hover) {
+  .lesson-list > li:hover { background: var(--color-mint); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lesson-list > li:hover { translate: 0 -6px; }
+    .lesson-list > li:hover .lesson-code { translate: 0 -8px; rotate: -4deg; }
+  }
+}
 .two-pages { display: grid; gap: 24px; margin-top: 24px; }
 .versus { display: block; margin-top: 20px; line-height: 1.5; }
 .versus thead { display: none; } /* here every line names its source */
@@ -24,6 +58,7 @@
   .said { padding: 26px 36px 30px; }
   .note + .note .said { padding-top: 14px; }
   .worked { padding: 36px; }
+  .lecture > div { padding: 12px 18px; }
   .two-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .versus { display: table; width: 100%; border-collapse: collapse; }
   .versus thead { display: table-header-group; }

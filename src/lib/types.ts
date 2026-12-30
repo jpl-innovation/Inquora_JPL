@@ -35,7 +35,8 @@ export type ReportStep = 'read-report' | 'ask' | 'literature' | 'method' | 'data
 export type PosterStep = 'read-poster' | 'findings' | 'chart' | 'design' | 'present';
 /** The three steps of a lesson that is one long reading, one practice and a look back. Lesson 2 has them first. */
 export type ShortStep = 'read' | 'practise' | 'look-back';
-export type StepId = LessonStep | ShortStep | ReportStep | PosterStep | 'finish';
+/** The pathways of Stage 2 open on the list of their lessons. */
+export type StepId = LessonStep | ShortStep | ReportStep | PosterStep | 'lessons' | 'finish';
 export type Score = 1 | 2 | 3 | 4;
 export type Rubric<C extends string> = Record<C, { name: string; meaning: string; levels: Record<Score, string> }>;
 export type Milestone = {

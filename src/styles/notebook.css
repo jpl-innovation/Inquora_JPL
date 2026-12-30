@@ -321,7 +321,7 @@ body:has(.hero) .wordmark { font-size: min(32.6vw, 25.4rem); }
 /* the lesson: its steps are the index tabs of the notebook */
 .lesson-top .page { display: flex; flex-direction: column-reverse; padding-top: clamp(12px, 2vw, 28px); }
 .lesson-top h1 { margin-bottom: 20px; font-size: clamp(2rem, 1.35rem + 2.8vw, 3.75rem); }
-.tabs li { flex: 1 1 0; min-width: 0; }
+.tabs li { display: grid; flex: 1 1 0; min-width: 0; }
 .tab {
   position: relative;
   display: flex;
