@@ -9,20 +9,21 @@ export const example = {
 };
 
 export const goals = [
-  'phân biệt topic (chủ đề), research problem (vấn đề nghiên cứu) và Research Question (câu hỏi nghiên cứu)',
-  'thu hẹp một chủ đề theo population, context và specific issue',
-  'tự viết một Research Question mà bạn có thể trả lời',
+  'Phân biệt topic (chủ đề), research problem (vấn đề nghiên cứu) và Research Question (câu hỏi nghiên cứu)',
+  'Thu hẹp một chủ đề theo population, context và specific issue',
+  'Tự viết một Research Question mà bạn có thể trả lời',
 ];
 
 /** The explanation that opens the reading, before the ideas one by one. */
 export const opening = {
   text: [
-    'Trong bài này, bạn sẽ bắt đầu từ điều bạn tò mò và đặt một Research Question (câu hỏi nghiên cứu).',
-    'Hãy bắt đầu với hai chữ: social media, tức là mạng xã hội. Đó là một topic, một chủ đề. Nó rất rộng. Bạn có thể đọc rất lâu mà vẫn chưa biết mình đang tìm gì.',
-    'Bây giờ, giả sử bạn thấy vài bạn trong lớp hay lướt điện thoại đến khuya, rồi sáng hôm sau trông rất mệt. Bạn tự hỏi hai việc đó có liên quan không. Đó là research problem: một điều chưa rõ và đáng tìm hiểu.',
-    'Cuối cùng là Research Question, câu hỏi bạn có thể trả lời bằng dữ liệu. Ví dụ: How is social media use before bedtime related to sleep quality among high school students? Nghĩa là: việc dùng mạng xã hội trước khi ngủ liên quan thế nào đến chất lượng giấc ngủ của học sinh THPT?',
-    'Để đi từ chủ đề đến câu hỏi, bạn cần xác định rõ ba yếu tố. Population là nhóm người bạn muốn tìm hiểu. Context là nơi chốn, thời điểm hoặc hoàn cảnh nghiên cứu. Specific issue là vấn đề cụ thể bạn xem xét.',
-    'Một lưu ý nhỏ. Câu hỏi này dùng chữ related to, nghĩa là có liên quan. Một khảo sát có thể cho thấy hai điều đi cùng nhau, nhưng chưa chứng minh được điều này gây ra điều kia.',
+    'Trong nghiên cứu, một ý tưởng ban đầu thường cần trải qua nhiều bước phát triển trước khi trở thành một câu hỏi cụ thể. Ở bài học này, bạn sẽ tìm hiểu cách chuyển từ một chủ đề rộng, nhận diện vấn đề đáng quan tâm và xây dựng Research Question (câu hỏi nghiên cứu).',
+    'Hãy bắt đầu với một chủ đề quen thuộc: social media (mạng xã hội).',
+    'Đây là một Research Topic (chủ đề nghiên cứu), một lĩnh vực rộng mà bạn muốn tìm hiểu. Tuy nhiên, chỉ với hai chữ “social media”, bạn vẫn chưa xác định được mình muốn khám phá khía cạnh nào. Bạn có thể tìm thấy hàng nghìn tài liệu về chủ đề này mà vẫn chưa có một hướng nghiên cứu cụ thể.',
+    'Bây giờ, hãy tưởng tượng bạn nhận thấy một số bạn trong lớp thường sử dụng điện thoại đến khuya và có vẻ mệt mỏi vào sáng hôm sau. Từ quan sát đó, bạn bắt đầu thắc mắc liệu việc sử dụng mạng xã hội trước khi ngủ có liên quan đến chất lượng giấc ngủ hay không.',
+    'Đây chính là điểm khởi đầu của một Research Problem (vấn đề nghiên cứu): một khía cạnh chưa được làm rõ, đặt ra điều đáng tìm hiểu và cần được khám phá thêm.',
+    'Từ vấn đề đó, bạn có thể phát triển một Research Question (câu hỏi nghiên cứu) cụ thể: How is social media use before bedtime related to sleep quality among high school students? Việc sử dụng mạng xã hội trước khi ngủ có mối liên hệ như thế nào với chất lượng giấc ngủ của học sinh trung học phổ thông?',
+    'Khác với một chủ đề rộng hay một vấn đề mới chỉ được xác định, câu hỏi nghiên cứu chỉ rõ điều bạn muốn tìm hiểu và định hướng cách thu thập, phân tích dữ liệu để tìm câu trả lời.',
   ],
   points: [
     'Chủ đề còn rộng. Vấn đề nghiên cứu là điều chưa rõ. Research Question là câu hỏi bạn có thể trả lời bằng dữ liệu.',
@@ -56,9 +57,9 @@ export const concepts = [
 ];
 
 export const narrowing = [
-  { term: 'Population', meaning: 'đối tượng nghiên cứu', question: 'Bạn tìm hiểu ai?', example: 'học sinh lớp 10' },
-  { term: 'Context', meaning: 'bối cảnh', question: 'Ở đâu, khi nào, trong hoàn cảnh nào?', example: 'trong tuần thi' },
-  { term: 'Specific issue', meaning: 'vấn đề cụ thể', question: 'Bạn xem xét đúng điều gì?', example: 'dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ' },
+  { term: 'Population', meaning: 'Đối tượng nghiên cứu', text: 'Nhóm người hoặc đối tượng mà bạn muốn tìm hiểu.', example: 'học sinh lớp 10' },
+  { term: 'Context', meaning: 'Bối cảnh nghiên cứu', text: 'Không gian, thời gian hoặc hoàn cảnh mà nghiên cứu được thực hiện.', example: 'trong tuần thi' },
+  { term: 'Specific Issue', meaning: 'Khía cạnh cụ thể', text: 'Vấn đề hoặc mối quan hệ cụ thể mà bạn muốn khám phá.', example: 'dùng mạng xã hội trước khi ngủ và chất lượng giấc ngủ' },
 ];
 
 export const scoreNames: Record<Score, { en: string; vi: string }> = {

@@ -7,9 +7,9 @@ export type { Credibility } from './lesson.ts';
 // From the team's lesson "Finding and evaluating research sources", in shorter sentences.
 
 export const goals = [
-  'tell apart three groups of sources: academic, institutional and general',
-  'notice what makes a source reliable',
-  'use the CRAAP Test to compare two sources and choose one',
+  'Tell apart three groups of sources: academic, institutional and general',
+  'Notice what makes a source reliable',
+  'Use the CRAAP Test to compare two sources and choose one',
 ];
 
 /** The four things that make a source credible. The reading shows them on two pages side by side. */

@@ -124,11 +124,11 @@ test('progress is joined, and never goes backwards', () => {
   const { a, b } = world();
   const key = 'progress:lesson:question-builder';
   const lesson = (change: object) => wrap({ step: 'intro', read: [], seconds: 0, savedId: null, completedAt: null, ...change });
-  a.set({ [key]: lesson({ step: 'case-study', read: ['case-study'], seconds: 60 }) });
-  b.set({ [key]: lesson({ step: 'concepts', read: ['concepts'], seconds: 90, completedAt: '2026-12-01T00:00:00.000Z' }) });
+  a.set({ [key]: lesson({ step: 'concepts', read: ['concepts'], seconds: 60 }) });
+  b.set({ [key]: lesson({ step: 'intro', read: ['intro'], seconds: 90, completedAt: '2026-12-01T00:00:00.000Z' }) });
   a.sync(); b.sync(); a.sync();
   const got = (a.items[key] as { data: { read: string[]; seconds: number; completedAt: string } }).data;
-  assert.deepEqual([...got.read].sort(), ['case-study', 'concepts']);
+  assert.deepEqual([...got.read].sort(), ['concepts', 'intro']);
   assert.equal(got.seconds, 90);
   assert.ok(got.completedAt);
 });

@@ -125,14 +125,14 @@ test('sentences are coloured by pointer and by keyboard, kept, and listed in the
   await expect(page.locator('.sentence')).toHaveCount(0); // no extra stops while it is off
   await page.getByRole('button', { name: 'Highlighter' }).click();
   const sentence = (text: string) => page.getByRole('button', { name: text, exact: true });
-  await sentence('Nó cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
-  await sentence('Claim là ý chính bạn muốn người đọc xem xét.').focus();
+  await sentence('Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
+  await sentence('Claim nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.').focus();
   await page.keyboard.press('Space');
-  await expect(sentence('Claim là ý chính bạn muốn người đọc xem xét.')).toHaveAttribute('aria-pressed', 'true');
+  await expect(sentence('Claim nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.')).toHaveAttribute('aria-pressed', 'true');
   await clean(page);
-  await sentence('Nó cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
+  await sentence('Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
   await page.reload();
-  await expect(page.locator('mark.lit')).toHaveText(['Claim là ý chính bạn muốn người đọc xem xét.']);
+  await expect(page.locator('mark.lit')).toHaveText(['Claim nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.']);
 
   // One from a text that has been rewritten since.
   await page.evaluate(() => {
@@ -147,7 +147,7 @@ test('sentences are coloured by pointer and by keyboard, kept, and listed in the
   await expect(list.getByRole('listitem')).toHaveCount(2);
   await expect(list.getByRole('listitem').filter({ hasText: 'Câu cũ' })).toContainText('Bài học đã đổi câu này');
   await clean(page);
-  await list.getByRole('button', { name: /Bỏ câu này.*Claim là ý chính/ }).click();
+  await list.getByRole('button', { name: /Bỏ câu này.*Claim nêu ý chính/ }).click();
   await expect(list.getByRole('listitem')).toHaveCount(1);
   await expect(theory(page).locator('mark.lit')).toHaveCount(0);
 });
@@ -194,20 +194,20 @@ test('what goes to an AI is shown first, and what is copied is what the student 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await seed(page, everything);
   await page.goto(`${EVIDENCE}?step=self-assessment`);
-  const box = page.getByLabel('Đoạn sẽ chép');
+  const box = page.getByLabel('Nội dung câu lệnh (Prompt)');
   await expect(box).toHaveValue(/Mỗi lần chỉ hỏi mình một câu/);
   await expect(page.getByText('ChatGPT: từ 13 tuổi.', { exact: false })).toBeVisible();
-  const copy = page.getByRole('button', { name: 'Chép đoạn này' });
+  const copy = page.getByRole('button', { name: 'Sao chép câu lệnh' });
   expect(await box.evaluate((el, b) => el.compareDocumentPosition(b!) & Node.DOCUMENT_POSITION_FOLLOWING, await copy.elementHandle())).toBeTruthy();
   await box.fill('Chỉ phần này thôi.');
   await copy.click();
-  await expect(page.getByText('Đã chép.')).toBeVisible();
+  await expect(page.getByText('Đã sao chép.')).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Chỉ phần này thôi.');
 });
 
 test('the line on the class chart runs through the dots', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(`${LESSON}?step=case-study`);
+  await page.goto(`${LESSON}?step=concepts`);
   await expect(page.getByRole('checkbox').first()).toBeVisible(); // or there is nothing to tick yet
   for (const box of await page.getByRole('checkbox').all()) await box.check();
   await expect(page.locator('.room.chart')).toBeVisible();

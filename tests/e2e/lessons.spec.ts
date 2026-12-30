@@ -26,15 +26,15 @@ async function wrapUp(page: Page, kind: string, shown: string) {
 test('The Evidence Challenge: judge, weigh, argue, save', async ({ page }) => {
   await page.goto('/milestones/evidence-challenge/?step=simulation');
   for (const { id, answer } of statements) await choose(page, `statements-${id}`, named(statementKinds, answer));
-  await expect(page.locator('#statements').getByText('INQUORA cũng nghĩ vậy.')).toHaveCount(statements.length);
+  await expect(page.locator('#statements').getByText('Chính xác!')).toHaveCount(statements.length);
   await choose(page, `statements-${statements[0]!.id}`, 'Opinion');
-  await expect(page.locator('#statements').getByText('INQUORA chọn “Fact”.')).toBeVisible();
+  await expect(page.locator('#statements').getByText('Đáp án đúng: Fact.')).toBeVisible();
 
   for (const { id } of evidence.slice(1)) await choose(page, `tray-${id}`, named(trays, 'support'));
   await expect(page.getByText('Còn 1 thẻ.')).toBeVisible();
-  await expect(page.locator('#scale').getByText('INQUORA cũng nghĩ vậy.')).toHaveCount(0); // no hints before every card is placed
+  await expect(page.locator('#scale').getByText('Chính xác!')).toHaveCount(0); // no hints before every card is placed
   for (const { id, answer } of evidence) await choose(page, `tray-${id}`, named(trays, answer));
-  await expect(page.getByText('Bạn và INQUORA xếp giống nhau ở 5/5 chỗ.')).toBeVisible();
+  await expect(page.getByText('Bạn xếp đúng 5/5 thẻ.')).toBeVisible();
   for (const { id, answer } of reasonings) await choose(page, `verdicts-${id}`, named(verdicts, answer));
 
   const { link, claim, evidence: proof, reasoning } = finished['evidence-argument'].texts;
@@ -128,7 +128,7 @@ test('The Knowledge Brief: three sources, one text, save', async ({ page }) => {
 for (const [slug, kind] of [['evidence-challenge', 'Evidence-based Argument'], ['citation-clinic', 'Citation & Ethics Record'], ['knowledge-brief', 'Knowledge Brief']] as const) {
   test(`${kind}: every step opens in turn, and nothing is saved while parts are missing`, async ({ page }) => {
     await page.goto(`/milestones/${slug}/`);
-    for (const step of ['concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save']) {
+    for (const step of ['concepts', 'simulation', 'self-assessment', 'reflection', 'save']) {
       await next(page);
       await expect(page).toHaveURL(new RegExp(`step=${step}`));
       await expect(page.locator('h1')).toBeVisible();
@@ -222,3 +222,17 @@ test('a saved piece keeps how it read before it was changed', async ({ page }) =
   await older.locator('summary').first().click();
   await expect(older.locator('details').first()).toContainText(finished['evidence-argument'].texts.claim!);
 });
+
+for (const [lang, right, notes] of [['', 'Chính xác!', 'Ghi nhớ'], ['en/', 'Correct!', 'Key notes']] as const) {
+  test(`the quiz of a lesson sits under its key notes and knows the right answers (${lang || 'vi/'})`, async ({ page }) => {
+    for (const [slug, names] of [['knowledge-brief', lang ? ['Common ground', 'Common ground', 'A different angle'] : ['Điểm chung', 'Điểm chung', 'Góc nhìn riêng']], ['citation-clinic', lang ? ['Not quite right', 'Correct', 'Correct'] : ['Chưa đúng', 'Đúng', 'Đúng']]] as const) {
+      await page.goto(`/${lang}milestones/${slug}/?step=concepts`);
+      await expect(page.getByRole('heading', { name: 'Knowledge & Key Notes' })).toBeVisible();
+      await expect(page.locator('.keyed-head').getByText(notes)).toBeVisible({ visible: page.viewportSize()!.width > 900 });
+      const cards = page.locator('#cases fieldset');
+      await expect(cards).toHaveCount(3);
+      for (const [i, name] of names.entries()) await cards.nth(i).locator('label').filter({ hasText: new RegExp(`^${name}`) }).click();
+      await expect(page.locator('#cases').getByText(right, { exact: true })).toHaveCount(3);
+    }
+  });
+}

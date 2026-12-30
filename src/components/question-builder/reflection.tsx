@@ -1,12 +1,13 @@
 'use client';
 
 import { TextArea } from '@/components/ui/text-area';
+import { NotYet } from '@/components/worksheet/reading';
 import { t } from '#words';
 import type { DraftProps } from './question-builder';
 
 /** The first question beside the final one, then what changed. */
 export function Reflection({ draft, update }: DraftProps) {
-  const r = t.reflection;
+  const { reflection: r, workReflection: w } = t;
   const rows = [
     ['changed', 'reflection'],
     ['usefulTo', 'usefulTo'],
@@ -17,12 +18,12 @@ export function Reflection({ draft, update }: DraftProps) {
       <dl className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="panel cut tone-mint">
           <dt>{r.first}</dt>
-          <dd className={draft.firstQuestion.trim() ? 'voice-0 mt-2 font-head text-4xl leading-tight' : ''}>{draft.firstQuestion.trim() || r.noFirst}</dd>
+          <dd className={draft.firstQuestion.trim() ? 'voice-0 mt-2 font-head text-4xl leading-tight' : ''}>{draft.firstQuestion.trim() || <NotYet say={w.noFirst} step="intro" />}</dd>
         </div>
         <div className="panel cut tone-yellow">
           <dt>{r.now}</dt>
           <dd className={draft.question.trim() ? 'voice-3 mt-2 font-head text-4xl leading-[1.12]' : ''} lang={draft.question.trim() ? draft.lang : undefined}>
-            {draft.question.trim() || r.noNow}
+            {draft.question.trim() || <NotYet say={w.noNow} step="simulation" />}
           </dd>
         </div>
       </dl>

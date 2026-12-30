@@ -1,22 +1,24 @@
 import type { Ref } from '../../lib/citation.ts';
 import type { SourceId } from '../../lib/types.ts';
-import type { Kind, LessonContent } from '../lesson-type.ts';
+import type { Item, Kind, LessonContent } from '../lesson-type.ts';
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Many sources, one story', concepts: 'Eight ideas to know', 'case-study': 'Three separate sentences become one paragraph',
+    intro: 'Many sources, one story', concepts: 'Summarising and synthesising',
     simulation: 'Knowledge Brief Editor', 'self-assessment': 'Score your own brief', reflection: 'Look back at your brief', save: 'Save your Knowledge Brief',
   },
-  lead: 'A Knowledge Brief is a short text that brings together what you’ve learned from many sources so readers can quickly get an accurate picture of the topic.',
-  goals: ['tell summarising and synthesising apart', 'pick out the main ideas and figures from each source', 'see how the sources are alike and different', 'write a clear brief with citations'],
+  tryIt: 'From 3 separate sentences to 1 clear paragraph',
+  lead: 'A Knowledge Brief is a short text that combines information from many sources, so readers get the main ideas quickly and accurately.',
+  goalsTitle: 'After this lesson, you will know how to:',
+  goals: ['Tell summarising and synthesising apart', 'Pick out the main ideas and important figures from each source', 'See how the sources are alike and different', 'Write a clear Knowledge Brief with complete citations'],
   parts: [
-    { term: 'Topic & Background', vi: 'what it is about', text: 'What is your topic, who is it about, and why does it matter?', tone: 'yellow' },
-    { term: 'Key Findings', vi: 'main results', text: 'What do the sources show together?', tone: 'sky' },
-    { term: 'Supporting Evidence', vi: 'evidence behind them', text: 'Which numbers and examples support that?', tone: 'coral' },
-    { term: 'Key Takeaways', vi: 'what to remember', text: 'What should the reader remember, and what is still uncertain?', tone: 'green' },
-    { term: 'References', vi: 'sources you used', text: 'Which sources did you use?', tone: 'mint' },
+    { term: 'Topic & Background', vi: 'What it is about', text: 'What is your topic, who is it about, and why does it matter?', tone: 'yellow' },
+    { term: 'Key Findings', vi: 'Main results', text: 'What do the sources show together?', tone: 'sky' },
+    { term: 'Supporting Evidence', vi: 'Evidence behind them', text: 'Which numbers and examples support that?', tone: 'coral' },
+    { term: 'Key Takeaways', vi: 'What to remember', text: 'What should the reader remember, and what is still uncertain?', tone: 'green' },
+    { term: 'References', vi: 'Sources you used', text: 'Which sources did you use?', tone: 'mint' },
   ],
-  first: { label: 'You have to read three articles to write one paragraph. How do you do it?', hint: 'Write how you usually do it. You will compare at the end of the lesson. You can skip this.', placeholder: 'For example: I summarise each article, then put them together.', tips: ['Which article do you read first, and what do you note down?'] },
+  first: { label: 'If you had to read 3 articles to write 1 paragraph, how would you do it?', hint: 'Share how you usually do it. You will compare at the end of the lesson (optional).', placeholder: 'For example: I summarise each article, then join the ideas together.', tips: ['Which article do you read first, and what do you note down?'] },
   opening: {
     title: 'Summarising or synthesising?',
     text: [
@@ -29,14 +31,14 @@ export const lesson: LessonContent = {
     points: ['A summary is about one source. A synthesis joins many sources.', 'Look for both what is alike and what is different.', 'Every idea in the brief has a source behind it.'],
   },
   concepts: [
-    { term: 'Summarising', vi: 'making it shorter', text: 'Saying the main ideas of one source in fewer words, while keeping the meaning.', example: 'A ten-page article becomes a few sentences: aim, method, main result.', note: 'One source, a few main ideas.' },
-    { term: 'Synthesising', vi: 'joining sources', text: 'Combining information from several sources to see the bigger picture: where the sources agree, where they differ and where they contradict each other.', example: 'Three studies find the same trend, but it is stronger in some studies than in others.', note: 'Many sources, one picture.' },
-    { term: 'Summary, Synthesis', vi: 'you need both', text: 'A summary helps you understand each source. A synthesis helps you understand the whole topic.', note: 'Understand each source first, then join them.' },
-    { term: 'Key information', vi: 'what matters most', text: 'As you read, look for: aim, main idea, method, results and limitations. Not every detail needs to go in the brief.', note: 'Aim, main idea, method, results, limitations.' },
-    { term: 'Patterns', vi: 'same and different', text: 'Group the findings by theme, then see whether they point the same way, explain it differently or disagree.', example: 'Results can differ because different groups were asked, or a different method was used.', note: 'Alike, different, or against each other?' },
-    { term: 'Academic coherence', vi: 'ideas that connect', text: 'Ideas link to each other in a sensible way. Every paragraph serves the same aim.', note: 'Does this sentence lead to the next one?' },
-    { term: 'Brief structure', vi: 'the five parts', text: 'Topic & Background, Key Findings, Supporting Evidence, Key Takeaways, References.', note: 'Background, findings, evidence, takeaways, sources.' },
-    { term: 'Review', vi: 'reading it again', text: 'Check four things: is the content right, do the ideas connect, have the sources been joined, and do the citations match?', note: 'Content, coherence, synthesis, citation.' },
+    { term: 'Summarising', vi: 'making it shorter', text: 'Summarising means presenting the main ideas of a source in a shorter form while preserving its central meaning. A summary removes unnecessary details and focuses on the most important information.', more: 'For example, a 10-page research article may be summarised into a few sentences describing its purpose, methodology, and main findings.', ask: 'What does summarising do?', note: 'It condenses one source into its main ideas.' },
+    { term: 'Synthesising', vi: 'joining sources', text: 'Synthesis involves combining information from multiple sources to develop a broader understanding of a topic. Instead of describing each source separately, researchers identify relationships between their findings, including similarities, differences, and contradictions.', more: 'For example, three studies about social media and sleep may reveal a shared pattern while differing in the strength of the reported relationship.', ask: 'What does synthesis do?', note: 'It connects findings across multiple sources.' },
+    { term: 'Summarising vs. Synthesising', vi: 'you need both', text: 'Summarising focuses on what an individual source says. Synthesising focuses on how different sources relate to one another.', more: 'A strong research paper needs both: summaries help researchers understand individual studies, while synthesis allows them to develop an overall interpretation.', ask: 'How do the two differ?', note: 'Summary: one source. Synthesis: connections across sources.' },
+    { term: 'Key information', vi: 'what matters most', text: 'When reading a source, researchers should identify its research purpose, central argument, methodology, key findings, and limitations.', more: 'These elements help determine what information is useful for the research question. Not every detail in a source needs to be included in the final brief.', ask: 'What should be extracted?', note: 'Purpose, argument, methodology, findings, limitations.' },
+    { term: 'Patterns', vi: 'same and different', text: 'After extracting information, researchers should organise findings into common themes. They can compare whether sources support the same conclusion, provide different explanations, or present conflicting results.', more: 'Differences should not automatically be treated as errors because studies may use different populations, methods, or contexts.', ask: 'What patterns appear across sources?', note: 'Similarities, differences, and contradictions.' },
+    { term: 'Academic coherence', vi: 'ideas that connect', text: 'Academic coherence refers to how logically ideas connect throughout a piece of writing. Each paragraph should contribute to the overall purpose, and transitions should make relationships between ideas clear.', more: 'A coherent brief does not simply list unrelated findings; it guides readers through a connected explanation.', ask: 'Do ideas connect logically?', note: 'Each section should support the overall discussion.' },
+    { term: 'Brief structure', vi: 'the five parts', text: 'A knowledge brief organises research findings into a concise and accessible document with five parts.', more: 'Topic & Background introduces the subject and context. Key Findings presents the main findings from the sources. Supporting Evidence provides data, examples, and citations. Key Takeaways summarises the overall insights. References lists the sources used.', ask: 'What are the five main sections?', note: 'Background, findings, evidence, takeaways, references.' },
+    { term: 'Review', vi: 'reading it again', text: 'A completed brief should be reviewed for content accuracy, logical organisation, quality of synthesis, and citation consistency.', more: 'Researchers should check whether every claim is supported, whether sources are connected rather than merely listed, and whether the conclusion accurately reflects the evidence.', ask: 'How can a brief be evaluated?', note: 'Content, logic, synthesis, and citations.' },
   ],
   words: [
     { term: 'Theme', vi: 'group of ideas', meaning: 'One shared idea that many sources talk about.' },
@@ -88,11 +90,15 @@ export const themes: Kind[] = [
   { id: 'both', name: 'Both', vi: '', meaning: 'This source says both things.' },
 ];
 
-/** The case study: three summaries that turn into one paragraph. */
-export const three = [
-  { id: 'A', text: 'Source A: Students who scroll a lot before bed often sleep worse.', role: 'Same point' },
-  { id: 'B', text: 'Source B: Notifications and messages can disturb bedtime.', role: 'Same point' },
-  { id: 'C', text: 'Source C: The strength of the link varies with each person’s habits.', role: 'Different point' },
+/** The quiz of the reading: three summaries that turn into one paragraph. */
+export const roles: Kind[] = [
+  { id: 'alike', name: 'Common ground', vi: '', meaning: 'Something several sources show.' },
+  { id: 'unlike', name: 'A different angle', vi: '', meaning: 'Something only one source adds.' },
+];
+export const three: Item[] = [
+  { id: 'A', text: 'Source A: Students who scroll a lot before bed often sleep worse.', answer: 'alike', why: 'This source links social media to poorer sleep. Source B points the same way.' },
+  { id: 'B', text: 'Source B: Social media notifications and messages can disturb bedtime.', answer: 'alike', why: 'Like source A, this source shows that social media may affect sleep.' },
+  { id: 'C', text: 'Source C: The strength of the link varies with each person’s habits.', answer: 'unlike', why: 'Only this source says that the link is not the same for everyone.' },
 ];
 export const joined = [
   'Studies suggest that social media use, especially before bedtime, may be linked to lower sleep quality among students.',

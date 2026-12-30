@@ -11,10 +11,12 @@ export function AiGuide({ prompt }: { prompt: string }) {
   const text = mine?.from === prompt ? mine.text : prompt; // their work changed since: begin again from the new words
   return (
     <section aria-labelledby="ai-guide" className="panel cut tone-mint mt-14">
-      <h2 id="ai-guide" lang="en" className="voice-3 text-3xl">
+      <h2 id="ai-guide" className="voice-3 text-3xl">
         {a.title}
       </h2>
-      <p className="mt-2 max-w-[66ch]">{a.lead}</p>
+      <p className="mt-2 max-w-[66ch]">
+        <strong className="font-semibold">{a.optional}</strong> {a.lead}
+      </p>
       <p className="mt-3 max-w-[66ch]">{a.declare}</p>
       <label htmlFor="ai-text" className="mt-6 block font-semibold">
         {a.box}

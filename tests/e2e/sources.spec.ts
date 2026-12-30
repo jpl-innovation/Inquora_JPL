@@ -17,7 +17,7 @@ test('a new student reads, practises, looks back and saves one piece of work', a
   await next(page);
 
   // one practice, and one button that stands out
-  await expect(filled(page)).toHaveText(['Vào Simulation']);
+  await expect(filled(page)).toHaveText(['Bắt đầu luyện tập']);
   await filled(page).click();
   await expect(page).toHaveURL(/\/simulation\/paper-detective\//);
   await expect(page.locator('.stages, main h1').first()).toBeVisible();
@@ -204,8 +204,8 @@ test('the AI guide copies both sources, the ratings and the reasons', async ({ p
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto(TABLE);
   await weigh(page);
-  await page.getByRole('button', { name: 'Chép đoạn này' }).click();
-  await expect(page.getByText('Đã chép. Giờ bạn dán vào công cụ AI mình chọn.')).toBeVisible();
+  await page.getByRole('button', { name: 'Sao chép câu lệnh' }).click();
+  await expect(page.getByText('Đã sao chép. Giờ bạn dán vào công cụ AI mình chọn.')).toBeVisible();
   const text = await page.evaluate(() => navigator.clipboard.readText());
   for (const part of [TITLE, 'Mình chấm: 2/4', 'Con số 90% không ghi lấy từ đâu.', 'Justified Choice', 'nguồn giả định']) expect(text).toContain(part);
 });

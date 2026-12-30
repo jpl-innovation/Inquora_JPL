@@ -57,9 +57,11 @@ test('the sheet asks for its parts in order, and the exercise for fewer', () => 
 
 test('lesson 2 has three steps, and a student who was in the eight old ones goes on in the right one', () => {
   assert.deepEqual(storage.stepsOf('source-detective'), ['read', 'practise', 'look-back']);
-  assert.equal(storage.stepsOf('question-builder').length, 7);
+  assert.equal(storage.stepsOf('question-builder').length, 6);
   box.set('inquora:progress:lesson:question-builder', JSON.stringify({ v: 1, data: { step: 'video', read: ['intro', 'video'], seconds: 60, savedId: null, completedAt: null } }));
   assert.deepEqual([storage.readLesson('question-builder').step, storage.readLesson('question-builder').read], ['concepts', ['intro']], 'the video is gone, and the reading comes next');
+  box.set('inquora:progress:lesson:citation-clinic', JSON.stringify({ v: 1, data: { step: 'case-study', read: ['intro', 'concepts', 'case-study'], seconds: 60, savedId: null, completedAt: null } }));
+  assert.deepEqual([storage.readLesson('citation-clinic').step, storage.readLesson('citation-clinic').read], ['concepts', ['intro', 'concepts']], 'the case study is a quiz under the concepts now');
   const at = (step: string, read: string[] = []) => {
     box.set('inquora:progress:lesson:source-detective', JSON.stringify({ v: 1, data: { step, read, seconds: 60, savedId: 'old-sheet', completedAt: '2026-12-20T09:00:00.000Z' } }));
     return storage.readLesson('source-detective');

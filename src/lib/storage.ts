@@ -11,7 +11,7 @@ const VERSION = 1;
 const PREFIX = 'inquora:';
 const SAVED = 'saved:';
 
-export const STEPS: LessonStep[] = ['intro', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'];
+export const STEPS: LessonStep[] = ['intro', 'concepts', 'simulation', 'self-assessment', 'reflection', 'save'];
 /** The lessons that are already one reading, one practice and a look back. */
 export const SHORT: MilestoneSlug[] = ['source-detective'];
 const SHORT_STEPS: ShortStep[] = ['read', 'practise', 'look-back'];
@@ -208,7 +208,7 @@ function toProfile(data: Raw): InquiryProfile | null {
 function toLesson(data: unknown, steps: StepId[]): LessonProgress | null {
   if (!isObject(data)) return null;
   const isStep = (x: unknown): x is StepId => steps.includes(x as StepId);
-  const old = steps.includes('read') ? NOW[data.step as string] : data.step === 'video' ? 'concepts' : undefined;
+  const old = steps.includes('read') ? NOW[data.step as string] : data.step === 'video' || data.step === 'case-study' ? 'concepts' : undefined; // the quiz of the case study moved into the concepts
   const read = Array.isArray(data.read) ? data.read : [];
   return {
     step: isStep(data.step) ? data.step : isStep(old) ? old : steps[0]!,

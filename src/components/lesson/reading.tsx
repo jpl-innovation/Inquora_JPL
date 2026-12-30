@@ -20,9 +20,10 @@ export function Intro({ draft, update }: DraftProps) {
   return (
     <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
       <div>
-        <p className="text-xl">
-          {i.topic} {i.question}
-        </p>
+        <div className="grid gap-4 text-xl">
+          <p>{i.topic}</p>
+          <p>{i.question}</p>
+        </div>
         <h2 className="mt-8 text-2xl">{i.lead}</h2>
         <ul className="mt-2 list-disc pl-5 marker:text-ink">
           {goals.map((goal) => (
@@ -39,10 +40,12 @@ export function Intro({ draft, update }: DraftProps) {
         {t.lang === 'vi' && <p className="mt-2 text-soft">{example.questionVi}</p>}
       </div>
       <div className="panel cut tone-sky self-start">
-        <label htmlFor="first" className="block voice-3 font-head text-3xl leading-tight">
+        <h2 className="voice-3 text-3xl leading-tight">{i.firstTitle}</h2>
+        <p className="mt-2">{i.firstText}</p>
+        <label htmlFor="first" className="mt-5 block text-xl font-semibold">
           {i.firstLabel}
         </label>
-        <p id="first-hint" className="mt-2 text-base">
+        <p id="first-hint" className="mt-1 text-base">
           {i.firstHint}
         </p>
         <textarea id="first" {...help.box} className="field mt-3" rows={3} maxLength={300} placeholder={i.firstPlaceholder} value={draft.firstQuestion} onChange={(e) => update({ firstQuestion: e.target.value })} />
@@ -89,6 +92,7 @@ export function Concepts() {
         ))}
       </ol>
       <h2 className="section-title mt-14">{c.narrowingTitle}</h2>
+      <p className="mt-3 max-w-[66ch]">{c.narrowingLead}</p>
       <dl className="mt-6 grid gap-4 md:grid-cols-3">
         {narrowing.map((x) => (
           <div key={x.term} className="tile block p-5">
@@ -98,7 +102,7 @@ export function Concepts() {
               </span>
               <span className="block text-base text-soft">{x.meaning}</span>
             </dt>
-            <dd className="mt-2">{x.question}</dd>
+            <dd className="mt-2">{x.text}</dd>
             <dd className="text-base">{c.example(x.example)}</dd>
           </div>
         ))}

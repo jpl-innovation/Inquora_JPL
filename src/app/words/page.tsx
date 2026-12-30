@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: t.wordList.title, description: t.word
 
 const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) ? '' : '.'}`;
 
-const NOT_WORDS = ['Citation, Referencing', 'Summary, Synthesis', 'Key information', 'Brief structure', 'Review']; // ideas of a lesson, but nothing to look up
+const NOT_WORDS = ['Citation vs. Referencing', 'Summarising vs. Synthesising', 'Key information', 'Brief structure', 'Review']; // ideas of a lesson, but nothing to look up
 const both = ({ concepts, words }: LessonContent): Word[] => [...concepts.filter(({ term }) => !NOT_WORDS.includes(term)).map(({ term, vi, text }) => ({ term, vi, meaning: text })), ...words];
 
 /** Every word the lessons explain, in the lessons' own words, so that nothing is explained twice in two ways. */

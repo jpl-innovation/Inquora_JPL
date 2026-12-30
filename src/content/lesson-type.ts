@@ -1,15 +1,18 @@
 import type { Tone } from '../components/art/cover.tsx';
+import type { Ref } from '../lib/citation.ts';
 import type { LessonStep, Rubric } from '../lib/types.ts';
 
 /** The reading of lessons 3 to 5, from the team's lecture notes, in shorter sentences. */
 export type LessonContent = {
   titles: Record<LessonStep, string>;
+  tryIt: string; // the heading of the quiz under the reading
   lead: string;
+  goalsTitle?: string;
   goals: string[];
-  parts: { term: string; vi: string; text: string; tone: Tone | 'mint' }[]; // the whole idea, on the first screen
+  parts: { term: string; vi: string; text: string; tone: Tone | 'mint'; samples?: { name: string; text: string | Ref }[] }[]; // the whole idea, on the first screen
   first: { label: string; hint: string; placeholder: string; tips?: string[] }; // what the student thinks before the lesson
   opening: Opening & { title: string };
-  concepts: { term: string; vi: string; text: string; example?: string; note: string }[];
+  concepts: { term: string; vi: string; text: string; more: string; ask: string; note: string }[]; // the full text, and its key note as a question with its answer
   words: Word[]; // hard words of the practice that are not ideas of the lesson themselves
   rubric: Rubric<string>;
   reflection: { label: string; hint: string; tips?: string[] };

@@ -1,22 +1,24 @@
 import type { Ref } from '../../lib/citation.ts';
 import type { SourceId } from '../../lib/types.ts';
-import type { Kind, LessonContent } from '../lesson-type.ts';
+import type { Item, Kind, LessonContent } from '../lesson-type.ts';
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Nhiều nguồn, một câu chuyện', concepts: 'Tám ý cần nắm', 'case-study': 'Ba câu rời thành một đoạn',
+    intro: 'Nhiều nguồn, một câu chuyện', concepts: 'Tóm tắt và tổng hợp',
     simulation: 'Knowledge Brief Editor', 'self-assessment': 'Tự chấm Knowledge Brief', reflection: 'Nhìn lại Knowledge Brief', save: 'Lưu Knowledge Brief',
   },
-  lead: 'Knowledge Brief là một bản viết ngắn, gom điều bạn biết từ nhiều nguồn để người khác đọc nhanh mà vẫn hiểu đúng.',
-  goals: ['phân biệt tóm tắt (summarising) và tổng hợp (synthesising)', 'rút ra ý chính và số liệu từ mỗi nguồn', 'thấy điểm giống và khác giữa các nguồn', 'viết Knowledge Brief mạch lạc, có trích dẫn'],
+  tryIt: 'Từ 3 câu rời đến 1 đoạn mạch lạc',
+  lead: 'Knowledge Brief (Bản tóm tắt kiến thức) là một bài viết ngắn, tổng hợp thông tin từ nhiều nguồn để người đọc nắm ý nhanh mà vẫn chính xác.',
+  goalsTitle: 'Sau bài này, bạn sẽ biết cách:',
+  goals: ['Phân biệt tóm tắt (summarising) và tổng hợp (synthesising)', 'Rút ra ý chính và số liệu quan trọng từ từng nguồn', 'Nhận diện điểm giống và khác nhau giữa các nguồn', 'Viết một Knowledge Brief mạch lạc và có trích dẫn đầy đủ'],
   parts: [
-    { term: 'Topic & Background', vi: 'chủ đề và bối cảnh', text: 'Bạn đang nói về điều gì, về ai, và vì sao điều đó quan trọng?', tone: 'yellow' },
-    { term: 'Key Findings', vi: 'phát hiện chính', text: 'Các nguồn cùng cho thấy điều gì?', tone: 'sky' },
-    { term: 'Supporting Evidence', vi: 'bằng chứng', text: 'Những số liệu và ví dụ nào củng cố các phát hiện chính?', tone: 'coral' },
-    { term: 'Key Takeaways', vi: 'điều rút ra', text: 'Người đọc nên nhớ gì, và còn điều gì chưa chắc?', tone: 'green' },
-    { term: 'References', vi: 'tài liệu tham khảo', text: 'Bạn đã dùng những nguồn nào?', tone: 'mint' },
+    { term: 'Topic & Background', vi: 'Chủ đề và bối cảnh', text: 'Bạn đang nói về điều gì, về ai, và vì sao điều đó quan trọng?', tone: 'yellow' },
+    { term: 'Key Findings', vi: 'Phát hiện chính', text: 'Các nguồn cùng cho thấy điều gì?', tone: 'sky' },
+    { term: 'Supporting Evidence', vi: 'Bằng chứng hỗ trợ', text: 'Những số liệu và ví dụ nào củng cố các phát hiện chính?', tone: 'coral' },
+    { term: 'Key Takeaways', vi: 'Điều rút ra', text: 'Người đọc nên nhớ gì, và còn điều gì chưa chắc?', tone: 'green' },
+    { term: 'References', vi: 'Tài liệu tham khảo', text: 'Bạn đã dùng những nguồn nào?', tone: 'mint' },
   ],
-  first: { label: 'Phải đọc ba bài để viết một đoạn, bạn làm thế nào?', hint: 'Viết cách bạn vẫn làm. Cuối bài bạn sẽ so lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Mình tóm tắt từng bài rồi ghép lại.', tips: ['Bạn đọc bài nào trước, và ghi lại những gì?'] },
+  first: { label: 'Nếu phải đọc 3 bài để viết 1 đoạn văn, bạn sẽ làm thế nào?', hint: 'Chia sẻ cách bạn thường làm. Cuối bài bạn sẽ đối chiếu lại (không bắt buộc).', placeholder: 'Ví dụ: Mình tóm tắt từng bài rồi ghép các ý lại với nhau.', tips: ['Bạn đọc bài nào trước, và ghi lại những gì?'] },
   opening: {
     title: 'Tóm tắt khác tổng hợp thế nào?',
     text: [
@@ -29,14 +31,14 @@ export const lesson: LessonContent = {
     points: ['Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.', 'Tìm cả điểm giống lẫn điểm khác.', 'Mỗi ý trong Knowledge Brief đều cần có nguồn làm căn cứ.'],
   },
   concepts: [
-    { term: 'Summarising', vi: 'tóm tắt', text: 'Nói lại ý chính của một nguồn ngắn hơn mà vẫn giữ đúng nghĩa.', example: 'Một bài mười trang rút thành vài câu: mục đích, cách làm, kết quả chính.', note: 'Một nguồn, vài ý chính.' },
-    { term: 'Synthesising', vi: 'tổng hợp', text: 'Kết hợp thông tin từ nhiều nguồn để hiểu rộng hơn: chỗ nào giống, chỗ nào khác, chỗ nào trái nhau.', example: 'Ba nghiên cứu cùng thấy một xu hướng, nhưng mức độ mạnh yếu khác nhau.', note: 'Nhiều nguồn, một bức tranh.' },
-    { term: 'Summary, Synthesis', vi: 'cần cả hai', text: 'Tóm tắt giúp bạn hiểu từng nguồn. Tổng hợp giúp bạn hiểu cả chủ đề.', note: 'Hiểu từng nguồn trước, rồi mới nối.' },
-    { term: 'Key information', vi: 'thông tin chính', text: 'Khi đọc, hãy tìm: mục đích, ý chính, cách làm, kết quả và hạn chế. Không phải chi tiết nào cũng cần đưa vào brief.', note: 'Mục đích, ý chính, cách làm, kết quả, hạn chế.' },
-    { term: 'Patterns', vi: 'điểm chung và điểm khác', text: 'Gom các phát hiện theo chủ đề, rồi xem chúng cùng hướng, giải thích khác nhau hay trái ngược nhau.', example: 'Kết quả có thể khác nhau vì các nghiên cứu khảo sát những nhóm người khác nhau hoặc dùng phương pháp khác nhau.', note: 'Giống, khác, hay trái nhau?' },
-    { term: 'Academic coherence', vi: 'tính mạch lạc', text: 'Các ý nối với nhau một cách hợp lý. Mỗi đoạn đều phục vụ mục đích chung.', note: 'Câu này có dẫn tới câu sau không?' },
-    { term: 'Brief structure', vi: 'cấu trúc', text: 'Topic & Background, Key Findings, Supporting Evidence, Key Takeaways, References.', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, nguồn.' },
-    { term: 'Review', vi: 'đọc lại', text: 'Kiểm tra bốn điều: nội dung đúng chưa, ý có mạch lạc không, các nguồn đã được nối chưa, và trích dẫn có khớp không.', note: 'Nội dung, mạch lạc, tổng hợp, trích dẫn.' },
+    { term: 'Summarising', vi: 'tóm tắt', text: 'Summarising là trình bày các ý chính của một nguồn dưới dạng ngắn hơn mà vẫn giữ ý nghĩa cốt lõi. Bản tóm tắt bỏ những chi tiết không cần thiết và tập trung vào thông tin quan trọng nhất.', more: 'Ví dụ, một bài báo nghiên cứu dài 10 trang có thể được tóm tắt thành vài câu nêu mục đích, phương pháp và các phát hiện chính.', ask: 'Tóm tắt làm gì?', note: 'Rút gọn một nguồn thành các ý chính.' },
+    { term: 'Synthesising', vi: 'tổng hợp', text: 'Synthesising là kết hợp thông tin từ nhiều nguồn để hiểu chủ đề một cách rộng hơn. Thay vì mô tả riêng từng nguồn, người nghiên cứu tìm mối liên hệ giữa các phát hiện: điểm giống, điểm khác và chỗ mâu thuẫn.', more: 'Ví dụ, ba nghiên cứu về mạng xã hội và giấc ngủ có thể cùng cho thấy một xu hướng, nhưng khác nhau ở mức độ mạnh yếu của mối liên hệ.', ask: 'Tổng hợp làm gì?', note: 'Nối các phát hiện từ nhiều nguồn với nhau.' },
+    { term: 'Summarising vs. Synthesising', vi: 'cần cả hai', text: 'Summarising tập trung vào điều mà từng nguồn nói. Synthesising tập trung vào việc các nguồn liên hệ với nhau thế nào.', more: 'Một bài nghiên cứu tốt cần cả hai: tóm tắt giúp bạn hiểu từng nghiên cứu, còn tổng hợp giúp bạn xây dựng cách hiểu chung.', ask: 'Tóm tắt khác tổng hợp ở đâu?', note: 'Tóm tắt: một nguồn. Tổng hợp: mối liên hệ giữa các nguồn.' },
+    { term: 'Key information', vi: 'thông tin chính', text: 'Khi đọc một nguồn, bạn cần xác định mục đích nghiên cứu, lập luận trung tâm, phương pháp, các phát hiện chính và hạn chế.', more: 'Những yếu tố này giúp bạn biết thông tin nào có ích cho câu hỏi nghiên cứu. Không phải chi tiết nào trong nguồn cũng cần đưa vào bản brief cuối cùng.', ask: 'Cần rút ra những gì từ một nguồn?', note: 'Mục đích, lập luận, phương pháp, phát hiện, hạn chế.' },
+    { term: 'Patterns', vi: 'điểm chung và điểm khác', text: 'Sau khi rút ra thông tin, bạn sắp xếp các phát hiện theo những chủ đề chung. Hãy so sánh xem các nguồn cùng ủng hộ một kết luận, giải thích khác nhau hay cho kết quả mâu thuẫn.', more: 'Khác nhau không có nghĩa là có bên sai, vì các nghiên cứu có thể khảo sát những nhóm người khác nhau, dùng phương pháp khác nhau hoặc diễn ra trong bối cảnh khác nhau.', ask: 'Cần tìm gì khi so các nguồn với nhau?', note: 'Điểm giống, điểm khác và chỗ mâu thuẫn.' },
+    { term: 'Academic coherence', vi: 'tính mạch lạc', text: 'Academic coherence là mức độ các ý nối với nhau một cách logic trong suốt bài viết. Mỗi đoạn cần góp phần vào mục đích chung, và các câu chuyển ý phải làm rõ mối quan hệ giữa các ý.', more: 'Một bản brief mạch lạc không chỉ liệt kê những phát hiện rời rạc mà dẫn người đọc qua một phần giải thích liền mạch.', ask: 'Các ý có nối với nhau một cách logic không?', note: 'Mỗi phần cần phục vụ nội dung chung của bài.' },
+    { term: 'Brief structure', vi: 'cấu trúc', text: 'Knowledge Brief sắp xếp các phát hiện nghiên cứu thành một tài liệu ngắn gọn, dễ đọc, gồm năm phần.', more: 'Topic & Background giới thiệu chủ đề và bối cảnh. Key Findings trình bày các phát hiện chính từ các nguồn. Supporting Evidence đưa ra số liệu, ví dụ và trích dẫn. Key Takeaways tóm lại những điều rút ra. References liệt kê các nguồn đã dùng.', ask: 'Năm phần chính của bản brief là gì?', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, tài liệu tham khảo.' },
+    { term: 'Review', vi: 'đọc lại', text: 'Viết xong, bạn đọc lại bản brief để kiểm tra độ chính xác của nội dung, bố cục logic, chất lượng tổng hợp và sự thống nhất của trích dẫn.', more: 'Hãy xem mỗi nhận định đã có bằng chứng chưa, các nguồn đã được nối với nhau hay chỉ được liệt kê, và kết luận có phản ánh đúng bằng chứng không.', ask: 'Đánh giá một bản brief dựa vào đâu?', note: 'Nội dung, logic, cách tổng hợp và trích dẫn.' },
   ],
   words: [
     { term: 'Theme', vi: 'nhóm ý', meaning: 'Một ý chung mà nhiều nguồn cùng nói tới.' },
@@ -88,11 +90,15 @@ export const themes: Kind[] = [
   { id: 'both', name: 'Cả hai', vi: '', meaning: 'Nguồn này nói cả hai điều.' },
 ];
 
-/** The case study: three summaries that turn into one paragraph. */
-export const three = [
-  { id: 'A', text: 'Nguồn A: Học sinh lướt mạng nhiều trước khi ngủ thường ngủ kém hơn.', role: 'Điểm chung' },
-  { id: 'B', text: 'Nguồn B: Thông báo và tin nhắn có thể làm gián đoạn giờ ngủ.', role: 'Điểm chung' },
-  { id: 'C', text: 'Nguồn C: Mối liên hệ này mạnh hay yếu còn tùy vào thói quen của từng người.', role: 'Điểm khác' },
+/** The quiz of the reading: three summaries that turn into one paragraph. */
+export const roles: Kind[] = [
+  { id: 'alike', name: 'Điểm chung', vi: '', meaning: 'Điều nhiều nguồn cùng cho thấy.' },
+  { id: 'unlike', name: 'Góc nhìn riêng', vi: '', meaning: 'Điều chỉ một nguồn bổ sung.' },
+];
+export const three: Item[] = [
+  { id: 'A', text: 'Nguồn A: Học sinh lướt mạng nhiều trước khi ngủ thường ngủ kém hơn.', answer: 'alike', why: 'Nguồn này cho thấy mạng xã hội có liên quan đến giấc ngủ kém hơn. Nguồn B cũng nói theo hướng đó.' },
+  { id: 'B', text: 'Nguồn B: Thông báo và tin nhắn trên mạng xã hội có thể làm gián đoạn giờ ngủ.', answer: 'alike', why: 'Giống nguồn A, nguồn này cho thấy mạng xã hội có thể ảnh hưởng đến giấc ngủ.' },
+  { id: 'C', text: 'Nguồn C: Mối liên hệ này mạnh hay yếu còn tùy vào thói quen của từng người.', answer: 'unlike', why: 'Chỉ nguồn này nói rằng mối liên hệ không giống nhau ở mọi người.' },
 ];
 export const joined = [
   'Một số nghiên cứu cho thấy việc dùng mạng xã hội, nhất là trước giờ ngủ, có thể liên quan đến chất lượng giấc ngủ kém hơn ở học sinh.',

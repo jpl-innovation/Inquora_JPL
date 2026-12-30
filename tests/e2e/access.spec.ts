@@ -5,7 +5,7 @@ import { briefPath, everything, expect, finish, finishSheet, focus, LESSON, ques
 test.describe.configure({ timeout: 90_000 }); // one test here checks up to nine pages
 
 const PAGES = ['/', '/home/', '/community/', '/simulation/', '/simulation/topic-tree/', '/simulation/evaluation-table/', '/my-research/', '/simulation/evidence-workspace/', '/simulation/citation-builder/', '/simulation/brief-editor/', '/no-such-page/'];
-const steps = (lesson: string) => ['intro', 'concepts', 'case-study', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${lesson}?step=${s}`);
+const steps = (lesson: string) => ['intro', 'concepts', 'simulation', 'self-assessment', 'reflection', 'save'].map((s) => `${lesson}?step=${s}`);
 const STEPS = steps(LESSON);
 const path = (slug: string, names: string[]) => names.map((s) => `/milestones/${slug}/?step=${s}`);
 const SOURCE_STEPS = path('source-detective', ['read', 'practise', 'look-back']);
@@ -203,13 +203,11 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
   await expect(page).toHaveURL(/\/home\/$/);
   await press(page.getByRole('link', { name: 'Bắt đầu The Question Builder' }));
   await expect(page).toHaveURL(/step=intro/);
-  await tabTo(page.getByLabel('Bạn đang tò mò điều gì?'));
+  await tabTo(page.getByLabel('Bạn đang tò mò về điều gì?'));
   await page.keyboard.type('Is my phone bad for me?');
-  for (const step of ['concepts', 'case-study']) {
-    await press(go);
-    await expect(page).toHaveURL(new RegExp(`step=${step}`));
-    await expect(page.locator('h1')).toBeFocused();
-  }
+  await press(go);
+  await expect(page).toHaveURL(/step=concepts/);
+  await expect(page.locator('h1')).toBeFocused();
   await press(page.getByRole('checkbox', { name: 'Specific issue' }), 'Space');
   await expect(question(page)).not.toHaveAttribute('data-level', '0');
   await press(go);

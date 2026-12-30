@@ -5,6 +5,7 @@ import type { Tone } from '@/components/art/cover';
 import { AiGuide } from '@/components/lesson/ai-guide';
 import { ExercisePage } from '@/components/lesson/exercise-page';
 import { LessonShell, useLesson } from '@/components/lesson/lesson-shell';
+import { Quiz } from '@/components/lesson/quiz';
 import { SaveBox } from '@/components/lesson/save-box';
 import { SelfCheck } from '@/components/lesson/self-check';
 import { useDraft, type DraftOf } from '@/components/lesson/use-draft';
@@ -22,10 +23,10 @@ import { workTitle } from '@/lib/worksheet';
 import { theoryOf, WorkConcepts, WorkIntro, WorkReflection } from './reading';
 
 type Tool = (props: DraftOf<WorkDraft>) => ReactNode;
-type Props = { slug: MilestoneSlug; kind: LessonWork; name: string; tone: Tone; content: LessonContent; Case: () => ReactNode; Tool: Tool };
+type Props = { slug: MilestoneSlug; kind: LessonWork; name: string; tone: Tone; content: LessonContent; Case: () => ReactNode; Tool: Tool; extra?: ReactNode };
 
-/** Lessons 3 to 5: the same seven steps, with a case study and a practice tool of their own. */
-export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Props) {
+/** Lessons 3 to 5: the same six steps, with a quiz under the reading and a practice tool of their own. */
+export function WorkLesson({ slug, kind, name, tone, content, Case, Tool, extra }: Props) {
   const work = works[kind];
   const { draft, update, replace, problem, retry } = useDraft(work, 'lesson');
   const lesson = useLesson(slug, name, content.titles);
@@ -36,10 +37,16 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Prop
 
   return (
     <>
-      <LessonShell lesson={lesson} tone={tone} done={doneWorkSteps(kind, progress, draft)} theory={theoryOf(content)}>
+      <LessonShell lesson={lesson} tone={tone} done={doneWorkSteps(kind, progress, draft)} theory={theoryOf(content, extra)}>
         {step === 'intro' && <WorkIntro {...props} lesson={content} />}
-        {step === 'concepts' && <WorkConcepts opening={content.opening} concepts={content.concepts} />}
-        {step === 'case-study' && <Case />}
+        {step === 'concepts' && (
+          <>
+            <WorkConcepts opening={content.opening} concepts={content.concepts} extra={extra} />
+            <Quiz title={content.tryIt}>
+              <Case />
+            </Quiz>
+          </>
+        )}
         {step === 'simulation' && <Tool {...props} />}
         {step === 'self-assessment' && (
           <>
@@ -88,9 +95,9 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool }: Prop
 }
 
 /** The tool of a lesson on its own, with a self-check that can be skipped. */
-export function WorkExercise({ kind, tone, start, content, Tool }: Pick<Props, 'kind' | 'tone' | 'content' | 'Tool'> & { start: string }) {
+export function WorkExercise({ kind, tone, start, content, Tool, extra }: Pick<Props, 'kind' | 'tone' | 'content' | 'Tool' | 'extra'> & { start: string }) {
   return (
-    <ExercisePage work={works[kind]} title={content.titles.simulation} tone={tone} theory={theoryOf(content)} label={(draft) => workTitle(kind, draft)} fresh={emptyWork} start={start}>
+    <ExercisePage work={works[kind]} title={content.titles.simulation} tone={tone} theory={theoryOf(content, extra)} label={(draft) => workTitle(kind, draft)} fresh={emptyWork} start={start}>
       {(props) => (
         <>
           <Tool {...props} />

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { DraftOf } from '@/components/lesson/use-draft';
 import { CopyButton } from '@/components/ui/copy-button';
 import { Judge } from '@/components/worksheet/judge';
@@ -71,7 +71,7 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
           <div id="source-form" tabIndex={-1} role="group" aria-labelledby="info-title">
             <fieldset>
               <legend className="font-semibold">{c.type}</legend>
-              <div className="mt-2 grid gap-3 sm:grid-cols-3">
+              <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
                 {refTypes.map((id) => (
                   <label key={id} className="tile">
                     <input type="radio" name="ref-type" checked={type === id} onChange={() => update({ picks: { ...draft.picks, [`${FORM}type`]: id } })} />
@@ -125,21 +125,23 @@ export function CitationBuilder(props: DraftOf<WorkDraft>) {
           </div>
           <div className="panel cut tone-sky beside">
             <h3 className="voice-3 text-3xl leading-none">{c.previewTitle}</h3>
-            <dl className="mt-4 grid gap-5">
-              {([
-                [c.reference, <RefLine key="ref" item={shown} />, plain(reference(shown))],
-                [c.parenthetical, cite.parenthetical, cite.parenthetical],
-                [c.narrative, cite.narrative, cite.narrative],
-              ] as const).map(([label, line, text]) => (
-                <div key={label}>
-                  <dt className="text-base">{label}</dt>
-                  <dd className="mt-1 text-lg wrap-anywhere">
-                    {line}
-                    {started && <CopyButton key={text} text={text} label={c.copy} done={c.copied} failed={c.failed} plain />}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {([
+              [c.inText, [[c.parenthetical, cite.parenthetical, cite.parenthetical], [c.narrative, cite.narrative, cite.narrative]]],
+              [c.reference, [['', <RefLine key="ref" item={shown} />, plain(reference(shown))]]],
+            ] as [string, [string, ReactNode, string][]][]).map(([place, lines]) => (
+              <section key={place} aria-label={place} className="mt-5">
+                <h4 className="font-body text-xl font-bold">{place}</h4>
+                {lines.map(([label, line, text]) => (
+                  <div key={label} className="mt-3">
+                    {label && <p className="text-base">{label}</p>}
+                    <div className="mt-1 text-lg wrap-anywhere">
+                      {line}
+                      {started && <CopyButton key={text} text={text} label={c.copy} done={c.copied} failed={c.failed} plain />}
+                    </div>
+                  </div>
+                ))}
+              </section>
+            ))}
             {gaps.length > 0 && <Note>{c.gaps(gaps.map((field) => c.fields[field].label.toLocaleLowerCase('vi')).join(', '))}</Note>}
             <p className="mt-4 text-base">{c.inVietnamese}</p>
           </div>

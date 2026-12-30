@@ -73,7 +73,7 @@ export const opensElsewhere = (event: MouseEvent) => event.metaKey || event.ctrl
 type Props = { lesson: ReturnType<typeof useLesson>; tone: Tone; done: StepId[]; theory: Theory; children: ReactNode };
 
 const READ: StepId[] = ['read', 'concepts', ...Object.values(PATHS).flat().filter((id) => id !== 'lessons' && id !== 'finish')];
-const NO_BOOK: StepId[] = ['lessons', 'read', 'practise', 'look-back', 'intro', 'concepts', 'case-study', 'self-assessment', 'reflection', 'save', 'finish']; // every other step is practice
+const NO_BOOK: StepId[] = ['lessons', 'read', 'practise', 'look-back', 'intro', 'concepts', 'self-assessment', 'reflection', 'save', 'finish']; // every other step is practice
 
 /** The frame of every lesson: the step tabs, the title, Back and Next. */
 export function LessonShell({ lesson: { slug, title, step, go, progress, note }, tone, done, theory, children }: Props) {

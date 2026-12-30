@@ -18,18 +18,16 @@ test('landing: one choice makes the question more focused, and nothing is stored
 
 test('a new student goes from the landing page to a saved profile, then edits and deletes it', async ({ page }) => {
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)7 bước/);
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)6 bước/);
   await page.goto('/');
   await page.getByRole('link', { name: 'Xem các bài học' }).click();
   await page.getByRole('link', { name: 'Bắt đầu The Question Builder' }).click();
 
   await expect(page.getByRole('heading', { level: 1, name: 'Từ điều bạn tò mò đến một câu hỏi' })).toBeVisible();
-  await page.getByLabel('Bạn đang tò mò điều gì?').fill('Mạng xã hội có hại không?');
+  await page.getByLabel('Bạn đang tò mò về điều gì?').fill('Mạng xã hội có hại không?');
   await next(page);
   await expect(page.getByRole('heading', { level: 2, name: 'Chủ đề, vấn đề và câu hỏi' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
-  await next(page);
-
   await expect(question(page)).toHaveAttribute('data-level', '0');
   for (const part of ['Specific issue', 'Population', 'Context']) await page.getByRole('checkbox', { name: part }).check();
   await expect(question(page)).toHaveAttribute('data-level', '3');
@@ -94,7 +92,7 @@ test('a student can type a topic of their own, leave halfway and carry on', asyn
   await expect(question(page)).toHaveText(/hours of gaming each evening related to maths scores among Grade.11 students in Term.1/);
 
   await page.goto('/home/');
-  await expect(page.getByText('Bước tiếp theo: Simulation')).toBeVisible();
+  await expect(page.getByText('Bước tiếp theo: Luyện tập')).toBeVisible();
   await page.getByRole('link', { name: 'Tiếp tục The Question Builder' }).click();
   await expect(question(page)).toHaveText(/hours of gaming/);
 });
@@ -156,7 +154,7 @@ test('the exercise works on its own and stays out of the lesson', async ({ page 
   await page.getByRole('button', { name: 'Lưu vào My Research' }).click();
   await expect(page.getByText('Đã lưu Inquiry Profile.')).toBeVisible();
   await page.goto('/home/');
-  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)7 bước/);
+  await expect(page.getByRole('region', { name: 'The Question Builder' })).toContainText(/(?<!\/)6 bước/);
   await page.goto('/my-research/');
   await expect(book(page, 'Inquiry Profile')).toHaveCount(1);
   await page.goto('/simulation/');
@@ -184,15 +182,15 @@ test('the AI guide copies the latest work and the whole rubric', async ({ page, 
   await page.getByLabel('Research question của bạn').fill('First try?');
   await page.getByLabel('Research question của bạn').fill('My latest question?');
   await next(page);
-  await page.getByRole('button', { name: 'Chép đoạn này' }).click();
-  await expect(page.getByText('Đã chép.')).toBeVisible();
+  await page.getByRole('button', { name: 'Sao chép câu lệnh' }).click();
+  await expect(page.getByText('Đã sao chép.')).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   for (const part of ['My latest question?', 'sleep quality', 'high school students', 'at my school', 'Topic Specificity', 'Researchability', 'Question Clarity', 'Excellent']) expect(copied).toContain(part);
   expect(copied).not.toContain('First try?');
 
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('no')) } }));
-  await page.getByRole('button', { name: 'Chép đoạn này' }).click();
-  await expect(page.getByRole('textbox', { name: 'Chép đoạn này' })).toBeFocused();
+  await page.getByRole('button', { name: 'Sao chép câu lệnh' }).click();
+  await expect(page.getByRole('textbox', { name: 'Sao chép câu lệnh' })).toBeFocused();
 });
 
 test('leaving an edit halfway asks first', async ({ page }) => {

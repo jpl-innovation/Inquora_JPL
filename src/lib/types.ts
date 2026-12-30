@@ -26,7 +26,6 @@ export type PathSlug = 'research-report' | 'research-poster';
 export type LessonStep =
   | 'intro'
   | 'concepts'
-  | 'case-study'
   | 'simulation'
   | 'self-assessment'
   | 'reflection'

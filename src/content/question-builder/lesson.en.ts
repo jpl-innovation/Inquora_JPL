@@ -10,20 +10,21 @@ export const example = {
 };
 
 export const goals = [
-  'tell apart a topic, a research problem and a research question',
-  'narrow a topic by population, context and specific issue',
-  'write your own research question that you can answer',
+  'Tell apart a topic, a research problem and a research question',
+  'Narrow a topic by population, context and specific issue',
+  'Write your own research question that you can answer',
 ];
 
 /** The explanation that opens the reading, before the ideas one by one. */
 export const opening = {
   text: [
-    'In this lesson, you will turn something you are curious about into a research question.',
-    'Let’s start with two words: social media. That is a very broad topic. You could read for a long time and still not know what you are looking for.',
-    'Now, say you see some classmates scrolling on their phones late at night, and they look very tired the next morning. You wonder if the two things are linked. That is a research problem: something that is not clear yet and is worth finding out.',
-    'Last comes the research question, a question you can answer with data. For example: How is social media use before bedtime related to sleep quality among high school students? It asks how using social media before bed is linked to how well students sleep.',
-    'To go from a topic to a question, you narrow three things. Population is the people you study. Context is the place, time or situation. Specific issue is the exact thing you look at.',
-    'Notice the words “related to”. They ask about a link. A survey can show that two things go together, but it cannot prove that one causes the other.',
+    'In research, a first idea usually goes through several steps before it becomes a specific question. In this lesson, you will learn how to start from a broad topic, spot a problem worth looking into, and build a research question.',
+    'Let’s start with a familiar topic: social media.',
+    'This is a research topic, a broad area you want to explore. With only the words “social media”, though, you have not yet decided which side of it interests you. You could find thousands of documents on this topic and still have no clear direction.',
+    'Now imagine you notice that some of your classmates are on their phones late into the night and seem tired the next morning. From that, you start to wonder whether using social media before bedtime is linked to sleep quality.',
+    'This is the starting point of a research problem: something that is not clear yet, is worth knowing about, and needs more investigation.',
+    'From that problem, you can develop a specific research question: How is social media use before bedtime related to sleep quality among high school students?',
+    'Unlike a broad topic or a problem you have only just spotted, a research question says exactly what you want to find out, and guides how you collect and analyse data to answer it.',
   ],
   points: [
     'A research topic is broad. A research problem is something you still need to understand. A research question is something you can answer with data.',
@@ -57,9 +58,9 @@ export const concepts = [
 ];
 
 export const narrowing = [
-  { term: 'Population', meaning: 'who you study', question: 'Who are you finding out about?', example: 'Grade 10 students' },
-  { term: 'Context', meaning: 'the setting', question: 'Where, when, in what situation?', example: 'during exam week' },
-  { term: 'Specific issue', meaning: 'the exact problem', question: 'What exactly are you looking at?', example: 'social media use before bedtime and sleep quality' },
+  { term: 'Population', meaning: 'Who you study', text: 'The group of people or things you want to find out about.', example: 'Grade 10 students' },
+  { term: 'Context', meaning: 'The setting', text: 'The place, time or situation in which the research is carried out.', example: 'during exam week' },
+  { term: 'Specific Issue', meaning: 'The exact focus', text: 'The specific problem or relationship you want to explore.', example: 'social media use before bedtime and sleep quality' },
 ];
 
 /** Hard words of the practice that are not ideas of the lesson themselves. */

@@ -14,7 +14,7 @@ export function EvidenceCase() {
   const found = guess === 'third';
   return (
     <>
-      <p className="max-w-[66ch] text-xl">{e.caseLead}</p>
+      <p className="max-w-[66ch]">{e.caseLead}</p>
       <div className={`mt-8 grid gap-4 ${found ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
         <div className="judge">
           <Chart bars={bars('ice')} x={e.months} y={e.ice} />
@@ -49,7 +49,7 @@ export function EvidenceCase() {
       {found && (
         <div className="swap">
           <p className="panel cut tone-yellow mt-8 text-xl">{e.caseTurn}</p>
-          <h2 className="section-title mt-14">{e.caseWorked}</h2>
+          <h3 className="mt-12 text-2xl">{e.caseWorked}</h3>
           <dl className="mt-6 grid gap-4 md:grid-cols-6 md:[&>:nth-child(-n+3)]:col-span-2 md:[&>:nth-child(n+4)]:col-span-3">
             {worked.map(({ term, text }) => (
               <div key={term} className="judge">

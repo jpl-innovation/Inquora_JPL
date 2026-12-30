@@ -14,6 +14,7 @@ import { emptyDraft } from '@/lib/storage';
 import type { LessonStep } from '@/lib/types';
 import { AiGuide } from './ai-guide';
 import { LessonShell, useLesson } from './lesson-shell';
+import { Quiz } from './quiz';
 import { CaseStudy, Concepts, Intro, theory } from './reading';
 import { MissionLink } from '@/components/mission/mission-link';
 import { SaveBox } from './save-box';
@@ -23,7 +24,6 @@ import { useDraft } from './use-draft';
 const titles: Record<LessonStep, string> = {
   intro: t.intro.title,
   concepts: t.concepts.title,
-  'case-study': t.caseStudy.title,
   simulation: t.simulation.title,
   'self-assessment': t.selfCheck.title,
   reflection: t.reflection.title,
@@ -41,8 +41,14 @@ export function QuestionLesson() {
     <>
       <LessonShell lesson={lesson} tone="yellow" done={doneSteps(progress, draft)} theory={theory}>
         {step === 'intro' && <Intro {...props} />}
-        {step === 'concepts' && <Concepts />}
-        {step === 'case-study' && <CaseStudy />}
+        {step === 'concepts' && (
+          <>
+            <Concepts />
+            <Quiz title={t.caseStudy.title}>
+              <CaseStudy />
+            </Quiz>
+          </>
+        )}
         {step === 'simulation' && <QuestionBuilder {...props} />}
         {step === 'self-assessment' && (
           <>

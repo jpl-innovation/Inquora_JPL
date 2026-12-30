@@ -4,9 +4,9 @@ import type { Word } from '../lesson-type.ts';
 // From the team's lesson "Finding and evaluating research sources", in shorter sentences.
 
 export const goals = [
-  'phân biệt ba nhóm nguồn: academic, institutional và general',
-  'nhận ra điều gì làm một nguồn đáng tin',
-  'dùng CRAAP Test để so sánh hai nguồn và chọn một nguồn phù hợp với câu hỏi nghiên cứu',
+  'Phân biệt ba nhóm nguồn: academic, institutional và general',
+  'Nhận ra điều gì làm một nguồn đáng tin',
+  'Dùng CRAAP Test để so sánh hai nguồn và chọn một nguồn phù hợp với câu hỏi nghiên cứu',
 ];
 
 /** The four things that make a source credible. The reading shows them on two pages side by side. */

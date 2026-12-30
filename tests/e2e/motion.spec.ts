@@ -130,7 +130,7 @@ test('steps slide, start at the top with the title in focus, and Back returns', 
   await settled(page);
   await expect(page.locator('h1')).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(0);
-  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=case-study');
+  await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=simulation');
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
   await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=concepts');
@@ -153,7 +153,7 @@ test('presses that come faster than the page can change never load it again', as
   page.on('request', (r) => r.isNavigationRequest() && loads.push(r.url()));
   for (const gap of [0, 5, 15]) {
     await page.evaluate(async (gap) => {
-      for (const i of [1, 2, 5, 3, 6, 0, 4]) {
+      for (const i of [1, 2, 5, 3, 0, 4]) {
         document.querySelectorAll<HTMLElement>('.tab')[i]!.click();
         await new Promise((r) => setTimeout(r, gap));
       }
@@ -167,7 +167,7 @@ test('presses that come faster than the page can change never load it again', as
 test('a press on what is still sliding in counts', async ({ page }, info) => {
   await page.goto(`${LESSON}?step=simulation`);
   await page.addStyleTag({ content: '::view-transition-old(*), ::view-transition-new(*) { animation-duration: 60s !important; }' });
-  await page.locator('.tab').nth(4).click();
+  await page.locator('.tab').nth(3).click();
   await sliding(page);
   const tile = page.locator('.tile').nth(1);
   await tile.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -190,7 +190,7 @@ test('the marks sit on the current item at every width', async ({ page }, info) 
     await page.setViewportSize({ width, height: 800 });
     await expect.poll(async () => Math.max(...(await off())), { message: `${width}` }).toBeLessThanOrEqual(1);
   }
-  await page.locator('.tab').nth(4).click();
+  await page.locator('.tab').nth(3).click();
   await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=self-assessment');
   await expect.poll(async () => Math.max(...(await off()))).toBeLessThanOrEqual(1);
 });

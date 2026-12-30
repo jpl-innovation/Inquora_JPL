@@ -7,20 +7,21 @@ export const claim = {
 
 export const lesson: LessonContent = {
   titles: {
-    intro: 'Bằng chứng nói được đến đâu?', concepts: 'Tám ý cần nắm', 'case-study': 'Kem có gây cháy nắng không?',
+    intro: 'Bằng chứng nói được đến đâu?', concepts: 'Từ nhận định đến lập luận',
     simulation: 'Claim & Evidence Workspace', 'self-assessment': 'Tự chấm lập luận của bạn', reflection: 'Nhìn lại lập luận của bạn', save: 'Lưu lập luận',
   },
+  tryIt: 'Kem có gây cháy nắng không?',
   lead: 'Một nhận định nghe có lý chưa chắc đã đúng. Bài này giúp bạn xem bằng chứng có thật sự ủng hộ nhận định đó không.',
   goals: [
-    'phân biệt fact, opinion và claim',
-    'chọn bằng chứng liên quan và biết khi nào là đủ',
-    'phân biệt tương quan với quan hệ nhân quả',
-    'viết một lập luận có Claim, Evidence và Reasoning',
+    'Phân biệt fact, opinion và claim',
+    'Chọn bằng chứng liên quan và biết khi nào là đủ',
+    'Phân biệt tương quan với quan hệ nhân quả',
+    'Viết một lập luận có Claim, Evidence và Reasoning',
   ],
   parts: [
-    { term: 'Claim', vi: 'nhận định', text: 'Dùng mạng xã hội nhiều đi cùng với giấc ngủ kém hơn.', tone: 'coral' },
-    { term: 'Evidence', vi: 'bằng chứng', text: 'Trong một khảo sát, học sinh lướt mạng trước khi ngủ thường chấm giấc ngủ của mình thấp hơn.', tone: 'sky' },
-    { term: 'Reasoning', vi: 'lập luận nối hai phần', text: 'Khảo sát hỏi đúng nhóm người và đúng hai điều mà claim nói tới, nên nó cho thấy một mối liên hệ.', tone: 'yellow' },
+    { term: 'Claim', vi: 'Nhận định', text: 'Học sinh dùng mạng xã hội trước khi ngủ thường ngủ kém hơn.', tone: 'coral' },
+    { term: 'Evidence', vi: 'Bằng chứng', text: 'Trong một khảo sát, học sinh dùng mạng xã hội trước khi ngủ thường chấm giấc ngủ của mình thấp hơn.', tone: 'sky' },
+    { term: 'Reasoning', vi: 'Lập luận nối hai phần', text: 'Khảo sát hỏi đúng nhóm người và đúng hai điều mà claim nói tới, nên nó cho thấy một mối liên hệ.', tone: 'yellow' },
   ],
   first: { label: 'Ngủ lâu hơn có làm bạn học tốt hơn không?', hint: 'Viết điều bạn đang nghĩ và lý do. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Có, vì ngủ đủ thì tỉnh táo hơn.', tips: ['Bạn nghĩ vậy vì đã thấy điều gì?'] },
   opening: {
@@ -35,14 +36,14 @@ export const lesson: LessonContent = {
     points: ['Claim cần bằng chứng, và bằng chứng cần lời giải thích.', 'Liên quan chưa chắc đã đủ.', 'Đi cùng nhau không có nghĩa là gây ra nhau.'],
   },
   concepts: [
-    { term: 'Fact, Opinion, Claim', vi: 'sự thật, ý kiến, nhận định', text: 'Fact kiểm tra được bằng bằng chứng đáng tin. Opinion là niềm tin hoặc đánh giá của một người. Claim là điều người nghiên cứu đưa ra và cố gắng bảo vệ bằng bằng chứng.', example: '“Mạng xã hội có hại” là opinion. “Dùng mạng xã hội quá nhiều đi cùng với giấc ngủ kém hơn” là claim.', note: 'Kiểm tra được, ý riêng, hay điều cần bảo vệ?' },
-    { term: 'Claim', vi: 'nhận định', text: 'Claim là ý chính bạn muốn người đọc xem xét. Nó cần cụ thể và liên quan đến câu hỏi nghiên cứu.', example: '“Mạng xã hội ảnh hưởng học sinh” quá mơ hồ: ảnh hưởng gì, tới ai?', note: 'Bạn đang muốn nói điều gì?' },
-    { term: 'Evidence', vi: 'bằng chứng', text: 'Evidence là thông tin bạn dùng để bảo vệ claim, chẳng hạn như số liệu, kết quả nghiên cứu hay thông tin thu được khi quan sát hoặc phỏng vấn.', example: 'Số giờ dùng điện thoại cho biết thói quen, nhưng tự nó không chứng minh điện thoại làm ngủ kém.', note: 'Thông tin nào ủng hộ claim này?' },
-    { term: 'Reasoning', vi: 'lập luận', text: 'Reasoning giải thích bằng chứng đỡ cho claim như thế nào và vì sao. Nếu thiếu phần này, người đọc sẽ khó thấy Evidence liên quan thế nào đến Claim.', note: 'Vì sao bằng chứng này ủng hộ claim?' },
-    { term: 'Relevance', vi: 'mức độ liên quan', text: 'Bằng chứng liên quan khi nói đúng nhóm người, đúng yếu tố và đúng bối cảnh của claim.', example: 'Số liệu về người lớn chưa chắc đúng với học sinh, dù cùng chủ đề.', note: 'Nó có nói đúng điều claim nói không?' },
-    { term: 'Sufficiency', vi: 'mức độ đầy đủ', text: 'Để biết bằng chứng đã đủ chưa, bạn cần xem cả số lượng lẫn chất lượng bằng chứng. Một con số hoặc một nghiên cứu thường chưa đủ để bảo vệ một claim có phạm vi rộng.', note: 'Đã đủ để kết luận chưa?' },
-    { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', text: 'Correlation (tương quan) là khi hai biến số có xu hướng thay đổi cùng nhau. Causation (quan hệ nhân quả) là khi một biến số làm biến số kia thay đổi.', example: 'Học sinh ngủ lâu hơn có thể cũng được điểm cao hơn. Nhưng thói quen học, căng thẳng hay môi trường học có thể ảnh hưởng tới cả hai.', note: 'Đi cùng nhau chưa phải là gây ra nhau.' },
-    { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', text: 'Ba phần phải đi cùng nhau. Có Evidence mà thiếu Reasoning thì khó hiểu. Có Claim mà thiếu Evidence thì chỉ là lời khẳng định.', note: 'Claim + Evidence + Reasoning' },
+    { term: 'Fact, Opinion, Claim', vi: 'sự thật, ý kiến, nhận định', text: 'Fact là thông tin kiểm tra được bằng bằng chứng đáng tin cậy. Opinion là niềm tin hoặc đánh giá riêng của một người. Claim là điều người nghiên cứu khẳng định và cố gắng bảo vệ bằng bằng chứng và lập luận.', more: '“Học sinh dùng mạng xã hội trung bình ba giờ mỗi ngày” là fact nếu có số liệu đáng tin cậy. “Mạng xã hội có hại” là opinion, trừ khi câu này được định nghĩa rõ và có bằng chứng. “Dùng mạng xã hội quá nhiều đi cùng với chất lượng giấc ngủ kém hơn” là claim và cần bằng chứng.', ask: 'Câu này là fact, opinion hay claim?', note: 'Fact: kiểm tra được. Opinion: đánh giá riêng. Claim: khẳng định cần được bảo vệ.' },
+    { term: 'Claim', vi: 'nhận định', text: 'Claim nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét. Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.', more: 'Một câu mơ hồ như “Mạng xã hội ảnh hưởng đến học sinh” không cho biết nhiều. Một claim rõ hơn chỉ ra đúng mối quan hệ đang được bàn tới.', ask: 'Ý chính đang được bảo vệ là gì?', note: 'Một khẳng định cụ thể, liên quan đến câu hỏi nghiên cứu.' },
+    { term: 'Evidence', vi: 'bằng chứng', text: 'Evidence là thông tin dùng để bảo vệ claim. Đó có thể là số liệu thống kê, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ đã được ghi lại.', more: 'Tuy nhiên, bằng chứng phải liên quan đến claim. Ví dụ, số liệu về thời gian học sinh dùng màn hình có ích khi bàn về thói quen dùng mạng xã hội, nhưng tự nó không chứng minh mạng xã hội làm giấc ngủ kém đi.', ask: 'Thông tin nào bảo vệ claim?', note: 'Số liệu, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ.' },
+    { term: 'Reasoning', vi: 'lập luận', text: 'Reasoning giải thích bằng chứng ủng hộ claim như thế nào và vì sao. Nếu thiếu phần này, bằng chứng có thể trông không liên quan đến lập luận.', more: 'Ví dụ, nếu nghiên cứu cho thấy học sinh dùng mạng xã hội trước khi ngủ thường có chất lượng giấc ngủ thấp hơn, phần reasoning cần giải thích vì sao phát hiện này liên quan đến mối quan hệ đang tìm hiểu.', ask: 'Bằng chứng ủng hộ claim như thế nào?', note: 'Phần giải thích nối bằng chứng với claim.' },
+    { term: 'Relevance', vi: 'mức độ liên quan', text: 'Bằng chứng có liên quan khi nó nói trực tiếp đến claim đang xét. Hãy xem số liệu có đúng nhóm người, đúng biến số và đúng bối cảnh không.', more: 'Bằng chứng về người lớn có thể không đúng với thanh thiếu niên, dù chủ đề giống nhau.', ask: 'Bằng chứng có thật sự nói về claim không?', note: 'Đúng nhóm người, đúng biến số, đúng bối cảnh.' },
+    { term: 'Sufficiency', vi: 'mức độ đầy đủ', text: 'Bằng chứng đầy đủ khi có đủ thông tin phù hợp để đưa ra kết luận. Một con số hoặc một nghiên cứu có thể chưa đủ để bảo vệ một claim rộng.', more: 'Hãy xem xét số lượng bằng chứng, chất lượng nghiên cứu, và các phát hiện khác ủng hộ hay phản bác lập luận.', ask: 'Đã đủ bằng chứng đáng tin cậy để kết luận chưa?', note: 'Xem số lượng, chất lượng và cả những phát hiện khác.' },
+    { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', text: 'Correlation (tương quan) là mối liên hệ giữa hai biến số: chúng thay đổi hoặc xuất hiện cùng nhau theo một cách nào đó. Causation (quan hệ nhân quả) là khi thay đổi ở biến số này trực tiếp làm biến số kia thay đổi.', more: 'Có tương quan chưa chứng minh được có quan hệ nhân quả. Ví dụ, học sinh ngủ lâu hơn cũng có thể có điểm cao hơn. Nhưng điều đó không chứng minh rằng ngủ lâu trực tiếp làm kết quả học tập tốt hơn. Những yếu tố khác như thói quen học, căng thẳng hoặc môi trường học có thể ảnh hưởng đến cả hai.', ask: 'Tương quan khác nhân quả ở đâu?', note: 'Đi cùng nhau chưa chứng minh được điều này gây ra điều kia.' },
+    { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', text: 'Một lập luận học thuật tốt nối ba yếu tố: Claim là điều bạn khẳng định, Evidence là điều bảo vệ khẳng định đó, còn Reasoning là lý do bằng chứng ấy ủng hộ lập luận của bạn.', more: 'Cả ba phải đi cùng nhau. Có Evidence mà thiếu Reasoning thì khó hiểu, còn Claim mà thiếu Evidence chỉ là một lời khẳng định chưa có căn cứ.', ask: 'Một lập luận dựa trên bằng chứng gồm những gì?', note: 'Claim + Evidence + Reasoning' },
   ],
   words: [
     { term: 'Survey', vi: 'khảo sát', meaning: 'Hỏi nhiều người cùng một bộ câu hỏi.' },
@@ -103,7 +104,7 @@ export const reasonings: Item[] = [
   { id: 'cause', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ngủ thêm một giờ sẽ làm điểm tăng.', answer: 'short', why: 'Cùng một bằng chứng, nhưng câu này nói về nguyên nhân. Tương quan không chứng minh được quan hệ nhân quả.' },
 ];
 
-/** The case study: two things that rise together, and the third one behind them. */
+/** The quiz of the reading: two things that rise together, and the third one behind them. */
 export const months = [
   { name: 'T1', sun: 18, ice: 14, burn: 6 }, { name: 'T3', sun: 34, ice: 27, burn: 16 }, { name: 'T5', sun: 70, ice: 64, burn: 52 },
   { name: 'T7', sun: 92, ice: 88, burn: 74 }, { name: 'T9', sun: 56, ice: 50, burn: 38 }, { name: 'T11', sun: 26, ice: 22, burn: 10 },
