@@ -5,6 +5,7 @@ import { NextLesson } from '@/components/lesson/stage-progress';
 import { Face } from '@/components/ui/face';
 import { useAnswer } from '@/components/ui/permission';
 import { t } from '#words';
+import { OPEN } from '@/lib/forum';
 import { isMission, MISSIONS } from '@/lib/missions/ids';
 import { listSaved, readFeedback, readLesson, readLink, readMe, SLUGS } from '@/lib/storage';
 
@@ -34,6 +35,11 @@ export function MyCard() {
           <Link href="/settings/" className="link">
             {s.open}
           </Link>
+          {OPEN && readLink()?.signedIn && (
+            <Link href="/community/?who=me" className="link">
+              {t.forum.mine}
+            </Link>
+          )}
           {!readLink()?.signedIn && (
             <span>
               {records.length > 0 && kept && `${m.onlyHere} `}

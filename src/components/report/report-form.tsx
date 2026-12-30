@@ -54,7 +54,8 @@ export function ReportForm() {
   }, [state]);
   useEffect(() => void (state === 'sent' ? forgetReport() : Object.assign(unsent, { kind, message })), [kind, message, state]);
   const technical = kind === 'broken' || kind === 'unclear'; // the other two are about the student, so nothing goes along with them
-  const along = [from && r.onPage(from), device].filter(Boolean).join(', ');
+  const post = from.includes('?post='); // the team cannot act on a post they cannot find, whatever kind of report it is
+  const along = [from && (technical || post) && r.onPage(from), technical && device].filter(Boolean).join(', ');
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,8 +66,7 @@ export function ReportForm() {
       return;
     }
     setState('sending');
-    const goes = technical && attach;
-    setState((await send('reports', id, { kind, message: message.trim(), page: goes ? from : '', device: goes ? device : '', language: t.lang })) ? 'sent' : 'failed');
+    setState((await send('reports', id, { kind, message: message.trim(), page: attach && (technical || post) ? from : '', device: attach && technical ? device : '', language: t.lang })) ? 'sent' : 'failed');
   }
   function another() {
     setId(newId());
@@ -132,7 +132,7 @@ export function ReportForm() {
             />
             {message.length > MOST - 200 && <p className="mt-1 text-base text-soft">{r.left(MOST - message.length)}</p>}
           </div>
-          {technical && (
+          {along && (
             <label className="grid grid-cols-[24px_minmax(0,1fr)] gap-3 py-1">
               <input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} />
               <span>
@@ -160,7 +160,7 @@ export function ReportForm() {
                 </>
               )}
             </p>
-            {state === 'failed' && <CopyButton plain text={[r.kinds[kind].join(': '), message, technical && attach ? along : ''].filter(Boolean).join('\n')} label={r.copy} done={t.citation.copied} failed={t.citation.failed} />}
+            {state === 'failed' && <CopyButton plain text={[r.kinds[kind].join(': '), message, attach ? along : ''].filter(Boolean).join('\n')} label={r.copy} done={t.citation.copied} failed={t.citation.failed} />}
           </div>
         </div>
       )}

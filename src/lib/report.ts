@@ -7,8 +7,9 @@ const FOLDER = process.env.SITE_FOLDER ?? '';
 export function pageOf({ pathname, search }: Pick<Location, 'pathname' | 'search'>, folder = FOLDER): string {
   const page = pathname.slice(folder.length).replace(/^\/en(?=\/|$)/, '') || '/';
   const step = new URLSearchParams(search).get('step');
-  const all = step && /^[a-z-]+$/.test(step) ? `${page}?step=${step}` : page;
-  return /^\/[a-z0-9/-]*(\?step=[a-z-]+)?$/.test(all) && all.length <= 100 ? all : ''; // the same rule as in firebase/firestore.rules
+  const post = new URLSearchParams(search).get('post'); // the team has to find the post that somebody reports
+  const all = step && /^[a-z-]+$/.test(step) ? `${page}?step=${step}` : page === '/community/' && post && /^[0-9a-f]{32}$/.test(post) ? `${page}?post=${post}` : page;
+  return /^\/[a-z0-9/-]*(\?step=[a-z-]+|\?post=[0-9a-f]{32})?$/.test(all) && all.length <= 100 ? all : ''; // the same rule as in firebase/firestore.rules
 }
 
 const APPS: [RegExp, string][] = [[/Zalo/i, 'Zalo'], [/FBA[NV]|Messenger/, 'Facebook'], [/Instagram/, 'Instagram'], [/TikTok|musical_ly|Bytedance/i, 'TikTok'], [/\bLine\//, 'Line']];

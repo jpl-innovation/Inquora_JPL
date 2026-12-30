@@ -2,7 +2,7 @@
 
 /** What people agree to when they log in: the privacy page of this day (`updated` in content/legal.ts). It is kept in their
  *  account together with who said yes, because the law asks the team to show that somebody did. */
-export const NOTICE = '2026-12-28';
+export const NOTICE = '2026-12-30';
 /** Somebody of 16 or older for themself, or a parent for somebody younger. */
 export type Yes = 'self' | 'parent';
 

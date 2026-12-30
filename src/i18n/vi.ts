@@ -638,7 +638,7 @@ export const t = {
 
   community: {
     title: 'Community',
-    lead: 'Đưa bài của bạn cho một bạn học đọc, và góp ý cho bài của bạn ấy theo rubric của INQUORA.',
+    lead: 'Hỏi, trả lời và góp ý cho nhau về nghiên cứu, theo từng community.',
   },
   /** What a student copies into an AI chat. The AI asks, the student thinks and writes. */
   prompt: {

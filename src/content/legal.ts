@@ -14,7 +14,7 @@ export const mail = `mailto:${contact}`;
 export const github = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 export const google = 'https://firebase.google.com/support/privacy';
 
-export const updated = 'Cập nhật ngày 28 tháng 12 năm 2026';
+export const updated = 'Cập nhật ngày 30 tháng 12 năm 2026';
 export const others = 'Đọc thêm';
 
 export const legal: Record<LegalId, LegalPage> = {
@@ -49,7 +49,7 @@ export const legal: Record<LegalId, LegalPage> = {
           'Khi bạn gửi đường dẫn để xin góp ý: đường dẫn chứa một bản sao bài của bạn. Ai có đường dẫn đều đọc và gửi tiếp được, kể cả sau khi bạn xóa bài trên máy.',
           'Khi bạn dán bài hoặc câu lệnh vào một công cụ AI: công ty làm công cụ đó nhận được những gì bạn dán, theo quy định riêng của họ.',
           'Khi bạn tải file về hoặc in ra: từ lúc đó, bạn là người giữ bản ấy.',
-          'Khi bạn gửi báo cáo, gửi ba câu trả lời hoặc đăng nhập: ba phần dưới đây nói rõ INQUORA nhận được gì.',
+          'Khi bạn gửi báo cáo, gửi ba câu trả lời, đăng nhập hoặc dùng Community: bốn phần dưới đây nói rõ INQUORA nhận được gì.',
         ],
       },
       {
@@ -77,6 +77,17 @@ export const legal: Record<LegalId, LegalPage> = {
           'INQUORA cũng lưu câu trả lời của bạn về việc ai đã đồng ý, chính bạn hay cha mẹ, người giám hộ, và ngày cập nhật của trang này lúc đó. Nhờ vậy, nhóm biết sự đồng ý ấy dành cho bản nào.',
           'Trên máy chung ở trường hay quán net, hãy mở INQUORA trong cửa sổ ẩn danh rồi mới đăng nhập. Khi bạn đóng hết cửa sổ ẩn danh, trình duyệt không giữ lại bài của bạn và tự đăng xuất Google. File bạn đã tải về vẫn còn trên máy.',
           ['Bạn có thể xóa tài khoản bất cứ lúc nào trong ', 'Cài đặt', '/settings/', '. Mọi bài trong tài khoản sẽ bị xóa theo. Google có thể cần tới 180 ngày để xóa hết các bản sao lưu.'],
+        ],
+      },
+      {
+        title: 'Khi bạn dùng Community',
+        lines: [
+          'Phần đăng bài trong Community đang chạy thử trong nhóm INQUORA, nên chưa mở cho mọi người. Khi phần này mở, chỉ người đã đăng nhập mới đọc và đăng bài được.',
+          'INQUORA lưu bài, câu trả lời và hồ sơ bạn gửi, tên bạn chọn để hiện trên đó, thời điểm gửi và mã tài khoản của bạn. Email của bạn không hiện trong Community.',
+          'Nhóm đọc từng bài, câu trả lời và hồ sơ trước khi các bạn khác thấy. Sau khi được duyệt, mọi thành viên đã đăng nhập đều đọc được, và có thể chụp màn hình hoặc sao chép lại.',
+          'Bạn không bắt buộc phải tạo hồ sơ. Nếu bạn từ 16 tuổi trở lên, bạn có thể thêm đường dẫn LinkedIn hoặc Facebook. Khi đó, các thành viên khác xem được những gì bạn để công khai trên trang đó, có thể gồm tên và ảnh thật.',
+          'Khi bạn báo cáo một bài trong Community, báo cáo kèm đường dẫn của bài đó để nhóm tìm được. Nếu không muốn gửi đường dẫn, bạn bỏ chọn ô gửi kèm.',
+          'Bạn có thể xóa bài và câu trả lời của mình bất cứ lúc nào. Khi bạn xóa tài khoản, mọi thứ bạn đã gửi trong Community cũng bị xóa.',
         ],
       },
       {

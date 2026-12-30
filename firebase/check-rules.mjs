@@ -24,6 +24,10 @@ const refused = {
   'answers with a field too many': [`answers/${newId()}`, { ...answers, name: 'x' }],
   'work of a person who is not logged in': ['people/someone', { work: 'x' }],
   'a place in the team': ['team/someone@example.com', {}],
+  'a post of somebody who is not logged in': [`posts/${newId()}`, { uid: 'x', community: 'physics', title: 'a', text: 'a', name: 'a', status: 'pending', language: 'vi' }],
+  'a reply of somebody who is not logged in': [`comments/${newId()}`, { uid: 'x', post: newId(), text: 'a', name: 'a', status: 'pending', language: 'vi' }],
+  'a profile of somebody who is not logged in': ['profiles/x', { uid: 'x', name: 'a', about: '', linkedin: '', facebook: '', hair: 'an', shirt: 'sky', status: 'pending' }],
+  'a ban by a stranger': ['banned/x', {}],
   'any other collection': [`other/${newId()}`, report],
   'a report inside a report': [`reports/${newId()}/more/${newId()}`, report],
 };
@@ -32,6 +36,9 @@ const looks = {
   'one report': `${read}/reports/${newId()}?key=${firebase.apiKey}`,
   'list of answers': `${read}/answers?key=${firebase.apiKey}`,
   'list of the team': `${read}/team?key=${firebase.apiKey}`,
+  'list of posts': `${read}/posts?key=${firebase.apiKey}`,
+  'list of replies': `${read}/comments?key=${firebase.apiKey}`,
+  'list of profiles': `${read}/profiles?key=${firebase.apiKey}`,
   'one person': `${read}/people/someone?key=${firebase.apiKey}`,
   'names of the collections': `${read}:listCollectionIds?key=${firebase.apiKey}`,
 };

@@ -23,9 +23,16 @@ test('the page of a report is its name and the step, and passes the rules', () =
   }
 });
 
+test('a reported post can be found', () => {
+  const page = `/community/?post=${'0a'.repeat(16)}`;
+  assert.equal(at(page), page);
+  assert.ok(allowed('page', page));
+});
+
 test('nothing of the student goes along with the page', () => {
   assert.equal(at('/my-research/view/?id=3f2a9c'), '/my-research/view/');
   assert.equal(at('/community/?work=3f2a9c&step=save#w=abcdef'), '/community/?step=save');
+  assert.equal(at('/community/?post=nguyen'), '/community/');
   assert.equal(at('/home/?step=Nguyễn%20An'), '/home/');
   assert.equal(at('/home/?step=a%26b%3Dc'), '/home/');
   assert.equal(at(`/${'a'.repeat(120)}/`), '');

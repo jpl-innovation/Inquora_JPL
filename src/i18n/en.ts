@@ -639,7 +639,7 @@ export const t: Same<typeof vi> = {
 
   community: {
     title: 'Community',
-    lead: 'Give your work to a classmate to read, and give feedback on theirs using the INQUORA rubric.',
+    lead: 'Ask, answer and give each other feedback on research, one community at a time.',
   },
   /** What a student copies into an AI chat. The AI asks, the student thinks and writes. */
   prompt: {

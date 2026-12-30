@@ -13,13 +13,15 @@ import { SaveProblem } from '@/components/ui/save-problem';
 import { StillAsking } from '@/components/ui/still-asking';
 import { TextArea } from '@/components/ui/text-area';
 import { useLeaving } from '@/components/ui/use-leaving';
+import { communities } from '#content/communities';
 import { t } from '#words';
 import { goToPart } from '@/lib/focus';
 import { rubricFor, titleOf } from '@/lib/record';
 import { inLink, pack, readBack, readWork, toShare, unpack, type SharedFeedback, type SharedWork } from '@/lib/share';
-import { listSaved, readFeedback, readMe, readSaved, writeFeedback } from '@/lib/storage';
+import { listSaved, readFeedback, readLink, readMe, readSaved, writeFeedback } from '@/lib/storage';
 import type { Score, WriteProblem } from '@/lib/types';
 import { FeedbackCard } from './feedback-card';
+import { Compose, Explore, Feed, Members, OnePost, Person, Queue } from './forum';
 import { LinkBox } from './link-box';
 
 const watch = (changed: () => void) => {
@@ -185,9 +187,76 @@ function Received({ id, title, feedback }: SharedFeedback) {
   );
 }
 
+/** The one page of Community. ?in, ?post, ?who and ?new say what is open; ?work asks a friend to read a saved piece. */
 function Desk() {
   const c = t.community;
   const p = t.peer;
+  const f = t.forum;
+  const asked = useSearchParams();
+  const [one, post, who, fresh] = [asked.get('in') ?? undefined, asked.get('post'), asked.get('who'), asked.get('new')];
+  const all = (
+    <Link href="/community/" className="link band-link mt-4">
+      {f.all}
+    </Link>
+  );
+  const small = (title: string, body: ReactNode, key: string) => (
+    <div key={key}>
+      <Title title={title}>{all}</Title>
+      <div className="page pt-10 pb-20">
+        <Members>{body}</Members>
+      </div>
+    </div>
+  );
+  if (post) return small(f.kinds.posts, <OnePost id={post} />, post);
+  if (who) return small(who === 'me' ? f.mine : f.profile, <Person uid={who} />, who);
+  if (fresh !== null) return small(f.write, <Compose start={fresh} />, 'new');
+  const here = communities.find(({ id }) => id === one);
+  const posts = (
+    <section key={one} aria-labelledby="posts" className="mb-16">
+      <h2 id="posts" className="section-title mb-6">
+        {f.latest}
+      </h2>
+      <Members>
+        <p className="mb-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+          <Link href={`/community/?new=${here?.id ?? ''}`} className="btn">
+            {f.write}
+          </Link>
+          <Link href="/community/?who=me" className="link">
+            {f.mine}
+          </Link>
+        </p>
+        <Feed where={{ status: 'approved', ...(here && { community: here.id }) }} />
+      </Members>
+    </section>
+  );
+  if (here)
+    return (
+      <div key={here.id}>
+        <Title title={`i/${here.id}`} lead={`${here.name}. ${here.text}`}>
+          {all}
+        </Title>
+        <div className="page pt-12 pb-20">
+          {posts}
+          <Explore now={here.id} />
+        </div>
+      </div>
+    );
+  const friend = (
+    <section aria-labelledby="friend" className="mb-16">
+      <h2 id="friend" className="section-title">
+        {f.friend}
+      </h2>
+      <p className="mt-3 max-w-[66ch] text-lg">{f.friendText}</p>
+      <div className="mt-8 grid grid-cols-1 items-start gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <AskFor />
+        <Give />
+      </div>
+      <h3 className="voice-3 mt-14 text-4xl leading-tight">{p.how}</h3>
+      <BigWords steps all={p.howText} className="mt-8 text-lg" />
+      <p className="mt-8 max-w-[70ch]">{p.privacy}</p>
+    </section>
+  );
+  const wanted = asked.has('work');
   return (
     <>
       <Band tone="coral" art={<Agora />}>
@@ -195,23 +264,13 @@ function Desk() {
         <p className="band-lead">{c.lead}</p>
       </Band>
       <div className="page pt-12 pb-20">
-        <div className="grid grid-cols-1 items-start gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <AskFor />
-          <Give />
+        {wanted && friend}
+        {readLink()?.signedIn && <Queue />}
+        <div className="mb-16">
+          <Explore />
         </div>
-        <section aria-labelledby="how" className="mt-16">
-          <h2 id="how" className="section-title">
-            {p.how}
-          </h2>
-          <BigWords steps all={p.howText} className="mt-8 text-lg" />
-          <p className="mt-8 max-w-[70ch]">{p.privacy}</p>
-        </section>
-        <section aria-labelledby="groups" className="panel cut tone-mint mt-14">
-          <h2 id="groups" className="voice-3 text-4xl leading-tight">
-            {p.groupsTitle}
-          </h2>
-          <p className="mt-3 max-w-[66ch]">{p.groupsText}</p>
-        </section>
+        {posts}
+        {!wanted && friend}
       </div>
     </>
   );
@@ -234,9 +293,9 @@ function AskFor() {
   }
   return (
     <section aria-labelledby="ask-title">
-      <h2 id="ask-title" className="section-title">
+      <h3 id="ask-title" className="voice-3 text-4xl leading-tight">
         {p.askTitle}
-      </h2>
+      </h3>
       {records.length === 0 ? (
         <>
           <p className="mt-3 flex gap-3">
@@ -308,9 +367,9 @@ function Give() {
   }
   return (
     <section aria-labelledby="give-title" className="panel cut tone-sky">
-      <h2 id="give-title" className="voice-3 text-4xl leading-tight">
+      <h3 id="give-title" className="voice-3 text-4xl leading-tight">
         {p.giveTitle}
-      </h2>
+      </h3>
       <form onSubmit={open} className="mt-4">
         <label htmlFor="paste" className="block font-semibold">
           {p.paste.label}

@@ -44,6 +44,78 @@ service cloud.firestore {
         && request.resource.data.at == request.time;
     }
 
+    // Community. Nothing is seen by others before somebody of the team has read and approved it.
+    match /posts/{id} {
+      allow read: if maySee(resource.data);
+      allow create: if mayPost(id)
+        && only(['uid', 'community', 'title', 'text', 'name', 'status', 'language', 'at'])
+        && request.resource.data.community in ['methods', 'feedback', 'economics', 'psychology', 'physics', 'biology', 'environment', 'technology']
+        && isText(request.resource.data.title, 120)
+        && isText(request.resource.data.text, 3000);
+      allow update: if approves();
+      allow delete: if isMe(resource.data.uid) || (isIn() && isTeam());
+    }
+    match /comments/{id} {
+      allow read: if maySee(resource.data);
+      allow create: if mayPost(id)
+        && only(['uid', 'post', 'text', 'name', 'status', 'language', 'at'])
+        && request.resource.data.post is string
+        && request.resource.data.post.matches('[0-9a-f]{32}')
+        && get(/databases/$(database)/documents/posts/$(request.resource.data.post)).data.status == 'approved'
+        && isText(request.resource.data.text, 1500);
+      allow update: if approves();
+      allow delete: if isMe(resource.data.uid) || (isIn() && isTeam());
+    }
+    // What a member shows about themself. A changed profile waits for the team again.
+    match /profiles/{uid} {
+      allow read: if maySee(resource.data);
+      allow create, update: if (isMe(uid) && isMember()
+        && only(['uid', 'name', 'about', 'linkedin', 'facebook', 'hair', 'shirt', 'status', 'at'])
+        && isNews()
+        && request.resource.data.about is string
+        && (request.resource.data.about == '' || isText(request.resource.data.about, 300))
+        && request.resource.data.hair is string && request.resource.data.hair.matches('[a-z]{1,12}')
+        && request.resource.data.shirt is string && request.resource.data.shirt.matches('[a-z]{1,12}')
+        && request.resource.data.linkedin is string
+        && request.resource.data.linkedin.matches('(https://www[.]linkedin[.]com/in/[A-Za-z0-9_%-]{3,100})?')
+        && request.resource.data.facebook is string
+        && request.resource.data.facebook.matches('(https://www[.]facebook[.]com/[A-Za-z0-9.]{5,60})?')
+        // Ways to find somebody outside INQUORA are only for who logged in as 16 or older.
+        && ((request.resource.data.linkedin == '' && request.resource.data.facebook == '')
+          || get(/databases/$(database)/documents/people/$(uid)).data.agreed.matches('self .*')));
+      allow update: if approves();
+      allow delete: if isMe(uid) || (isIn() && isTeam());
+    }
+
+    // Community is only for the team. Say true to open it to everybody who is logged in, and OPEN in src/lib/forum.ts with it.
+    // Not before a lawyer has said what a forum for students needs (Decree 147/2024).
+    function isForumOpen() { return false; }
+    function isIn() { return request.auth != null; }
+    // Somebody who breaks the rules gets an empty document in the collection banned, named after their User UID.
+    function isMember() {
+      return isIn() && (isForumOpen() || isTeam()) && !exists(/databases/$(database)/documents/banned/$(request.auth.uid));
+    }
+    function maySee(it) {
+      return isIn() && (it.uid == request.auth.uid || (isForumOpen() && it.status == 'approved') || isTeam());
+    }
+    function isNews() {
+      return request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.at == request.time
+        && isText(request.resource.data.name, 40);
+    }
+    function mayPost(id) { return isMember() && isNew(id) && isNews(); }
+    function approves() {
+      return isIn() && isTeam()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'approved';
+    }
+    // Written, not too long, and no link, address or phone number in it.
+    function isText(it, most) {
+      return it is string && it.size() <= most && it.trim().size() > 0
+        && !it.matches('(?is).*(https?:|www[.]|[a-z0-9_-]+[.](com|vn|net|org|me|gg)([^a-z]|$)|[^ ]@[^ ]|([0-9][ .-]?){9}).*');
+    }
+
     // Login is open to everybody. Say false to close it in an emergency: from then on only the team can save.
     function isOpen() { return true; }
     // One empty document for each address in the collection team, made by hand in the console.

@@ -115,6 +115,7 @@ export async function deleteAccount(): Promise<boolean> {
     const { sdk, provider } = await google({ login_hint: user.email ?? '' });
     await sdk.reauthenticateWithPopup(user, provider, sdk.browserPopupRedirectResolver); // so that nobody else can do it on an open computer
     await queue;
+    if (!(await (await import('./forum.ts')).removeAll(user.uid))) return false;
     const link = readLink();
     writeLink(null); // nothing is sent any more
     const gone = await alone(() => ask(user, HOST + mine(user), { method: 'DELETE' })).catch(() => null);
@@ -140,6 +141,13 @@ let versions = new Map<string, { here: string; there: string }>(); // of the dra
 
 const ask = async (user: User, url: string, init: RequestInit = {}) =>
   fetch(url, { ...init, headers: { authorization: `Bearer ${await user.getIdToken()}` }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20_000) });
+
+/** Asks the database something as the person who is logged in here. */
+export async function asMe(url: string, init?: RequestInit) {
+  const user = (await load()).currentUser;
+  if (!user) throw new Error('nobody is logged in');
+  return ask(user, url, init);
+}
 
 /** Puts these items in the account, unless another device was there since `doc` was read. */
 const write = async (user: User, items: Items, doc: { updateTime: string } | null) => {

@@ -7,7 +7,9 @@ INQUORA uses the free plan of Google Firebase, project `inquora-d3747`. The data
 | `reports` | What people send from `/report/` | Anybody can add one. Nobody can read, change or delete |
 | `answers` | The three first answers, only from people who ticked the box | The same |
 | `people` | The work of one logged-in person, packed in one piece, and who agreed to that | Only that person |
-| `team` | One empty document for each address that can still save while login is closed | Nobody. Edited in the console |
+| `posts`, `comments`, `profiles` | What members write in Community, with `status` `pending` or `approved` | While Community is closed: only the team, and everybody their own. Once it is open: logged-in people read what is approved |
+| `banned` | One empty document for each User UID that may not write in Community | Nobody. Edited in the console |
+| `team` | One empty document for each address that can still save while login is closed, and that approves what is written in Community | Nobody. Edited in the console |
 
 ## Every day: read the reports
 
@@ -25,13 +27,23 @@ Everybody with a Google account. Under 16, the login asks for a parent's yes fir
 
 An address is in `team` when there is a document with that ID: the full Google address in small letters. It needs no fields.
 
+## Community
+
+Only addresses in `team` can use it now. They log in, open `/community/`, and find "Chờ duyệt" there: read each post, reply and profile, then approve or delete it. Nothing is seen by others before that. Contact details that are written in a tricky way get past the rules, so look for them. Names of real students, schools and classes do not belong there either.
+
+**To open it to everybody**, let `isForumOpen()` in `firestore.rules` return `true`, publish the rules, set `OPEN` in `src/lib/forum.ts` to `true` (a test compares the two), and rewrite the Community part of the privacy page. Not before there is a written answer from a lawyer on Decree 147/2024, and somebody to read the queue every day.
+
+**To stop somebody**, find their User UID on their posts, make an empty document with that ID in `banned`, and delete what they wrote.
+
+The age behind the LinkedIn and Facebook links is what the person said when logging in. Nobody checks it.
+
 ## When somebody asks to see or delete their data
 
 The law gives the team two working days for a first answer. After that it has 10 days to show or correct the data, 15 to stop using it and 20 to delete it (Decree 356/2025, article 5). So somebody has to read the INQUORA mailbox every working day.
 
 1. The quickest way is in Settings: there they download everything themselves, or delete the account with everything in it.
 2. If that does not work for them, make sure it is really them: the message has to come from the address of the account. When a parent writes, ask for a short message from the child's address too.
-3. Authentication, Users: find the address and copy the User UID. Delete the user first, then the document with that ID in Firestore, `people`.
+3. Authentication, Users: find the address and copy the User UID. Delete the user first, then the document with that ID in Firestore, `people` and `profiles`, and everything in `posts` and `comments` with that `uid`.
 
 ## Change the rules
 

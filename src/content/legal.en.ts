@@ -1,7 +1,7 @@
 import { contact, github, google, mail, type LegalId, type LegalPage } from './legal.ts';
 export { contact, github, google, mail };
 
-export const updated = 'Updated on 28 December 2026';
+export const updated = 'Updated on 30 December 2026';
 export const others = 'Read next';
 
 export const legal: Record<LegalId, LegalPage> = {
@@ -36,7 +36,7 @@ export const legal: Record<LegalId, LegalPage> = {
           'When you send a link to ask for feedback: the link holds a copy of your work. Anyone who has the link can read it and pass it on, even after you delete the work from your device.',
           'When you paste your work or a prompt into an AI tool: the company behind that tool receives what you paste, under its own rules.',
           'When you download or print something: from then on, that copy is yours to look after.',
-          'When you send a report, send your three answers or log in: the next three parts say what INQUORA receives.',
+          'When you send a report, send your three answers, log in or use Community: the next four parts say what INQUORA receives.',
         ],
       },
       {
@@ -64,6 +64,17 @@ export const legal: Record<LegalId, LegalPage> = {
           'INQUORA also keeps your answer about who agreed, you or a parent or guardian, and the date of this page at that time. It shows the team which version of this page that answer was about.',
           'On a shared computer, at school or in an internet cafe, open INQUORA in an incognito window before you log in. When you close every incognito window, the browser keeps none of your work and logs you out of Google. Files you downloaded stay on the computer.',
           ['You can delete your account at any time in ', 'Settings', '/settings/', '. All the work in it is deleted too. Google may need up to 180 days to remove every backup copy.'],
+        ],
+      },
+      {
+        title: 'When you use Community',
+        lines: [
+          'The INQUORA team is still testing posts in Community, so this part is not open to everybody. When it opens, only people who are logged in can read and post.',
+          'INQUORA keeps the posts, replies and profile you send, the name you choose to show, the time you sent it and your account ID. Your email address is not shown in Community.',
+          'The team reads every post, reply and profile before others see it. Once it is approved, every logged-in member can read it, and could copy it or take a screenshot.',
+          'A profile is optional. If you are 16 or older, you can add a link to your LinkedIn or Facebook. Other members can then see what you share publicly on that page, which may include your real name and photo.',
+          'When you report a post in Community, the report includes a link to that post so the team can find it. Untick the box to leave the link out.',
+          'You can delete your posts and replies at any time. When you delete your account, everything you sent in Community is deleted too.',
         ],
       },
       {
