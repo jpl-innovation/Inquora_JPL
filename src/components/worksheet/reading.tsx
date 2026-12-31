@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { opened, type LessonContent } from '@/content/lesson-type';
-import { LeadIn } from '@/components/lesson/lead-in';
+import type { LessonContent, Row } from '@/content/lesson-type';
+import { Cornell, rowTexts } from '@/components/lesson/cornell';
+import { LeadIn, openingRows } from '@/components/lesson/lead-in';
 import type { DraftOf } from '@/components/lesson/use-draft';
-import { Readable } from '@/components/ui/readable';
 import { TextArea } from '@/components/ui/text-area';
 import type { Theory } from '@/components/ui/theory-book';
 import { useTips } from '@/components/ui/tips';
@@ -65,45 +65,21 @@ export function WorkIntro({ lesson, ...props }: DraftOf<WorkDraft> & { lesson: L
   );
 }
 
+const conceptRows = (concepts: LessonContent['concepts']): Row[] =>
+  concepts.map(({ term, vi, ...rest }) => ({ ...rest, id: term, names: ['text', 'more'], title: named(term, vi)[0], sub: named(term, vi)[1] }));
+
 /** The lecture in full, with a key note beside each part, then what the lesson adds to it. */
 export function WorkConcepts({ opening, concepts, extra }: Pick<LessonContent, 'opening' | 'concepts'> & { extra?: ReactNode }) {
   const c = t.workConcepts;
   return (
     <>
-      <LeadIn {...opening} />
+      <LeadIn opening={opening} />
       <section aria-labelledby="key-notes" className="reading-part">
         <h2 id="key-notes" className="section-title">
           {c.title}
         </h2>
         <p className="mt-3 max-w-[66ch]">{c.lead}</p>
-        <div className="cornell keyed">
-          <div aria-hidden="true" className="note keyed-head">
-            <p className="said">{c.knowledge}</p>
-            <p className="cue">{c.notes}</p>
-          </div>
-          {concepts.map(({ term, vi, ask, note }) => (
-            <div key={term} className="note">
-              <div className="said">
-                <div>
-                  <h3 className="voice-3 text-3xl leading-tight">{named(term, vi)[0]}</h3>
-                  <p className="text-base text-soft">{named(term, vi)[1]}</p>
-                </div>
-                <p>
-                  <Readable at={`${term}:text`} />
-                </p>
-                <p>
-                  <Readable at={`${term}:more`} />
-                </p>
-              </div>
-              <div className="cue">
-                <div>
-                  <p className="font-semibold">{ask}</p>
-                  <p className="mt-2 text-lg leading-snug">{note}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <Cornell rows={conceptRows(concepts)} />
       </section>
       {extra}
     </>
@@ -111,7 +87,7 @@ export function WorkConcepts({ opening, concepts, extra }: Pick<LessonContent, '
 }
 
 export const theoryOf = ({ opening, concepts, words }: LessonContent, extra?: ReactNode): Theory => ({
-  texts: { ...opened(opening), ...Object.fromEntries(concepts.flatMap(({ term, text, more }) => [[`${term}:text`, text], [`${term}:more`, more]])) },
+  texts: rowTexts([...openingRows(opening), ...conceptRows(concepts)]),
   words,
   body: <WorkConcepts opening={opening} concepts={concepts} extra={extra} />,
 });

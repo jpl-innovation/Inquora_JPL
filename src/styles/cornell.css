@@ -1,24 +1,21 @@
-/* Cornell notes (lesson/cornell.tsx): one sheet, the questions down a tinted side, the explanations beside them.
-   It looks at its own width, not the screen's: the theory book shows the same notes in a narrow panel. */
+/* A lecture (lesson/cornell.tsx, project/lecture.tsx): one sheet, what it says on the left and the key notes down a tinted side.
+   It looks at its own width, not the screen's: the theory book shows the same lecture in a narrow panel. */
 .reading-part { margin-bottom: 64px; }
 .reading-part > h2:focus { outline: none; }
 .cornell { container: notes / inline-size; margin-top: 24px; border-radius: 6px; overflow: clip; background: var(--color-sheet); box-shadow: inset 0 0 0 1.5px var(--color-line); }
-.cue { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; background: var(--color-mint); }
+.cue { padding: 18px 20px; background: var(--color-mint); }
+.cue > * + * { margin-top: 18px; }
+.cue p { max-width: 40ch; }
 .cue-letter { flex: none; display: grid; place-items: center; width: 52px; height: 60px; background: var(--color-green); color: #fff; font: 800 2.75rem / 1 var(--font-head); font-stretch: 75%; }
-.said { display: grid; align-content: start; gap: 14px; padding: 18px 20px 28px; font-size: 1.125rem; line-height: 1.7; }
-.said p { max-width: 64ch; }
-.keyed .cue p { max-width: 40ch; }
-.keyed-head { display: none; font-weight: 600; }
-.worked { padding: 28px 20px; }
-.note + .worked { border-top: 1.5px solid var(--color-line); }
-.lecture { padding: 24px 20px 28px; }
-.lecture > div { display: grid; gap: 18px; font-size: 1.125rem; line-height: 1.65; }
-.lecture :is(p, .lecture-list) { max-width: 68ch; }
+.said { display: grid; align-content: start; gap: 14px; padding: 22px 20px 24px; font-size: 1.125rem; line-height: 1.65; }
+.said :is(p, .lecture-list) { max-width: 66ch; }
+.said-head { display: flex; align-items: center; gap: 14px; }
+.note-head { display: none; font-weight: 600; }
+.worked { padding: 28px 20px; border-top: 1.5px solid var(--color-line); }
 .lecture-list { display: grid; gap: 10px; padding-left: 1.4em; }
-.lecture h3:not(:first-child) { margin-top: 10px; }
-.lecture-note { padding: 18px 20px; border-radius: 4px; background: var(--color-mint); }
-.lecture-note.is-key { background: var(--color-note); }
-.lecture-note p { margin-top: 4px; }
+.lecture-list ::marker { color: var(--color-ink); }
+.lecture .said { gap: 18px; }
+.lecture .said h3:not(:first-child) { margin-top: 10px; }
 .lecture .versus { margin-top: 4px; font-size: 1.0625rem; }
 .book-lesson { padding-block: 6px; border-bottom: 1.5px solid var(--color-line); }
 .book-lesson > summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
@@ -45,7 +42,6 @@
     .lesson-list > li:hover .lesson-code { translate: 0 -8px; rotate: -4deg; }
   }
 }
-.two-pages { display: grid; gap: 24px; margin-top: 24px; }
 .versus { display: block; margin-top: 20px; line-height: 1.5; }
 .versus thead { display: none; } /* here every line names its source */
 .which { font-weight: 600; }
@@ -54,19 +50,14 @@
 .versus :is(th, td) { padding: 0; text-align: left; vertical-align: top; }
 .versus th { font-weight: 600; }
 @container notes (min-width: 700px) {
-  .note { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
+  .note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); }
   .cue { padding: 26px 24px; }
-  .note + .note .cue { padding-top: 14px; }
-  .said { padding: 26px 36px 30px; }
-  .note + .note .said { padding-top: 14px; }
-  /* the lecture first and its key note beside it, the other way round from the questions of lesson 2 */
-  .keyed > .note { grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); }
-  .keyed > .keyed-head { display: grid; }
-  .keyed > .keyed-head > * { padding-bottom: 0; font-size: 1rem; }
-  .keyed > .note + .note > * { padding-top: 22px; }
+  .cue > div:only-child { position: sticky; top: 96px; } /* the note stays in sight beside a long part */
+  .said { padding: 26px 36px 28px; }
+  .note-head { display: grid; }
+  .note-head > * { padding-bottom: 0; font-size: 1rem; }
+  .note + .note:not(:nth-child(2)) > * { border-top: 1.5px solid var(--color-line); }
   .worked { padding: 36px; }
-  .lecture > div { padding: 12px 18px; }
-  .two-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .versus { display: table; width: 100%; border-collapse: collapse; }
   .versus thead { display: table-header-group; }
   .which { display: none; }

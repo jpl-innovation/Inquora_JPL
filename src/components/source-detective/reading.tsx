@@ -1,19 +1,22 @@
-import { Cornell, type Cue } from '@/components/lesson/cornell';
+import { Cornell, rowTexts } from '@/components/lesson/cornell';
 import type { DraftOf } from '@/components/lesson/use-draft';
 import type { Theory } from '@/components/ui/theory-book';
 import { useTips } from '@/components/ui/tips';
 import { write } from '@/components/worksheet/reading';
-import { credibility, goals, words } from '#content/source-detective/lesson';
+import { goals, words } from '#content/source-detective/lesson';
 import { example, how, lead, sections, summary, type Note } from '#content/source-detective/reading';
 import { craap } from '#content/source-detective/sources';
+import { numbered, type Row } from '@/content/lesson-type';
 import { t } from '#words';
 import { named } from '@/lib/named';
 import type { WorkDraft } from '@/lib/types';
+import { TwoPages } from './two-pages';
 
-const cue = (note: Note): Cue => {
-  if (!('craap' in note)) return note;
-  const { ask, name, vi } = craap[note.id];
-  return { id: note.id, text: note.text, ask, term: name, vi: vi.toLowerCase(), letter: name[0]! };
+const row = (note: Note): Row => {
+  const { id, said, ask, note: keep } = note;
+  if ('craap' in note) return { id, said, ask, note: keep, title: craap[note.id].name, sub: craap[note.id].vi, letter: craap[note.id].name[0]! };
+  const [title, sub] = named(note.term, note.vi);
+  return { id, said, ask, note: keep, title, sub };
 };
 
 /** What the lesson is for, and one question to come back to at the end. */
@@ -42,38 +45,6 @@ function Opening(props: DraftOf<WorkDraft>) {
         <textarea id="first" {...help.box} className="field mt-3" rows={3} maxLength={300} placeholder={i.firstPlaceholder} value={props.draft.texts.first ?? ''} onChange={(e) => write(props, 'first')(e.target.value)} />
         {help.tips}
       </div>
-    </div>
-  );
-}
-
-/** A handsome page and a plain one, and what the four checks find on both. */
-function TwoPages() {
-  const c = t.sourceCase;
-  return (
-    <div className="worked">
-      <h3 className="voice-3 text-3xl leading-tight">{c.title}</h3>
-      <p className="mt-2 max-w-[66ch]">{c.lead}</p>
-      <div className="two-pages">
-        {(['shiny', 'plain'] as const).map((page) => (
-          <article key={page} className={`web ${page}`}>
-            <p className="web-bar">{c[page].site}</p>
-            <div className="web-hero">
-              <h4>{c[page].title}</h4>
-            </div>
-            <dl className="grid gap-4 p-5">
-              {credibility.map((x) => (
-                <div key={x.id}>
-                  <dt>
-                    <span className="font-semibold">{named(x.name, x.vi)[0]}</span> ({named(x.name, x.vi)[1]})
-                  </dt>
-                  <dd>{x[page]}</dd>
-                </div>
-              ))}
-            </dl>
-          </article>
-        ))}
-      </div>
-      <p className="mt-6 max-w-[60ch] text-xl font-semibold">{c.turn}</p>
     </div>
   );
 }
@@ -118,12 +89,12 @@ function TwoSources() {
 function Body() {
   return (
     <>
-      {sections.map(({ id, title, notes }) => (
+      {sections.map(({ id, title, notes }, i) => (
         <section key={id} aria-labelledby={`part-${id}`} className="reading-part">
           <h2 id={`part-${id}`} tabIndex={-1} className="section-title">
-            {title}
+            {numbered(i, title)}
           </h2>
-          <Cornell notes={notes.map(cue)}>
+          <Cornell rows={notes.map(row)}>
             {id === 'trust' && <TwoPages />}
             {id === 'compare' && <TwoSources />}
           </Cornell>
@@ -145,7 +116,7 @@ function Body() {
 }
 
 export const theory: Theory = {
-  texts: Object.fromEntries(sections.flatMap(({ notes }) => notes.flatMap(({ id, text }) => text.map((line, i) => [`${id}:${i}`, line])))),
+  texts: rowTexts(sections.flatMap(({ notes }) => notes.map(row))),
   words,
   body: <Body />,
 };

@@ -51,31 +51,117 @@ export const lesson: LessonContent = {
   first: { label: 'Lần gần nhất làm bài, bạn ghi nguồn thế nào?', hint: 'Ghi lại cách làm thực tế của bạn để đối chiếu ở cuối bài (tùy chọn).', placeholder: 'Ví dụ: Mình dán đường link ở cuối bài.', tips: ['Bạn ghi gì: đường dẫn, nhan đề, hay không ghi?'] },
   opening: {
     title: 'Vai trò và nguyên tắc của trích dẫn học thuật',
-    text: [
-      'Trong quá trình viết học thuật, việc kế thừa và phát triển ý tưởng từ các nghiên cứu đi trước là điều tất yếu, với điều kiện người viết phải ghi nhận rõ ràng nguồn gốc của những ý tưởng đó.',
-      'Hoạt động này bao gồm hai phần luôn song hành: trích dẫn trong bài (Citation) để ghi nhận nguồn ngay tại vị trí sử dụng thông tin, và lập danh mục tài liệu tham khảo (Referencing) để cung cấp đầy đủ thông tin xuất bản ở cuối bài.',
-      'Có hai phương thức chính để đưa ý tưởng của tác giả khác vào bài viết:',
-      'Trích dẫn trực tiếp (Quotation): Sao chép nguyên văn từ ngữ của tài liệu gốc, đặt trong dấu ngoặc kép và ghi nguồn kèm số trang nếu có. Đoạn từ 40 từ trở lên được tách thành khối riêng, không dùng ngoặc kép.',
-      'Diễn giải (Paraphrasing): Trình bày lại ý tưởng của tác giả khác bằng ngôn từ và cấu trúc câu của riêng bạn, đồng thời vẫn bắt buộc phải ghi nhận nguồn gốc.',
-      'Lưu ý rằng việc chỉ thay thế một vài từ bằng từ đồng nghĩa không được xem là diễn giải hợp lệ. Để diễn giải hiệu quả, bạn cần đọc hiểu thấu đáo nội dung gốc, tạm đóng tài liệu và trình bày lại ý tưởng một cách tự nhiên, mạch lạc theo cách hiểu của bản thân.',
-      'Việc sử dụng từ ngữ, ý tưởng hoặc công trình nghiên cứu của người khác mà không ghi nhận nguồn phù hợp được xem là đạo văn (Plagiarism).',
-    ],
-    points: [
-      'Luôn trích dẫn nguồn khi sử dụng ý tưởng hoặc thông tin từ nghiên cứu của người khác.',
-      'Bắt buộc phải ghi nguồn ngay cả khi đã diễn giải (paraphrase) bằng ngôn từ của bản thân.',
-      'Đảm bảo sự thống nhất và đối chiếu khớp nhau giữa trích dẫn trong bài và danh mục tài liệu tham khảo ở cuối bài.',
+    lead: 'Trong quá trình viết học thuật, việc kế thừa và phát triển ý tưởng từ các nghiên cứu đi trước là điều tất yếu, với điều kiện người viết phải ghi nhận rõ ràng nguồn gốc của những ý tưởng đó.',
+    parts: [
+      {
+        title: 'Hai phần luôn song hành',
+        said: [
+          [
+            { term: 'Trích dẫn trong bài (Citation)', text: 'Ghi nhận nguồn ngay tại vị trí sử dụng thông tin.' },
+            { term: 'Danh mục tài liệu tham khảo (Referencing)', text: 'Cung cấp đầy đủ thông tin xuất bản ở cuối bài.' },
+          ],
+        ],
+        ask: 'Hai phần này cần khớp nhau thế nào?',
+        note: 'Nguồn nào đã trích trong bài thì phải có trong danh mục ở cuối bài, và ngược lại.',
+      },
+      {
+        title: 'Hai cách đưa ý tưởng của tác giả khác vào bài',
+        said: [
+          [
+            { term: 'Trích dẫn trực tiếp (Quotation)', text: 'Sao chép nguyên văn từ ngữ của tài liệu gốc, đặt trong dấu ngoặc kép và ghi nguồn kèm số trang nếu có. Đoạn từ 40 từ trở lên được tách thành khối riêng, không dùng ngoặc kép.' },
+            { term: 'Diễn giải (Paraphrasing)', text: 'Trình bày lại ý tưởng của tác giả khác bằng ngôn từ và cấu trúc câu của riêng bạn, đồng thời vẫn bắt buộc phải ghi nhận nguồn gốc.' },
+          ],
+        ],
+        ask: 'Đã diễn giải rồi thì có cần ghi nguồn không?',
+        note: 'Có. Bắt buộc phải ghi nguồn ngay cả khi đã diễn giải bằng ngôn từ của bản thân.',
+      },
+      {
+        title: 'Diễn giải thế nào cho hiệu quả',
+        said: [
+          'Việc chỉ thay thế một vài từ bằng từ đồng nghĩa không được xem là diễn giải hợp lệ. Bạn cần:',
+          [
+            { text: 'Đọc hiểu thấu đáo nội dung gốc.' },
+            { text: 'Tạm đóng tài liệu.' },
+            { text: 'Trình bày lại ý tưởng một cách tự nhiên, mạch lạc theo cách hiểu của bản thân.' },
+          ],
+        ],
+        ask: 'Đổi vài từ đã là diễn giải chưa?',
+        note: 'Chưa. Hãy hiểu trước, rồi viết lại theo cách của bạn.',
+      },
+      {
+        title: 'Đạo văn (Plagiarism)',
+        said: [
+          'Đạo văn là sử dụng một trong những điều sau của người khác mà không ghi nhận nguồn phù hợp:',
+          [
+            { text: 'Từ ngữ.' },
+            { text: 'Ý tưởng.' },
+            { text: 'Công trình nghiên cứu.' },
+          ],
+        ],
+        ask: 'Làm sao để tránh đạo văn?',
+        note: 'Luôn trích dẫn nguồn khi sử dụng từ ngữ, ý tưởng hoặc thông tin của người khác.',
+      },
     ],
   },
   concepts: [
-    { term: 'Citation', vi: 'trích dẫn', text: 'Trích dẫn (citation) là việc ghi nhận nguồn gốc của thông tin, ý tưởng hoặc lập luận được dùng trong một bài viết học thuật.', more: 'Nhờ trích dẫn, người đọc biết thông tin đến từ đâu và kiểm tra được bằng chứng đứng sau mỗi ý. Trích dẫn cũng ghi nhận đóng góp của các nhà nghiên cứu khác.', ask: 'Vì sao cần trích dẫn?', note: 'Để ghi nhận nguồn, củng cố lập luận và giúp người đọc kiểm tra thông tin.' },
-    { term: 'Citation vs. Referencing', vi: 'trích dẫn trong bài và lập danh mục', text: 'Trích dẫn trong bài (citation) là ghi nhận nguồn ngay trong nội dung bài viết. Lập danh mục tài liệu tham khảo (referencing) là cung cấp đầy đủ thông tin xuất bản của nguồn đó để người đọc tìm lại được.', more: 'Hai việc này luôn đi cùng nhau và giúp bài viết học thuật minh bạch.', ask: 'Trích dẫn trong bài khác danh mục tài liệu tham khảo thế nào?', note: 'Trích dẫn: ghi nhận ngay trong bài. Danh mục: thông tin đầy đủ của nguồn, đặt ở cuối bài.' },
-    { term: 'In-text citation', vi: 'trích dẫn trong bài', text: 'Trích dẫn trong bài (in-text citation) nằm ngay trong câu hoặc đoạn có dùng thông tin từ một nguồn khác.', more: 'Theo APA, phần này thường gồm họ tác giả và năm xuất bản, ví dụ: (Smith, 2022). Nhờ đó, người đọc nối được một ý trong bài với đúng mục của nó trong danh mục tài liệu tham khảo.', ask: 'Trích dẫn trong bài đặt ở đâu?', note: 'Ngay trong nội dung bài viết (Tác giả, Năm).' },
-    { term: 'Reference list', vi: 'danh mục tài liệu tham khảo', text: 'Danh mục tài liệu tham khảo (reference list) nằm ở cuối bài viết và cung cấp thông tin đầy đủ của các nguồn đã được trích dẫn trong bài.', more: 'Tùy loại nguồn, thông tin có thể gồm tên tác giả, năm xuất bản, nhan đề, tên tạp chí hoặc sách, và DOI hoặc URL nếu có.', ask: 'Người đọc tìm thông tin đầy đủ của nguồn ở đâu?', note: 'Trong danh mục tài liệu tham khảo ở cuối bài.' },
-    { term: 'Direct quotation', vi: 'trích dẫn trực tiếp', text: 'Trích dẫn trực tiếp (direct quotation) là chép lại nguyên văn một phần của tài liệu gốc. Với đoạn trích dưới 40 từ, bạn đặt phần trích trong dấu ngoặc kép và phải ghi nguồn, kèm số trang nếu có. Đoạn từ 40 từ trở lên được tách thành một khối riêng, lùi lề và không dùng dấu ngoặc kép.', more: 'Cách này hữu ích khi từ ngữ gốc đặc biệt quan trọng. Nhưng nếu trích nguyên văn quá nhiều, phần phân tích của chính bạn sẽ yếu đi.', ask: 'Bạn có chép đúng từng chữ của bản gốc không?', note: 'Nếu có, hãy dùng dấu ngoặc kép và ghi nguồn.' },
-    { term: 'Paraphrasing', vi: 'diễn giải', text: 'Diễn giải (paraphrasing) là trình bày ý của tác giả khác bằng từ ngữ và cấu trúc câu của bạn, đồng thời giữ nguyên ý nghĩa ban đầu.', more: 'Để diễn giải tốt, bạn cần hiểu đoạn gốc trước khi viết lại. Chỉ thay vài từ bằng từ đồng nghĩa là chưa đủ. Bạn vẫn phải ghi nguồn, vì ý tưởng đó thuộc về tác giả khác.', ask: 'Ý đó đã được viết lại bằng lời của bạn chưa?', note: 'Nếu rồi, đó là diễn giải, và bạn vẫn phải ghi nguồn.' },
-    { term: 'Plagiarism', vi: 'đạo văn', text: 'Đạo văn (plagiarism) là trình bày từ ngữ, ý tưởng hoặc công trình của người khác như của mình mà không ghi nhận nguồn phù hợp.', more: 'Đó có thể là chép nguyên văn mà không dùng dấu ngoặc kép và ghi nguồn, diễn giải mà không trích dẫn, hoặc dùng công trình của người khác mà không ghi công. Trích dẫn đúng và diễn giải có trách nhiệm giúp bạn tránh đạo văn.', ask: 'Đạo văn là gì?', note: 'Dùng công trình của người khác mà không ghi nhận đúng cách.' },
-    { term: 'APA 7th edition', vi: 'chuẩn trích dẫn', text: 'APA 7th edition là một chuẩn trích dẫn học thuật thường dùng trong khoa học xã hội và nhiều lĩnh vực nghiên cứu khác. Chuẩn này đưa ra quy tắc thống nhất cho trích dẫn trong bài và danh mục tài liệu tham khảo.', more: 'Có hai dạng trích dẫn trong bài cơ bản. Trích dẫn trong ngoặc đơn (parenthetical citation) đặt cả họ tác giả và năm trong ngoặc đơn: (Smith, 2022). Trích dẫn tường thuật (narrative citation) đưa tên tác giả vào câu: Smith (2022) cho rằng…', ask: 'Bài học này dùng chuẩn trích dẫn nào?', note: 'APA 7th edition.' },
-    { term: 'Source information', vi: 'thông tin nguồn', text: 'Thông tin nguồn (source information) là những thông tin cần có để ghi một tài liệu tham khảo chính xác: tên tác giả, năm xuất bản, nhan đề, tên nhà xuất bản hoặc tạp chí, và DOI hoặc URL nếu có.', more: 'Nếu thông tin bị thiếu hoặc sai, người đọc sẽ khó tìm lại nguồn gốc.', ask: 'Cần ghi lại những thông tin nào?', note: 'Tác giả, năm, nhan đề, thông tin xuất bản, DOI hoặc URL.' },
+    { term: 'Citation', vi: 'trích dẫn', said: ['Trích dẫn (citation) là việc ghi nhận nguồn gốc của thông tin, ý tưởng hoặc lập luận được dùng trong một bài viết học thuật.', 'Nhờ trích dẫn, người đọc biết thông tin đến từ đâu và kiểm tra được bằng chứng đứng sau mỗi ý. Trích dẫn cũng ghi nhận đóng góp của các nhà nghiên cứu khác.'], ask: 'Vì sao cần trích dẫn?', note: 'Để ghi nhận nguồn, củng cố lập luận và giúp người đọc kiểm tra thông tin.' },
+    { term: 'Citation vs. Referencing', vi: 'trích dẫn trong bài và lập danh mục', said: [
+      [
+        { term: 'Trích dẫn trong bài (citation)', text: 'Ghi nhận nguồn ngay trong nội dung bài viết.' },
+        { term: 'Lập danh mục tài liệu tham khảo (referencing)', text: 'Cung cấp đầy đủ thông tin xuất bản của nguồn đó để người đọc tìm lại được.' },
+      ],
+      'Hai việc này luôn đi cùng nhau và giúp bài viết học thuật minh bạch.',
+    ], ask: 'Trích dẫn trong bài khác danh mục tài liệu tham khảo thế nào?', note: 'Trích dẫn: ghi nhận ngay trong bài. Danh mục: thông tin đầy đủ của nguồn, đặt ở cuối bài.' },
+    { term: 'In-text citation', vi: 'trích dẫn trong bài', said: ['Trích dẫn trong bài (in-text citation) nằm ngay trong câu hoặc đoạn có dùng thông tin từ một nguồn khác.', 'Theo APA, phần này thường gồm họ tác giả và năm xuất bản, ví dụ: (Smith, 2022). Nhờ đó, người đọc nối được một ý trong bài với đúng mục của nó trong danh mục tài liệu tham khảo.'], ask: 'Trích dẫn trong bài đặt ở đâu?', note: 'Ngay trong nội dung bài viết (Tác giả, Năm).' },
+    { term: 'Reference list', vi: 'danh mục tài liệu tham khảo', said: [
+      'Danh mục tài liệu tham khảo (reference list) nằm ở cuối bài viết và cung cấp thông tin đầy đủ của các nguồn đã được trích dẫn trong bài.',
+      'Tùy loại nguồn, thông tin có thể gồm:',
+      [
+        { text: 'Tên tác giả.' },
+        { text: 'Năm xuất bản.' },
+        { text: 'Nhan đề.' },
+        { text: 'Tên tạp chí hoặc nhà xuất bản.' },
+        { text: 'DOI hoặc URL nếu có.' },
+      ],
+    ], ask: 'Người đọc tìm thông tin đầy đủ của nguồn ở đâu?', note: 'Trong danh mục tài liệu tham khảo ở cuối bài.' },
+    { term: 'Direct quotation', vi: 'trích dẫn trực tiếp', said: [
+      'Trích dẫn trực tiếp (direct quotation) là chép lại nguyên văn một phần của tài liệu gốc.',
+      [
+        { term: 'Đoạn dưới 40 từ', text: 'Đặt phần trích trong dấu ngoặc kép và ghi nguồn, kèm số trang nếu có.' },
+        { term: 'Đoạn từ 40 từ trở lên', text: 'Tách thành một khối riêng, lùi lề, không dùng dấu ngoặc kép, và vẫn ghi nguồn.' },
+      ],
+      'Cách này hữu ích khi từ ngữ gốc đặc biệt quan trọng. Nhưng nếu trích nguyên văn quá nhiều, phần phân tích của chính bạn sẽ yếu đi.',
+    ], ask: 'Bạn có chép đúng từng chữ của bản gốc không?', note: 'Nếu có, hãy ghi nguồn. Dưới 40 từ thì dùng dấu ngoặc kép, từ 40 từ trở lên thì tách thành khối riêng.' },
+    { term: 'Paraphrasing', vi: 'diễn giải', said: ['Diễn giải (paraphrasing) là trình bày ý của tác giả khác bằng từ ngữ và cấu trúc câu của bạn, đồng thời giữ nguyên ý nghĩa ban đầu.', 'Để diễn giải tốt, bạn cần hiểu đoạn gốc trước khi viết lại. Chỉ thay vài từ bằng từ đồng nghĩa là chưa đủ. Bạn vẫn phải ghi nguồn, vì ý tưởng đó thuộc về tác giả khác.'], ask: 'Ý đó đã được viết lại bằng lời của bạn chưa?', note: 'Nếu rồi, đó là diễn giải, và bạn vẫn phải ghi nguồn.' },
+    { term: 'Plagiarism', vi: 'đạo văn', said: [
+      'Đạo văn (plagiarism) là trình bày từ ngữ, ý tưởng hoặc công trình của người khác như của mình mà không ghi nhận nguồn phù hợp.',
+      'Đó có thể là:',
+      [
+        { text: 'Chép nguyên văn mà không dùng dấu ngoặc kép và ghi nguồn.' },
+        { text: 'Diễn giải mà không trích dẫn.' },
+        { text: 'Dùng công trình của người khác mà không ghi công.' },
+      ],
+      'Trích dẫn đúng và diễn giải có trách nhiệm giúp bạn tránh đạo văn.',
+    ], ask: 'Đạo văn là gì?', note: 'Dùng công trình của người khác mà không ghi nhận đúng cách.' },
+    { term: 'APA 7th edition', vi: 'chuẩn trích dẫn', said: [
+      'APA 7th edition là một chuẩn trích dẫn học thuật thường dùng trong khoa học xã hội và nhiều lĩnh vực nghiên cứu khác. Chuẩn này đưa ra quy tắc thống nhất cho trích dẫn trong bài và danh mục tài liệu tham khảo.',
+      'Có hai dạng trích dẫn trong bài cơ bản:',
+      [
+        { term: 'Trích dẫn trong ngoặc đơn (parenthetical citation)', text: 'Đặt cả họ tác giả và năm trong ngoặc đơn, ví dụ (Smith, 2022).' },
+        { term: 'Trích dẫn tường thuật (narrative citation)', text: 'Đưa tên tác giả vào câu, ví dụ: Smith (2022) cho rằng…' },
+      ],
+    ], ask: 'Bài học này dùng chuẩn trích dẫn nào?', note: 'APA 7th edition.' },
+    { term: 'Source information', vi: 'thông tin nguồn', said: [
+      'Thông tin nguồn (source information) là những thông tin cần có để ghi một tài liệu tham khảo chính xác:',
+      [
+        { text: 'Tên tác giả.' },
+        { text: 'Năm xuất bản.' },
+        { text: 'Nhan đề.' },
+        { text: 'Tên nhà xuất bản hoặc tạp chí.' },
+        { text: 'DOI hoặc URL nếu có.' },
+      ],
+      'Nếu thông tin bị thiếu hoặc sai, người đọc sẽ khó tìm lại nguồn gốc.',
+    ], ask: 'Cần ghi lại những thông tin nào?', note: 'Tác giả, năm, nhan đề, thông tin xuất bản, DOI hoặc URL.' },
   ],
   words: [
     { term: 'Author', vi: 'tác giả', meaning: 'Người viết. Có khi là cả một tổ chức.' },

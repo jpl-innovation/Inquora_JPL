@@ -2,16 +2,20 @@ import type { ReactNode } from 'react';
 import { Readable, type Texts } from '@/components/ui/readable';
 import { lectures, type Item, type Piece } from '#content/stage-two/lectures';
 import { t } from '#words';
+import { numbered } from '@/content/lesson-type';
 import type { PosterStep, ReportStep } from '@/lib/types';
 
 type Step = ReportStep | PosterStep;
+
+/** A note to keep stands beside the lecture, not in it. */
+const isNote = (piece: Piece) => 'key' in piece || 'remember' in piece;
 
 /** Every text of a lesson that can be coloured, under a name that stays when its words change. */
 export function lectureTexts(step: Step): Texts {
   const { parts, takeaways } = lectures[step];
   const items = (all: Item[], at: string) => all.map(({ text }, i) => [`${at}:${i}`, text]);
   const of = (piece: Piece, at: string) => {
-    if ('p' in piece) return [[at, piece.p]];
+    if ('p' in piece) return [[at, piece.p], ...items(piece.list ?? [], at)];
     if ('list' in piece) return items(piece.list, at);
     if ('steps' in piece) return items(piece.steps, at);
     if ('key' in piece) return [[at, piece.key]];
@@ -62,20 +66,23 @@ function Block({ piece, at, bold }: { piece: Piece; at: string; bold?: string })
   const l = t.lecture;
   if ('h' in piece) return <h3 className="voice-3 text-2xl leading-tight">{piece.h}</h3>;
   if ('table' in piece) return <Table rows={piece.table} />;
-  if ('list' in piece) return <ul className="lecture-list list-disc"><Items all={piece.list} at={at} /></ul>;
   if ('steps' in piece) return <ol className="lecture-list list-decimal"><Items all={piece.steps} at={at} /></ol>;
   if ('p' in piece)
     return (
-      <p>
-        {piece.term && <strong className="font-semibold">{piece.term}: </strong>}
-        <Readable at={at} bold={bold} />
-      </p>
+      <>
+        <p>
+          {piece.term && <strong className="font-semibold">{piece.term}: </strong>}
+          <Readable at={at} bold={bold} />
+        </p>
+        {piece.list && <ul className="lecture-list list-disc"><Items all={piece.list} at={at} /></ul>}
+      </>
     );
+  if ('list' in piece) return <ul className="lecture-list list-disc"><Items all={piece.list} at={at} /></ul>;
   const key = 'key' in piece;
   return (
-    <div className={`lecture-note ${key ? 'is-key' : ''}`}>
-      <h3 className="voice-3 text-xl">{key ? l.key : l.remember}</h3>
-      <p>
+    <div>
+      <h3 className="font-body text-base font-semibold">{key ? l.key : l.remember}</h3>
+      <p className="mt-1 text-lg leading-snug">
         <Readable at={at} bold={bold} />
       </p>
     </div>
@@ -89,12 +96,18 @@ export function LectureParts({ step, inBook }: { step: Step; inBook?: boolean })
     return (
       <section key={title} aria-labelledby={inBook ? undefined : `part-${i}`} className="reading-part">
         <Title {...(!inBook && { id: `part-${i}`, tabIndex: -1 })} className={inBook ? 'voice-3 text-2xl' : 'section-title'}>
-          {title}
+          {numbered(i, title)}
         </Title>
         <div className="cornell lecture">
-          <div>
-            {blocks.map((piece, j) => (
-              <Block key={j} piece={piece} at={`${step}:${i}:${j}`} bold={lectures[step].bold} />
+          <div aria-hidden="true" className="note note-head">
+            <p className="said">{t.workConcepts.knowledge}</p>
+            <p className="cue">{t.workConcepts.notes}</p>
+          </div>
+          <div className="note">
+            {(['said', 'cue'] as const).map((side) => (
+              <div key={side} className={side}>
+                {blocks.map((piece, j) => isNote(piece) === (side === 'cue') && <Block key={j} piece={piece} at={`${step}:${i}:${j}`} bold={lectures[step].bold} />)}
+              </div>
             ))}
           </div>
         </div>

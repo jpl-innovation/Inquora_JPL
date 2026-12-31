@@ -25,6 +25,7 @@ import { donePath, projectTitle } from '@/lib/project';
 import { works } from '@/lib/save';
 import { emptyWork, readExercise, stepsOf, writeExercise } from '@/lib/storage';
 import type { ExerciseProgress, PathSlug, PosterStep, ReportStep, StepId, WorkDraft } from '@/lib/types';
+import { numbered } from '@/content/lesson-type';
 import { LectureParts, lectureTexts, Takeaways } from './lecture';
 
 export type ToolProps = DraftOf<WorkDraft>;
@@ -175,7 +176,7 @@ export function PathFrame({ slug, name, tone, tools }: Props) {
   const { vi, lead, sheet, goals, keep: points = [], parts, practice } = lectures[now];
   const criterion = criteria[now];
   const Tool = tools[now]!;
-  const inside = [...parts.map(({ title }, i) => ({ id: `part-${i}`, title })), { id: 'practice', title: l.practice }, { id: 'takeaways', title: l.takeaways }];
+  const inside = [...parts.map(({ title }, i) => ({ id: `part-${i}`, title: numbered(i, title) })), { id: 'practice', title: l.practice }, { id: 'takeaways', title: l.takeaways }];
   return (
     <>
       <LessonShell lesson={lesson} tone={tone} done={done} theory={theories[slug]}>

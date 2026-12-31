@@ -26,24 +26,113 @@ export const lesson: LessonContent = {
   first: { label: 'Ngủ lâu hơn có làm bạn học tốt hơn không?', hint: 'Viết điều bạn đang nghĩ và lý do. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Có, vì ngủ đủ thì tỉnh táo hơn.', tips: ['Bạn nghĩ vậy vì đã thấy điều gì?'] },
   opening: {
     title: 'Claim, Evidence, Reasoning',
-    text: [
-      'Bạn đã có câu hỏi, và đã có nguồn. Giờ là lúc hỏi: những gì mình đọc được có đủ để kết luận không?',
-      'Sự thật (fact) là điều đã được kiểm chứng bằng bằng chứng đáng tin cậy. Ý kiến (opinion) là đánh giá riêng của một người. Nhận định (claim) là điều bạn cho là đúng và phải dùng bằng chứng để bảo vệ.',
-      'Một lập luận tốt có ba phần. Claim là nhận định bạn đưa ra. Evidence là bằng chứng bạn dùng để bảo vệ nhận định đó. Reasoning là phần giải thích vì sao bằng chứng ấy ủng hộ nhận định của bạn.',
-      'Bằng chứng phải liên quan: đúng nhóm người, đúng điều đang bàn. Và phải đủ: một con số hay một câu chuyện thường là chưa đủ.',
-      'Hãy cẩn thận với chỗ dễ nhầm nhất. Khi hai yếu tố thay đổi cùng nhau, ta nói chúng có tương quan (correlation). Khi yếu tố này làm yếu tố kia thay đổi, đó là quan hệ nhân quả (causation). Chỉ dựa vào tương quan thì chưa thể kết luận có quan hệ nhân quả.',
+    lead: 'Bạn đã có câu hỏi, và đã có nguồn. Giờ là lúc hỏi: những gì mình đọc được có đủ để kết luận không?',
+    parts: [
+      {
+        title: 'Ba loại câu bạn sẽ gặp',
+        said: [
+          [
+            { term: 'Sự thật (fact)', text: 'Điều đã được kiểm chứng bằng bằng chứng đáng tin cậy.' },
+            { term: 'Ý kiến (opinion)', text: 'Đánh giá riêng của một người.' },
+            { term: 'Nhận định (claim)', text: 'Điều bạn cho là đúng và phải dùng bằng chứng để bảo vệ.' },
+          ],
+        ],
+        ask: 'Khi đọc một câu, bạn hỏi điều gì trước?',
+        note: 'Đây là sự thật, ý kiến hay nhận định?',
+      },
+      {
+        title: 'Ba phần của một lập luận tốt',
+        said: [
+          [
+            { term: 'Claim (nhận định)', text: 'Điều bạn muốn khẳng định.' },
+            { term: 'Evidence (bằng chứng)', text: 'Thông tin bạn dùng để bảo vệ nhận định đó.' },
+            { term: 'Reasoning (lập luận)', text: 'Phần giải thích vì sao bằng chứng ấy ủng hộ nhận định của bạn.' },
+          ],
+        ],
+        ask: 'Chỉ có bằng chứng thôi đã đủ chưa?',
+        note: 'Chưa. Nhận định cần bằng chứng, và bằng chứng cần lời giải thích.',
+      },
+      {
+        title: 'Hai điều cần ở bằng chứng',
+        said: [
+          [
+            { term: 'Liên quan', text: 'Đúng nhóm người và đúng điều đang bàn.' },
+            { term: 'Đủ', text: 'Một con số hay một câu chuyện thường là chưa đủ.' },
+          ],
+        ],
+        ask: 'Bằng chứng liên quan thì đã đủ chưa?',
+        note: 'Liên quan chưa chắc đã đủ.',
+      },
+      {
+        title: 'Chỗ dễ nhầm nhất',
+        said: [
+          [
+            { term: 'Tương quan (correlation)', text: 'Hai yếu tố thay đổi cùng nhau.' },
+            { term: 'Quan hệ nhân quả (causation)', text: 'Yếu tố này làm yếu tố kia thay đổi.' },
+          ],
+          'Chỉ dựa vào tương quan thì chưa thể kết luận có quan hệ nhân quả.',
+        ],
+        ask: 'Hai điều đi cùng nhau thì sao?',
+        note: 'Đi cùng nhau không có nghĩa là gây ra nhau.',
+      },
     ],
-    points: ['Claim cần bằng chứng, và bằng chứng cần lời giải thích.', 'Liên quan chưa chắc đã đủ.', 'Đi cùng nhau không có nghĩa là gây ra nhau.'],
   },
   concepts: [
-    { term: 'Fact, Opinion, Claim', vi: 'sự thật, ý kiến, nhận định', text: 'Sự thật (fact) là thông tin kiểm tra được bằng bằng chứng đáng tin cậy. Ý kiến (opinion) là niềm tin hoặc đánh giá riêng của một người. Nhận định (claim) là điều người nghiên cứu khẳng định và cố gắng bảo vệ bằng bằng chứng và lập luận.', more: '“Học sinh dùng mạng xã hội trung bình ba giờ mỗi ngày” là sự thật nếu có số liệu đáng tin cậy. “Mạng xã hội có hại” là ý kiến, trừ khi câu này được định nghĩa rõ và có bằng chứng. “Dùng mạng xã hội quá nhiều đi cùng với chất lượng giấc ngủ kém hơn” là nhận định và cần bằng chứng.', ask: 'Câu này là sự thật, ý kiến hay nhận định?', note: 'Sự thật: kiểm tra được. Ý kiến: đánh giá riêng. Nhận định: khẳng định cần được bảo vệ.' },
-    { term: 'Claim', vi: 'nhận định', text: 'Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét. Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.', more: 'Một câu mơ hồ như “Mạng xã hội ảnh hưởng đến học sinh” không cho biết nhiều. Một claim rõ hơn chỉ ra đúng mối quan hệ đang được bàn tới.', ask: 'Ý chính đang được bảo vệ là gì?', note: 'Một khẳng định cụ thể, liên quan đến câu hỏi nghiên cứu.' },
-    { term: 'Evidence', vi: 'bằng chứng', text: 'Bằng chứng (evidence) là thông tin dùng để bảo vệ nhận định. Đó có thể là số liệu thống kê, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ đã được ghi lại.', more: 'Tuy nhiên, bằng chứng phải liên quan đến claim. Ví dụ, số liệu về thời gian học sinh dùng màn hình có ích khi bàn về thói quen dùng mạng xã hội, nhưng tự nó không chứng minh mạng xã hội làm giấc ngủ kém đi.', ask: 'Thông tin nào bảo vệ claim?', note: 'Số liệu, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ.' },
-    { term: 'Reasoning', vi: 'lập luận', text: 'Lập luận (reasoning) giải thích bằng chứng ủng hộ nhận định như thế nào và vì sao. Nếu thiếu phần này, bằng chứng có thể trông không liên quan đến lập luận.', more: 'Ví dụ, nếu nghiên cứu cho thấy học sinh dùng mạng xã hội trước khi ngủ thường có chất lượng giấc ngủ thấp hơn, phần lập luận cần giải thích vì sao phát hiện này liên quan đến mối quan hệ đang tìm hiểu.', ask: 'Bằng chứng ủng hộ claim như thế nào?', note: 'Phần giải thích nối bằng chứng với claim.' },
-    { term: 'Relevance', vi: 'mức độ liên quan', text: 'Bằng chứng có liên quan khi nó nói trực tiếp đến claim đang xét. Hãy xem số liệu có đúng nhóm người, đúng biến số và đúng bối cảnh không.', more: 'Bằng chứng về người lớn có thể không đúng với thanh thiếu niên, dù chủ đề giống nhau.', ask: 'Bằng chứng có thật sự nói về claim không?', note: 'Đúng nhóm người, đúng biến số, đúng bối cảnh.' },
-    { term: 'Sufficiency', vi: 'mức độ đầy đủ', text: 'Bằng chứng đầy đủ khi có đủ thông tin phù hợp để đưa ra kết luận. Một con số hoặc một nghiên cứu có thể chưa đủ để bảo vệ một claim rộng.', more: 'Hãy xem xét số lượng bằng chứng, chất lượng nghiên cứu, và các phát hiện khác ủng hộ hay phản bác lập luận.', ask: 'Đã đủ bằng chứng đáng tin cậy để kết luận chưa?', note: 'Xem số lượng, chất lượng và cả những phát hiện khác.' },
-    { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', text: 'Tương quan (correlation) là mối liên hệ giữa hai biến số: chúng thay đổi hoặc xuất hiện cùng nhau theo một cách nào đó. Quan hệ nhân quả (causation) là khi thay đổi ở biến số này làm biến số kia thay đổi.', more: 'Có tương quan chưa chứng minh được có quan hệ nhân quả. Ví dụ, học sinh ngủ lâu hơn cũng có thể có điểm cao hơn. Nhưng điều đó không chứng minh rằng ngủ lâu làm kết quả học tập tốt hơn. Những yếu tố khác như thói quen học, căng thẳng hoặc môi trường học có thể ảnh hưởng đến cả hai.', ask: 'Tương quan khác nhân quả ở đâu?', note: 'Đi cùng nhau chưa chứng minh được điều này gây ra điều kia.' },
-    { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', text: 'Một lập luận học thuật tốt nối ba yếu tố: Claim là điều bạn khẳng định, Evidence là điều bảo vệ khẳng định đó, còn Reasoning là lý do bằng chứng ấy ủng hộ lập luận của bạn.', more: 'Cả ba phải đi cùng nhau. Có Evidence mà thiếu Reasoning thì khó hiểu, còn Claim mà thiếu Evidence chỉ là một lời khẳng định chưa có căn cứ.', ask: 'Một lập luận dựa trên bằng chứng gồm những gì?', note: 'Claim + Evidence + Reasoning' },
+    { term: 'Fact, Opinion, Claim', vi: 'sự thật, ý kiến, nhận định', said: [
+      [
+        { term: 'Sự thật (fact)', text: 'Thông tin kiểm tra được bằng bằng chứng đáng tin cậy.' },
+        { term: 'Ý kiến (opinion)', text: 'Niềm tin hoặc đánh giá riêng của một người.' },
+        { term: 'Nhận định (claim)', text: 'Điều người nghiên cứu khẳng định và cố gắng bảo vệ bằng bằng chứng và lập luận.' },
+      ],
+      'Ba ví dụ:',
+      [
+        { term: '“Học sinh dùng mạng xã hội trung bình ba giờ mỗi ngày”', text: 'Là sự thật nếu có số liệu đáng tin cậy.' },
+        { term: '“Mạng xã hội có hại”', text: 'Là ý kiến, trừ khi câu này được định nghĩa rõ và có bằng chứng.' },
+        { term: '“Dùng mạng xã hội quá nhiều đi cùng với chất lượng giấc ngủ kém hơn”', text: 'Là nhận định, và cần bằng chứng.' },
+      ],
+    ], ask: 'Câu này là sự thật, ý kiến hay nhận định?', note: 'Sự thật: kiểm tra được. Ý kiến: đánh giá riêng. Nhận định: khẳng định cần được bảo vệ.' },
+    { term: 'Claim', vi: 'nhận định', said: ['Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét. Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.', 'Một câu mơ hồ như “Mạng xã hội ảnh hưởng đến học sinh” không cho biết nhiều. Một claim rõ hơn chỉ ra đúng mối quan hệ đang được bàn tới.'], ask: 'Ý chính đang được bảo vệ là gì?', note: 'Một khẳng định cụ thể, liên quan đến câu hỏi nghiên cứu.' },
+    { term: 'Evidence', vi: 'bằng chứng', said: ['Bằng chứng (evidence) là thông tin dùng để bảo vệ nhận định. Đó có thể là số liệu thống kê, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ đã được ghi lại.', 'Tuy nhiên, bằng chứng phải liên quan đến claim. Ví dụ, số liệu về thời gian học sinh dùng màn hình có ích khi bàn về thói quen dùng mạng xã hội, nhưng tự nó không chứng minh mạng xã hội làm giấc ngủ kém đi.'], ask: 'Thông tin nào bảo vệ claim?', note: 'Số liệu, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ.' },
+    { term: 'Reasoning', vi: 'lập luận', said: ['Lập luận (reasoning) giải thích bằng chứng ủng hộ nhận định như thế nào và vì sao. Nếu thiếu phần này, người đọc có thể không thấy bằng chứng liên quan gì đến nhận định.', 'Ví dụ, nếu nghiên cứu cho thấy học sinh dùng mạng xã hội trước khi ngủ thường có chất lượng giấc ngủ thấp hơn, phần lập luận cần giải thích vì sao phát hiện này liên quan đến mối quan hệ đang tìm hiểu.'], ask: 'Bằng chứng ủng hộ claim như thế nào?', note: 'Phần giải thích nối bằng chứng với claim.' },
+    { term: 'Relevance', vi: 'mức độ liên quan', said: [
+      'Bằng chứng có liên quan khi nó nói trực tiếp đến claim đang xét. Hãy kiểm tra ba điều:',
+      [
+        { term: 'Nhóm người', text: 'Số liệu về người lớn có thể không đúng với thanh thiếu niên, dù chủ đề giống nhau.' },
+        { term: 'Biến số', text: 'Số liệu có đo đúng điều mà claim nói tới không?' },
+        { term: 'Bối cảnh', text: 'Nơi chốn và hoàn cảnh có giống với claim không?' },
+      ],
+    ], ask: 'Bằng chứng có thật sự nói về claim không?', note: 'Đúng nhóm người, đúng biến số, đúng bối cảnh.' },
+    { term: 'Sufficiency', vi: 'mức độ đầy đủ', said: [
+      'Bằng chứng đầy đủ khi có đủ thông tin phù hợp để đưa ra kết luận. Một con số hoặc một nghiên cứu có thể chưa đủ để bảo vệ một claim rộng.',
+      'Hãy xem xét:',
+      [
+        { text: 'Số lượng bằng chứng.' },
+        { text: 'Chất lượng nghiên cứu.' },
+        { text: 'Các phát hiện khác ủng hộ hay phản bác lập luận.' },
+      ],
+    ], ask: 'Đã đủ bằng chứng đáng tin cậy để kết luận chưa?', note: 'Xem số lượng, chất lượng và cả những phát hiện khác.' },
+    { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', said: [
+      [
+        { term: 'Tương quan (correlation)', text: 'Hai biến số thay đổi hoặc xuất hiện cùng nhau theo một cách nào đó.' },
+        { term: 'Quan hệ nhân quả (causation)', text: 'Thay đổi ở biến số này làm biến số kia thay đổi.' },
+      ],
+      'Có tương quan chưa chứng minh được có quan hệ nhân quả. Ví dụ, học sinh ngủ lâu hơn cũng có thể có điểm cao hơn. Nhưng điều đó không chứng minh rằng ngủ lâu làm kết quả học tập tốt hơn.',
+      'Những yếu tố khác có thể ảnh hưởng đến cả hai:',
+      [
+        { text: 'Thói quen học.' },
+        { text: 'Căng thẳng.' },
+        { text: 'Môi trường học.' },
+      ],
+    ], ask: 'Tương quan khác nhân quả ở đâu?', note: 'Đi cùng nhau chưa chứng minh được điều này gây ra điều kia.' },
+    { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', said: [
+      'Một lập luận học thuật tốt nối ba yếu tố:',
+      [
+        { term: 'Claim (nhận định)', text: 'Điều bạn khẳng định.' },
+        { term: 'Evidence (bằng chứng)', text: 'Điều bảo vệ khẳng định đó.' },
+        { term: 'Reasoning (lập luận)', text: 'Lý do bằng chứng ấy ủng hộ nhận định của bạn.' },
+      ],
+      'Cả ba phải đi cùng nhau. Có bằng chứng mà thiếu lập luận thì người đọc khó thấy hai phần liên quan thế nào. Có nhận định mà thiếu bằng chứng thì đó chỉ là một lời khẳng định chưa có căn cứ.',
+    ], ask: 'Một lập luận dựa trên bằng chứng gồm những gì?', note: 'Claim + Evidence + Reasoning' },
   ],
   words: [
     { term: 'Survey', vi: 'khảo sát', meaning: 'Hỏi nhiều người cùng một bộ câu hỏi.' },

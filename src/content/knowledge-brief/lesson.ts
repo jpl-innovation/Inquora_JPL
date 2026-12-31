@@ -21,24 +21,119 @@ export const lesson: LessonContent = {
   first: { label: 'Nếu phải đọc 3 bài để viết 1 đoạn văn, bạn sẽ làm thế nào?', hint: 'Chia sẻ cách bạn thường làm. Cuối bài bạn sẽ đối chiếu lại (không bắt buộc).', placeholder: 'Ví dụ: Mình tóm tắt từng bài rồi ghép các ý lại với nhau.', tips: ['Bạn đọc bài nào trước, và ghi lại những gì?'] },
   opening: {
     title: 'Tóm tắt khác tổng hợp thế nào?',
-    text: [
-      'Bạn đã biết chọn nguồn, xem bằng chứng và ghi trích dẫn. Giờ ta gom tất cả lại.',
-      'Tóm tắt (summarising) là rút gọn một nguồn thành vài ý chính. Tổng hợp (synthesising) là nối nhiều nguồn với nhau để thấy một bức tranh rộng hơn.',
-      'Nếu bạn viết “nguồn A nói thế này, nguồn B nói thế kia”, đó mới là tóm tắt. Hãy hỏi: các nguồn giống nhau ở đâu, khác nhau ở đâu, và vì sao?',
-      'Hai nghiên cứu cho kết quả khác nhau chưa chắc vì có bên làm sai. Có thể mỗi nghiên cứu khảo sát một nhóm người khác nhau hoặc dùng phương pháp khác nhau.',
-      'Một Knowledge Brief có năm phần: chủ đề và bối cảnh, phát hiện chính, bằng chứng hỗ trợ, điều rút ra và tài liệu tham khảo.',
+    lead: 'Bạn đã biết chọn nguồn, xem bằng chứng và ghi trích dẫn. Giờ ta gom tất cả lại.',
+    parts: [
+      {
+        title: 'Hai việc khác nhau',
+        said: [
+          [
+            { term: 'Tóm tắt (summarising)', text: 'Rút gọn một nguồn thành vài ý chính.' },
+            { term: 'Tổng hợp (synthesising)', text: 'Nối nhiều nguồn với nhau để thấy một bức tranh rộng hơn.' },
+          ],
+        ],
+        ask: 'Hai việc này khác nhau ở đâu?',
+        note: 'Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.',
+      },
+      {
+        title: 'Cách nối các nguồn',
+        said: [
+          'Nếu bạn viết “nguồn A nói thế này, nguồn B nói thế kia”, đó mới là tóm tắt. Để tổng hợp, hãy hỏi:',
+          [
+            { text: 'Các nguồn giống nhau ở đâu?' },
+            { text: 'Các nguồn khác nhau ở đâu?' },
+            { text: 'Vì sao có những điểm khác nhau đó?' },
+          ],
+        ],
+        ask: 'Bạn cần tìm gì khi so các nguồn?',
+        note: 'Tìm cả điểm giống lẫn điểm khác.',
+      },
+      {
+        title: 'Khi các nguồn cho kết quả khác nhau',
+        said: [
+          'Kết quả khác nhau chưa chắc vì có bên làm sai. Có thể các nghiên cứu:',
+          [
+            { text: 'Khảo sát những nhóm người khác nhau.' },
+            { text: 'Dùng phương pháp khác nhau.' },
+          ],
+        ],
+        ask: 'Hai nghiên cứu khác nhau thì tin bên nào?',
+        note: 'Đừng vội chọn. Hãy xem mỗi nghiên cứu hỏi ai và làm thế nào.',
+      },
+      {
+        title: 'Năm phần của một Knowledge Brief',
+        said: [
+          [
+            { text: 'Chủ đề và bối cảnh (Topic & Background).' },
+            { text: 'Phát hiện chính (Key Findings).' },
+            { text: 'Bằng chứng hỗ trợ (Supporting Evidence).' },
+            { text: 'Điều rút ra (Key Takeaways).' },
+            { text: 'Tài liệu tham khảo (References).' },
+          ],
+        ],
+        ask: 'Phần nào cần có nguồn làm căn cứ?',
+        note: 'Phần nào cũng vậy. Mỗi ý trong Knowledge Brief đều cần có nguồn làm căn cứ.',
+      },
     ],
-    points: ['Tóm tắt nói về một nguồn. Tổng hợp nối nhiều nguồn.', 'Tìm cả điểm giống lẫn điểm khác.', 'Mỗi ý trong Knowledge Brief đều cần có nguồn làm căn cứ.'],
   },
   concepts: [
-    { term: 'Summarising', vi: 'tóm tắt', text: 'Tóm tắt (summarising) là trình bày các ý chính của một nguồn dưới dạng ngắn hơn mà vẫn giữ ý nghĩa cốt lõi. Bản tóm tắt bỏ những chi tiết không cần thiết và tập trung vào thông tin quan trọng nhất.', more: 'Ví dụ, một bài báo nghiên cứu dài 10 trang có thể được tóm tắt thành vài câu nêu mục đích, phương pháp và các phát hiện chính.', ask: 'Tóm tắt làm gì?', note: 'Rút gọn một nguồn thành các ý chính.' },
-    { term: 'Synthesising', vi: 'tổng hợp', text: 'Tổng hợp (synthesising) là kết hợp thông tin từ nhiều nguồn để hiểu chủ đề một cách rộng hơn. Thay vì mô tả riêng từng nguồn, người nghiên cứu tìm mối liên hệ giữa các phát hiện: điểm giống, điểm khác và chỗ mâu thuẫn.', more: 'Ví dụ, ba nghiên cứu về mạng xã hội và giấc ngủ có thể cùng cho thấy một xu hướng, nhưng khác nhau ở mức độ mạnh yếu của mối liên hệ.', ask: 'Tổng hợp làm gì?', note: 'Nối các phát hiện từ nhiều nguồn với nhau.' },
-    { term: 'Summarising vs. Synthesising', vi: 'tóm tắt và tổng hợp', text: 'Tóm tắt tập trung vào điều mà từng nguồn nói. Tổng hợp tập trung vào việc các nguồn liên hệ với nhau thế nào.', more: 'Một bài nghiên cứu tốt cần cả hai: tóm tắt giúp bạn hiểu từng nghiên cứu, còn tổng hợp giúp bạn xây dựng cách hiểu chung.', ask: 'Tóm tắt khác tổng hợp ở đâu?', note: 'Tóm tắt: một nguồn. Tổng hợp: mối liên hệ giữa các nguồn.' },
-    { term: 'Key information', vi: 'thông tin chính', text: 'Khi đọc một nguồn, bạn cần xác định mục đích nghiên cứu, lập luận trung tâm, phương pháp, các phát hiện chính và giới hạn.', more: 'Những yếu tố này giúp bạn biết thông tin nào có ích cho câu hỏi nghiên cứu. Không phải chi tiết nào trong nguồn cũng cần đưa vào Knowledge Brief cuối cùng.', ask: 'Cần rút ra những gì từ một nguồn?', note: 'Mục đích, lập luận, phương pháp, phát hiện, giới hạn.' },
-    { term: 'Patterns', vi: 'điểm chung và điểm khác', text: 'Sau khi rút ra thông tin, bạn sắp xếp các phát hiện theo những chủ đề chung. Hãy so sánh xem các nguồn cùng ủng hộ một kết luận, giải thích khác nhau hay cho kết quả mâu thuẫn.', more: 'Khác nhau không có nghĩa là có bên sai, vì các nghiên cứu có thể khảo sát những nhóm người khác nhau, dùng phương pháp khác nhau hoặc diễn ra trong bối cảnh khác nhau.', ask: 'Cần tìm gì khi so các nguồn với nhau?', note: 'Điểm giống, điểm khác và chỗ mâu thuẫn.' },
-    { term: 'Academic coherence', vi: 'tính mạch lạc', text: 'Tính mạch lạc (academic coherence) là mức độ các ý nối với nhau một cách logic trong suốt bài viết. Mỗi đoạn cần góp phần vào mục đích chung, và các câu chuyển ý phải làm rõ mối quan hệ giữa các ý.', more: 'Một Knowledge Brief mạch lạc không chỉ liệt kê những phát hiện rời rạc mà dẫn người đọc qua một phần giải thích liền mạch.', ask: 'Các ý có nối với nhau một cách logic không?', note: 'Mỗi phần cần phục vụ nội dung chung của bài.' },
-    { term: 'Brief structure', vi: 'cấu trúc của Knowledge Brief', text: 'Knowledge Brief sắp xếp các phát hiện nghiên cứu thành một tài liệu ngắn gọn, dễ đọc, gồm năm phần.', more: 'Chủ đề và bối cảnh (Topic & Background) giới thiệu vấn đề. Phát hiện chính (Key Findings) trình bày điều các nguồn cùng cho thấy và chỗ các nguồn khác nhau. Bằng chứng hỗ trợ (Supporting Evidence) đưa ra số liệu, ví dụ và trích dẫn. Điều rút ra (Key Takeaways) nêu những gì người đọc cần nhớ. Tài liệu tham khảo (References) liệt kê các nguồn đã dùng.', ask: 'Năm phần chính của Knowledge Brief là gì?', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, tài liệu tham khảo.' },
-    { term: 'Review', vi: 'đọc lại và chỉnh sửa', text: 'Viết xong, bạn đọc lại Knowledge Brief để kiểm tra độ chính xác của nội dung, bố cục logic, chất lượng tổng hợp và sự thống nhất của trích dẫn.', more: 'Hãy xem mỗi nhận định đã có bằng chứng chưa, các nguồn đã được nối với nhau hay chỉ được liệt kê, và kết luận có phản ánh đúng bằng chứng không.', ask: 'Đánh giá một Knowledge Brief dựa vào đâu?', note: 'Nội dung, logic, cách tổng hợp và trích dẫn.' },
+    { term: 'Summarising', vi: 'tóm tắt', said: ['Tóm tắt (summarising) là trình bày các ý chính của một nguồn dưới dạng ngắn hơn mà vẫn giữ ý nghĩa cốt lõi. Bản tóm tắt bỏ những chi tiết không cần thiết và tập trung vào thông tin quan trọng nhất.', 'Ví dụ, một bài báo nghiên cứu dài 10 trang có thể được tóm tắt thành vài câu nêu mục đích, phương pháp và các phát hiện chính.'], ask: 'Tóm tắt làm gì?', note: 'Rút gọn một nguồn thành các ý chính.' },
+    { term: 'Synthesising', vi: 'tổng hợp', said: [
+      'Tổng hợp (synthesising) là kết hợp thông tin từ nhiều nguồn để hiểu chủ đề một cách rộng hơn. Thay vì mô tả riêng từng nguồn, người nghiên cứu tìm mối liên hệ giữa các phát hiện:',
+      [
+        { text: 'Điểm giống.' },
+        { text: 'Điểm khác.' },
+        { text: 'Chỗ mâu thuẫn.' },
+      ],
+      'Ví dụ, ba nghiên cứu về mạng xã hội và giấc ngủ có thể cùng cho thấy một xu hướng, nhưng khác nhau ở mức độ mạnh yếu của mối liên hệ.',
+    ], ask: 'Tổng hợp làm gì?', note: 'Nối các phát hiện từ nhiều nguồn với nhau.' },
+    { term: 'Summarising vs. Synthesising', vi: 'tóm tắt và tổng hợp', said: [
+      [
+        { term: 'Tóm tắt', text: 'Tập trung vào điều mà từng nguồn nói. Việc này giúp bạn hiểu từng nghiên cứu.' },
+        { term: 'Tổng hợp', text: 'Tập trung vào việc các nguồn liên hệ với nhau thế nào. Việc này giúp bạn xây dựng cách hiểu chung.' },
+      ],
+      'Một bài nghiên cứu tốt cần cả hai.',
+    ], ask: 'Tóm tắt khác tổng hợp ở đâu?', note: 'Tóm tắt: một nguồn. Tổng hợp: mối liên hệ giữa các nguồn.' },
+    { term: 'Key information', vi: 'thông tin chính', said: [
+      'Khi đọc một nguồn, bạn cần xác định:',
+      [
+        { text: 'Mục đích nghiên cứu.' },
+        { text: 'Lập luận trung tâm.' },
+        { text: 'Phương pháp.' },
+        { text: 'Các phát hiện chính.' },
+        { text: 'Giới hạn.' },
+      ],
+      'Những yếu tố này giúp bạn biết thông tin nào có ích cho câu hỏi nghiên cứu. Không phải chi tiết nào trong nguồn cũng cần đưa vào Knowledge Brief cuối cùng.',
+    ], ask: 'Cần rút ra những gì từ một nguồn?', note: 'Mục đích, lập luận, phương pháp, phát hiện, giới hạn.' },
+    { term: 'Patterns', vi: 'điểm chung và điểm khác', said: [
+      'Sau khi rút ra thông tin, bạn sắp xếp các phát hiện theo những chủ đề chung, rồi so sánh các nguồn để tìm:',
+      [
+        { text: 'Kết luận mà nhiều nguồn cùng ủng hộ.' },
+        { text: 'Những cách giải thích khác nhau.' },
+        { text: 'Những kết quả mâu thuẫn với nhau.' },
+      ],
+      'Khác nhau không có nghĩa là có bên sai, vì các nghiên cứu có thể khảo sát những nhóm người khác nhau, dùng phương pháp khác nhau hoặc diễn ra trong bối cảnh khác nhau.',
+    ], ask: 'Cần tìm gì khi so các nguồn với nhau?', note: 'Điểm giống, điểm khác và chỗ mâu thuẫn.' },
+    { term: 'Academic coherence', vi: 'tính mạch lạc', said: ['Tính mạch lạc (academic coherence) là mức độ các ý nối với nhau một cách logic trong suốt bài viết. Mỗi đoạn cần góp phần vào mục đích chung, và các câu chuyển ý phải làm rõ mối quan hệ giữa các ý.', 'Một Knowledge Brief mạch lạc không chỉ liệt kê những phát hiện rời rạc mà dẫn người đọc qua một phần giải thích liền mạch.'], ask: 'Các ý có nối với nhau một cách logic không?', note: 'Mỗi phần cần phục vụ nội dung chung của bài.' },
+    { term: 'Brief structure', vi: 'cấu trúc của Knowledge Brief', said: [
+      'Knowledge Brief sắp xếp các phát hiện nghiên cứu thành một tài liệu ngắn gọn, dễ đọc, gồm năm phần:',
+      [
+        { term: 'Chủ đề và bối cảnh (Topic & Background)', text: 'Giới thiệu vấn đề.' },
+        { term: 'Phát hiện chính (Key Findings)', text: 'Trình bày điều các nguồn cùng cho thấy và chỗ các nguồn khác nhau.' },
+        { term: 'Bằng chứng hỗ trợ (Supporting Evidence)', text: 'Đưa ra số liệu, ví dụ và trích dẫn.' },
+        { term: 'Điều rút ra (Key Takeaways)', text: 'Nêu những gì người đọc cần nhớ.' },
+        { term: 'Tài liệu tham khảo (References)', text: 'Liệt kê các nguồn đã dùng.' },
+      ],
+    ], ask: 'Năm phần chính của Knowledge Brief là gì?', note: 'Bối cảnh, phát hiện, bằng chứng, điều rút ra, tài liệu tham khảo.' },
+    { term: 'Review', vi: 'đọc lại và chỉnh sửa', said: [
+      'Viết xong, bạn đọc lại Knowledge Brief và tự hỏi:',
+      [
+        { term: 'Nội dung', text: 'Mỗi nhận định đã có bằng chứng chưa?' },
+        { term: 'Bố cục', text: 'Các ý có theo một trình tự logic không?' },
+        { term: 'Cách tổng hợp', text: 'Các nguồn đã được nối với nhau hay chỉ được liệt kê?' },
+        { term: 'Kết luận', text: 'Kết luận có phản ánh đúng bằng chứng không?' },
+        { term: 'Trích dẫn', text: 'Các trích dẫn có thống nhất không?' },
+      ],
+    ], ask: 'Đánh giá một Knowledge Brief dựa vào đâu?', note: 'Nội dung, bố cục, cách tổng hợp, kết luận và trích dẫn.' },
   ],
   words: [
     { term: 'Theme', vi: 'nhóm ý', meaning: 'Một ý chung mà nhiều nguồn cùng nói tới.' },

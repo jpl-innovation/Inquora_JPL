@@ -21,24 +21,119 @@ export const lesson: LessonContent = {
   first: { label: 'If you had to read 3 articles to write 1 paragraph, how would you do it?', hint: 'Share how you usually do it. You will compare at the end of the lesson (optional).', placeholder: 'For example: I summarise each article, then join the ideas together.', tips: ['Which article do you read first, and what do you note down?'] },
   opening: {
     title: 'Summarising or synthesising?',
-    text: [
-      'You already know how to choose sources, look at evidence and write citations. Now we bring it all together.',
-      'When you summarise, you pick out the main ideas from one source and explain them briefly. When you synthesise, you connect ideas from several sources to see the bigger picture.',
-      'If you write “source A says this, source B says that”, that is still only summarising. Ask: where are the sources alike, where are they different, and why?',
-      'A difference does not always mean someone is wrong. Studies may ask different groups of people, in different ways.',
-      'A Knowledge Brief has five parts: Topic & Background, Key Findings, Supporting Evidence, Key Takeaways and References.',
+    lead: 'You already know how to choose sources, look at evidence and write citations. Now we bring it all together.',
+    parts: [
+      {
+        title: 'Two different jobs',
+        said: [
+          [
+            { term: 'Summarising', text: 'You pick out the main ideas from one source and explain them briefly.' },
+            { term: 'Synthesising', text: 'You connect ideas from several sources to see the bigger picture.' },
+          ],
+        ],
+        ask: 'What is the difference?',
+        note: 'A summary is about one source. A synthesis joins many sources.',
+      },
+      {
+        title: 'How to connect sources',
+        said: [
+          'If you write “source A says this, source B says that”, that is still only summarising. To synthesise, ask:',
+          [
+            { text: 'Where are the sources alike?' },
+            { text: 'Where are they different?' },
+            { text: 'Why are they different?' },
+          ],
+        ],
+        ask: 'What do you look for when you compare sources?',
+        note: 'Look for both what is alike and what is different.',
+      },
+      {
+        title: 'When sources disagree',
+        said: [
+          'Different results do not always mean someone is wrong. The studies may:',
+          [
+            { text: 'Ask different groups of people.' },
+            { text: 'Use different methods.' },
+          ],
+        ],
+        ask: 'Two studies disagree. Which one is right?',
+        note: 'Don’t choose too fast. Check who each study asked, and how.',
+      },
+      {
+        title: 'The five parts of a Knowledge Brief',
+        said: [
+          [
+            { text: 'Topic & Background.' },
+            { text: 'Key Findings.' },
+            { text: 'Supporting Evidence.' },
+            { text: 'Key Takeaways.' },
+            { text: 'References.' },
+          ],
+        ],
+        ask: 'Which parts need a source behind them?',
+        note: 'All of them. Every idea in the brief has a source behind it.',
+      },
     ],
-    points: ['A summary is about one source. A synthesis joins many sources.', 'Look for both what is alike and what is different.', 'Every idea in the brief has a source behind it.'],
   },
   concepts: [
-    { term: 'Summarising', vi: 'making it shorter', text: 'Summarising means presenting the main ideas of a source in a shorter form while preserving its central meaning. A summary removes unnecessary details and focuses on the most important information.', more: 'For example, a 10-page research article may be summarised into a few sentences describing its purpose, methodology, and main findings.', ask: 'What does summarising do?', note: 'It condenses one source into its main ideas.' },
-    { term: 'Synthesising', vi: 'joining sources', text: 'Synthesis involves combining information from multiple sources to develop a broader understanding of a topic. Instead of describing each source separately, researchers identify relationships between their findings, including similarities, differences, and contradictions.', more: 'For example, three studies about social media and sleep may reveal a shared pattern while differing in the strength of the reported relationship.', ask: 'What does synthesis do?', note: 'It connects findings across multiple sources.' },
-    { term: 'Summarising vs. Synthesising', vi: 'you need both', text: 'Summarising focuses on what an individual source says. Synthesising focuses on how different sources relate to one another.', more: 'A strong research paper needs both: summaries help researchers understand individual studies, while synthesis allows them to develop an overall interpretation.', ask: 'How do the two differ?', note: 'Summary: one source. Synthesis: connections across sources.' },
-    { term: 'Key information', vi: 'what matters most', text: 'When reading a source, researchers should identify its research purpose, central argument, methodology, key findings, and limitations.', more: 'These elements help determine what information is useful for the research question. Not every detail in a source needs to be included in the final brief.', ask: 'What should be extracted?', note: 'Purpose, argument, methodology, findings, limitations.' },
-    { term: 'Patterns', vi: 'same and different', text: 'After extracting information, researchers should organise findings into common themes. They can compare whether sources support the same conclusion, provide different explanations, or present conflicting results.', more: 'Differences should not automatically be treated as errors because studies may use different populations, methods, or contexts.', ask: 'What patterns appear across sources?', note: 'Similarities, differences, and contradictions.' },
-    { term: 'Academic coherence', vi: 'ideas that connect', text: 'Academic coherence refers to how logically ideas connect throughout a piece of writing. Each paragraph should contribute to the overall purpose, and transitions should make relationships between ideas clear.', more: 'A coherent brief does not simply list unrelated findings; it guides readers through a connected explanation.', ask: 'Do ideas connect logically?', note: 'Each section should support the overall discussion.' },
-    { term: 'Brief structure', vi: 'the five parts', text: 'A knowledge brief organises research findings into a concise and accessible document with five parts.', more: 'Topic & Background introduces the subject and context. Key Findings presents what the sources agree on and where they differ. Supporting Evidence provides data, examples, and citations. Key Takeaways summarises the overall insights. References lists the sources used.', ask: 'What are the five main sections?', note: 'Background, findings, evidence, takeaways, references.' },
-    { term: 'Review', vi: 'reading it again', text: 'A completed brief should be reviewed for content accuracy, logical organisation, quality of synthesis, and citation consistency.', more: 'Researchers should check whether every claim is supported, whether sources are connected rather than merely listed, and whether the conclusion accurately reflects the evidence.', ask: 'How can a brief be evaluated?', note: 'Content, logic, synthesis, and citations.' },
+    { term: 'Summarising', vi: 'making it shorter', said: ['Summarising means presenting the main ideas of a source in a shorter form while preserving its central meaning. A summary removes unnecessary details and focuses on the most important information.', 'For example, a 10-page research article may be summarised into a few sentences describing its purpose, methodology, and main findings.'], ask: 'What does summarising do?', note: 'It condenses one source into its main ideas.' },
+    { term: 'Synthesising', vi: 'joining sources', said: [
+      'Synthesis involves combining information from multiple sources to develop a broader understanding of a topic. Instead of describing each source separately, researchers identify relationships between their findings:',
+      [
+        { text: 'Similarities.' },
+        { text: 'Differences.' },
+        { text: 'Contradictions.' },
+      ],
+      'For example, three studies about social media and sleep may reveal a shared pattern while differing in the strength of the reported relationship.',
+    ], ask: 'What does synthesis do?', note: 'It connects findings across multiple sources.' },
+    { term: 'Summarising vs. Synthesising', vi: 'you need both', said: [
+      [
+        { term: 'Summarising', text: 'Focuses on what an individual source says. It helps researchers understand individual studies.' },
+        { term: 'Synthesising', text: 'Focuses on how different sources relate to one another. It allows researchers to develop an overall interpretation.' },
+      ],
+      'A strong research paper needs both.',
+    ], ask: 'How do the two differ?', note: 'Summary: one source. Synthesis: connections across sources.' },
+    { term: 'Key information', vi: 'what matters most', said: [
+      'When reading a source, identify:',
+      [
+        { text: 'Its research purpose.' },
+        { text: 'Its central argument.' },
+        { text: 'Its methodology.' },
+        { text: 'Its key findings.' },
+        { text: 'Its limitations.' },
+      ],
+      'These elements help determine what information is useful for the research question. Not every detail in a source needs to be included in the final brief.',
+    ], ask: 'What should be extracted?', note: 'Purpose, argument, methodology, findings, limitations.' },
+    { term: 'Patterns', vi: 'same and different', said: [
+      'After extracting information, organise the findings into common themes. Then compare the sources to find:',
+      [
+        { text: 'Conclusions that many sources support.' },
+        { text: 'Different explanations.' },
+        { text: 'Conflicting results.' },
+      ],
+      'Differences should not automatically be treated as errors because studies may use different populations, methods, or contexts.',
+    ], ask: 'What patterns appear across sources?', note: 'Similarities, differences, and contradictions.' },
+    { term: 'Academic coherence', vi: 'ideas that connect', said: ['Academic coherence refers to how logically ideas connect throughout a piece of writing. Each paragraph should contribute to the overall purpose, and transitions should make relationships between ideas clear.', 'A coherent brief does not simply list unrelated findings; it guides readers through a connected explanation.'], ask: 'Do ideas connect logically?', note: 'Each section should support the overall discussion.' },
+    { term: 'Brief structure', vi: 'the five parts', said: [
+      'A knowledge brief organises research findings into a concise and accessible document with five parts:',
+      [
+        { term: 'Topic & Background', text: 'Introduces the subject and context.' },
+        { term: 'Key Findings', text: 'Presents what the sources agree on and where they differ.' },
+        { term: 'Supporting Evidence', text: 'Provides data, examples, and citations.' },
+        { term: 'Key Takeaways', text: 'Summarises the overall insights.' },
+        { term: 'References', text: 'Lists the sources used.' },
+      ],
+    ], ask: 'What are the five main sections?', note: 'Background, findings, evidence, takeaways, references.' },
+    { term: 'Review', vi: 'reading it again', said: [
+      'When you finish, read your brief again and ask:',
+      [
+        { term: 'Content', text: 'Is every claim supported?' },
+        { term: 'Structure', text: 'Do the ideas follow a logical order?' },
+        { term: 'Synthesis', text: 'Are the sources connected rather than merely listed?' },
+        { term: 'Conclusion', text: 'Does it accurately reflect the evidence?' },
+        { term: 'Citations', text: 'Are they consistent?' },
+      ],
+    ], ask: 'How can a brief be evaluated?', note: 'Content, structure, synthesis, conclusion, and citations.' },
   ],
   words: [
     { term: 'Theme', vi: 'group of ideas', meaning: 'One shared idea that many sources talk about.' },

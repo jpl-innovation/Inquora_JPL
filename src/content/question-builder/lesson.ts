@@ -1,5 +1,5 @@
 import type { QuestionCriterion, Rubric, Score } from '../../lib/types.ts';
-import type { Word } from '../lesson-type.ts';
+import type { Opening, Word } from '../lesson-type.ts';
 
 export const example = {
   topic: 'Social media',
@@ -15,21 +15,58 @@ export const goals = [
 ];
 
 /** The explanation that opens the reading, before the ideas one by one. */
-export const opening = {
-  text: [
-    'Trong nghiên cứu, một ý tưởng ban đầu thường cần trải qua nhiều bước phát triển trước khi trở thành một câu hỏi cụ thể. Ở bài học này, bạn sẽ tìm hiểu cách xác định một vấn đề đáng quan tâm trong một chủ đề rộng, rồi xây dựng câu hỏi nghiên cứu (Research Question) từ vấn đề đó.',
-    'Hãy bắt đầu với một chủ đề quen thuộc: mạng xã hội (social media).',
-    'Đây là một chủ đề nghiên cứu (Research Topic), một lĩnh vực rộng mà bạn muốn tìm hiểu. Tuy nhiên, chỉ với cụm từ “mạng xã hội”, bạn vẫn chưa xác định được mình muốn khám phá khía cạnh nào. Bạn có thể tìm thấy hàng nghìn tài liệu về chủ đề này mà vẫn chưa có một hướng nghiên cứu cụ thể.',
-    'Bây giờ, hãy tưởng tượng bạn nhận thấy một số bạn trong lớp thường sử dụng điện thoại đến khuya và có vẻ mệt mỏi vào sáng hôm sau. Từ quan sát đó, bạn bắt đầu thắc mắc liệu việc sử dụng mạng xã hội trước khi ngủ có liên quan đến chất lượng giấc ngủ hay không.',
-    'Đây chính là điểm khởi đầu của một vấn đề nghiên cứu (Research Problem): một khía cạnh chưa được làm rõ, đặt ra điều đáng tìm hiểu và cần được khám phá thêm.',
-    'Từ vấn đề đó, bạn có thể phát triển một câu hỏi nghiên cứu (Research Question) cụ thể: Việc sử dụng mạng xã hội trước khi ngủ có mối liên hệ như thế nào với chất lượng giấc ngủ của học sinh trung học phổ thông?',
-    'Khác với một chủ đề rộng hay một vấn đề mới chỉ được xác định, câu hỏi nghiên cứu chỉ rõ điều bạn muốn tìm hiểu và định hướng cách thu thập, phân tích dữ liệu để tìm câu trả lời.',
-    'Câu hỏi trên dùng cụm “có mối liên hệ như thế nào” thay vì “gây ra”. Một khảo sát chỉ hỏi một lần cho biết hai điều có liên hệ với nhau hay không, chưa cho biết điều nào gây ra điều nào. Một câu hỏi nghiên cứu tốt cần cụ thể, rõ ràng và có thể trả lời trong thời gian bạn có. Câu hỏi chỉ cần trả lời “có” hoặc “không” thường chưa đủ.',
-  ],
-  points: [
-    'Chủ đề còn rộng. Vấn đề nghiên cứu là điều chưa rõ. Câu hỏi nghiên cứu là câu hỏi bạn có thể trả lời bằng dữ liệu.',
-    'Thu hẹp theo ba yếu tố: đối tượng nghiên cứu, bối cảnh và khía cạnh cụ thể.',
-    '“Có liên quan” khác với “gây ra”.',
+export const opening: Opening = {
+  title: 'Chủ đề, vấn đề và câu hỏi nghiên cứu',
+  lead: 'Một ý tưởng ban đầu thường đi qua ba bước: chủ đề, vấn đề, rồi mới đến câu hỏi nghiên cứu. Ta đi thử ba bước đó với một chủ đề quen thuộc: mạng xã hội.',
+  parts: [
+    {
+      title: 'Chủ đề nghiên cứu (Research Topic)',
+      said: [
+        'Chủ đề là một lĩnh vực rộng mà bạn muốn tìm hiểu.',
+        [
+          { term: 'Ví dụ', text: 'Mạng xã hội.' },
+          { term: 'Vì sao chưa đủ', text: 'Có hàng nghìn tài liệu về mạng xã hội. Nếu chỉ có chủ đề, bạn vẫn chưa biết mình muốn tìm hiểu khía cạnh nào.' },
+        ],
+      ],
+      ask: 'Có chủ đề rồi đã nghiên cứu được chưa?',
+      note: 'Chưa. Chủ đề còn quá rộng.',
+    },
+    {
+      title: 'Vấn đề nghiên cứu (Research Problem)',
+      said: [
+        'Vấn đề là một điều trong chủ đề còn chưa rõ và đáng tìm hiểu. Vấn đề thường bắt đầu từ một điều bạn để ý thấy.',
+        [
+          { term: 'Bạn quan sát', text: 'Một số bạn trong lớp dùng điện thoại đến khuya và có vẻ mệt mỏi vào sáng hôm sau.' },
+          { term: 'Bạn thắc mắc', text: 'Việc dùng mạng xã hội trước khi ngủ có liên quan đến chất lượng giấc ngủ không?' },
+        ],
+      ],
+      ask: 'Tìm vấn đề nghiên cứu ở đâu?',
+      note: 'Ở một điều bạn quan sát thấy mà chưa giải thích được.',
+    },
+    {
+      title: 'Câu hỏi nghiên cứu (Research Question)',
+      said: [
+        'Câu hỏi nghiên cứu nói rõ bạn muốn tìm hiểu điều gì. Nhờ đó, bạn biết cần thu thập và phân tích dữ liệu nào.',
+        [
+          { term: 'Ví dụ', text: 'Việc sử dụng mạng xã hội trước khi ngủ có mối liên hệ như thế nào với chất lượng giấc ngủ của học sinh trung học phổ thông?' },
+        ],
+      ],
+      ask: 'Câu hỏi nghiên cứu khác chủ đề ở đâu?',
+      note: 'Câu hỏi nghiên cứu cụ thể, và bạn trả lời được bằng dữ liệu.',
+    },
+    {
+      title: 'Một câu hỏi nghiên cứu tốt',
+      said: [
+        [
+          { term: 'Cụ thể và rõ ràng', text: 'Người đọc biết bạn hỏi về ai và về điều gì.' },
+          { term: 'Vừa sức', text: 'Bạn trả lời được trong thời gian mình có.' },
+          { term: 'Không chỉ để trả lời “có” hoặc “không”', text: 'Hãy hỏi “như thế nào” để tìm hiểu sâu hơn.' },
+          { term: 'Không vội nói “gây ra”', text: 'Một khảo sát chỉ hỏi một lần cho biết hai điều có liên hệ với nhau hay không, chưa cho biết điều nào gây ra điều nào. Vì vậy, câu hỏi ở trên dùng cụm “có mối liên hệ như thế nào”.' },
+        ],
+      ],
+      ask: '“Có liên quan” có giống “gây ra” không?',
+      note: 'Không. Hai điều có liên quan chưa chắc điều này gây ra điều kia.',
+    },
   ],
 };
 

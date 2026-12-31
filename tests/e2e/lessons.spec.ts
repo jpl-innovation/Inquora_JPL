@@ -228,7 +228,7 @@ for (const [lang, right, notes] of [['', 'Chính xác!', 'Ghi nhớ'], ['en/', '
     for (const [slug, names] of [['knowledge-brief', lang ? ['Common ground', 'Common ground', 'A different angle'] : ['Điểm chung', 'Điểm chung', 'Góc nhìn riêng']], ['citation-clinic', lang ? ['Acceptable', 'Acceptable', 'Not acceptable yet'] : ['Hợp lệ', 'Hợp lệ', 'Chưa hợp lệ']]] as const) {
       await page.goto(`/${lang}milestones/${slug}/?step=concepts`);
       await expect(page.getByRole('heading', { name: lang ? 'Knowledge & Key Notes' : 'Nội dung bài giảng và ghi nhớ' })).toBeVisible();
-      await expect(page.locator('.keyed-head').getByText(notes)).toBeVisible({ visible: page.viewportSize()!.width > 900 });
+      await expect(page.locator('.note-head').getByText(notes).first()).toBeVisible({ visible: page.viewportSize()!.width > 900 });
       const cards = page.locator('#cases fieldset');
       await expect(cards).toHaveCount(3);
       for (const [i, name] of names.entries()) await cards.nth(i).locator('label').filter({ hasText: new RegExp(`^${name}`) }).click();
@@ -236,3 +236,25 @@ for (const [lang, right, notes] of [['', 'Chính xác!', 'Ghi nhớ'], ['en/', '
     }
   });
 }
+
+test('every reading comes in numbered parts, one idea per line, with a key note for each part', async ({ page }) => {
+  for (const url of ['question-builder/?step=concepts', 'source-detective/?step=concepts', 'evidence-challenge/?step=concepts', 'citation-clinic/?step=concepts', 'knowledge-brief/?step=concepts', 'research-report/?step=method', 'research-poster/?step=design']) {
+    await page.goto(`/milestones/${url}`);
+    await expect(page.getByRole('heading', { name: /^I\. / }).first(), url).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^III\. / }).first(), url).toBeVisible();
+    const bare = await page.locator('.note:not(.note-head)').evaluateAll((rows) => rows.filter((row) => !row.querySelector('.cue')?.textContent || !row.querySelector('.said')?.textContent).length);
+    expect(bare, url).toBe(0);
+    const long = await page.locator('.said p').evaluateAll((lines) => lines.map((p) => p.textContent!).filter((text) => text.length > 420));
+    expect(long, url).toEqual([]);
+  }
+});
+
+test('the two example websites are drawn, and every clue on them is explained beside them', async ({ page }) => {
+  await page.goto('/milestones/source-detective/?step=concepts');
+  for (const name of ['dennguxinh.example', 'kyyeu.example']) {
+    const site = page.getByRole('article', { name });
+    await expect(site.locator('.browser')).toBeVisible();
+    expect((await site.locator('.browser .pin').allTextContents()).sort()).toEqual(['1', '2', '3', '4']);
+    await expect(site.locator('.site-clues li')).toHaveCount(4);
+  }
+});

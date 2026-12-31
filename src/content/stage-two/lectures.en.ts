@@ -132,7 +132,16 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Variable / factor', 'Which factor will you look at?', 'Time spent on social media each day'],
             ],
           },
-          { term: 'Example', p: 'Start with “social media”. Narrow it down to “social media and students”, then to “time spent on social media and how Grade 10 students study on their own”. Finally, ask: “At one high school, how is the time Grade 10 students spend on social media each day related to how well they concentrate when studying on their own?”' },
+          {
+            term: 'Example',
+            p: 'Narrowing down the topic “social media”:',
+            list: [
+              { term: 'First topic', text: '“Social media”.' },
+              { term: 'Narrower', text: '“Social media and students”.' },
+              { term: 'More specific', text: '“Time spent on social media and how Grade 10 students study on their own”.' },
+              { term: 'Research question', text: '“At one high school, how is the time Grade 10 students spend on social media each day related to how well they concentrate when studying on their own?”' },
+            ],
+          },
           { key: 'Your topic tells readers which area interests you. Your research question tells them what you want to find out, who you will study and what the limits of your study are.' },
         ],
       },
@@ -150,7 +159,14 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Relevant & Ethical', 'Will the answer be useful to readers or the community? Can you carry out the study without harming participants?'],
             ],
           },
-          { p: 'Common types of research questions include description (“What is … like?”, “To what extent …?”), relationships (“How is … related to …?”) and comparison (“How does … differ between …?”).' },
+          {
+            p: 'Three common types of research questions:',
+            list: [
+              { term: 'Description', text: '“What is … like?”, “To what extent …?”' },
+              { term: 'Relationships', text: '“How is … related to …?”' },
+              { term: 'Comparison', text: '“How does … differ between …?”' },
+            ],
+          },
           { remember: 'In quantitative research, you can include a hypothesis (a prediction you can test with data) alongside your question. Qualitative research usually does not need a hypothesis. Be careful with words like “affects” and “causes”. Only use them if your study design can establish cause and effect. An ordinary survey mainly shows links between things. Correlation alone never proves that one thing causes another.' },
         ],
       },
@@ -188,6 +204,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Identify the key concepts in your question that you need to define clearly.' },
             ],
           },
+          { remember: 'A first question is rarely good enough. Keep revising until it is narrow and you can answer it with data.' },
         ],
       },
     ],
@@ -246,9 +263,27 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             ],
           },
           { h: 'Step 2: Select your sources' },
-          { p: 'Use the CRAAP Test (Stage 1) to assess your sources. Give priority to Academic Sources. Use sources from organisations when you need figures and background information. For a high school project, aim for about 8 to 12 good sources unless your teacher or the competition has different requirements.' },
+          {
+            p: 'Use the CRAAP Test (Stage 1) to assess your sources:',
+            list: [
+              { term: 'Academic Sources', text: 'Give these priority.' },
+              { term: 'Sources from organisations', text: 'Use these when you need figures and background information.' },
+              { term: 'How many', text: 'For a high school project, aim for about 8 to 12 good sources unless your teacher or the competition has different requirements.' },
+            ],
+          },
           { h: 'Step 3: Read and take notes' },
-          { p: 'Use a Literature Matrix to record the same types of information for every source so you can compare them easily. The table has six columns: source (author and year), question or aim, methods and who was studied, main findings, limitations and how closely the source relates to your research question.' },
+          {
+            p: 'Use a Literature Matrix to record the same types of information for every source so you can compare them easily. The table has six columns:',
+            list: [
+              { text: 'Source (author and year).' },
+              { text: 'Question or aim.' },
+              { text: 'Methods and who was studied.' },
+              { text: 'Main findings.' },
+              { text: 'Limitations.' },
+              { text: 'How closely the source relates to your research question.' },
+            ],
+          },
+          { remember: 'Search widely, choose carefully, then take notes on every source in the same table.' },
         ],
       },
       {
@@ -261,7 +296,16 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Good writing: Give each paragraph one main idea. Bring together evidence from several sources, show how they are similar or different, then link the evidence to your research question.' },
             ],
           },
-          { term: 'Identify the research gap', p: 'You may find a gap because no one has studied a particular group or setting (for example, high school students in Vietnam), earlier studies disagree, earlier methods have limitations or the data are out of date. You can use this pattern:' },
+          {
+            term: 'Identify the research gap',
+            p: 'You may find a gap because:',
+            list: [
+              { text: 'No one has studied a particular group or setting (for example, high school students in Vietnam).' },
+              { text: 'Earlier studies disagree.' },
+              { text: 'Earlier methods have limitations.' },
+              { text: 'The data are out of date.' },
+            ],
+          },
           { p: 'Many studies have … (Author A, year; Author B, year). However, researchers have yet to … . This study therefore explores …' },
           { remember: 'For a student project, you do not have to discover something completely new to make a contribution. You can also take an existing question and study it in a new setting using real data you collect yourself. Always use your own words and cite every idea and figure you take from another source. Use one consistent citation style (for example, APA 7).' },
         ],
@@ -341,8 +385,28 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Ethics', 'How will you protect your participants?'],
             ],
           },
-          { term: 'Sampling', p: 'The population is the whole group you want to learn about. The sample is the part of that group you actually collect data from. Choosing people at random helps your sample better represent the population. Convenience sampling (choosing people you can reach easily) is faster, but the sample does not represent the whole population. If you use a convenience sample, you must say so clearly and avoid applying your findings to a larger group. Qualitative studies usually have fewer participants because the aim is to understand them in depth, rather than to represent the whole population statistically.' },
-          { term: 'Designing your tools', p: 'In a questionnaire, ask about only one thing per question. Use simple language. Avoid leading questions (questions that suggest the answer you want). Use a consistent rating scale (for example, 1 to 5). Pilot your questionnaire (try it out with a few people) before you use it in the full study.' },
+          {
+            term: 'Sampling',
+            p: 'You cannot ask everyone, so you choose a part of the group to collect data from.',
+            list: [
+              { term: 'Population', text: 'The whole group you want to learn about.' },
+              { term: 'Sample', text: 'The part of that group you actually collect data from.' },
+              { term: 'Random sampling', text: 'Choosing people at random helps your sample better represent the population.' },
+              { term: 'Convenience sampling', text: 'Choosing people you can reach easily. It is faster, but the sample does not represent the whole population. If you use it, you must say so clearly and avoid applying your findings to a larger group.' },
+              { term: 'In qualitative studies', text: 'There are usually fewer participants, because the aim is to understand them in depth, rather than to represent the whole population statistically.' },
+            ],
+          },
+          {
+            term: 'Designing your tools',
+            p: 'In a questionnaire:',
+            list: [
+              { text: 'Ask about only one thing per question.' },
+              { text: 'Use simple language.' },
+              { text: 'Avoid leading questions (questions that suggest the answer you want).' },
+              { text: 'Use a consistent rating scale (for example, 1 to 5).' },
+              { text: 'Try your questionnaire out with a few people before you use it in the full study.' },
+            ],
+          },
           {
             table: [
               ['Concept', 'Meaning'],
@@ -350,6 +414,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Reliability', 'If you measure the same thing again under similar conditions, do you get consistent results?'],
             ],
           },
+          { remember: 'After reading this part, others should know who you asked, how you asked and how you analysed the answers.' },
         ],
       },
       {
@@ -369,7 +434,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
         ],
       },
     ],
-    practice: { lead: 'Write a Methodology Plan. Include your approach and why you chose it, your participants and how you will choose your sample, your tool (a questionnaire with 8 to 12 questions or a set of 5 to 8 interview questions), the steps you will follow, your data analysis plan and how you will meet ethical requirements (include a sample participant information and consent form). Try out your tool with 2 to 3 people and revise any questions they find hard to understand.', steps: [], product: ['Methodology Plan and a draft of your data collection tool.'] },
+    practice: { lead: 'Write a Methodology Plan. It includes:', steps: ['Your approach and why you chose it.', 'Your participants and how you will choose your sample.', 'Your tool: a questionnaire with 8 to 12 questions or a set of 5 to 8 interview questions.', 'The steps you will follow.', 'Your data analysis plan.', 'How you will meet ethical requirements, with a sample participant information and consent form.', 'Then try out your tool with 2 to 3 people and revise any questions they find hard to understand.'], product: ['Methodology Plan and a draft of your data collection tool.'] },
     takeaways: [
       { term: 'Match method to question', text: 'Your method must be suitable for answering your research question.' },
       { term: 'Be transparent about your sample', text: 'Explain who you chose, why you chose them and the limits of choosing your sample this way.' },
@@ -438,7 +503,16 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { term: 'Write your report', text: 'Present each theme with typical quotes as evidence. Keep the speakers anonymous.' },
             ],
           },
-          { term: 'Interpret your results carefully', p: 'Make a clear distinction between what your data show (results), what the results might mean (interpretation) and what you cannot conclude from the data (limitations). Do not pick out only the data that support your assumptions.' },
+          {
+            term: 'Interpret your results carefully',
+            p: 'Make a clear distinction between:',
+            list: [
+              { term: 'Results', text: 'What your data show.' },
+              { term: 'Interpretation', text: 'What the results might mean.' },
+              { term: 'Limitations', text: 'What you cannot conclude from the data.' },
+            ],
+          },
+          { remember: 'Do not pick out only the data that support your assumptions.' },
         ],
       },
     ],
@@ -507,7 +581,14 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       {
         title: 'Writing style, citations and revision',
         blocks: [
-          { term: 'Academic writing style', p: 'Be clear, objective and precise. Avoid absolute claims such as “proves”, “always” and “all” when your data only show a trend. Choose words that match the strength of your evidence, such as “shows”, “suggests that” or “is consistent with”.' },
+          {
+            term: 'Academic writing style',
+            p: 'Be clear, objective and precise.',
+            list: [
+              { term: 'Avoid', text: 'Absolute claims such as “proves”, “always” and “all” when your data only show a trend.' },
+              { term: 'Choose', text: 'Words that match the strength of your evidence, such as “shows”, “suggests that” or “is consistent with”.' },
+            ],
+          },
           { term: 'Citations', p: 'Use one citation style throughout your report (APA 7 is a common choice unless another style is required). Every source you cite in the text must appear in your References list, and you must cite every source on that list in the text.' },
           { h: 'Checklist before you submit' },
           {
@@ -522,6 +603,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Have you asked at least one person to read your draft and give you feedback?' },
             ],
           },
+          { remember: 'Claim as much as your data show, and no more.' },
         ],
       },
     ],
@@ -577,6 +659,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             ],
           },
           { term: 'Layout and reading order', p: 'Posters usually have 2 to 4 columns. You read them from left to right and from top to bottom. If the reading order could be confusing, use numbers or arrows to guide your viewers.' },
+          { remember: 'A poster has nearly all the parts of a report, but each one is much shorter. Results usually take up the most space.' },
         ],
       },
       {
@@ -641,7 +724,15 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       {
         title: 'Choose your findings and cut unnecessary details',
         blocks: [
-          { p: 'A finding belongs on your poster when (1) it directly answers your research question, (2) your data clearly support it, (3) it stands out or matters to your viewers and (4) you can easily show it visually.' },
+          {
+            p: 'A finding belongs on your poster when:',
+            list: [
+              { text: 'It directly answers your research question.' },
+              { text: 'Your data clearly support it.' },
+              { text: 'It stands out or matters to your viewers.' },
+              { text: 'You can easily show it visually.' },
+            ],
+          },
           {
             table: [
               ['What to do', 'Content'],
@@ -657,6 +748,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             ],
           },
           { p: 'You can use a sentence that states a conclusion as the heading for each section. For example, you could replace “Survey results” with a sentence that states the main finding of that section. This helps viewers understand the point more quickly.' },
+          { remember: 'If something does not help viewers understand the key message, leave it in the report.' },
         ],
       },
       {
@@ -759,6 +851,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Export the image at a high enough resolution for it to print clearly.' },
             ],
           },
+          { remember: 'Decide on the message first, then choose the chart.' },
         ],
       },
     ],
@@ -833,6 +926,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Have you printed a small test copy (for example, on A4 paper) to check the layout?' },
             ],
           },
+          { remember: 'Before you print, show it to someone who does not know your topic.' },
         ],
       },
     ],
@@ -893,6 +987,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Handling questions', 'You answer questions directly and honestly'],
             ],
           },
+          { remember: 'Talk to your audience. Do not read the poster aloud.' },
         ],
       },
       {

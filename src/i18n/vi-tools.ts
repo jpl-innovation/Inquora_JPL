@@ -32,7 +32,7 @@ export const tools = {
   },
   /** The name of the step follows noFirst and noNow. */
   workReflection: { first: 'Trước khi học bài này', now: 'Sau khi luyện tập', noFirst: 'Bạn chưa nhập nội dung ở bước', noNow: 'Bạn chưa hoàn thành bước' },
-  workConcepts: { title: 'Nội dung bài giảng và ghi nhớ', lead: 'Mỗi mục có nội dung bài giảng đầy đủ, kèm phần ghi nhớ nêu ý chính.', knowledge: 'Nội dung bài giảng', notes: 'Ghi nhớ' },
+  workConcepts: { title: 'Nội dung bài giảng và ghi nhớ', lead: 'Phần trên là tóm tắt. Phần này giải thích kỹ từng ý, có ví dụ và ghi nhớ.', knowledge: 'Nội dung bài giảng', notes: 'Ghi nhớ' },
   workView: {
     first: 'Trước bài học mình nghĩ',
     reflection: 'Lần tới mình sẽ',

@@ -123,7 +123,7 @@ for (const url of PLACES) {
 
 test('steps slide, start at the top with the title in focus, and Back returns', async ({ page }) => {
   await page.goto(`${LESSON}?step=concepts`);
-  await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vấn đề nghiên cứu (Research Problem)', exact: true })).toBeVisible();
   await page.evaluate(() => window.scrollTo({ top: 9999, behavior: 'instant' }));
   await next(page);
   await sliding(page);
@@ -132,7 +132,7 @@ test('steps slide, start at the top with the title in focus, and Back returns', 
   expect(await page.evaluate(() => scrollY)).toBe(0);
   await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=simulation');
   await page.goBack();
-  await expect(page.getByRole('heading', { name: 'Research problem' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vấn đề nghiên cứu (Research Problem)', exact: true })).toBeVisible();
   await expect(page.locator('.tab[aria-current]')).toHaveAttribute('href', '?step=concepts');
 });
 

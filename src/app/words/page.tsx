@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { WordList, type Entry } from '@/components/lesson/word-list';
 import { Band } from '@/components/ui/band';
-import type { LessonContent, Word } from '#content/lesson-type';
+import { meaningOf, type LessonContent, type Word } from '#content/lesson-type';
 import { lesson as citation } from '#content/citation-clinic/lesson';
 import { lesson as evidence } from '#content/evidence-challenge/lesson';
 import { lesson as brief } from '#content/knowledge-brief/lesson';
@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: t.wordList.title, description: t.word
 const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) ? '' : '.'}`;
 
 const NOT_WORDS = ['Citation vs. Referencing', 'Summarising vs. Synthesising', 'Key information', 'Brief structure', 'Review']; // ideas of a lesson, but nothing to look up
-const both = ({ concepts, words }: LessonContent): Word[] => [...concepts.filter(({ term }) => !NOT_WORDS.includes(term)).map(({ term, vi, text }) => ({ term, vi, meaning: text })), ...words];
+const both = ({ concepts, words }: LessonContent): Word[] => [...concepts.filter(({ term }) => !NOT_WORDS.includes(term)).map(({ term, vi, said }) => ({ term, vi, meaning: meaningOf(said) })), ...words];
 
 /** The lesson says “Câu hỏi nghiên cứu (Research Question)”; this list goes by the English word. */
 const englishFirst = ({ term, meaning }: { term: string; meaning: string }) => {

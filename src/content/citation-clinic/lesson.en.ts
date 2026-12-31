@@ -37,31 +37,117 @@ export const lesson: LessonContent = {
   first: { label: 'Last time you wrote an assignment, how did you cite your sources?', hint: 'Write down what you really do, so you can compare at the end of the lesson (optional).', placeholder: 'For example: I pasted the link at the end of my work.', tips: ['What did you write: a link, a title, or nothing?'] },
   opening: {
     title: 'What academic citation is for, and how it works',
-    text: [
-      'In academic writing, everyone builds on ideas from earlier research. That is expected, as long as the writer clearly acknowledges where those ideas come from.',
-      'This has two parts that always go together: citation, which acknowledges the source right where you use the information, and referencing, which gives the full publication details at the end of your work.',
-      'There are two main ways to bring another author’s idea into your writing:',
-      'Quotation: Copy the exact words of the source, put them in quotation marks and cite the source, with the page number if there is one. A quotation of 40 words or more goes in its own block, without quotation marks.',
-      'Paraphrasing: Present the author’s idea in your own words and sentence structure. You must still acknowledge the source.',
-      'Replacing a few words with synonyms does not count as paraphrasing. To paraphrase well, read until you fully understand the original, close it, then explain the idea naturally and clearly, the way you understand it.',
-      'Using someone else’s words, ideas or research without proper acknowledgement is plagiarism.',
-    ],
-    points: [
-      'Always cite the source when you use ideas or information from someone else’s research.',
-      'You must cite the source even when you have paraphrased it in your own words.',
-      'Make sure the citations in your text and the reference list at the end match each other.',
+    lead: 'In academic writing, everyone builds on ideas from earlier research. That is expected, as long as the writer clearly acknowledges where those ideas come from.',
+    parts: [
+      {
+        title: 'Two parts that always go together',
+        said: [
+          [
+            { term: 'Citation', text: 'Acknowledges the source right where you use the information.' },
+            { term: 'Referencing', text: 'Gives the full publication details at the end of your work.' },
+          ],
+        ],
+        ask: 'How should the two parts match?',
+        note: 'Every source cited in your text is in the reference list at the end, and the other way round.',
+      },
+      {
+        title: 'Two ways to use another author’s idea',
+        said: [
+          [
+            { term: 'Quotation', text: 'Copy the exact words of the source, put them in quotation marks and cite the source, with the page number if there is one. A quotation of 40 words or more goes in its own block, without quotation marks.' },
+            { term: 'Paraphrasing', text: 'Present the author’s idea in your own words and sentence structure. You must still acknowledge the source.' },
+          ],
+        ],
+        ask: 'Do you cite a source you have paraphrased?',
+        note: 'Yes. You must cite the source even when you have paraphrased it in your own words.',
+      },
+      {
+        title: 'How to paraphrase well',
+        said: [
+          'Replacing a few words with synonyms does not count as paraphrasing. Instead:',
+          [
+            { text: 'Read until you fully understand the original.' },
+            { text: 'Close it.' },
+            { text: 'Explain the idea naturally and clearly, the way you understand it.' },
+          ],
+        ],
+        ask: 'Is changing a few words a paraphrase?',
+        note: 'No. Understand it first, then write it your own way.',
+      },
+      {
+        title: 'Plagiarism',
+        said: [
+          'Plagiarism is using any of these from someone else without proper acknowledgement:',
+          [
+            { text: 'Their words.' },
+            { text: 'Their ideas.' },
+            { text: 'Their research.' },
+          ],
+        ],
+        ask: 'How do you avoid plagiarism?',
+        note: 'Always cite the source when you use someone else’s words, ideas or information.',
+      },
     ],
   },
   concepts: [
-    { term: 'Citation', vi: 'crediting your source', text: 'Citation is the practice of acknowledging the original source of information, ideas, or arguments used in academic work.', more: 'It allows readers to identify where information comes from and verify the evidence supporting a discussion. Citation also recognises the intellectual contributions of other researchers.', ask: 'Why do we cite?', note: 'To acknowledge sources, support arguments, and allow verification.' },
-    { term: 'Citation vs. Referencing', vi: 'in the text, at the end', text: 'Citation refers to acknowledging a source within the body of a research paper. Referencing refers to providing the full publication details of that source so readers can locate it.', more: 'These two practices work together to maintain transparency in academic writing.', ask: 'How do the two differ?', note: 'Citation: acknowledgement in the text. Referencing: full source information.' },
-    { term: 'In-text citation', vi: 'short note in text', text: 'An in-text citation appears directly in the sentence or paragraph where information from another source is used.', more: 'It generally includes the author’s surname and publication year in APA style. For example: (Smith, 2022). It helps readers connect an idea to its corresponding reference entry.', ask: 'Where does an in-text citation go?', note: 'Directly within the text (Author, Year).' },
-    { term: 'Reference list', vi: 'all your sources', text: 'A reference list appears at the end of an academic paper and provides the complete details of the sources cited in the text.', more: 'Depending on the source type, information may include the author’s name, publication year, title, journal or book, and DOI or URL when available.', ask: 'Where can readers find the full source details?', note: 'In the reference list.' },
-    { term: 'Direct quotation', vi: 'their exact words', text: 'A direct quotation reproduces the exact words of an original source. Quotation marks are used for quotations of fewer than 40 words, and the source must be cited, with the page number when there is one. A quotation of 40 words or more goes in a separate indented block without quotation marks.', more: 'Direct quotations are useful when the original wording is particularly important, but excessive quotation can weaken the researcher’s own analysis.', ask: 'Are the original words reproduced exactly?', note: 'Use quotation marks and cite the source.' },
-    { term: 'Paraphrasing', vi: 'in your own words', text: 'Paraphrasing means expressing another author’s idea using your own words and sentence structure while preserving the original meaning.', more: 'Effective paraphrasing requires understanding the original passage before rewriting it. Simply replacing a few words with synonyms is not sufficient. The original source must still be cited because the idea belongs to another author.', ask: 'Is the idea rewritten in your own words?', note: 'Then it is a paraphrase, and you still cite the source.' },
-    { term: 'Plagiarism', vi: 'taking without credit', text: 'Plagiarism occurs when someone presents another person’s words, ideas, or work as their own without appropriate acknowledgement.', more: 'It may involve copying text directly without quotation marks and a citation, paraphrasing without citation, or using another person’s work without giving credit. Proper citation and responsible paraphrasing help prevent plagiarism.', ask: 'What is plagiarism?', note: 'Using others’ work without proper acknowledgement.' },
-    { term: 'APA 7th edition', vi: 'a set of rules', text: 'APA 7th edition is an academic referencing style commonly used in social sciences and other research fields. It establishes consistent rules for in-text citations and reference entries.', more: 'There are two basic in-text citation formats. A parenthetical citation puts the author’s surname and the year in parentheses: (Smith, 2022). A narrative citation puts the author’s name in the sentence: Smith (2022) argues that…', ask: 'Which citation style is used in this lesson?', note: 'APA 7th edition.' },
-    { term: 'Source information', vi: 'details to find it', text: 'Source information means the details you need for an accurate reference: the author’s name, publication year, title, publication or journal information, and DOI or URL when available.', more: 'Missing or incorrect information makes it harder for readers to locate the original source.', ask: 'What information should be recorded?', note: 'Author, year, title, publication details, DOI or URL.' },
+    { term: 'Citation', vi: 'crediting your source', said: ['Citation is the practice of acknowledging the original source of information, ideas, or arguments used in academic work.', 'It allows readers to identify where information comes from and verify the evidence supporting a discussion. Citation also recognises the intellectual contributions of other researchers.'], ask: 'Why do we cite?', note: 'To acknowledge sources, support arguments, and allow verification.' },
+    { term: 'Citation vs. Referencing', vi: 'in the text, at the end', said: [
+      [
+        { term: 'Citation', text: 'Acknowledging a source within the body of a research paper.' },
+        { term: 'Referencing', text: 'Providing the full publication details of that source so readers can locate it.' },
+      ],
+      'These two practices work together to maintain transparency in academic writing.',
+    ], ask: 'How do the two differ?', note: 'Citation: acknowledgement in the text. Referencing: full source information.' },
+    { term: 'In-text citation', vi: 'short note in text', said: ['An in-text citation appears directly in the sentence or paragraph where information from another source is used.', 'It generally includes the author’s surname and publication year in APA style. For example: (Smith, 2022). It helps readers connect an idea to its corresponding reference entry.'], ask: 'Where does an in-text citation go?', note: 'Directly within the text (Author, Year).' },
+    { term: 'Reference list', vi: 'all your sources', said: [
+      'A reference list appears at the end of an academic paper and provides the complete details of the sources cited in the text.',
+      'Depending on the source type, information may include:',
+      [
+        { text: 'The author’s name.' },
+        { text: 'The publication year.' },
+        { text: 'The title.' },
+        { text: 'The journal or publisher.' },
+        { text: 'The DOI or URL when available.' },
+      ],
+    ], ask: 'Where can readers find the full source details?', note: 'In the reference list.' },
+    { term: 'Direct quotation', vi: 'their exact words', said: [
+      'A direct quotation reproduces the exact words of an original source.',
+      [
+        { term: 'Fewer than 40 words', text: 'Use quotation marks and cite the source, with the page number when there is one.' },
+        { term: '40 words or more', text: 'Use a separate indented block without quotation marks, and still cite the source.' },
+      ],
+      'Direct quotations are useful when the original wording is particularly important, but excessive quotation can weaken the researcher’s own analysis.',
+    ], ask: 'Are the original words reproduced exactly?', note: 'Then cite the source. Use quotation marks for fewer than 40 words, and a separate block for 40 words or more.' },
+    { term: 'Paraphrasing', vi: 'in your own words', said: ['Paraphrasing means expressing another author’s idea using your own words and sentence structure while preserving the original meaning.', 'Effective paraphrasing requires understanding the original passage before rewriting it. Simply replacing a few words with synonyms is not sufficient. The original source must still be cited because the idea belongs to another author.'], ask: 'Is the idea rewritten in your own words?', note: 'Then it is a paraphrase, and you still cite the source.' },
+    { term: 'Plagiarism', vi: 'taking without credit', said: [
+      'Plagiarism occurs when someone presents another person’s words, ideas, or work as their own without appropriate acknowledgement.',
+      'It may involve:',
+      [
+        { text: 'Copying text directly without quotation marks and a citation.' },
+        { text: 'Paraphrasing without citation.' },
+        { text: 'Using another person’s work without giving credit.' },
+      ],
+      'Proper citation and responsible paraphrasing help prevent plagiarism.',
+    ], ask: 'What is plagiarism?', note: 'Using others’ work without proper acknowledgement.' },
+    { term: 'APA 7th edition', vi: 'a set of rules', said: [
+      'APA 7th edition is an academic referencing style commonly used in social sciences and other research fields. It establishes consistent rules for in-text citations and reference entries.',
+      'There are two basic in-text citation formats:',
+      [
+        { term: 'Parenthetical citation', text: 'Puts the author’s surname and the year in parentheses, for example (Smith, 2022).' },
+        { term: 'Narrative citation', text: 'Puts the author’s name in the sentence, for example: Smith (2022) argues that…' },
+      ],
+    ], ask: 'Which citation style is used in this lesson?', note: 'APA 7th edition.' },
+    { term: 'Source information', vi: 'details to find it', said: [
+      'Source information means the details you need for an accurate reference:',
+      [
+        { text: 'The author’s name.' },
+        { text: 'The publication year.' },
+        { text: 'The title.' },
+        { text: 'The publisher or journal.' },
+        { text: 'The DOI or URL when available.' },
+      ],
+      'Missing or incorrect information makes it harder for readers to locate the original source.',
+    ], ask: 'What information should be recorded?', note: 'Author, year, title, publication details, DOI or URL.' },
   ],
   words: [
     { term: 'Author', vi: 'who wrote it', meaning: 'The writer. Sometimes it is a whole organisation.' },

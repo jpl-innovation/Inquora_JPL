@@ -9,9 +9,9 @@ import type { Theory } from '@/components/ui/theory-book';
 import { useTips } from '@/components/ui/tips';
 import { t } from '#words';
 import { named } from '@/lib/named';
-import { opened } from '@/content/lesson-type';
 import { readyCount } from '@/lib/class';
-import { LeadIn } from './lead-in';
+import { rowTexts } from './cornell';
+import { LeadIn, openingRows } from './lead-in';
 import type { DraftProps } from '../question-builder/question-builder';
 
 export function Intro({ draft, update }: DraftProps) {
@@ -57,15 +57,16 @@ export function Concepts() {
   const steps = ['tone-mint voice-0 text-6xl', 'tone-sky voice-1 text-3xl', 'tone-yellow voice-3 text-[clamp(2rem,1.4rem+2.4vw,3.25rem)]'];
   return (
     <>
-      <LeadIn {...opening} title={t.leadIn.title} />
-      <p className="max-w-[66ch]">{c.lead}</p>
+      <LeadIn opening={opening} />
+      <h2 className="section-title">{c.stepsTitle}</h2>
+      <p className="mt-3 max-w-[66ch]">{c.lead}</p>
       <ol className="mt-6 grid gap-3">
         {concepts.map((x, i) => (
           <li key={x.term} className={`panel cut grid gap-x-12 gap-y-5 lg:grid-cols-[18rem_minmax(0,1fr)] ${steps[i]!.split(' ')[0]}`}>
             <div>
-              <h2 className="voice-3 text-3xl">
+              <h3 className="voice-3 text-3xl">
                 {x.term}
-              </h2>
+              </h3>
               <p className="mt-1">
                 <Readable at={`${x.term}:meaning`} />
               </p>
@@ -106,7 +107,7 @@ export function Concepts() {
 }
 
 export const theory: Theory = {
-  texts: { ...opened(opening), ...Object.fromEntries(concepts.flatMap((x) => [[`${x.term}:meaning`, x.meaning], [`${x.term}:more`, x.more]])) },
+  texts: { ...rowTexts(openingRows(opening)), ...Object.fromEntries(concepts.flatMap((x) => [[`${x.term}:meaning`, x.meaning], [`${x.term}:more`, x.more]])) },
   words,
   body: <Concepts />,
 };

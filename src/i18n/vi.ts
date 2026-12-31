@@ -160,10 +160,10 @@ export const t = {
     firstPlaceholder: 'Ví dụ: Mạng xã hội có hại không?',
     firstTips: ['Gần đây có chuyện gì ở lớp, ở nhà làm bạn thắc mắc?', 'Điều gì bạn hay tranh luận với bạn bè?'],
   },
-  leadIn: { title: 'Chủ đề, vấn đề và câu hỏi nghiên cứu', points: 'Ý chính' },
   concepts: {
     title: 'Một ví dụ, ba bậc',
-    lead: 'Cùng một ý, càng xuống dưới càng rõ. Đây là ví dụ để học, không phải kết quả nghiên cứu.',
+    stepsTitle: 'Cả ba bước trên cùng một ví dụ',
+    lead: 'Càng xuống dưới càng rõ. Đây là ví dụ để học, không phải kết quả nghiên cứu.',
     more: 'Làm sao nhận ra?',
     narrowingTitle: 'Thu hẹp chủ đề bằng ba yếu tố',
     narrowingLead: 'Để chuyển từ một chủ đề rộng thành câu hỏi nghiên cứu rõ ràng, bạn cần xác định ba yếu tố:',
@@ -296,9 +296,18 @@ export const t = {
   },
   sourceCase: {
     title: 'Ví dụ: hai trang web về giấc ngủ',
-    lead: 'Hai trang này không có thật. Nhìn qua, bạn tin trang nào hơn? Hãy đọc bốn điều vừa học ở từng trang.',
-    shiny: { site: 'dennguxinh.example', title: 'Ánh sáng xanh đang đánh cắp giấc ngủ của bạn!' },
-    plain: { site: 'kyyeu.example', title: 'Khảo sát giờ đi ngủ của học sinh trường mình' },
+    lead: 'Hai trang này do INQUORA vẽ ra để làm ví dụ, không có thật. Nhìn qua, bạn tin trang nào hơn? Số 1 đến 4 trên trang chỉ bốn điều vừa học.',
+    shiny: {
+      site: 'dennguxinh.example', name: 'Đèn Ngủ Xinh', menu: 'Đèn ngủ   Khuyến mãi   Blog', title: 'Ánh sáng xanh đang đánh cắp giấc ngủ của bạn!',
+      by: 'Đội ngũ của chúng tôi', claim: '“Các nhà khoa học đã chứng minh: chỉ cần đổi đèn, bạn sẽ ngủ ngon ngay đêm nay!”',
+      product: 'Đèn ngủ Trăng Vàng', price: '299.000 đ', buy: 'Mua ngay', foot: 'Cửa hàng đèn ngủ Đèn Ngủ Xinh. Giao hàng toàn quốc.',
+    },
+    plain: {
+      site: 'kyyeu.example', name: 'Kỷ yếu nghiên cứu của trường', menu: 'Các số   Liên hệ', title: 'Khảo sát giờ đi ngủ của học sinh trường mình',
+      by: 'Cô Đỗ Lan Chi, giáo viên Sinh học. Liên hệ: lanchi@kyyeu.example', chart: 'Giờ đi ngủ của 86 học sinh (số bạn)',
+      bars: [['Trước 22 giờ', 14], ['22 đến 23 giờ', 27], ['23 đến 24 giờ', 31], ['Sau 24 giờ', 14]] as [string, number][],
+      form: 'Mẫu phiếu hỏi (PDF)', limit: 'Giới hạn: khảo sát chỉ hỏi học sinh một trường, nên chưa nói được gì về học sinh nơi khác.',
+    },
     turn: 'Trang đẹp hơn lại không ghi tên tác giả, không có bằng chứng và còn đang bán hàng. Hình thức chuyên nghiệp không có nghĩa là nguồn đáng tin. Luôn tìm bằng chứng.',
   },
   sources: {

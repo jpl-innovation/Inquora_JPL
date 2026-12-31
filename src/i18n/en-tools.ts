@@ -34,7 +34,7 @@ export const tools: Same<typeof vi> = {
     exerciseLead: 'Optional. Choose the level that best describes the work you just did.',
   },
   workReflection: { first: 'Before this lesson', now: 'After practising', noFirst: 'You have not written anything yet in the step', noNow: 'You have not finished the step' },
-  workConcepts: { title: 'Knowledge & Key Notes', lead: 'Each part has the full lecture text, with a key note that gives the main point.', knowledge: 'Lecture', notes: 'Key notes' },
+  workConcepts: { title: 'Knowledge & Key Notes', lead: 'The part above is the short version. This part explains each idea in full, with examples and key notes.', knowledge: 'Lecture', notes: 'Key notes' },
   workView: {
     first: 'Before the lesson I thought',
     reflection: 'Next time I will',

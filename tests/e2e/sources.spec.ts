@@ -12,8 +12,8 @@ test('a new student reads, practises, looks back and saves one piece of work', a
   await lesson(page).getByRole('link', { name: 'Bắt đầu' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Nguồn nào đáng tin?' })).toBeVisible();
   await page.getByLabel('Cần tìm thông tin, bạn vào đâu đầu tiên?').fill('Gõ lên Google');
-  for (const part of ['Ba nhóm nguồn tài liệu', 'Điều gì làm một nguồn đáng tin?', 'CRAAP Test: năm câu hỏi cho mọi nguồn', 'So sánh hai nguồn', 'Tóm tắt']) await expect(page.getByRole('heading', { level: 2, name: part, exact: true })).toBeVisible();
-  await expect(page.locator('main .note')).toHaveCount(16);
+  for (const part of ['I. Ba nhóm nguồn tài liệu', 'II. Điều gì làm một nguồn đáng tin?', 'III. CRAAP Test: năm câu hỏi cho mọi nguồn', 'IV. So sánh hai nguồn', 'Tóm tắt']) await expect(page.getByRole('heading', { level: 2, name: part, exact: true })).toBeVisible();
+  await expect(page.locator('main .note:not(.note-head)')).toHaveCount(16);
   await next(page);
 
   // one practice, and one button that stands out

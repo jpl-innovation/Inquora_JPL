@@ -27,7 +27,7 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await page.getByLabel('Bạn đang tò mò về điều gì?').fill('Mạng xã hội có hại không?');
   await next(page);
   await expect(page.getByRole('heading', { level: 2, name: 'Chủ đề, vấn đề và câu hỏi' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Vấn đề nghiên cứu (Research Problem)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vấn đề nghiên cứu (Research Problem)', exact: true })).toBeVisible();
   await expect(question(page)).toHaveAttribute('data-level', '0');
   for (const part of ['Khía cạnh cụ thể', 'Đối tượng nghiên cứu', 'Bối cảnh nghiên cứu']) await page.getByRole('checkbox', { name: part }).check();
   await expect(question(page)).toHaveAttribute('data-level', '3');

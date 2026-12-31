@@ -1,5 +1,5 @@
 import type { QuestionCriterion, Rubric } from '../../lib/types.ts';
-import type { Word } from '../lesson-type.ts';
+import type { Opening, Word } from '../lesson-type.ts';
 import { example as viExample } from './lesson.ts';
 
 export { scoreNames } from './lesson.ts';
@@ -16,21 +16,58 @@ export const goals = [
 ];
 
 /** The explanation that opens the reading, before the ideas one by one. */
-export const opening = {
-  text: [
-    'In research, a first idea usually goes through several steps before it becomes a specific question. In this lesson, you will learn how to start from a broad topic, spot a problem worth looking into, and build a research question.',
-    'Let’s start with a familiar topic: social media.',
-    'This is a research topic, a broad area you want to explore. With only the words “social media”, though, you have not yet decided which side of it interests you. You could find thousands of documents on this topic and still have no clear direction.',
-    'Now imagine you notice that some of your classmates are on their phones late into the night and seem tired the next morning. From that, you start to wonder whether using social media before bedtime is linked to sleep quality.',
-    'This is the starting point of a research problem: something that is not clear yet, is worth knowing about, and needs more investigation.',
-    'From that problem, you can develop a specific research question: How is social media use before bedtime related to sleep quality among high school students?',
-    'Unlike a broad topic or a problem you have only just spotted, a research question says exactly what you want to find out, and guides how you collect and analyse data to answer it.',
-    'This question asks how two things are related, not whether one causes the other. A survey can show that two things change together. It cannot show which one causes which. A good research question is specific, clear and answerable in the time you have. A question that only needs “yes” or “no” is usually not enough.',
-  ],
-  points: [
-    'A research topic is broad. A research problem is something you still need to understand. A research question is something you can answer with data.',
-    'Narrow three things: population, context and specific issue.',
-    '“Related to” is not the same as “causes”.',
+export const opening: Opening = {
+  title: 'Research topic, problem and question',
+  lead: 'A first idea usually goes through three steps: a topic, a problem, and only then a research question. Let’s take those steps with a familiar topic: social media.',
+  parts: [
+    {
+      title: 'Research topic',
+      said: [
+        'A topic is a broad area you want to explore.',
+        [
+          { term: 'Example', text: 'Social media.' },
+          { term: 'Why it is not enough', text: 'There are thousands of documents about social media. With only a topic, you do not yet know which side of it you want to explore.' },
+        ],
+      ],
+      ask: 'Is a topic enough to start your research?',
+      note: 'Not yet. A topic is still too broad.',
+    },
+    {
+      title: 'Research problem',
+      said: [
+        'A problem is something in the topic that is not clear yet and is worth finding out. It often starts with something you notice.',
+        [
+          { term: 'You notice', text: 'Some of your classmates are on their phones late into the night and seem tired the next morning.' },
+          { term: 'You wonder', text: 'Is using social media before bedtime linked to sleep quality?' },
+        ],
+      ],
+      ask: 'Where do you find a research problem?',
+      note: 'In something you have noticed but cannot explain yet.',
+    },
+    {
+      title: 'Research question',
+      said: [
+        'A research question says exactly what you want to find out. It tells you which data to collect and analyse.',
+        [
+          { term: 'Example', text: 'How is social media use before bedtime related to sleep quality among high school students?' },
+        ],
+      ],
+      ask: 'How is a research question different from a topic?',
+      note: 'It is specific, and you can answer it with data.',
+    },
+    {
+      title: 'A good research question',
+      said: [
+        [
+          { term: 'Specific and clear', text: 'Readers know who and what you are asking about.' },
+          { term: 'The right size', text: 'You can answer it in the time you have.' },
+          { term: 'More than “yes” or “no”', text: 'Ask “how” to find out more.' },
+          { term: 'Careful with “causes”', text: 'A survey that asks people only once can show whether two things are related. It cannot show which one causes which. That is why the question above says “related to”.' },
+        ],
+      ],
+      ask: 'Is “related to” the same as “causes”?',
+      note: 'No. Two things can be related without one causing the other.',
+    },
   ],
 };
 

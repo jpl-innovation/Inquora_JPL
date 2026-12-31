@@ -161,10 +161,10 @@ export const t: Same<typeof vi> = {
     firstPlaceholder: 'For example: Is social media harmful?',
     firstTips: ['Has anything at school or at home made you wonder lately?', 'What do you often argue about with friends?'],
   },
-  leadIn: { title: 'Research topic, problem and question', points: 'Main points' },
   concepts: {
     title: 'One example, three levels',
-    lead: 'The same idea gets clearer as you go down. This is an example for learning, not a research result.',
+    stepsTitle: 'The three steps on one example',
+    lead: 'It gets clearer as you go down. This is an example for learning, not a research result.',
     more: 'How can you tell?',
     narrowingTitle: 'Narrow your topic with three elements',
     narrowingLead: 'To turn a broad topic into a clear research question, you need to define three things:',
@@ -297,9 +297,18 @@ export const t: Same<typeof vi> = {
   },
   sourceCase: {
     title: 'Example: two websites about sleep',
-    lead: 'These two sites are not real. At a glance, which one do you trust more? Read the four things you just learned on each page.',
-    shiny: { site: 'dennguxinh.example', title: 'Blue light is stealing your sleep!' },
-    plain: { site: 'kyyeu.example', title: 'A survey of bedtimes at our school' },
+    lead: 'INQUORA drew these two pages as an example. They are not real. At a glance, which one do you trust more? The numbers 1 to 4 on each page mark the four things you just learned.',
+    shiny: {
+      site: 'dennguxinh.example', name: 'Pretty Night Lights', menu: 'Lights   Sale   Blog', title: 'Blue light is stealing your sleep!',
+      by: 'Our team', claim: '“Scientists have proven it: just change your lamp and you will sleep well tonight!”',
+      product: 'Golden Moon night light', price: '299,000 VND', buy: 'Buy now', foot: 'Pretty Night Lights, a night light shop. We deliver nationwide.',
+    },
+    plain: {
+      site: 'kyyeu.example', name: 'Our school research yearbook', menu: 'Issues   Contact', title: 'A survey of bedtimes at our school',
+      by: 'Ms Đỗ Lan Chi, Biology teacher. Contact: lanchi@kyyeu.example', chart: 'Bedtimes of 86 students (number of students)',
+      bars: [['Before 10 p.m.', 14], ['10 to 11 p.m.', 27], ['11 p.m. to 12 a.m.', 31], ['After 12 a.m.', 14]] as [string, number][],
+      form: 'Questionnaire (PDF)', limit: 'Limitation: we only asked students at one school, so this says nothing about students elsewhere.',
+    },
     turn: 'The better-looking site has no author name, has no evidence and is selling something. A professional look does not mean a source can be trusted. Always look for evidence.',
   },
   sources: {

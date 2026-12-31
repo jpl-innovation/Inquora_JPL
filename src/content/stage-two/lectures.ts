@@ -2,8 +2,8 @@ import type { PosterStep, ReportStep } from '../../lib/types.ts';
 
 // The lessons of Stage 2, in the words of the team's lecture notes ("BÀI GIẢNG - S2" in the document INQUORA final, 2026-12-29).
 export type Item = { term?: string; text: string };
-/** One piece of a lesson: a small heading, a paragraph, a list, steps in order, a table with its head on the first row, or a note to keep. */
-export type Piece = { h: string } | { term?: string; p: string } | { list: Item[] } | { steps: Item[] } | { table: string[][] } | { key: string } | { remember: string };
+/** One piece of a lesson: a small heading, a paragraph (a list may follow it), a list, steps in order, a table with its head on the first row, or a note to keep. */
+export type Piece = { h: string } | { term?: string; p: string; list?: Item[] } | { list: Item[] } | { steps: Item[] } | { table: string[][] } | { key: string } | { remember: string };
 export type Lecture = {
   code: string;
   title: string;
@@ -138,7 +138,16 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Biến số / yếu tố', 'Biến số hoặc yếu tố nào được đưa vào xem xét?', 'Thời lượng sử dụng mạng xã hội mỗi ngày'],
             ],
           },
-          { term: 'Ví dụ', p: 'Từ chủ đề ban đầu là “mạng xã hội”, thu hẹp thành “mạng xã hội và học sinh”, tiếp tục cụ thể hóa thành “thời lượng sử dụng mạng xã hội và hoạt động tự học của học sinh lớp 10”, và hoàn chỉnh thành câu hỏi nghiên cứu: “Thời lượng sử dụng mạng xã hội mỗi ngày có mối liên hệ như thế nào với mức độ tập trung khi tự học của học sinh lớp 10 tại một trường trung học phổ thông?”' },
+          {
+            term: 'Ví dụ',
+            p: 'Thu hẹp dần chủ đề “mạng xã hội”:',
+            list: [
+              { term: 'Chủ đề ban đầu', text: '“Mạng xã hội”.' },
+              { term: 'Thu hẹp', text: '“Mạng xã hội và học sinh”.' },
+              { term: 'Cụ thể hóa', text: '“Thời lượng sử dụng mạng xã hội và hoạt động tự học của học sinh lớp 10”.' },
+              { term: 'Câu hỏi nghiên cứu', text: '“Thời lượng sử dụng mạng xã hội mỗi ngày có mối liên hệ như thế nào với mức độ tập trung khi tự học của học sinh lớp 10 tại một trường trung học phổ thông?”' },
+            ],
+          },
           { key: 'Chủ đề xác định lĩnh vực mà người nghiên cứu quan tâm, trong khi câu hỏi nghiên cứu xác định cụ thể vấn đề cần giải đáp, đối tượng khảo sát và phạm vi thực hiện.' },
         ],
       },
@@ -156,7 +165,14 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Có ý nghĩa và đảm bảo đạo đức', 'Kết quả nghiên cứu có mang lại giá trị cho người đọc hoặc cộng đồng không? Quá trình thực hiện có đảm bảo an toàn và không gây tổn hại cho người tham gia không?'],
             ],
           },
-          { p: 'Một số dạng câu hỏi nghiên cứu thường gặp bao gồm: câu hỏi mô tả (“… như thế nào?”, “… ở mức độ nào?”), câu hỏi tương quan (“… có mối liên hệ như thế nào với …?”) và câu hỏi so sánh (“… có sự khác biệt như thế nào giữa …?”).' },
+          {
+            p: 'Ba dạng câu hỏi nghiên cứu thường gặp:',
+            list: [
+              { term: 'Câu hỏi mô tả', text: '“… như thế nào?”, “… ở mức độ nào?”' },
+              { term: 'Câu hỏi tương quan', text: '“… có mối liên hệ như thế nào với …?”' },
+              { term: 'Câu hỏi so sánh', text: '“… có sự khác biệt như thế nào giữa …?”' },
+            ],
+          },
           { remember: 'Với nghiên cứu định lượng, câu hỏi có thể đi kèm giả thuyết (hypothesis), tức là dự đoán có thể kiểm chứng bằng dữ liệu. Nghiên cứu định tính thường không yêu cầu đặt giả thuyết. Cần thận trọng khi sử dụng các từ chỉ quan hệ nhân quả như “ảnh hưởng”, “gây ra”: chỉ nên dùng khi thiết kế nghiên cứu cho phép kết luận về quan hệ nhân quả. Đối với các khảo sát thông thường, kết quả chủ yếu phản ánh mối liên hệ (tương quan).' },
         ],
       },
@@ -194,6 +210,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Xác định các khái niệm trọng tâm trong câu hỏi cần được định nghĩa rõ ràng.' },
             ],
           },
+          { remember: 'Câu hỏi đầu tiên thường chưa đạt. Hãy sửa dần cho đến khi câu hỏi đủ hẹp và trả lời được bằng dữ liệu.' },
         ],
       },
     ],
@@ -252,9 +269,27 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             ],
           },
           { h: 'Bước 2: Chọn lọc' },
-          { p: 'Áp dụng CRAAP Test (Stage 1) để đánh giá nguồn. Ưu tiên nguồn học thuật (Academic Sources), dùng nguồn từ tổ chức khi cần số liệu và bối cảnh. Với dự án cấp THPT, một mục tiêu hợp lý là khoảng 8 đến 12 nguồn chất lượng, trừ khi giáo viên hoặc cuộc thi có yêu cầu khác.' },
+          {
+            p: 'Áp dụng CRAAP Test (Stage 1) để đánh giá nguồn:',
+            list: [
+              { term: 'Nguồn học thuật (Academic Sources)', text: 'Ưu tiên dùng.' },
+              { term: 'Nguồn từ tổ chức', text: 'Dùng khi cần số liệu và bối cảnh.' },
+              { term: 'Số lượng', text: 'Với dự án cấp THPT, một mục tiêu hợp lý là khoảng 8 đến 12 nguồn chất lượng, trừ khi giáo viên hoặc cuộc thi có yêu cầu khác.' },
+            ],
+          },
           { h: 'Bước 3: Đọc và ghi chú' },
-          { p: 'Dùng Literature Matrix để ghi chú cùng những loại thông tin cho mọi nguồn, giúp so sánh dễ dàng. Bảng có sáu cột: nguồn (tác giả, năm), câu hỏi hoặc mục tiêu, phương pháp và đối tượng, phát hiện chính, giới hạn, và mức liên quan đến câu hỏi nghiên cứu của bạn.' },
+          {
+            p: 'Dùng Literature Matrix để ghi chú cùng những loại thông tin cho mọi nguồn, giúp so sánh dễ dàng. Bảng có sáu cột:',
+            list: [
+              { text: 'Nguồn (tác giả, năm).' },
+              { text: 'Câu hỏi hoặc mục tiêu.' },
+              { text: 'Phương pháp và đối tượng.' },
+              { text: 'Phát hiện chính.' },
+              { text: 'Giới hạn.' },
+              { text: 'Mức liên quan đến câu hỏi nghiên cứu của bạn.' },
+            ],
+          },
+          { remember: 'Tìm rộng, chọn kỹ, rồi ghi chú mọi nguồn theo cùng một bảng.' },
         ],
       },
       {
@@ -267,7 +302,16 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Cách viết tốt: Mỗi đoạn có một ý chủ đạo, kết hợp bằng chứng từ nhiều nguồn, so sánh hoặc đối chiếu chúng, rồi liên hệ với câu hỏi nghiên cứu.' },
             ],
           },
-          { term: 'Xác định khoảng trống nghiên cứu (research gap)', p: 'Khoảng trống có thể là: chưa có nghiên cứu ở một nhóm đối tượng hoặc bối cảnh cụ thể (ví dụ học sinh THPT tại Việt Nam); các kết quả trước đây mâu thuẫn nhau; phương pháp trước đây còn hạn chế; hoặc dữ liệu đã cũ. Mẫu diễn đạt:' },
+          {
+            term: 'Xác định khoảng trống nghiên cứu (research gap)',
+            p: 'Khoảng trống có thể là:',
+            list: [
+              { text: 'Chưa có nghiên cứu ở một nhóm đối tượng hoặc bối cảnh cụ thể (ví dụ học sinh THPT tại Việt Nam).' },
+              { text: 'Các kết quả trước đây mâu thuẫn nhau.' },
+              { text: 'Phương pháp trước đây còn hạn chế.' },
+              { text: 'Dữ liệu đã cũ.' },
+            ],
+          },
           { p: 'Nhiều nghiên cứu đã … (Tác giả A, năm; Tác giả B, năm). Tuy nhiên, … vẫn chưa được …. Vì vậy, nghiên cứu này tìm hiểu …' },
           { remember: 'Với một dự án học sinh, đóng góp không nhất thiết phải là phát hiện hoàn toàn mới. Áp dụng một câu hỏi đã có vào một bối cảnh mới, với dữ liệu thật do bạn thu thập, cũng là một đóng góp hợp lệ. Luôn diễn đạt lại bằng lời của mình và trích dẫn mọi ý tưởng và số liệu lấy từ nguồn khác theo một chuẩn thống nhất (ví dụ APA 7).' },
         ],
@@ -329,8 +373,28 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Đạo đức nghiên cứu', 'Bạn áp dụng những biện pháp nào để bảo vệ quyền lợi và thông tin của người tham gia?'],
             ],
           },
-          { term: 'Phương pháp chọn mẫu', p: 'Tổng thể là toàn bộ nhóm đối tượng mà nghiên cứu hướng tới tìm hiểu; mẫu là một phần của tổng thể được lựa chọn để trực tiếp thu thập dữ liệu. Chọn mẫu ngẫu nhiên giúp mẫu có tính đại diện cao hơn, trong khi chọn mẫu thuận tiện (lựa chọn những đối tượng dễ tiếp cận) giúp tiết kiệm thời gian nhưng không đảm bảo tính đại diện cho toàn bộ tổng thể. Do đó, nếu áp dụng phương pháp chọn mẫu thuận tiện, người nghiên cứu cần nêu rõ giới hạn này và không khái quát hóa kết quả cho quy mô lớn hơn. Nghiên cứu định tính thường có cỡ mẫu nhỏ hơn vì mục tiêu trọng tâm là thấu hiểu chuyên sâu bản chất vấn đề thay vì tìm kiếm tính đại diện thống kê.' },
-          { term: 'Thiết kế công cụ thu thập dữ liệu', p: 'Đối với bảng hỏi khảo sát, mỗi câu hỏi chỉ nên tập trung vào một nội dung đơn lẻ; sử dụng ngôn ngữ rõ ràng, dễ hiểu; tránh đặt câu hỏi dẫn dắt (câu hỏi gợi ý sẵn phương án trả lời mong muốn); duy trì thang đo nhất quán (ví dụ thang đo từ 1 đến 5); và tiến hành khảo sát thử nghiệm trên một nhóm nhỏ trước khi triển khai chính thức.' },
+          {
+            term: 'Phương pháp chọn mẫu',
+            p: 'Không thể hỏi tất cả mọi người, nên bạn chọn một phần để thu thập dữ liệu.',
+            list: [
+              { term: 'Tổng thể', text: 'Toàn bộ nhóm đối tượng mà nghiên cứu hướng tới tìm hiểu.' },
+              { term: 'Mẫu', text: 'Một phần của tổng thể được lựa chọn để trực tiếp thu thập dữ liệu.' },
+              { term: 'Chọn mẫu ngẫu nhiên', text: 'Giúp mẫu có tính đại diện cao hơn.' },
+              { term: 'Chọn mẫu thuận tiện', text: 'Lựa chọn những đối tượng dễ tiếp cận. Cách này tiết kiệm thời gian nhưng không đảm bảo tính đại diện cho toàn bộ tổng thể. Nếu dùng, bạn cần nêu rõ giới hạn này và không khái quát hóa kết quả cho quy mô lớn hơn.' },
+              { term: 'Trong nghiên cứu định tính', text: 'Cỡ mẫu thường nhỏ hơn, vì mục tiêu là thấu hiểu chuyên sâu bản chất vấn đề thay vì tìm kiếm tính đại diện thống kê.' },
+            ],
+          },
+          {
+            term: 'Thiết kế công cụ thu thập dữ liệu',
+            p: 'Đối với bảng hỏi khảo sát:',
+            list: [
+              { text: 'Mỗi câu hỏi chỉ tập trung vào một nội dung.' },
+              { text: 'Sử dụng ngôn ngữ rõ ràng, dễ hiểu.' },
+              { text: 'Tránh câu hỏi dẫn dắt (câu hỏi gợi ý sẵn phương án trả lời mong muốn).' },
+              { text: 'Duy trì thang đo nhất quán (ví dụ thang đo từ 1 đến 5).' },
+              { text: 'Khảo sát thử trên một nhóm nhỏ trước khi triển khai chính thức.' },
+            ],
+          },
           {
             table: [
               ['Khái niệm', 'Ý nghĩa'],
@@ -338,6 +402,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Độ tin cậy', 'Khi tiến hành đo lường lặp lại trong những điều kiện tương tự, công cụ có cho ra kết quả nhất quán và ổn định hay không?'],
             ],
           },
+          { remember: 'Đọc phần này, người khác phải biết bạn hỏi ai, hỏi bằng cách nào và phân tích ra sao.' },
         ],
       },
       {
@@ -357,7 +422,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
         ],
       },
     ],
-    practice: { lead: 'Xây dựng kế hoạch phương pháp nghiên cứu bao gồm các nội dung: hướng tiếp cận nghiên cứu và cơ sở lựa chọn; đối tượng khảo sát và phương pháp chọn mẫu; công cụ thu thập dữ liệu (bảng hỏi gồm 8 đến 12 câu hoặc bộ 5 đến 8 câu hỏi phỏng vấn); quy trình thực hiện; kế hoạch phân tích dữ liệu; và các biện pháp đảm bảo đạo đức nghiên cứu (kèm phiếu thông tin và xác nhận đồng ý tham gia). Tiến hành thử nghiệm công cụ trên 2 đến 3 người để điều chỉnh những câu hỏi chưa rõ nghĩa.', steps: [], product: ['Kế hoạch phương pháp nghiên cứu và bản thảo công cụ thu thập dữ liệu.'] },
+    practice: { lead: 'Xây dựng kế hoạch phương pháp nghiên cứu. Bản kế hoạch gồm:', steps: ['Hướng tiếp cận nghiên cứu và cơ sở lựa chọn.', 'Đối tượng khảo sát và phương pháp chọn mẫu.', 'Công cụ thu thập dữ liệu: bảng hỏi gồm 8 đến 12 câu hoặc bộ 5 đến 8 câu hỏi phỏng vấn.', 'Quy trình thực hiện.', 'Kế hoạch phân tích dữ liệu.', 'Các biện pháp đảm bảo đạo đức nghiên cứu, kèm phiếu thông tin và xác nhận đồng ý tham gia.', 'Sau đó, thử công cụ trên 2 đến 3 người để điều chỉnh những câu hỏi chưa rõ nghĩa.'], product: ['Kế hoạch phương pháp nghiên cứu và bản thảo công cụ thu thập dữ liệu.'] },
     takeaways: [
       { term: 'Tương thích với câu hỏi nghiên cứu', text: 'Phương pháp nghiên cứu phải phù hợp để giải đáp trực tiếp câu hỏi nghiên cứu đặt ra.' },
       { term: 'Minh bạch về chọn mẫu', text: 'Nêu rõ đối tượng lựa chọn, cơ sở chọn mẫu cũng như những giới hạn của phương pháp chọn mẫu đó.' },
@@ -422,7 +487,16 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { term: 'Viết báo cáo', text: 'Trình bày chủ đề kèm trích dẫn tiêu biểu (ẩn danh) làm bằng chứng.' },
             ],
           },
-          { term: 'Diễn giải thận trọng', p: 'Khi diễn giải, hãy phân biệt rõ: dữ liệu cho thấy gì (kết quả), điều đó có thể có nghĩa là gì (diễn giải) và điều dữ liệu không cho phép kết luận (giới hạn). Không chọn lọc chỉ những dữ liệu ủng hộ giả định của bạn.' },
+          {
+            term: 'Diễn giải thận trọng',
+            p: 'Khi diễn giải, hãy phân biệt rõ:',
+            list: [
+              { term: 'Kết quả', text: 'Dữ liệu cho thấy gì.' },
+              { term: 'Diễn giải', text: 'Điều đó có thể có nghĩa là gì.' },
+              { term: 'Giới hạn', text: 'Điều dữ liệu không cho phép kết luận.' },
+            ],
+          },
+          { remember: 'Không chọn lọc chỉ những dữ liệu ủng hộ giả định của bạn.' },
         ],
       },
     ],
@@ -491,7 +565,14 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       {
         title: 'Văn phong, trích dẫn và rà soát',
         blocks: [
-          { term: 'Văn phong học thuật', p: 'Rõ ràng, khách quan, chính xác. Tránh các khẳng định tuyệt đối (“chứng minh”, “luôn luôn”, “tất cả”) khi dữ liệu chỉ cho thấy một xu hướng. Dùng cách diễn đạt phù hợp mức độ bằng chứng như “cho thấy”, “gợi ý rằng”, “phù hợp với”.' },
+          {
+            term: 'Văn phong học thuật',
+            p: 'Rõ ràng, khách quan, chính xác.',
+            list: [
+              { term: 'Tránh', text: 'Các khẳng định tuyệt đối (“chứng minh”, “luôn luôn”, “tất cả”) khi dữ liệu chỉ cho thấy một xu hướng.' },
+              { term: 'Nên dùng', text: 'Cách diễn đạt phù hợp mức độ bằng chứng như “cho thấy”, “gợi ý rằng”, “phù hợp với”.' },
+            ],
+          },
           { term: 'Trích dẫn', p: 'Dùng một chuẩn nhất quán trong toàn bộ báo cáo (APA 7 là lựa chọn phổ biến, trừ khi có yêu cầu khác). Mỗi nguồn được trích trong văn bản phải có trong danh mục References, và ngược lại.' },
           { h: 'Danh sách rà soát trước khi nộp' },
           {
@@ -506,6 +587,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Đã nhờ ít nhất một người đọc thử và góp ý chưa?' },
             ],
           },
+          { remember: 'Khẳng định vừa đúng với dữ liệu bạn có, không hơn.' },
         ],
       },
     ],
@@ -549,6 +631,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             ],
           },
           { term: 'Bố cục và luồng đọc', p: 'Poster thường chia thành 2 đến 4 cột, đọc từ trái sang phải và từ trên xuống dưới. Khi luồng đọc có thể bị nhầm, hãy dùng số thứ tự hoặc mũi tên dẫn mắt người xem.' },
+          { remember: 'Poster có gần đủ các phần của báo cáo, nhưng mỗi phần ngắn hơn nhiều. Kết quả thường chiếm nhiều chỗ nhất.' },
         ],
       },
       {
@@ -607,7 +690,15 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
       {
         title: 'Chọn phát hiện và lược bớt thông tin',
         blocks: [
-          { p: 'Một phát hiện nên được đưa vào poster khi nó: (1) trả lời trực tiếp câu hỏi nghiên cứu; (2) được dữ liệu hỗ trợ rõ ràng; (3) đáng chú ý hoặc có ý nghĩa với người xem; (4) có thể trực quan hóa dễ dàng.' },
+          {
+            p: 'Một phát hiện nên được đưa vào poster khi nó:',
+            list: [
+              { text: 'Trả lời trực tiếp câu hỏi nghiên cứu.' },
+              { text: 'Được dữ liệu hỗ trợ rõ ràng.' },
+              { text: 'Đáng chú ý hoặc có ý nghĩa với người xem.' },
+              { text: 'Có thể trực quan hóa dễ dàng.' },
+            ],
+          },
           {
             table: [
               ['Mức xử lý', 'Nội dung'],
@@ -620,6 +711,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
             ],
           },
           { p: 'Tiêu đề của mỗi phần có thể được viết thành câu kết luận thay vì chỉ ghi tên mục, ví dụ thay “Kết quả khảo sát” bằng một câu nêu phát hiện chính của phần đó. Điều này giúp người xem nắm ý nhanh hơn.' },
+          { remember: 'Điều gì không giúp người xem hiểu thông điệp chính thì để lại trong báo cáo.' },
         ],
       },
       {
@@ -718,6 +810,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Xuất hình ở độ phân giải đủ cao để in rõ nét.' },
             ],
           },
+          { remember: 'Xác định thông điệp trước, rồi mới chọn biểu đồ.' },
         ],
       },
     ],
@@ -789,6 +882,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               { text: 'Đã in thử một bản nhỏ (ví dụ khổ A4) để kiểm tra bố cục chưa?' },
             ],
           },
+          { remember: 'Nhờ một người chưa biết đề tài xem thử trước khi in.' },
         ],
       },
     ],
@@ -849,6 +943,7 @@ export const lectures: Record<ReportStep | PosterStep, Lecture> = {
               ['Xử lý câu hỏi', 'Trả lời đúng trọng tâm, trung thực'],
             ],
           },
+          { remember: 'Nói với người nghe, đừng đọc poster.' },
         ],
       },
       {

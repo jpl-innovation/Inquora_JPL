@@ -15,7 +15,7 @@ test('a paragraph is cut into sentences and nowhere else', () => {
   assert.deepEqual(quotes('“Đã chứng minh.” Không nói ai. 24 bạn trả lời.'), ['“Đã chứng minh.”', 'Không nói ai.', '24 bạn trả lời.']);
   assert.deepEqual(quotes('TS. Nguyễn và M. A. Trần đo v.v. Sau đó họ dừng.'), ['TS. Nguyễn và M. A. Trần đo v.v.', 'Sau đó họ dừng.']);
   assert.deepEqual(quotes(''), ['']);
-  for (const text of [...lesson.opening.text, ...lesson.concepts.map((c) => c.text), 'Hai  dấu cách.  Rồi tiếp. ']) assert.equal(sentences(text).map((s) => s.quote + s.space).join(''), text);
+  for (const text of [...[...lesson.opening.parts, ...lesson.concepts].flatMap(({ said }) => said.flatMap((piece) => (typeof piece === 'string' ? piece : piece.map(({ text }) => text)))), 'Hai  dấu cách.  Rồi tiếp. ']) assert.equal(sentences(text).map((s) => s.quote + s.space).join(''), text);
 });
 
 test('two sentences that are the same are told apart, and a rewritten one is noticed', () => {

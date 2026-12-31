@@ -15,7 +15,7 @@ export const goals = [
 /** The four things that make a source credible. The reading shows them on two pages side by side. */
 const credibilityWords: Record<Credibility, { vi: string; ask: string; shiny: string; plain: string }> = {
   author: { vi: 'who wrote it', ask: 'Who wrote it? Do they know the subject?', shiny: 'No name is given. It only says “Our team”.', plain: 'Ms Đỗ Lan Chi, Biology teacher. Has a school email address.' },
-  evidence: { vi: 'what supports the claim', ask: 'Are there numbers and references?', shiny: '“Scientists have proven it.” It does not say which scientists.', plain: 'A table showing survey results from 86 students, with a copy of the questionnaire.' },
+  evidence: { vi: 'what supports the claim', ask: 'Are there numbers and references?', shiny: '“Scientists have proven it.” It does not say which scientists.', plain: 'Survey results from 86 students, with a copy of the questionnaire.' },
   publication: { vi: 'who put it out', ask: 'Who published it? Are they trusted?', shiny: 'The website of a shop that sells night lights.', plain: 'A high school’s collection of research papers.' },
   bias: { vi: 'leaning to one side', ask: 'Does the writer gain anything?', shiny: 'There is a “Buy now” button at the end.', plain: 'States its weak point: it only asked students at one school.' },
 };
