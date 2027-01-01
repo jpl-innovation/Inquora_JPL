@@ -32,7 +32,7 @@ const finished = (): QuestionDraft => ({
 
 test('the worked example from the plan comes out word for word', () => {
   const q = plain(ask({ path: brief(), population: 'high school students', context: '' }, 'en', topics));
-  assert.equal(q, 'How is social media use before bedtime related to sleep quality among high school students?');
+  assert.equal(q, 'How is time spent on social media before bedtime related to sleep quality among high school students?');
 });
 
 test('every starter topic has three levels below it, with real alternatives', () => {
@@ -82,7 +82,7 @@ test('the class gets ready one group at a time, and vague words do not count', (
 
 test('notes on a finished question point at the right words', () => {
   const ids = (q: string) => hints(q).map((h) => h.id);
-  assert.deepEqual(ids('How is social media use before bedtime related to sleep quality among high school students?'), []);
+  assert.deepEqual(ids('How is time spent on social media before bedtime related to sleep quality among high school students?'), []);
   assert.deepEqual(ids('Is social media bad?'), ['vague', 'yes-no']);
   assert.deepEqual(ids('Mạng xã hội có xấu không?'), ['vague', 'yes-no']);
   assert.deepEqual(ids('Mạng xã hội ảnh hưởng đến giấc ngủ của học sinh lớp 10 như thế nào'), ['cause', 'no-mark']);
@@ -139,7 +139,7 @@ test('the lesson asks for scores and a reflection, the exercise does not', () =>
 
 test('the copied texts hold the latest work and the whole rubric', () => {
   const prompt = aiPrompt(finished());
-  for (const part of ['use before bedtime', 'high school students', 'at my school', 'How is it?', 'Độ cụ thể của chủ đề', 'Khả năng nghiên cứu', 'Độ rõ ràng của câu hỏi']) assert.ok(prompt.includes(part), part);
+  for (const part of ['time on social media before bedtime', 'high school students', 'at my school', 'How is it?', 'Độ cụ thể của chủ đề', 'Khả năng nghiên cứu', 'Độ rõ ràng của câu hỏi']) assert.ok(prompt.includes(part), part);
   assert.equal(prompt.match(/ {2}[1-4] (Needs Improvement|Developing|Proficient|Excellent): ./g)?.length, 12);
   assert.ok(profileText(toProfile(finished(), 'lesson', null)).includes('Độ cụ thể của chủ đề: 3/4'));
 });

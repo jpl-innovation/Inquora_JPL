@@ -208,11 +208,11 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
   await press(go);
   await expect(page).toHaveURL(/step=concepts/);
   await expect(page.locator('h1')).toBeFocused();
-  await press(page.getByRole('checkbox', { name: 'Khía cạnh cụ thể' }), 'Space');
+  await press(page.getByRole('checkbox', { name: 'Khía cạnh nghiên cứu' }), 'Space');
   await expect(question(page)).not.toHaveAttribute('data-level', '0');
   await press(go);
 
-  for (const [level, name] of [[0, 'Social media'], [1, 'sleep'], [2, 'use before bedtime'], [3, 'sleep quality']] as const) {
+  for (const [level, name] of [[0, 'Social media'], [1, 'sleep'], [2, 'time on social media before bedtime'], [3, 'sleep quality']] as const) {
     await press(page.locator(`[data-level="${level}"]`).getByRole('button', { name }));
     await expect(page.locator(`[data-level="${level}"] [aria-pressed="true"]`)).toContainText(name);
   }
@@ -222,7 +222,7 @@ test('the whole lesson works with the keyboard alone', async ({ page }) => {
   await page.keyboard.type('in Term 1');
   await expect(question(page)).toHaveText(/Grade.10 students.*Term.1/);
   await press(page.getByRole('button', { name: /^Dùng:/ }));
-  await expect(page.getByLabel('Khía cạnh cụ thể')).toBeFocused();
+  await expect(page.getByLabel('Khía cạnh nghiên cứu')).toBeFocused();
   await press(page.getByRole('button', { name: 'Bắt đầu từ câu gợi ý' }), 'Space');
   await expect(page.getByLabel('Câu hỏi nghiên cứu của bạn')).toBeFocused();
   await press(go);
@@ -270,7 +270,7 @@ test('the class sits still until something changes', async ({ page }) => {
   await expect(question(page)).toBeVisible();
   expect(await moving()).toBe(0);
   await page.locator('[data-level="1"]').getByRole('button', { name: 'sleep' }).click();
-  await page.locator('[data-level="2"]').getByRole('button', { name: 'use before bedtime' }).click();
+  await page.locator('[data-level="2"]').getByRole('button', { name: 'time on social media before bedtime' }).click();
   await expect.poll(moving).toBeGreaterThan(0);
 });
 

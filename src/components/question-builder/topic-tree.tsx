@@ -44,7 +44,7 @@ function OwnBranch({ level, value, alone, onPick }: { level: number; value: Choi
         name="own"
         className="field"
         aria-label={b.ownLabel(name)}
-        placeholder={`${b.ownPlaceholder[level]}…`}
+        placeholder={t.concepts.example(b.ownPlaceholder[level]!)}
         defaultValue={value?.name.en}
         maxLength={60}
         autoComplete="off"

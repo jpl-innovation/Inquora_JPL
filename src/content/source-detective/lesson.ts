@@ -4,17 +4,17 @@ import type { Word } from '../lesson-type.ts';
 // From the team's lesson "Finding and evaluating research sources", in shorter sentences.
 
 export const goals = [
-  'Phân biệt ba nhóm nguồn: nguồn học thuật, nguồn từ tổ chức và nguồn phổ thông',
-  'Nhận ra điều gì làm một nguồn đáng tin',
-  'Dùng CRAAP Test để so sánh hai nguồn và chọn một nguồn phù hợp với câu hỏi nghiên cứu',
+  'Phân biệt ba nhóm nguồn tài liệu thường gặp: nguồn học thuật, nguồn từ tổ chức và nguồn phổ thông',
+  'Nhận diện các yếu tố ảnh hưởng đến độ tin cậy của một nguồn tài liệu',
+  'Vận dụng CRAAP Test để đánh giá, so sánh hai nguồn và lựa chọn nguồn phù hợp với câu hỏi nghiên cứu',
 ];
 
 /** The four things that make a source credible. The reading shows them on two pages side by side. */
 export const credibility = [
   { id: 'author', name: 'Author', vi: 'tác giả', ask: 'Ai viết? Có chuyên môn không?', shiny: 'Không ghi tên ai. Chỉ có “Đội ngũ của chúng tôi”.', plain: 'Cô Đỗ Lan Chi, giáo viên Sinh học. Có địa chỉ email của trường.' },
-  { id: 'evidence', name: 'Evidence', vi: 'bằng chứng', ask: 'Có số liệu và dẫn chứng không?', shiny: '“Các nhà khoa học đã chứng minh.” Không nói nhà khoa học nào.', plain: 'Có kết quả khảo sát 86 học sinh, kèm mẫu phiếu hỏi.' },
+  { id: 'evidence', name: 'Evidence', vi: 'bằng chứng', ask: 'Có số liệu và dẫn chứng không?', shiny: '“Các nhà khoa học đã chứng minh.” Không nói nhà khoa học nào, cũng không dẫn nghiên cứu hoặc dữ liệu cụ thể để bạn kiểm tra.', plain: 'Có kết quả khảo sát 86 học sinh, ghi rõ thời điểm khảo sát và kèm mẫu phiếu hỏi.' },
   { id: 'publication', name: 'Publisher', vi: 'đơn vị xuất bản', ask: 'Ai xuất bản? Có uy tín không?', shiny: 'Trang của một cửa hàng bán đèn ngủ.', plain: 'Kỷ yếu nghiên cứu của một trường THPT.' },
-  { id: 'bias', name: 'Bias', vi: 'thiên kiến', ask: 'Người viết có lợi ích gì không?', shiny: 'Cuối bài có nút “Mua ngay”.', plain: 'Ghi rõ điểm yếu: chỉ hỏi học sinh một trường.' },
+  { id: 'bias', name: 'Bias', vi: 'thiên kiến', ask: 'Người viết có lợi ích gì không?', shiny: 'Cuối bài có nút “Mua ngay”. Trang này có mục đích thương mại và có thể được lợi khi thuyết phục bạn mua đèn.', plain: 'Không bán gì. Ghi rõ giới hạn của khảo sát: dữ liệu chỉ được thu thập từ học sinh một trường, nên chưa thể đại diện cho toàn bộ học sinh THPT.' },
 ] as const;
 export type Credibility = (typeof credibility)[number]['id'];
 

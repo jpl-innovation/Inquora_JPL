@@ -1,13 +1,13 @@
 import { book, expect, finish, focus, LESSON, next, pick, question, score, briefPath, test, type } from './helpers.ts';
 
-const WORKED = 'How is social media use before bedtime related to sleep quality among high school students at my school?';
+const WORKED = 'How is time spent on social media before bedtime related to sleep quality among high school students at my school?';
 
 test('landing: one choice makes the question more focused, and nothing is stored', async ({ page }) => {
   await page.goto('/');
   await expect(question(page)).toHaveText('Mạng xã hội có hại cho chúng mình không?');
   await pick(page, 1, 'sleep');
-  await pick(page, 2, 'use before bedtime');
-  await expect(question(page)).toHaveText(/dùng mạng xã hội trước khi ngủ.*chất lượng giấc ngủ/i);
+  await pick(page, 2, 'time on social media before bedtime');
+  await expect(question(page)).toHaveText(/sử dụng mạng xã hội trước khi ngủ.*chất lượng giấc ngủ/i);
   await expect(page.getByText('Cả 40 bạn đã sẵn sàng.')).toBeVisible();
   await page.getByRole('button', { name: 'Hỏi lớp khác' }).click();
   await expect(page.getByText('không thấy quy luật rõ ràng').first()).toBeVisible();
@@ -29,7 +29,7 @@ test('a new student goes from the landing page to a saved profile, then edits an
   await expect(page.getByRole('heading', { level: 2, name: 'Chủ đề, vấn đề và câu hỏi' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Vấn đề nghiên cứu (Research Problem)', exact: true })).toBeVisible();
   await expect(question(page)).toHaveAttribute('data-level', '0');
-  for (const part of ['Khía cạnh cụ thể', 'Đối tượng nghiên cứu', 'Bối cảnh nghiên cứu']) await page.getByRole('checkbox', { name: part }).check();
+  for (const part of ['Khía cạnh nghiên cứu', 'Đối tượng nghiên cứu', 'Bối cảnh nghiên cứu']) await page.getByRole('checkbox', { name: part }).check();
   await expect(question(page)).toHaveAttribute('data-level', '3');
   await next(page);
 

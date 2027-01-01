@@ -57,7 +57,7 @@ export async function type(page: Page, level: number, text: string) {
 export async function briefPath(page: Page) {
   await pick(page, 0, 'Social media');
   await pick(page, 1, 'sleep');
-  await pick(page, 2, 'use before bedtime');
+  await pick(page, 2, 'time on social media before bedtime');
   await pick(page, 3, 'sleep quality');
   await page.locator('.choice, label').filter({ hasText: /^English$/ }).first().click(); // these tests write in English
 }

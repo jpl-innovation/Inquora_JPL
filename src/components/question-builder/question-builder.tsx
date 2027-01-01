@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from 'react';
 import { topics } from '#content/question-builder/topics';
 import { t } from '#words';
 import { classAsks, nextHint } from '@/lib/class';
-import { choose, isFull, issueFrom, LEVELS } from '@/lib/path';
+import { choose, issueFrom, LEVELS } from '@/lib/path';
 import { ask, hints, plain } from '@/lib/question';
 import type { Lang, QuestionDraft } from '@/lib/types';
 import { StillAsking } from '@/components/ui/still-asking';
@@ -34,6 +34,10 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
   const notes = hints(useSettled(draft.question));
   const issue = issueFrom(draft.path);
   const help = useTips('question', b.questionTips);
+  const missing = [
+    ...b.levels.slice(draft.path.length),
+    ...(['population', 'context'] as const).filter((key) => !draft[key].trim()).map((key) => b[key].label),
+  ];
 
   return (
     <div className="frame">
@@ -55,6 +59,19 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
           axes={[draft.path[2]?.name[t.lang] ?? '', draft.path[3]?.name[t.lang] ?? '']}
           hint={nextHint(focus, asks)}
         />
+        <section aria-labelledby={`${uid}-meanings`} className="mt-10 mb-8">
+          <h2 id={`${uid}-meanings`} className="text-2xl">
+            {b.meanings.title}
+          </h2>
+          <dl className="mt-3 grid gap-x-8 gap-y-4 md:grid-cols-3">
+            {b.meanings.rows.map(([name, meaning]) => (
+              <div key={name}>
+                <dt className="font-semibold">{name}</dt>
+                <dd>{meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <TopicTree
           path={draft.path}
           levels={LEVELS}
@@ -111,12 +128,12 @@ export function QuestionBuilder({ draft, update }: DraftProps) {
             />
             {help.tips}
             {!written &&
-              (isFull(draft.path) ? (
+              (missing.length === 0 ? (
                 <button type="button" className="link" onClick={() => { update({ question: plain(pieces) }); document.getElementById('question')?.focus(); }}>
                   {b.useSuggestion}
                 </button>
               ) : (
-                <p className="mt-2 text-base text-soft">{b.needBranches}</p>
+                <p className="mt-2 text-base text-soft">{b.needs(missing.map((name) => name.toLowerCase()).join(', '))}</p>
               ))}
           </div>
           <div role="status" className="text-base">
@@ -173,7 +190,10 @@ function Focus({ draft, update, id, issue }: FocusProps) {
         {label}
       </label>
       <p id={`${id}-hint`} className="text-base text-soft">
-        {hint}
+        {hint}{' '}
+        <span lang={id === 'issue' ? undefined : draft.lang} className="block">
+          {t.concepts.example(id === 'issue' ? b.issue.example : b[id].example[draft.lang])}
+        </span>
       </p>
       <textarea
         id={id}
@@ -182,7 +202,6 @@ function Focus({ draft, update, id, issue }: FocusProps) {
         className="field mt-2 min-h-0 resize-none"
         value={draft[id]}
         onChange={(e) => update({ [id]: e.target.value.replace(/\n+/g, ' ') })}
-        placeholder={`${id === 'issue' ? b.issue.example : b[id].example[draft.lang]}…`}
         maxLength={120}
         autoComplete="off"
       />

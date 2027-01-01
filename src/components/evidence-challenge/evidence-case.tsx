@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { Chart } from '@/components/worksheet/chart';
-import { guesses, months, worked } from '#content/evidence-challenge/lesson';
+import { Judge } from '@/components/worksheet/judge';
+import { guesses, linkKinds, linkOrCause, months, worked } from '#content/evidence-challenge/lesson';
 import { t } from '#words';
 
 const bars = (key: 'ice' | 'burn' | 'sun') => months.map((month) => ({ name: month.name, value: month[key], n: 1 }));
@@ -11,10 +12,12 @@ const bars = (key: 'ice' | 'burn' | 'sun') => months.map((month) => ({ name: mon
 export function EvidenceCase() {
   const e = t.evidence;
   const [guess, setGuess] = useState('');
+  const [said, setSaid] = useState<Record<string, string>>({});
   const found = guess === 'third';
   return (
     <>
       <p className="max-w-[66ch]">{e.caseLead}</p>
+      <p className="mt-3 max-w-[66ch] text-base">{e.caseData}</p>
       <div className={`mt-8 grid gap-4 ${found ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
         <div className="judge">
           <Chart bars={bars('ice')} x={e.months} y={e.ice} />
@@ -62,6 +65,13 @@ export function EvidenceCase() {
           </dl>
         </div>
       )}
+      <section aria-labelledby="link-or-cause-title" className="mt-14">
+        <h3 id="link-or-cause-title" className="text-2xl">
+          {e.linkTitle}
+        </h3>
+        <p className="mt-2 max-w-[66ch]">{e.linkText}</p>
+        <Judge id="link-or-cause" label={e.linkTitle} items={linkOrCause} kinds={linkKinds} picked={(id) => said[id]} onPick={(id, kind) => setSaid({ ...said, [id]: kind })} />
+      </section>
     </>
   );
 }

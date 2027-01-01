@@ -68,7 +68,7 @@ export function EvidenceWorkspace(props: DraftOf<WorkDraft>) {
   const tilt = Math.max(-2, Math.min(2, count('careful') - count('support'))); // the heavier side goes down
   const [claimed, said, why] = ['claim', 'evidence', 'reasoning'].map((key) => draft.texts[key]?.trim() ?? '') as [string, string, string];
   const cause = causeWord(claimed);
-  const all = [claimed, said, why].filter(Boolean).join(' ');
+  const all = claimed && said && why ? [claimed, said, why].join(' ') : '';
 
   return (
     <>
@@ -149,7 +149,7 @@ export function EvidenceWorkspace(props: DraftOf<WorkDraft>) {
           </div>
           <div className="panel cut tone-yellow beside">
             <h3 className="font-body text-base font-normal">{e.together}</h3>
-            <p className="mt-2 text-xl leading-normal wrap-anywhere">{all || '…'}</p>
+            <p className={`mt-2 wrap-anywhere ${all ? 'text-xl leading-normal' : ''}`}>{all || e.later}</p>
             {all && (
               <div className="mt-5">
                 <CopyButton key={all} text={all} label={t.citation.copy} done={t.citation.copied} failed={t.citation.failed} plain />

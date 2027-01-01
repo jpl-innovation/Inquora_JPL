@@ -12,12 +12,12 @@ export function caseQuestion({ issue, population, context }: CaseParts): { en: P
         (context ? ' during exam weeks?' : '?'),
     ),
     vi: marked(
-      (issue ? 'Việc dùng mạng xã hội trước khi ngủ liên quan thế nào đến chất lượng giấc ngủ của ' : '{Mạng xã hội} có {hại} cho ') +
+      (issue ? 'Việc sử dụng mạng xã hội trước khi ngủ có mối liên hệ như thế nào với chất lượng giấc ngủ của ' : '{Mạng xã hội} có {hại} cho ') +
         (population ? 'học sinh lớp\u00a010' : '{học sinh}') +
         (context ? ' trong tuần thi' : '') +
         (issue ? '?' : ' không?'),
     ),
     asks: [issue ? null : 'Khía cạnh nào?', issue ? null : 'Hại thế nào?', population ? null : 'Học sinh nào?', context ? null : 'Khi nào?'],
-    axes: ['dùng mạng xã hội trước khi ngủ', 'chất lượng giấc ngủ'],
+    axes: ['sử dụng mạng xã hội trước khi ngủ', 'chất lượng giấc ngủ'],
   };
 }

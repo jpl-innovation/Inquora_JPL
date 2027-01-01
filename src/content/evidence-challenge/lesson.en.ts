@@ -11,30 +11,30 @@ export const lesson: LessonContent = {
     simulation: 'Claim & Evidence Workspace', 'self-assessment': 'Score your own argument', reflection: 'Look back at your argument', save: 'Save your argument',
   },
   tryIt: 'Does ice cream cause sunburn?',
-  lead: 'A claim that sounds good is not always true. This lesson helps you see whether the evidence really supports it.',
+  lead: 'A claim that sounds right has not always been proven by evidence. This lesson helps you judge whether evidence is relevant, and how far it can support a claim.',
   goals: [
-    'Tell fact, opinion and claim apart',
-    'Choose relevant evidence and know when it is enough',
-    'Tell correlation and causation apart',
-    'Write an argument with a claim, evidence and reasoning',
+    'Tell fact, opinion and claim apart in an argument',
+    'Choose suitable evidence and judge whether it is enough to support a claim',
+    'Tell correlation and causation apart, and avoid naming a cause when there is not enough evidence',
+    'Build an argument with the Claim, Evidence, Reasoning (CER) model, and explain clearly how the evidence supports the claim',
   ],
   parts: [
-    { term: 'Claim', vi: 'The point you argue', text: 'Students who use social media before bedtime tend to sleep worse.', tone: 'coral' },
-    { term: 'Evidence', vi: 'What backs it up', text: 'In one survey, students who used social media before bedtime usually rated their sleep lower.', tone: 'sky' },
-    { term: 'Reasoning', vi: 'How the two connect', text: 'The survey asked the right group about the two things in the claim, so it shows a link.', tone: 'yellow' },
+    { term: 'Claim', vi: 'The point you argue', text: 'Students who use social media before bedtime tend to rate their sleep quality lower.', tone: 'coral' },
+    { term: 'Evidence', vi: 'What backs it up', text: 'A survey (a made-up example) found that students who used social media before bedtime rated their sleep quality lower than those who did not.', tone: 'sky' },
+    { term: 'Reasoning', vi: 'Explaining the link', text: 'The survey looked at the two factors in the claim, in the right group of students, so the result is directly relevant. However, it only shows that the two are related. It does not prove that social media is what lowers sleep quality.', tone: 'yellow' },
   ],
-  first: { label: 'Does sleeping longer make you do better at school?', hint: 'Write what you think now and why. You will read it again at the end. You can skip this.', placeholder: 'For example: Yes, because enough sleep keeps me alert.', tips: ['What have you seen that makes you think so?'] },
+  first: { label: 'Does sleeping longer make you do better at school?', hint: 'Write your first thoughts and what makes you think so. At the end of the lesson, you will come back to see how your understanding has changed. You can skip this.', placeholder: 'For example: Yes, because enough sleep keeps me alert.', tips: ['What have you seen that makes you think so?'] },
   opening: {
     title: 'Claim, Evidence, Reasoning',
-    lead: 'You have a question, and you have sources. Now it is time to ask: is what I read enough to reach a conclusion?',
+    lead: 'You have a research question and you have found sources. But is that evidence enough to defend your conclusion?',
     parts: [
       {
         title: 'Three kinds of statement',
         said: [
           [
-            { term: 'Fact', text: 'Something that reliable evidence has confirmed.' },
+            { term: 'Fact', text: 'Information that can be checked and verified with evidence.' },
             { term: 'Opinion', text: 'One person’s own view.' },
-            { term: 'Claim', text: 'Something you say is true and must defend with evidence.' },
+            { term: 'Claim', text: 'A statement or conclusion that you make and must defend with evidence and reasoning.' },
           ],
         ],
         ask: 'What do you ask first about a statement?',
@@ -56,8 +56,8 @@ export const lesson: LessonContent = {
         title: 'Two things evidence must be',
         said: [
           [
-            { term: 'Relevant', text: 'It is about the right group of people and the right topic.' },
-            { term: 'Sufficient', text: 'One number or one story is often not enough.' },
+            { term: 'Relevant', text: 'It is about the right group of people, the right variables and the right topic.' },
+            { term: 'Sufficient', text: 'A single number or a single example is usually not enough to defend a broad conclusion.' },
           ],
         ],
         ask: 'If evidence is relevant, is it enough?',
@@ -80,59 +80,91 @@ export const lesson: LessonContent = {
   concepts: [
     { term: 'Fact, Opinion, Claim', vi: 'three kinds of statement', said: [
       [
-        { term: 'Fact', text: 'Information that can be verified through reliable evidence.' },
+        { term: 'Fact', text: 'Information that can be checked and verified with evidence.' },
         { term: 'Opinion', text: 'A personal belief or judgement.' },
-        { term: 'Claim', text: 'An assertion that a researcher makes and attempts to support through evidence and reasoning.' },
+        { term: 'Claim', text: 'A statement or conclusion that a researcher makes and must defend with evidence and reasoning.' },
       ],
       'Three examples:',
       [
-        { term: '“Students spend an average of three hours on social media daily”', text: 'A factual statement if supported by reliable data.' },
-        { term: '“Social media is harmful”', text: 'An opinion unless clearly defined and supported.' },
-        { term: '“Excessive social media use is associated with poorer sleep quality”', text: 'A claim that requires evidence.' },
+        { term: '“Students spend an average of three hours on social media daily”', text: 'A fact if reliable data supports it.' },
+        { term: '“Scrolling through social media before bed is a waste of time”', text: 'An opinion, because “a waste of time” is a personal judgement.' },
+        { term: '“Social media lowers the quality of students’ sleep”', text: 'A claim, because it is a statement that has to be tested with evidence.' },
       ],
-    ], ask: 'Is it a fact, an opinion or a claim?', note: 'Fact: verifiable information. Opinion: personal judgement. Claim: an assertion that needs support.' },
-    { term: 'Claim', vi: 'the point you argue', said: ['A claim communicates the main point or conclusion that a researcher wants readers to consider. It should be specific and relevant to the research question.', 'A vague statement such as “Social media affects students” provides little direction. A more focused claim identifies the particular relationship being discussed.'], ask: 'What is the central argument being made?', note: 'One specific point, linked to the research question.' },
-    { term: 'Evidence', vi: 'what backs it up', said: ['Evidence consists of information used to support a claim. It may include statistical data, research findings, observations, interviews, or documented examples.', 'However, evidence must be relevant to the claim. For example, data about students’ screen time may support a discussion about social media habits, but it does not independently prove that social media causes poor sleep.'], ask: 'What information supports the claim?', note: 'Data, findings, observations, interviews or examples.' },
-    { term: 'Reasoning', vi: 'why the evidence fits', said: ['Reasoning explains how and why the evidence supports the claim. Without reasoning, evidence may appear disconnected from the argument.', 'For example, if research shows that students who use social media before bedtime tend to report lower sleep quality, reasoning should explain why this finding is relevant to the relationship being investigated.'], ask: 'How does the evidence support the claim?', note: 'The explanation that joins the evidence to the claim.' },
-    { term: 'Relevance', vi: 'how well it matches', said: [
-      'Evidence is relevant when it directly relates to the claim being investigated. Check three things:',
+    ], ask: 'What kind of statement is “Evening classes make students sleep less”?', note: 'A claim. It states something that can only be defended with evidence.' },
+    { term: 'Claim', vi: 'the point you argue', said: [
+      'A claim states the main point or conclusion that you want readers to consider. It should be specific and relevant to the research question.',
+      'Compare two sentences:',
       [
-        { term: 'Population', text: 'Evidence about adults may not directly represent teenagers, even if the subject is similar.' },
-        { term: 'Variables', text: 'Does the data measure what the claim talks about?' },
-        { term: 'Context', text: 'Are the place and the situation similar to those in the claim?' },
+        { term: 'Still vague', text: '“Social media affects students.” It does not say what it affects, or which students.' },
+        { term: 'More specific', text: '“Social media use before bedtime is related to lower sleep quality among high school students.”' },
       ],
-    ], ask: 'Does the evidence actually address the claim?', note: 'The right population, variables and context.' },
+    ], ask: 'How would you improve “Phones are not good for students”?', note: 'Say when the phone is used, what it is related to, and for which students.' },
+    { term: 'Evidence', vi: 'what backs it up', said: [
+      'Evidence is information used to support a claim. It may include statistics, research findings, observations, interviews or documented examples.',
+      'Evidence must be about exactly what the claim says. For example, these two measures sound alike but are not the same:',
+      [
+        { term: 'Screen time', text: 'Includes online classes, films and games.' },
+        { term: 'Time on social media', text: 'Is only one part of it.' },
+      ],
+    ], ask: 'Your claim is about social media. Can you use total screen time as evidence?', note: 'No. Screen time includes many other activities. You need separate data on time spent on social media.' },
+    { term: 'Reasoning', vi: 'explaining the link', said: [
+      'Reasoning explains how and why the evidence supports the claim. Without it, readers may not see what the evidence has to do with the claim.',
+      'For example, a study shows that students who use social media before bedtime tend to have lower sleep quality. The reasoning should make two things clear:',
+      [
+        { term: 'Why this result supports the claim', text: 'It shows a link between exactly the two factors being studied.' },
+        { term: 'What you cannot conclude yet', text: 'The result does not tell you whether one factor causes the other.' },
+      ],
+    ], ask: 'You already have data. Why do you still need to explain it?', note: 'So that readers see how the data supports the claim, and what it does not prove.' },
+    { term: 'Relevance', vi: 'how well it matches', said: [
+      'Evidence is relevant when it is directly about the claim. Check three things:',
+      [
+        { term: 'Population', text: 'Evidence about adults may not be true for teenagers, even if the topic is the same.' },
+        { term: 'Variables', text: 'Does the data measure what the claim talks about?' },
+        { term: 'Context', text: 'Are the place and the situation similar to those in the claim? For example, a study at one school may not represent students across the country.' },
+      ],
+    ], ask: 'Your claim is about high school students. Does a survey of university students fit?', note: 'No, because it is a different group. Look for a survey of high school students.' },
     { term: 'Sufficiency', vi: 'whether it is enough', said: [
-      'Evidence is sufficient when there is enough appropriate support to justify a conclusion. One statistic or one study may not be enough to establish a broad claim.',
+      'Evidence is sufficient when there is enough suitable information to reach the conclusion. One number or one study may not be enough to defend a broad claim.',
       'Consider:',
       [
         { text: 'The amount of evidence.' },
         { text: 'The quality of the research.' },
-        { text: 'Whether other findings support or challenge the argument.' },
+        { text: 'Whether different studies give consistent results.' },
+        { text: 'Whether there is any evidence that points the other way.' },
       ],
-    ], ask: 'Is there enough reliable evidence to support the conclusion?', note: 'Check the amount, the quality and other findings.' },
+      'Relevant and sufficient are two different things. Compare two surveys for a claim about high school students across the country:',
+      [
+        { term: 'Relevant but not enough', text: 'A survey of 30 students in one Grade 10 class. The right group, but too few to speak for students across the country.' },
+        { term: 'Large but not relevant', text: 'A survey of 5,000 working adults. A very large number, but they are not high school students.' },
+      ],
+    ], ask: 'You ask 30 classmates. Can you draw a conclusion about all high school students?', note: 'No. The evidence is relevant but not enough. Only describe the 30 classmates who answered.' },
     { term: 'Correlation, Causation', vi: 'a link or a cause', said: [
       [
-        { term: 'Correlation', text: 'Two variables change or appear together in some way.' },
+        { term: 'Correlation', text: 'Two variables tend to change together.' },
         { term: 'Causation', text: 'A change in one variable produces a change in another.' },
       ],
-      'A correlation does not automatically prove causation. For example, students who sleep longer may also achieve higher grades. However, this does not prove that longer sleep causes better academic performance.',
-      'Other factors may influence both variables:',
+      'When you compare two variables, you may see one of three things:',
       [
-        { text: 'Study habits.' },
+        { term: 'Positive correlation', text: 'The two variables tend to rise together or fall together.' },
+        { term: 'Negative correlation', text: 'When one variable rises, the other tends to fall.' },
+        { term: 'No correlation', text: 'When one variable changes, the other shows no clear tendency to rise or fall.' },
+      ],
+      'A correlation does not prove causation. For example, students who use social media a lot before bedtime may sleep worse. But other factors could affect both:',
+      [
         { text: 'Stress.' },
-        { text: 'Learning environments.' },
+        { text: 'Class schedules.' },
+        { text: 'Family routines.' },
       ],
-    ], ask: 'How is a correlation different from a cause?', note: 'Correlation does not prove causation.' },
+    ], ask: 'Students who sleep longer have higher marks. Is longer sleep the cause?', note: 'You cannot tell yet. The two are related, but stress or study habits could also affect both.' },
     { term: 'Evidence-based Argument', vi: 'an argument backed by evidence', said: [
-      'A strong academic argument connects three elements:',
+      'A strong academic argument connects three parts: claim, evidence and reasoning. Here is a complete example with made-up data:',
       [
-        { term: 'Claim', text: 'What you argue.' },
-        { term: 'Evidence', text: 'What supports your argument.' },
-        { term: 'Reasoning', text: 'Why that evidence supports your claim.' },
+        { term: 'Claim', text: 'At the school surveyed, students who use social media before bedtime tend to rate their sleep quality lower.' },
+        { term: 'Evidence', text: 'Of 200 students at the school, those who use social media before bedtime rated their sleep 5.8 out of 10 on average. Those who do not rated it 7.1.' },
+        { term: 'Reasoning', text: 'The survey asked the right students about the two factors in the claim, so this difference shows a link. It does not prove that social media causes poor sleep, because stress could also affect both.' },
       ],
-      'All three must work together. Evidence without reasoning is difficult to interpret, while a claim without evidence is merely an unsupported assertion.',
-    ], ask: 'What makes an evidence-based argument?', note: 'Claim + Evidence + Reasoning' },
+      'All three parts must work together. Without an explanation, readers cannot easily see how the evidence relates to the claim. Without evidence, a claim is only an unsupported statement.',
+    ], ask: 'In this example, why does the claim only talk about “the school surveyed”?', note: 'Because the evidence comes only from that school. A claim should not be broader than its evidence.' },
   ],
   words: [
     { term: 'Survey', vi: 'asking many people', meaning: 'Asking many people the same set of questions.' },
@@ -141,9 +173,9 @@ export const lesson: LessonContent = {
     { term: 'Limitation', vi: 'what is missing', meaning: 'What a study has not done, or has not yet answered.' },
   ],
   rubric: {
-    'evidence-relevance': { name: 'Evidence Relevance', meaning: 'Is the evidence relevant', levels: { 1: 'I have not said how the evidence is linked to the claim.', 2: 'The evidence covers the same topic, but it misses either the group the claim is about or the point the claim makes.', 3: 'The evidence is about the right group and the point of the claim.', 4: 'The evidence fits, and I can explain why I left the other evidence out.' } },
-    sufficiency: { name: 'Sufficiency', meaning: 'Is the evidence enough', levels: { 1: 'I rely on one example or one story.', 2: 'I have data, but my conclusion goes beyond what the data shows.', 3: 'My conclusion fits the data I have.', 4: 'My conclusion fits the data, and I say what else is needed to be more certain.' } },
-    'logical-reasoning': { name: 'Logical Reasoning', meaning: 'Is the reasoning sound', levels: { 1: 'I repeat the claim instead of explaining it.', 2: 'I give a reason, but I mistake correlation for causation.', 3: 'I explain how the evidence supports the claim without assuming that one thing causes the other.', 4: 'I connect them, and name another factor that may affect the result.' } },
+    'evidence-relevance': { name: 'Evidence Relevance', meaning: 'Is the evidence relevant', tip: 'Compare each piece of evidence with your claim: is it the right group, the right variables and the right context? Leave out what does not match.', levels: { 1: 'I have not said how the evidence is linked to the claim.', 2: 'The evidence covers the same topic, but it misses either the group the claim is about or the point the claim makes.', 3: 'The evidence is about the right group and the point of the claim.', 4: 'The evidence fits, and I can explain why I left the other evidence out.' } },
+    sufficiency: { name: 'Sufficiency', meaning: 'Is the evidence enough', tip: 'Read your claim again and look for words that go beyond the data, such as “all students” or “always”. Narrow the claim, or find more evidence.', levels: { 1: 'I rely on one example or one story.', 2: 'I have data, but my conclusion goes beyond what the data shows.', 3: 'My conclusion fits the data I have.', 4: 'My conclusion fits the data, and I say what else is needed to be more certain.' } },
+    'logical-reasoning': { name: 'Logical Reasoning', meaning: 'Is the reasoning sound', tip: 'Add one sentence that begins “This evidence supports the claim because…”, then one that names another factor that could affect the result.', levels: { 1: 'I repeat the claim instead of explaining it.', 2: 'I give a reason, but I mistake correlation for causation.', 3: 'I explain how the evidence supports the claim without assuming that one thing causes the other.', 4: 'I connect them, and name another factor that may affect the result.' } },
   },
   reflection: { label: 'Next time you hear a claim, what will you ask first?', hint: 'Write a question you will really use when reading the news or scrolling online.' },
 };
@@ -182,18 +214,29 @@ export const verdicts: Kind[] = [
   { id: 'short', name: 'Not enough', vi: 'conclusion goes too far', meaning: 'The conclusion says more than the evidence does.' },
 ];
 export const reasonings: Item[] = [
-  { id: 'one', text: 'My friend sleeps 9 hours and got a 9. So sleeping a lot gives high marks.', answer: 'short', why: 'It is only one person. One example cannot speak for all students.' },
-  { id: 'link', text: 'Of 120 students, the groups that sleep longer have higher average marks. So in this group, hours of sleep and marks are linked.', answer: 'enough', why: 'The conclusion only talks about the group surveyed, and only says “linked”.' },
-  { id: 'cause', text: 'Of 120 students, the groups that sleep longer have higher average marks. So one more hour of sleep will raise marks.', answer: 'short', why: 'The same evidence, but this sentence is about a cause. Correlation is not causation.' },
+  { id: 'one', text: 'My friend sleeps 9 hours and got 9 out of 10. So sleeping a lot gives high marks.', answer: 'short', why: 'One person’s case is not enough to support a general conclusion.' },
+  { id: 'link', text: 'Of 120 students, the groups that sleep longer have higher average marks. So in this group, hours of sleep and marks are linked.', answer: 'enough', why: 'The conclusion stays within the group surveyed and only says that the two are linked.' },
+  { id: 'cause', text: 'Of 120 students, the groups that sleep longer have higher average marks. So one more hour of sleep will raise marks.', answer: 'short', why: 'This survey cannot prove a cause. It also cannot tell you how much marks would rise with one more hour of sleep.' },
 ];
 
 /** The quiz of the reading: two things that rise together, and the third one behind them. */
 const monthNames = ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov'];
 export const months = viMonths.map((month, i) => ({ ...month, name: monthNames[i]! }));
 export const guesses: Kind[] = [
-  { id: 'ice', name: 'Ice cream causes sunburn', vi: '', meaning: 'Not quite. Two numbers rising together do not show that ice cream is the cause. Sunlight burns skin.' },
-  { id: 'burn', name: 'Sunburn makes people eat ice cream', vi: '', meaning: 'Not quite. These numbers do not tell us whether sunburnt people went on to eat more ice cream.' },
-  { id: 'third', name: 'A third factor affects both', vi: '', meaning: 'That’s right. In hot, sunny months, people eat more ice cream and also burn more easily.' },
+  { id: 'ice', name: 'Ice cream causes sunburn', vi: '', meaning: 'This does not follow. Seeing two numbers rise together only shows a correlation. It is not enough to say that ice cream is the cause. Ultraviolet light from the sun burns skin.' },
+  { id: 'burn', name: 'Sunburn makes people eat ice cream', vi: '', meaning: 'This is only a hypothesis, not something proven. Monthly numbers do not tell us whether sunburnt people went on to eat more ice cream.' },
+  { id: 'third', name: 'Hot, sunny weather may raise both the demand for ice cream and the risk of sunburn', vi: '', meaning: 'This is the most reasonable answer. Look at the third chart: the months with strong sun are also the months with more ice cream sold and more sunburn. The weather may be a third factor that affects the other two.' },
+];
+/** A new case to try the idea on: does each sentence speak of a link, or of a cause? */
+export const linkKinds: Kind[] = [
+  { id: 'link', name: 'A link', vi: 'correlation', meaning: 'Two things often go together.' },
+  { id: 'cause', name: 'A cause', vi: 'causation', meaning: 'One thing makes the other change.' },
+];
+export const linkOrCause: Item[] = [
+  { id: 'tend', text: 'At this school, students who go to the library more often tend to get higher literature marks.', answer: 'link', why: '“Tend to” only says that two things often go together. This survey is enough for you to write that.' },
+  { id: 'raise', text: 'Going to the library helps students raise their literature marks.', answer: 'cause', why: '“Helps raise” is about a cause. This survey is not enough: students who love reading may both visit the library often and do well in literature.' },
+  { id: 'together', text: 'Library visits and literature marks are positively correlated.', answer: 'link', why: '“Positively correlated” means that the two tend to rise or fall together. It does not say which one causes the other.' },
+  { id: 'force', text: 'If the school makes every student go to the library, literature marks will rise.', answer: 'cause', why: 'This predicts that going to the library will make marks rise, so it is still about a cause. This survey did not test that.' },
 ];
 /** For the three boxes of the workspace, with the numbers of its own table. shortcut: written by INQUORA, the team replaces it with its own. */
 export const suggested: Suggestion = {

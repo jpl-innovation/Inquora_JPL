@@ -226,6 +226,7 @@
     background: var(--color-yellow);
     color: var(--color-night);
   }
+  .tone-sky .btn-quiet { border-color: var(--color-ink); color: var(--color-ink); } /* the green is too weak on this blue: 4.07 to 1 */
   :is(.tone-green, .tone-ink) .btn-quiet { border-color: #fff; background: transparent; color: #fff; }
   .tone-coral .btn {
     border-color: var(--color-ink);

@@ -8,6 +8,7 @@ import { LessonShell, useLesson } from '@/components/lesson/lesson-shell';
 import { Quiz } from '@/components/lesson/quiz';
 import { SaveBox } from '@/components/lesson/save-box';
 import { SelfCheck } from '@/components/lesson/self-check';
+import { SelfCheckOverview } from '@/components/lesson/self-check-overview';
 import { useDraft, type DraftOf } from '@/components/lesson/use-draft';
 import { MissionLink } from '@/components/mission/mission-link';
 import { SaveProblem } from '@/components/ui/save-problem';
@@ -52,8 +53,8 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool, extra 
           <>
             <p className="max-w-[66ch]">{made ? c.lead : c.none}</p>
             {!made && (
-              <button type="button" className="link mb-8" onClick={() => go('simulation')}>
-                {c.go}
+              <button type="button" className="btn btn-quiet mt-4 mb-8 max-sm:w-full" onClick={() => go('simulation')}>
+                {t.selfCheck.goWrite}
               </button>
             )}
             {made && (
@@ -63,6 +64,7 @@ export function WorkLesson({ slug, kind, name, tone, content, Case, Tool, extra 
               </div>
             )}
             <SelfCheck rubric={content.rubric} scores={draft.scores} onChange={(scores) => update({ scores })} />
+            <SelfCheckOverview rubric={content.rubric} scores={draft.scores} onAgain={() => go('simulation')} onNext={() => go('reflection')} />
             <AiGuide prompt={aiWorkPrompt(kind, draft)} />
           </>
         )}
@@ -107,6 +109,7 @@ export function WorkExercise({ kind, tone, start, content, Tool, extra }: Pick<P
             </h2>
             <p className="mt-3 mb-8 max-w-[66ch]">{t.workCheck.exerciseLead}</p>
             <SelfCheck rubric={content.rubric} scores={props.draft.scores} onChange={(scores) => props.update({ scores })} />
+            <SelfCheckOverview rubric={content.rubric} scores={props.draft.scores} />
           </section>
         </>
       )}

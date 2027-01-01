@@ -185,7 +185,7 @@ export const legal: Record<LegalId, LegalPage> = {
       {
         title: 'Phương pháp và công cụ',
         lines: [
-          ['CRAAP Test do Sarah Blakeslee, Meriam Library, California State University, Chico tạo ra. INQUORA dựa vào ', 'tài liệu gốc', 'https://library.csuchico.edu/sites/default/files/craap-test.pdf', ' để viết lại năm câu hỏi.'],
+          ['CRAAP Test do Sarah Blakeslee và các cộng sự phát triển tại Meriam Library, California State University, Chico. INQUORA dựa vào ', 'tài liệu gốc', 'https://library.csuchico.edu/sites/default/files/craap-test.pdf', ' để viết lại năm câu hỏi.'],
           ['Tài liệu gốc đó cũng dùng giấy phép ', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', '.'],
           'APA Style là của American Psychological Association. INQUORA giải thích cách ghi nguồn bằng lời và ví dụ của mình.',
           ['Phông chữ Bricolage Grotesque và Be Vietnam Pro dùng giấy phép SIL Open Font License. Trang dùng React, Next.js, Firebase và vài thư viện mã nguồn mở khác, theo giấy phép MIT và Apache 2.0. Đọc ', 'toàn văn các giấy phép', '/licences.txt', '.'],

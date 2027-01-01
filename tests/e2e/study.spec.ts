@@ -126,13 +126,13 @@ test('sentences are coloured by pointer and by keyboard, kept, and listed in the
   await page.getByRole('button', { name: 'Tô sáng' }).click();
   const sentence = (text: string) => page.getByRole('button', { name: text, exact: true });
   await sentence('Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
-  await sentence('Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.').focus();
+  await sentence('Nhận định (Claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.').focus();
   await page.keyboard.press('Space');
-  await expect(sentence('Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.')).toHaveAttribute('aria-pressed', 'true');
+  await expect(sentence('Nhận định (Claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.')).toHaveAttribute('aria-pressed', 'true');
   await clean(page);
   await sentence('Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.').click();
   await page.reload();
-  await expect(page.locator('mark.lit')).toHaveText(['Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.']);
+  await expect(page.locator('mark.lit')).toHaveText(['Nhận định (Claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét.']);
 
   // One from a text that has been rewritten since.
   await page.evaluate(() => {
@@ -147,7 +147,7 @@ test('sentences are coloured by pointer and by keyboard, kept, and listed in the
   await expect(list.getByRole('listitem')).toHaveCount(2);
   await expect(list.getByRole('listitem').filter({ hasText: 'Câu cũ' })).toContainText('Bài học đã đổi câu này');
   await clean(page);
-  await list.getByRole('button', { name: /Bỏ câu này.*Nhận định \(claim\) nêu ý chính/ }).click();
+  await list.getByRole('button', { name: /Bỏ câu này.*Nhận định \(Claim\) nêu ý chính/ }).click();
   await expect(list.getByRole('listitem')).toHaveCount(1);
   await expect(theory(page).locator('mark.lit')).toHaveCount(0);
 });

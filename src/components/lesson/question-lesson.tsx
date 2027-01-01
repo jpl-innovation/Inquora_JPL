@@ -19,6 +19,7 @@ import { CaseStudy, Concepts, Intro, theory } from './reading';
 import { MissionLink } from '@/components/mission/mission-link';
 import { SaveBox } from './save-box';
 import { SelfCheck } from './self-check';
+import { SelfCheckOverview } from './self-check-overview';
 import { useDraft } from './use-draft';
 
 const titles: Record<LessonStep, string> = {
@@ -64,12 +65,13 @@ export function QuestionLesson() {
             ) : (
               <div className="my-8">
                 <p>{t.selfCheck.noQuestion}</p>
-                <button type="button" className="link" onClick={() => go('simulation')}>
+                <button type="button" className="btn btn-quiet mt-4 max-sm:w-full" onClick={() => go('simulation')}>
                   {t.selfCheck.goWrite}
                 </button>
               </div>
             )}
             <SelfCheck rubric={rubric} scores={draft.scores} onChange={(scores) => update({ scores })} />
+            <SelfCheckOverview rubric={rubric} scores={draft.scores} onAgain={() => go('simulation')} onNext={() => go('reflection')} />
             <AiGuide prompt={aiPrompt(draft)} />
           </>
         )}

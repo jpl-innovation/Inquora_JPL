@@ -11,30 +11,30 @@ export const lesson: LessonContent = {
     simulation: 'Claim & Evidence Workspace', 'self-assessment': 'Tự đánh giá lập luận của bạn', reflection: 'Nhìn lại lập luận của bạn', save: 'Lưu lập luận',
   },
   tryIt: 'Kem có gây cháy nắng không?',
-  lead: 'Một nhận định nghe có lý chưa chắc đã đúng. Bài này giúp bạn xem bằng chứng có thật sự ủng hộ nhận định đó không.',
+  lead: 'Một nhận định nghe có lý chưa chắc đã được bằng chứng chứng minh. Bài học giúp bạn đánh giá bằng chứng có liên quan và đủ sức hỗ trợ nhận định đến mức nào.',
   goals: [
-    'Phân biệt sự thật (fact), ý kiến (opinion) và nhận định (claim)',
-    'Chọn bằng chứng liên quan và biết khi nào là đủ',
-    'Phân biệt tương quan với quan hệ nhân quả',
-    'Viết một lập luận có Claim, Evidence và Reasoning',
+    'Phân biệt sự thật (fact), ý kiến (opinion) và nhận định (Claim) trong một lập luận',
+    'Lựa chọn bằng chứng phù hợp và đánh giá liệu bằng chứng đã đủ để hỗ trợ một nhận định hay chưa',
+    'Phân biệt mối tương quan (correlation) và quan hệ nhân quả (causation), tránh kết luận nguyên nhân khi bằng chứng chưa đủ',
+    'Xây dựng một lập luận theo mô hình Claim, Evidence, Reasoning (CER), trong đó giải thích rõ bằng chứng hỗ trợ nhận định như thế nào',
   ],
   parts: [
-    { term: 'Claim', vi: 'Nhận định', text: 'Học sinh dùng mạng xã hội trước khi ngủ thường ngủ kém hơn.', tone: 'coral' },
-    { term: 'Evidence', vi: 'Bằng chứng', text: 'Trong một khảo sát, học sinh dùng mạng xã hội trước khi ngủ thường chấm giấc ngủ của mình thấp hơn.', tone: 'sky' },
-    { term: 'Reasoning', vi: 'Lập luận nối hai phần', text: 'Khảo sát hỏi đúng nhóm người và đúng hai điều mà claim nói tới, nên nó cho thấy một mối liên hệ.', tone: 'yellow' },
+    { term: 'Claim', vi: 'Nhận định', text: 'Học sinh sử dụng mạng xã hội trước khi ngủ có xu hướng tự đánh giá chất lượng giấc ngủ thấp hơn.', tone: 'coral' },
+    { term: 'Evidence', vi: 'Bằng chứng', text: 'Một khảo sát (ví dụ giả định) ghi nhận rằng nhóm học sinh sử dụng mạng xã hội trước khi ngủ có mức tự đánh giá chất lượng giấc ngủ thấp hơn nhóm không sử dụng.', tone: 'sky' },
+    { term: 'Reasoning', vi: 'Giải thích lập luận', text: 'Khảo sát xem xét đúng hai yếu tố trong nhận định, ở đúng nhóm học sinh, nên kết quả có liên quan trực tiếp. Tuy nhiên, kết quả chỉ cho thấy hai yếu tố có mối liên hệ, chưa chứng minh mạng xã hội là nguyên nhân khiến chất lượng giấc ngủ giảm.', tone: 'yellow' },
   ],
-  first: { label: 'Ngủ lâu hơn có làm bạn học tốt hơn không?', hint: 'Viết điều bạn đang nghĩ và lý do. Cuối bài bạn sẽ đọc lại. Có thể bỏ qua.', placeholder: 'Ví dụ: Có, vì ngủ đủ thì tỉnh táo hơn.', tips: ['Bạn nghĩ vậy vì đã thấy điều gì?'] },
+  first: { label: 'Ngủ lâu hơn có làm bạn học tốt hơn không?', hint: 'Viết suy nghĩ ban đầu và lý do khiến bạn đưa ra nhận định đó. Cuối bài, bạn sẽ quay lại để xem cách hiểu của mình đã thay đổi như thế nào. Có thể bỏ qua.', placeholder: 'Ví dụ: Có, vì ngủ đủ thì tỉnh táo hơn.', tips: ['Bạn nghĩ vậy vì đã thấy điều gì?'] },
   opening: {
     title: 'Claim, Evidence, Reasoning',
-    lead: 'Bạn đã có câu hỏi, và đã có nguồn. Giờ là lúc hỏi: những gì mình đọc được có đủ để kết luận không?',
+    lead: 'Bạn đã có câu hỏi nghiên cứu và tìm được nguồn thông tin. Nhưng liệu những bằng chứng ấy có đủ để bảo vệ kết luận của bạn?',
     parts: [
       {
         title: 'Ba loại câu bạn sẽ gặp',
         said: [
           [
-            { term: 'Sự thật (fact)', text: 'Điều đã được kiểm chứng bằng bằng chứng đáng tin cậy.' },
+            { term: 'Sự thật (fact)', text: 'Thông tin có thể được kiểm tra và xác minh bằng bằng chứng.' },
             { term: 'Ý kiến (opinion)', text: 'Đánh giá riêng của một người.' },
-            { term: 'Nhận định (claim)', text: 'Điều bạn cho là đúng và phải dùng bằng chứng để bảo vệ.' },
+            { term: 'Nhận định (Claim)', text: 'Khẳng định hoặc kết luận mà bạn đưa ra và cần bảo vệ bằng bằng chứng cùng lập luận.' },
           ],
         ],
         ask: 'Khi đọc một câu, bạn hỏi điều gì trước?',
@@ -46,7 +46,7 @@ export const lesson: LessonContent = {
           [
             { term: 'Claim (nhận định)', text: 'Điều bạn muốn khẳng định.' },
             { term: 'Evidence (bằng chứng)', text: 'Thông tin bạn dùng để bảo vệ nhận định đó.' },
-            { term: 'Reasoning (lập luận)', text: 'Phần giải thích vì sao bằng chứng ấy ủng hộ nhận định của bạn.' },
+            { term: 'Reasoning (giải thích lập luận)', text: 'Phần giải thích vì sao bằng chứng ấy ủng hộ nhận định của bạn.' },
           ],
         ],
         ask: 'Chỉ có bằng chứng thôi đã đủ chưa?',
@@ -56,8 +56,8 @@ export const lesson: LessonContent = {
         title: 'Hai điều cần ở bằng chứng',
         said: [
           [
-            { term: 'Liên quan', text: 'Đúng nhóm người và đúng điều đang bàn.' },
-            { term: 'Đủ', text: 'Một con số hay một câu chuyện thường là chưa đủ.' },
+            { term: 'Liên quan', text: 'Đúng nhóm người, đúng biến số và đúng điều đang bàn.' },
+            { term: 'Đủ', text: 'Một con số hoặc một ví dụ riêng lẻ thường chưa đủ để bảo vệ một kết luận rộng.' },
           ],
         ],
         ask: 'Bằng chứng liên quan thì đã đủ chưa?',
@@ -80,59 +80,91 @@ export const lesson: LessonContent = {
   concepts: [
     { term: 'Fact, Opinion, Claim', vi: 'sự thật, ý kiến, nhận định', said: [
       [
-        { term: 'Sự thật (fact)', text: 'Thông tin kiểm tra được bằng bằng chứng đáng tin cậy.' },
+        { term: 'Sự thật (fact)', text: 'Thông tin có thể được kiểm tra và xác minh bằng bằng chứng.' },
         { term: 'Ý kiến (opinion)', text: 'Niềm tin hoặc đánh giá riêng của một người.' },
-        { term: 'Nhận định (claim)', text: 'Điều người nghiên cứu khẳng định và cố gắng bảo vệ bằng bằng chứng và lập luận.' },
+        { term: 'Nhận định (Claim)', text: 'Khẳng định hoặc kết luận mà người nghiên cứu đưa ra và cần bảo vệ bằng bằng chứng cùng lập luận.' },
       ],
       'Ba ví dụ:',
       [
         { term: '“Học sinh dùng mạng xã hội trung bình ba giờ mỗi ngày”', text: 'Là sự thật nếu có số liệu đáng tin cậy.' },
-        { term: '“Mạng xã hội có hại”', text: 'Là ý kiến, trừ khi câu này được định nghĩa rõ và có bằng chứng.' },
-        { term: '“Dùng mạng xã hội quá nhiều đi cùng với chất lượng giấc ngủ kém hơn”', text: 'Là nhận định, và cần bằng chứng.' },
+        { term: '“Lướt mạng xã hội trước khi ngủ thật phí thời gian”', text: 'Là ý kiến, vì “phí thời gian” là đánh giá riêng của mỗi người.' },
+        { term: '“Mạng xã hội làm giảm chất lượng giấc ngủ của học sinh”', text: 'Là nhận định, vì đây là khẳng định cần được kiểm chứng bằng bằng chứng.' },
       ],
-    ], ask: 'Câu này là sự thật, ý kiến hay nhận định?', note: 'Sự thật: kiểm tra được. Ý kiến: đánh giá riêng. Nhận định: khẳng định cần được bảo vệ.' },
-    { term: 'Claim', vi: 'nhận định', said: ['Nhận định (claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét. Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.', 'Một câu mơ hồ như “Mạng xã hội ảnh hưởng đến học sinh” không cho biết nhiều. Một claim rõ hơn chỉ ra đúng mối quan hệ đang được bàn tới.'], ask: 'Ý chính đang được bảo vệ là gì?', note: 'Một khẳng định cụ thể, liên quan đến câu hỏi nghiên cứu.' },
-    { term: 'Evidence', vi: 'bằng chứng', said: ['Bằng chứng (evidence) là thông tin dùng để bảo vệ nhận định. Đó có thể là số liệu thống kê, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ đã được ghi lại.', 'Tuy nhiên, bằng chứng phải liên quan đến claim. Ví dụ, số liệu về thời gian học sinh dùng màn hình có ích khi bàn về thói quen dùng mạng xã hội, nhưng tự nó không chứng minh mạng xã hội làm giấc ngủ kém đi.'], ask: 'Thông tin nào bảo vệ claim?', note: 'Số liệu, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ.' },
-    { term: 'Reasoning', vi: 'lập luận', said: ['Lập luận (reasoning) giải thích bằng chứng ủng hộ nhận định như thế nào và vì sao. Nếu thiếu phần này, người đọc có thể không thấy bằng chứng liên quan gì đến nhận định.', 'Ví dụ, nếu nghiên cứu cho thấy học sinh dùng mạng xã hội trước khi ngủ thường có chất lượng giấc ngủ thấp hơn, phần lập luận cần giải thích vì sao phát hiện này liên quan đến mối quan hệ đang tìm hiểu.'], ask: 'Bằng chứng ủng hộ claim như thế nào?', note: 'Phần giải thích nối bằng chứng với claim.' },
+    ], ask: '“Học thêm buổi tối làm học sinh ngủ ít hơn” là loại câu nào?', note: 'Nhận định. Câu này khẳng định một điều cần có bằng chứng thì mới bảo vệ được.' },
+    { term: 'Claim', vi: 'nhận định', said: [
+      'Nhận định (Claim) nêu ý chính hoặc kết luận mà bạn muốn người đọc xem xét. Claim cần cụ thể và liên quan đến câu hỏi nghiên cứu.',
+      'Hãy so sánh hai câu:',
+      [
+        { term: 'Còn mơ hồ', text: '“Mạng xã hội ảnh hưởng đến học sinh.” Câu này chưa nói rõ ảnh hưởng đến điều gì, ở nhóm học sinh nào.' },
+        { term: 'Cụ thể hơn', text: '“Việc sử dụng mạng xã hội trước khi ngủ có mối liên hệ với chất lượng giấc ngủ thấp hơn ở học sinh THPT.”' },
+      ],
+    ], ask: 'Bạn sẽ sửa câu “Điện thoại không tốt cho học sinh” thế nào?', note: 'Nói rõ dùng điện thoại lúc nào, liên hệ với điều gì và ở nhóm học sinh nào.' },
+    { term: 'Evidence', vi: 'bằng chứng', said: [
+      'Bằng chứng (Evidence) là thông tin dùng để bảo vệ nhận định. Đó có thể là số liệu thống kê, kết quả nghiên cứu, quan sát, phỏng vấn hoặc ví dụ đã được ghi lại.',
+      'Bằng chứng phải nói đúng điều mà Claim nêu. Ví dụ, hai số liệu dưới đây nghe giống nhau nhưng không tương đương:',
+      [
+        { term: 'Thời gian sử dụng màn hình', text: 'Gồm cả học trực tuyến, xem phim và chơi game.' },
+        { term: 'Thời gian sử dụng mạng xã hội', text: 'Chỉ là một phần trong số đó.' },
+      ],
+    ], ask: 'Claim nói về mạng xã hội. Dùng số giờ nhìn màn hình làm bằng chứng được không?', note: 'Chưa đủ. Số giờ đó gồm cả nhiều việc khác. Bạn cần số liệu riêng về thời gian dùng mạng xã hội.' },
+    { term: 'Reasoning', vi: 'giải thích lập luận', said: [
+      'Phần giải thích lập luận (Reasoning) cho biết bằng chứng ủng hộ nhận định như thế nào và vì sao. Nếu thiếu phần này, người đọc có thể không thấy bằng chứng liên quan gì đến nhận định.',
+      'Ví dụ, một nghiên cứu cho thấy học sinh dùng mạng xã hội trước khi ngủ thường có chất lượng giấc ngủ thấp hơn. Phần Reasoning cần nói rõ hai điều:',
+      [
+        { term: 'Vì sao kết quả này ủng hộ Claim', text: 'Kết quả cho thấy mối liên hệ giữa đúng hai yếu tố đang được nghiên cứu.' },
+        { term: 'Điều chưa thể kết luận', text: 'Kết quả chưa cho biết yếu tố này có gây ra yếu tố kia hay không.' },
+      ],
+    ], ask: 'Đã có số liệu rồi, vì sao vẫn cần giải thích?', note: 'Để người đọc thấy số liệu ủng hộ Claim ở điểm nào, và chưa chứng minh được điều gì.' },
     { term: 'Relevance', vi: 'mức độ liên quan', said: [
-      'Bằng chứng có liên quan khi nó nói trực tiếp đến claim đang xét. Hãy kiểm tra ba điều:',
+      'Bằng chứng có liên quan khi nó nói trực tiếp đến Claim đang xét. Hãy kiểm tra ba điều:',
       [
         { term: 'Nhóm người', text: 'Số liệu về người lớn có thể không đúng với thanh thiếu niên, dù chủ đề giống nhau.' },
-        { term: 'Biến số', text: 'Số liệu có đo đúng điều mà claim nói tới không?' },
-        { term: 'Bối cảnh', text: 'Nơi chốn và hoàn cảnh có giống với claim không?' },
+        { term: 'Biến số', text: 'Số liệu có đo đúng điều mà Claim nói tới không?' },
+        { term: 'Bối cảnh', text: 'Nơi chốn và hoàn cảnh có giống với Claim không? Ví dụ, nghiên cứu tại một trường học chưa chắc đại diện cho học sinh trên toàn quốc.' },
       ],
-    ], ask: 'Bằng chứng có thật sự nói về claim không?', note: 'Đúng nhóm người, đúng biến số, đúng bối cảnh.' },
+    ], ask: 'Claim nói về học sinh THPT. Khảo sát sinh viên đại học có phù hợp không?', note: 'Chưa phù hợp, vì khác nhóm người. Hãy tìm khảo sát về học sinh THPT.' },
     { term: 'Sufficiency', vi: 'mức độ đầy đủ', said: [
-      'Bằng chứng đầy đủ khi có đủ thông tin phù hợp để đưa ra kết luận. Một con số hoặc một nghiên cứu có thể chưa đủ để bảo vệ một claim rộng.',
+      'Bằng chứng đầy đủ khi có đủ thông tin phù hợp để đưa ra kết luận. Một con số hoặc một nghiên cứu có thể chưa đủ để bảo vệ một Claim rộng.',
       'Hãy xem xét:',
       [
         { text: 'Số lượng bằng chứng.' },
         { text: 'Chất lượng nghiên cứu.' },
-        { text: 'Các phát hiện khác ủng hộ hay phản bác lập luận.' },
+        { text: 'Các nghiên cứu khác nhau có cho kết quả nhất quán không.' },
+        { text: 'Có bằng chứng trái chiều nào không.' },
       ],
-    ], ask: 'Đã đủ bằng chứng đáng tin cậy để kết luận chưa?', note: 'Xem số lượng, chất lượng và cả những phát hiện khác.' },
+      'Liên quan và đầy đủ là hai điều khác nhau. Hãy so sánh hai khảo sát cho một Claim về học sinh THPT cả nước:',
+      [
+        { term: 'Liên quan nhưng chưa đủ', text: 'Khảo sát 30 học sinh của một lớp 10. Đúng nhóm người, nhưng quá ít để nói về học sinh cả nước.' },
+        { term: 'Nhiều nhưng không liên quan', text: 'Khảo sát 5.000 người đi làm. Số người rất lớn, nhưng không phải học sinh THPT.' },
+      ],
+    ], ask: 'Bạn hỏi 30 bạn cùng lớp. Đã kết luận được về mọi học sinh THPT chưa?', note: 'Chưa. Bằng chứng này có liên quan nhưng chưa đủ. Bạn chỉ nên nói về 30 bạn đã trả lời.' },
     { term: 'Correlation, Causation', vi: 'tương quan, nhân quả', said: [
       [
-        { term: 'Tương quan (correlation)', text: 'Hai biến số thay đổi hoặc xuất hiện cùng nhau theo một cách nào đó.' },
+        { term: 'Tương quan (correlation)', text: 'Hai biến số có xu hướng thay đổi cùng nhau.' },
         { term: 'Quan hệ nhân quả (causation)', text: 'Thay đổi ở biến số này làm biến số kia thay đổi.' },
       ],
-      'Có tương quan chưa chứng minh được có quan hệ nhân quả. Ví dụ, học sinh ngủ lâu hơn cũng có thể có điểm cao hơn. Nhưng điều đó không chứng minh rằng ngủ lâu làm kết quả học tập tốt hơn.',
-      'Những yếu tố khác có thể ảnh hưởng đến cả hai:',
+      'Khi so sánh hai biến số, bạn có thể gặp ba trường hợp:',
       [
-        { text: 'Thói quen học.' },
+        { term: 'Tương quan thuận', text: 'Hai biến số có xu hướng cùng tăng hoặc cùng giảm.' },
+        { term: 'Tương quan nghịch', text: 'Một biến số tăng thì biến số kia có xu hướng giảm.' },
+        { term: 'Không có tương quan', text: 'Khi biến số này thay đổi, biến số kia không tăng hay giảm theo một xu hướng rõ ràng.' },
+      ],
+      'Có tương quan chưa chứng minh được có quan hệ nhân quả. Ví dụ, học sinh dùng mạng xã hội nhiều trước khi ngủ có thể ngủ kém hơn. Nhưng những yếu tố khác cũng có thể ảnh hưởng đến cả hai:',
+      [
         { text: 'Căng thẳng.' },
-        { text: 'Môi trường học.' },
+        { text: 'Lịch học.' },
+        { text: 'Thói quen sinh hoạt của gia đình.' },
       ],
-    ], ask: 'Tương quan khác nhân quả ở đâu?', note: 'Đi cùng nhau chưa chứng minh được điều này gây ra điều kia.' },
+    ], ask: 'Học sinh ngủ lâu hơn có điểm cao hơn. Ngủ lâu đã là nguyên nhân chưa?', note: 'Chưa kết luận được. Hai điều có mối liên hệ, nhưng mức căng thẳng hay thói quen học cũng có thể ảnh hưởng đến cả hai.' },
     { term: 'Evidence-based Argument', vi: 'lập luận dựa trên bằng chứng', said: [
-      'Một lập luận học thuật tốt nối ba yếu tố:',
+      'Một lập luận học thuật tốt nối ba phần: Claim, Evidence và Reasoning. Dưới đây là một ví dụ hoàn chỉnh, với số liệu giả định:',
       [
-        { term: 'Claim (nhận định)', text: 'Điều bạn khẳng định.' },
-        { term: 'Evidence (bằng chứng)', text: 'Điều bảo vệ khẳng định đó.' },
-        { term: 'Reasoning (lập luận)', text: 'Lý do bằng chứng ấy ủng hộ nhận định của bạn.' },
+        { term: 'Claim (nhận định)', text: 'Ở trường được khảo sát, học sinh sử dụng mạng xã hội trước khi ngủ có xu hướng tự đánh giá chất lượng giấc ngủ thấp hơn.' },
+        { term: 'Evidence (bằng chứng)', text: 'Trong 200 học sinh của trường, nhóm dùng mạng xã hội trước khi ngủ tự chấm giấc ngủ trung bình 5,8 trên 10. Nhóm không dùng chấm 7,1.' },
+        { term: 'Reasoning (giải thích lập luận)', text: 'Khảo sát hỏi đúng nhóm học sinh và đúng hai yếu tố trong Claim, nên chênh lệch này cho thấy một mối liên hệ. Kết quả chưa chứng minh mạng xã hội gây ra ngủ kém, vì căng thẳng cũng có thể ảnh hưởng đến cả hai.' },
       ],
-      'Cả ba phải đi cùng nhau. Có bằng chứng mà thiếu lập luận thì người đọc khó thấy hai phần liên quan thế nào. Có nhận định mà thiếu bằng chứng thì đó chỉ là một lời khẳng định chưa có căn cứ.',
-    ], ask: 'Một lập luận dựa trên bằng chứng gồm những gì?', note: 'Claim + Evidence + Reasoning' },
+      'Cả ba phần phải đi cùng nhau. Có bằng chứng mà không giải thích thì người đọc khó thấy bằng chứng liên quan đến nhận định thế nào. Có nhận định mà thiếu bằng chứng thì đó chỉ là lời khẳng định chưa có căn cứ.',
+    ], ask: 'Trong ví dụ này, vì sao Claim chỉ nói về “trường được khảo sát”?', note: 'Vì bằng chứng chỉ đến từ trường đó. Claim không nên rộng hơn bằng chứng.' },
   ],
   words: [
     { term: 'Survey', vi: 'khảo sát', meaning: 'Hỏi nhiều người cùng một bộ câu hỏi.' },
@@ -141,9 +173,9 @@ export const lesson: LessonContent = {
     { term: 'Limitation', vi: 'giới hạn', meaning: 'Điều nghiên cứu chưa làm được, hoặc chưa trả lời được.' },
   ],
   rubric: {
-    'evidence-relevance': { name: 'Mức độ liên quan của bằng chứng', meaning: 'Bằng chứng có nói đúng điều Claim nêu không?', levels: { 1: 'Chưa nêu bằng chứng liên quan đến Claim ở điểm nào.', 2: 'Bằng chứng cùng chủ đề nhưng chưa đúng nhóm người hoặc chưa đúng điều Claim nêu.', 3: 'Bằng chứng nói đúng nhóm người và đúng điều Claim nêu.', 4: 'Bằng chứng phù hợp, kèm lời giải thích vì sao không dùng những bằng chứng khác.' } },
-    sufficiency: { name: 'Mức độ đầy đủ của bằng chứng', meaning: 'Bằng chứng có đủ để kết luận không?', levels: { 1: 'Chỉ dựa vào một ví dụ hoặc một câu chuyện.', 2: 'Có số liệu, nhưng kết luận rộng hơn những gì số liệu cho thấy.', 3: 'Kết luận tương xứng với số liệu hiện có.', 4: 'Kết luận tương xứng với số liệu và nêu rõ cần thêm bằng chứng nào.' } },
-    'logical-reasoning': { name: 'Tính chặt chẽ của lập luận', meaning: 'Lập luận có nối được bằng chứng với Claim không?', levels: { 1: 'Nhắc lại Claim mà chưa giải thích.', 2: 'Có giải thích, nhưng xem mối tương quan là quan hệ nhân quả.', 3: 'Nối được Evidence với Claim và không khẳng định quá mức về nguyên nhân.', 4: 'Nối được Evidence với Claim và nêu một yếu tố khác có thể ảnh hưởng đến kết quả.' } },
+    'evidence-relevance': { name: 'Mức độ liên quan của bằng chứng', meaning: 'Bằng chứng có nói đúng điều Claim nêu không?', tip: 'So từng bằng chứng với Claim: có đúng nhóm người, đúng biến số và đúng bối cảnh không? Bỏ bằng chứng không khớp.', levels: { 1: 'Chưa nêu bằng chứng liên quan đến Claim ở điểm nào.', 2: 'Bằng chứng cùng chủ đề nhưng chưa đúng nhóm người hoặc chưa đúng điều Claim nêu.', 3: 'Bằng chứng nói đúng nhóm người và đúng điều Claim nêu.', 4: 'Bằng chứng phù hợp, kèm lời giải thích vì sao không dùng những bằng chứng khác.' } },
+    sufficiency: { name: 'Mức độ đầy đủ của bằng chứng', meaning: 'Bằng chứng có đủ để kết luận không?', tip: 'Đọc lại Claim và tìm chữ nói rộng hơn số liệu, như “mọi học sinh” hay “luôn luôn”. Thu hẹp câu đó, hoặc tìm thêm bằng chứng.', levels: { 1: 'Chỉ dựa vào một ví dụ hoặc một câu chuyện.', 2: 'Có số liệu, nhưng kết luận rộng hơn những gì số liệu cho thấy.', 3: 'Kết luận tương xứng với số liệu hiện có.', 4: 'Kết luận tương xứng với số liệu và nêu rõ cần thêm bằng chứng nào.' } },
+    'logical-reasoning': { name: 'Tính chặt chẽ của lập luận', meaning: 'Lập luận có nối được bằng chứng với Claim không?', tip: 'Viết thêm một câu bắt đầu bằng “Bằng chứng này ủng hộ Claim vì…”, rồi một câu nêu yếu tố khác có thể ảnh hưởng đến kết quả.', levels: { 1: 'Nhắc lại Claim mà chưa giải thích.', 2: 'Có giải thích, nhưng xem mối tương quan là quan hệ nhân quả.', 3: 'Nối được Evidence với Claim và không khẳng định quá mức về nguyên nhân.', 4: 'Nối được Evidence với Claim và nêu một yếu tố khác có thể ảnh hưởng đến kết quả.' } },
   },
   reflection: { label: 'Lần tới nghe một nhận định, bạn sẽ hỏi gì trước?', hint: 'Viết một câu hỏi bạn thật sự sẽ dùng, khi đọc báo hoặc lướt mạng.' },
 };
@@ -170,13 +202,13 @@ export const survey = [
 export const dots = [[5, 5.6], [5.2, 7], [5.4, 6.1], [5.5, 6.9], [5.8, 5.9], [5.9, 7.4], [6.1, 6.4], [6.2, 7.8], [6.3, 6.8], [6.5, 6.2], [6.6, 7.4], [6.8, 7.1], [6.9, 8], [7, 6.7], [7.1, 7.9], [7.2, 7.3], [7.4, 8.4], [7.5, 6.9], [7.7, 7.8], [7.9, 7.2], [8.1, 8.3], [8.3, 7.3], [8.5, 8.6], [8.8, 7.6]] as const;
 
 export const trays: Kind[] = [
-  { id: 'support', name: 'Ủng hộ', vi: 'claim', meaning: 'Cho thấy claim có thể đúng.' },
-  { id: 'careful', name: 'Cần cẩn thận', vi: 'với claim', meaning: 'Cho thấy có thể còn lý do khác.' },
+  { id: 'support', name: 'Ủng hộ', vi: 'Claim', meaning: 'Cho thấy Claim có thể đúng.' },
+  { id: 'careful', name: 'Cần cẩn thận', vi: 'với Claim', meaning: 'Cho thấy có thể còn lý do khác.' },
   { id: 'off', name: 'Không liên quan', vi: 'để bên ngoài', meaning: 'Sai nhóm người, hoặc nói chuyện khác.' },
 ];
 export type EvidenceItem = Item & { short: string; show?: 'table' | 'chart' };
 export const evidence: EvidenceItem[] = [
-  { id: 'table', short: 'Bảng điểm', show: 'table', text: 'Bảng: giờ ngủ và điểm trung bình của 120 học sinh.', answer: 'support', why: 'Đúng nhóm người, đúng hai điều mà claim nói. Nhóm ngủ lâu hơn có điểm trung bình cao hơn.' },
+  { id: 'table', short: 'Bảng điểm', show: 'table', text: 'Bảng: giờ ngủ và điểm trung bình của 120 học sinh.', answer: 'support', why: 'Đúng nhóm người, đúng hai điều mà Claim nói. Nhóm ngủ lâu hơn có điểm trung bình cao hơn.' },
   { id: 'chart', short: 'Biểu đồ', show: 'chart', text: 'Biểu đồ: 24 học sinh trong khảo sát, mỗi chấm là một học sinh.', answer: 'support', why: 'Các chấm đi lên về bên phải, nên hai điều có xu hướng đi cùng nhau. Nhưng nhiều chấm nằm lệch, nên không phải ai cũng vậy.' },
   { id: 'factors', short: 'Yếu tố khác', text: 'Đoạn trích: “Trong khảo sát này, những bạn ngủ lâu hơn cũng ít học thêm buổi tối và ít căng thẳng hơn.”', answer: 'careful', why: 'Những bạn ít căng thẳng hơn có thể vừa ngủ lâu hơn vừa đạt điểm cao hơn.' },
   { id: 'adults', short: 'Người đi làm', text: 'Khảo sát 900 người đi làm: ai ngủ đủ giấc thì thấy mình làm việc hiệu quả hơn.', answer: 'off', why: 'Người đi làm không phải học sinh, và hiệu quả công việc không phải kết quả học tập.' },
@@ -188,9 +220,9 @@ export const verdicts: Kind[] = [
   { id: 'short', name: 'Chưa đủ', vi: 'kết luận đi quá xa', meaning: 'Câu kết luận nói nhiều hơn bằng chứng.' },
 ];
 export const reasonings: Item[] = [
-  { id: 'one', text: 'Bạn mình ngủ 9 tiếng và được 9 điểm. Vậy ngủ nhiều thì điểm cao.', answer: 'short', why: 'Chỉ có một người. Một ví dụ không nói thay được cho mọi học sinh.' },
-  { id: 'link', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ở nhóm này, giờ ngủ và điểm số có liên quan với nhau.', answer: 'enough', why: 'Câu kết luận chỉ nói về nhóm đã khảo sát, và chỉ nói “có liên quan”.' },
-  { id: 'cause', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ngủ thêm một giờ sẽ làm điểm tăng.', answer: 'short', why: 'Cùng một bằng chứng, nhưng câu này nói về nguyên nhân. Tương quan không chứng minh được quan hệ nhân quả.' },
+  { id: 'one', text: 'Bạn mình ngủ 9 tiếng và được 9 điểm. Vậy ngủ nhiều thì điểm cao.', answer: 'short', why: 'Một trường hợp cá nhân không đủ để khái quát thành kết luận chung.' },
+  { id: 'link', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ở nhóm này, giờ ngủ và điểm số có liên quan với nhau.', answer: 'enough', why: 'Kết luận giới hạn trong nhóm được khảo sát và chỉ khẳng định mối liên hệ.' },
+  { id: 'cause', text: 'Trong 120 học sinh, nhóm ngủ lâu hơn có điểm trung bình cao hơn. Vậy ngủ thêm một giờ sẽ làm điểm tăng.', answer: 'short', why: 'Khảo sát này không chứng minh được quan hệ nhân quả, cũng không cho biết điểm sẽ tăng bao nhiêu khi ngủ thêm một giờ.' },
 ];
 
 /** The quiz of the reading: two things that rise together, and the third one behind them. */
@@ -199,9 +231,20 @@ export const months = [
   { name: 'T7', sun: 92, ice: 88, burn: 74 }, { name: 'T9', sun: 56, ice: 50, burn: 38 }, { name: 'T11', sun: 26, ice: 22, burn: 10 },
 ];
 export const guesses: Kind[] = [
-  { id: 'ice', name: 'Kem gây cháy nắng', vi: '', meaning: 'Chưa chính xác. Hai con số cùng tăng chưa đủ để kết luận kem là nguyên nhân. Da bị cháy là do ánh nắng.' },
-  { id: 'burn', name: 'Cháy nắng làm người ta ăn kem', vi: '', meaning: 'Chưa chính xác. Số liệu này không cho biết người bị cháy nắng có ăn kem nhiều hơn sau đó hay không.' },
-  { id: 'third', name: 'Có một yếu tố thứ ba ảnh hưởng đến cả hai', vi: '', meaning: 'Chính xác! Tháng nắng nóng, người ta vừa ăn kem nhiều hơn, vừa dễ cháy nắng hơn.' },
+  { id: 'ice', name: 'Kem gây cháy nắng', vi: '', meaning: 'Chưa hợp lý. Hai con số cùng tăng chỉ cho thấy chúng có tương quan, chưa đủ để kết luận kem là nguyên nhân. Da bị cháy là do tia cực tím trong ánh nắng.' },
+  { id: 'burn', name: 'Cháy nắng làm người ta ăn kem', vi: '', meaning: 'Đây mới là một giả thuyết, chưa được chứng minh. Số liệu theo tháng không cho biết người bị cháy nắng có ăn kem nhiều hơn sau đó hay không.' },
+  { id: 'third', name: 'Thời tiết nắng nóng có thể làm tăng cả nhu cầu mua kem và nguy cơ cháy nắng', vi: '', meaning: 'Hợp lý nhất! Hãy xem biểu đồ thứ ba: những tháng nắng mạnh cũng là những tháng bán nhiều kem và có nhiều ca cháy nắng. Thời tiết có thể là yếu tố thứ ba, ảnh hưởng đến cả hai điều còn lại.' },
+];
+/** A new case to try the idea on: does each sentence speak of a link, or of a cause? shortcut: written by INQUORA, the team replaces it with its own. */
+export const linkKinds: Kind[] = [
+  { id: 'link', name: 'Mối liên hệ', vi: 'tương quan', meaning: 'Hai điều thường đi cùng nhau.' },
+  { id: 'cause', name: 'Nguyên nhân', vi: 'nhân quả', meaning: 'Điều này làm điều kia thay đổi.' },
+];
+export const linkOrCause: Item[] = [
+  { id: 'tend', text: 'Ở trường này, học sinh đến thư viện nhiều hơn có xu hướng đạt điểm Ngữ văn cao hơn.', answer: 'link', why: '“Có xu hướng” chỉ nói hai điều thường đi cùng nhau. Khảo sát này đủ để bạn viết như vậy.' },
+  { id: 'raise', text: 'Đến thư viện giúp học sinh tăng điểm Ngữ văn.', answer: 'cause', why: '“Giúp tăng” nói về nguyên nhân. Khảo sát này chưa đủ: bạn nào thích đọc sách có thể vừa hay đến thư viện, vừa học tốt môn Ngữ văn.' },
+  { id: 'together', text: 'Số lần đến thư viện và điểm Ngữ văn có tương quan thuận.', answer: 'link', why: '“Tương quan thuận” nghĩa là hai điều có xu hướng cùng tăng hoặc cùng giảm. Câu này không nói điều nào gây ra điều nào.' },
+  { id: 'force', text: 'Nếu trường yêu cầu mọi học sinh đến thư viện, điểm Ngữ văn sẽ tăng.', answer: 'cause', why: 'Câu này dự đoán rằng việc đến thư viện sẽ làm điểm tăng, nên vẫn nói về nguyên nhân. Khảo sát này chưa kiểm tra điều đó.' },
 ];
 /** For the three boxes of the workspace, with the numbers of its own table. shortcut: written by INQUORA, the team replaces it with its own. */
 export const suggested: Suggestion = {

@@ -258,3 +258,46 @@ test('the two example websites are drawn, and every clue on them is explained be
     await expect(site.locator('.site-clues li')).toHaveCount(4);
   }
 });
+
+test('the self-check shows all three criteria with a tip once each has a level, and leads back to the practice and on', async ({ page }) => {
+  for (const slug of ['question-builder', 'evidence-challenge']) {
+    await page.goto(`/milestones/${slug}/?step=self-assessment`);
+    await page.getByRole('button', { name: 'Quay lại Luyện tập', exact: true }).click(); // nothing written yet: one press away
+    await expect(page).toHaveURL(/step=simulation/);
+    await page.goBack();
+    const overview = page.getByRole('region', { name: 'Tổng quan phần tự đánh giá' });
+    const sets = page.locator('#scores fieldset');
+    for (const [i, level] of [2, 4].entries()) await sets.nth(i).getByRole('radio').nth(level - 1).check();
+    await expect(overview).toBeHidden();
+    await sets.nth(2).getByRole('radio').nth(0).check();
+    await expect(overview.locator('dl > div')).toContainText([/Đang phát triển\S.{40,}/, /Xuất sắcBạn đã chọn mức cao nhất\./, /Cần cải thiện\S.{40,}/]); // one thing to do for each that is not at the top
+    await overview.getByRole('button', { name: 'Tiếp tục sang Nhìn lại' }).click();
+    await expect(page).toHaveURL(/step=reflection/);
+  }
+});
+
+test('the question builder names what is missing, and keeps its examples outside the boxes', async ({ page }) => {
+  await page.goto('/milestones/question-builder/?step=simulation');
+  await expect(page.getByText('Còn thiếu: chủ đề, hướng tìm hiểu, yếu tố, kết quả, đối tượng nghiên cứu, bối cảnh nghiên cứu.')).toBeVisible();
+  await expect(page.locator('#population')).not.toHaveAttribute('placeholder', /./);
+  await expect(page.locator('#population-hint')).toContainText('Ví dụ: học sinh lớp 10');
+  await page.locator('#population').fill('học sinh lớp 11');
+  await expect(page.getByText(/Còn thiếu: .*kết quả, bối cảnh nghiên cứu\.$/)).toBeVisible();
+});
+
+test('the evidence lesson asks for a link or a cause in a new case, and joins the argument only when all three parts are there', async ({ page }) => {
+  await page.goto('/milestones/evidence-challenge/?step=concepts');
+  const cards = page.locator('#link-or-cause fieldset');
+  await expect(cards).toHaveCount(4);
+  await cards.nth(0).getByText('Nguyên nhân').click();
+  await expect(cards.nth(0).getByRole('status')).toContainText('“Có xu hướng” chỉ nói hai điều thường đi cùng nhau.');
+  await cards.nth(1).getByText('Nguyên nhân').click();
+  await expect(cards.nth(1).getByRole('status')).toContainText('nói về nguyên nhân');
+  await page.goto('/milestones/evidence-challenge/?step=simulation');
+  const whole = page.getByRole('heading', { name: 'Đọc liền một mạch' }).locator('..');
+  await page.locator('#claim').fill('Claim của mình.');
+  await page.locator('#evidence').fill('7,7 so với 6,4.');
+  await expect(whole).toContainText('Viết xong cả ba phần');
+  await page.locator('#reasoning').fill('Hai điều có mối liên hệ.');
+  await expect(whole).toContainText('Claim của mình. 7,7 so với 6,4. Hai điều có mối liên hệ.');
+});

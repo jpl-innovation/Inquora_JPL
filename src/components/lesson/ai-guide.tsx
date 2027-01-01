@@ -31,6 +31,7 @@ export function AiGuide({ prompt }: { prompt: string }) {
           <li key={line}>{line}</li>
         ))}
       </ul>
+      <p className="mt-2 max-w-[66ch]">{a.agesNote}</p>
       <p className="mt-2 max-w-[66ch]">{a.young}</p>
       <div className="mt-5">
         <CopyButton key={text} text={text} label={a.copy} done={a.copied} failed={a.failed} />

@@ -172,7 +172,7 @@ export const legal: Record<LegalId, LegalPage> = {
       {
         title: 'Methods and tools',
         lines: [
-          ['The CRAAP Test was created by Sarah Blakeslee, Meriam Library, California State University, Chico. INQUORA rewrote the five questions, based on the ', 'original handout', 'https://library.csuchico.edu/sites/default/files/craap-test.pdf', '.'],
+          ['The CRAAP Test was developed by Sarah Blakeslee and her colleagues at the Meriam Library, California State University, Chico. INQUORA rewrote the five questions, based on the ', 'original handout', 'https://library.csuchico.edu/sites/default/files/craap-test.pdf', '.'],
           ['That handout is also shared under ', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', '.'],
           'APA Style belongs to the American Psychological Association. INQUORA explains how to cite in its own words, with its own examples.',
           ['The fonts Bricolage Grotesque and Be Vietnam Pro use the SIL Open Font License. The site uses React, Next.js, Firebase and a few other open-source libraries, under the MIT and Apache 2.0 licences. Read ', 'the full licences', '/licences.txt', '.'],

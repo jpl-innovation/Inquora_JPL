@@ -10,8 +10,8 @@ const o = (id: string, en: string, vi: string, phraseEn = en, phraseVi = vi): Op
 const hoursOfSleep = o('hours-of-sleep', 'hours of sleep', 'số giờ ngủ');
 const totalTime = o(
   'total-time',
-  'total time each day',
-  'tổng thời gian mỗi ngày',
+  'total time on social media each day',
+  'tổng thời gian dùng mạng xã hội mỗi ngày',
   'total daily time on social media',
   'tổng thời gian dùng mạng xã hội mỗi ngày',
 );
@@ -27,7 +27,7 @@ export const topics: StarterTopic[] = [
         ...o('sleep', 'sleep', 'giấc ngủ'),
         example: { en: 'on school nights', vi: 'vào đêm trước ngày đi học' },
         factors: [
-          o('before-bed', 'use before bedtime', 'dùng trước khi ngủ', 'social media use before bedtime', 'việc dùng mạng xã hội trước khi ngủ'),
+          o('before-bed', 'time on social media before bedtime', 'thời gian sử dụng mạng xã hội trước khi ngủ', 'time spent on social media before bedtime'),
           o('notifications', 'notifications at night', 'thông báo ban đêm', 'getting notifications at night', 'việc nhận thông báo vào ban đêm'),
           totalTime,
         ],

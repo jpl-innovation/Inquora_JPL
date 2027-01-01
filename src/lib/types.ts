@@ -37,7 +37,7 @@ export type ShortStep = 'read' | 'practise' | 'look-back';
 /** The pathways of Stage 2 open on the list of their lessons. */
 export type StepId = LessonStep | ShortStep | ReportStep | PosterStep | 'lessons' | 'finish';
 export type Score = 1 | 2 | 3 | 4;
-export type Rubric<C extends string> = Record<C, { name: string; meaning: string; levels: Record<Score, string> }>;
+export type Rubric<C extends string> = Record<C, { name: string; meaning: string; tip?: string; levels: Record<Score, string> }>;
 export type Milestone = {
   slug: MilestoneSlug;
   title: string;
